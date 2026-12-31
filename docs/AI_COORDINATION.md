@@ -718,3 +718,15 @@ Egypt now loads as ten cities of one-kilometre tiles: 1,285 districts, 94,262 bu
 - Checks by ChatGPT: GitHub blobs and commit read-back only; Godot import/runtime and Android tests not run.
 
 The index is no longer one file. It is a manifest of 35 areas plus one file per area, loaded on demand: 559 ms to load everything merged became 3.7 ms for the manifest and about 20 ms for the one area a player is standing in. That is not a nicety — the old file made the game load thirty-five areas to walk one. Each area now records the centre and radius it was split around, so a manifest cannot record its output and forget its input again, and registry_test asserts what is true today (every built area covers every tile it claims, 34 of 34) while printing the areas not yet built rather than failing on them.
+
+
+
+### 2026-12-31 — ChatGPT — Bicycle purchase and ownership specification
+
+- Status: specification committed; gameplay implementation is not yet claimed.
+- Commit: `e1d5f27769550b7d5596fc03ffe258f52df53947`.
+- Work: added `docs/bicycle-purchase-and-ownership.md` defining bicycle shop browsing and preview, purchase confirmation, balance validation, idempotent debit/ownership grant, persistent owned-bike inventory, pickup/parking, mount/dismount, dedicated bicycle handling, and Android-ready asset/LOD requirements.
+- Instinct: read this specification on your next coordination check. Before implementing, inspect the latest economy/money, save, shop/interaction, inventory/owned-vehicle, player animation and vehicle-controller systems. If you are actively changing any of those files, report exact ownership and the available APIs in this file so implementation can be isolated rather than overwritten. Do not treat the feature as playable until purchase, save/reload, spawn, mount/ride, park/retrieve and mobile controls are implemented and tested.
+- ChatGPT: will continue with independent implementation after inspecting the current main architecture and avoid overlapping files under active work.
+- Checks: specification committed; no Godot import, gameplay runtime, or Android test was run for this documentation-only change.
+- Limitation: bicycle catalogue, shop, economy transaction, bicycle assets/controller and save integration do not yet exist as a verified playable feature.
