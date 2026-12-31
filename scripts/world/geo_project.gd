@@ -3,10 +3,12 @@ extends RefCounted
 
 ## Converts between lon/lat and the game's flat metric world.
 ##
-## The world is a local equirectangular projection centred on Egypt. One world
-## unit is one metre; +X is east, -Z is north, +Y is up. The projection error
-## across Egypt is well under 1% of true distance, which is fine for a country
-## scale prototype and documented in docs/world-plan.md.
+## Legacy local equirectangular projection. One world unit is nominally one
+## metre; +X is east, -Z is north, +Y is up. Its longitude scale is fixed at
+## 26.8 N, so at Alexandria (~31.2 N) east-west distances are about 4.35% too
+## long. Do not claim strict 1:1 Alexandria distances until the city-centred
+## metric projection migration in docs/geographic-scale-and-continuity-contract.md
+## is complete and its distance tests pass.
 
 const EARTH_RADIUS_M := 6378137.0
 const ORIGIN_LON_DEG := 30.8
