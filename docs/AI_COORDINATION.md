@@ -453,3 +453,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the OSM district's buildings render dark — the massing is right but the wall material does not read like the corniche's plaster, and that is unresolved. The two-district walk across the seam between the two builders has not been run, and neither have the shadow numbers with both loaded.
 - Next: the two-district seam walk, the shadow numbers with both districts, then the OSM wall material.
 - Coordination needed: none.
+
+### 2026-12-31 — Instinct — Converter anchor fixed, and the seam walk measured
+
+- Status: committed
+- Work: three converter defects fixed. The anchor was computed after the shift into local metres, collapsing it to the projection origin — a regenerated index would have moved the district 89 km into the desert; it now comes from the world-frame centre of what is actually written and regenerates to 29.906281 / 31.19815 and `[[-87, -479]]`, identical to the committed index. The converter writes its own `builder` field, and a bare run refuses rather than replacing the registered district with the whole extract. `build_index.py` now honours a stored `tiles` field and fails when it disagrees with the tiles computed from the anchor. `stream_walk.gd` gains `OSM_WALK=1`, which walks from the corniche tile toward the OSM central district and times the first bubble as well as every frame after it.
+- Commit: 70fb32f (local; lands upstream under a new SHA when the patch is applied)
+- Checks: seam walk 1,200 m, two boundary crossings — boundary frames 6.86 ms and 6.89 ms, worst frame 9.64 ms, p99 7.30 ms, zero frames over 16.7 ms, 8 chunk loads, 4/4 checks PASS. First bubble 2,938 ms of wall clock over 30 frames with a single tick of 2,659 ms. Generator collision test: a stored `tiles` of `[[-50,-50]]` fails the build with a message and no index written.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes, headless. Tested in a scene — yes for the walk and the generator; the rendered two-district frame has not been taken. Android hardware — **no**.
+- Limitations: entering a district costs about 2.7 s in one tick, which is the real hitch; the seam itself is cheap. A 1.2 km walk frees no tiles under the current radius and hysteresis, so unloading is still only proven by the Cairo walk.
+- Next: build districts under the per-frame budget or off the main thread so entering one does not stall; then the shadow numbers with both districts loaded.
+- Coordination needed: none.
