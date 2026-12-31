@@ -12,8 +12,16 @@
 - Launcher and adaptive icon paths: currently empty.
 - Signing files and build outputs are excluded by `.gitignore`.
 
+## Approved icon art direction
+The initial icon concept is approved as the visual direction for The Real City – Alexandria:
+- Original Egyptian/Alexandrian open-world game-cover composition; do not copy GTA artwork, logos, characters, or trade dress.
+- Alexandria waterfront identity, recognizable local architecture/landmarks, Egyptian street vehicles, and a central player-character silhouette.
+- Strong readable `The Real City` title with an Alexandria subtitle.
+- Preserve legibility at small launcher-icon sizes; create a simplified icon-safe crop if needed rather than shrinking all cover details into the launcher tile.
+- Approval is for the concept direction only. The artwork has not yet been added to the repository or wired into the export preset.
+
 ## Required before a public APK release
-1. Approve final icon artwork with Omar and export the required Android icon sizes, including adaptive foreground/background assets.
+1. Convert the approved concept into final launcher artwork and export the required Android icon sizes, including adaptive foreground/background assets.
 2. Increment the version code for the first distributable build and set a clear version name.
 3. Install the matching Godot 4.3 Android export templates.
 4. Configure a release keystore outside the repository. Never commit the keystore, passwords, or signing properties.
