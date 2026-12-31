@@ -324,3 +324,13 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: no frame has been rendered from this district. The probe scene for it hangs after the build line and before the first frame, and the cause is not yet found; the same camera and light render the corniche district in about fifteen seconds. Because it has not been looked at, it is not registered in the district index and the streamer cannot reach it.
 - Next: find why the probe hangs, look at the district, fix what the picture shows, register it on its own tile, then measure texture footprint and shadow draw calls with both districts loaded.
 - Coordination needed: none. Placement, geometry and facades untouched.
+
+
+### 2026-12-31 — ChatGPT — Facade window collision openings
+- Status: committed; Godot validation pending.
+- Work: updated `scripts/district/alexandria_facade_kit.gd` so upper-floor collision is built from the same five-bay layout as the visible facade: floor bands plus narrow vertical masonry piers. The previous continuous upper-front collision slab blocked every window opening even though the rendered wall had real gaps. Ground-floor collision now follows the three actual masonry piers and leaves the shop bays open. Front collision is aligned with the front masonry plane.
+- Commit: `52fccc0ab0b27e88889f99e35b8d04a352e1050b`.
+- Checks: reviewed the current main version and exact replaced block; verified loop ranges, bay centers, wall-strip widths/heights and front-wall depth against `_build_upper_facade()` and `_build_shopfront()`. GitHub read-back verification is pending in this entry and must be completed before claiming engine validation.
+- Limitations: this is static geometry/collision consistency review only. Godot import, collision ray/shape tests, visual render and Android hardware tests have not been run in this session. Balcony rails/glazing are not intended as solid wall collision.
+- Next: run a focused Godot collision probe when an engine runner is available; verify a capsule is blocked by masonry but can pass through each upper window opening and shop bay. Then continue district-specific facade modules without touching Instinct's OSM/streaming pipeline.
+- Coordination needed: none. Instinct's latest main includes the OSM-driven central Alexandria district builder; its rendering probe is still documented as unresolved, so do not register that district until the render hang is diagnosed.
