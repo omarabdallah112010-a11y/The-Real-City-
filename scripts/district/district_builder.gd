@@ -104,6 +104,7 @@ func _slab(node_name: String, centre: Vector3, size: Vector3, texture: Texture2D
 	material.uv1_scale = Vector3(uv_scale.x, uv_scale.y, 1.0)
 	material.roughness = roughness
 	node.material_override = material
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 	triangle_count += 12
 
@@ -120,6 +121,9 @@ func _slab_pbr(node_name: String, centre: Vector3, size: Vector3, set_name: Stri
 	node.mesh = mesh
 	node.position = centre + Vector3(0.0, base_y, 0.0)
 	node.material_override = Content.surface_material(set_name, uv_scale, normal_strength)
+	# Ground surfaces cast nothing anyone can see - the buildings cast onto them -
+	# and on a phone every shadow pass is another draw call.
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 	triangle_count += 12
 
