@@ -18,6 +18,13 @@ extends Node3D
 ## common rather than occasional, that is the first date they were seen, and it
 ## means something real changed rather than the machine being busy.
 ##
+## The outlier has since been seen on two machines: 19-22 ms twice in six runs
+## here, and 17.4 and 15.7 ms in one run of four on another. Roughly one run in
+## four, a single frame, p99 unaffected, and it is the only unexplained number
+## in the streaming picture. Nobody has chased it: one frame in 2,400 is not
+## worth a session, but if it turns into a pattern in the over-16.7 ms count,
+## this is where it started.
+##
 ## So the checks are: p99 inside one frame at 60 Hz, no frame past the 30 Hz
 ## stutter line, and the worst frame printed beside them every run so a drift
 ## nobody is failing on is still visible.

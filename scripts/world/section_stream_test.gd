@@ -2,7 +2,14 @@ extends Node3D
 
 ## Headless checks that a district covering several tiles streams as sections.
 ##
-##   godot --headless --path . res://scenes/section_stream_test.tscn
+##   xvfb-run -a -s "-screen 0 640x360x24" godot --path . \
+##       --rendering-driver opengl3 --resolution 320x180 \
+##       res://scenes/section_stream_test.tscn
+##
+## Run it with a renderer, not --headless. Under the dummy renderer every
+## mesh instance that outlives its mesh prints "Parameter m is null", about 135
+## lines of it, and a test nobody can read is a test nobody trusts. With the
+## opengl3 driver the same run prints none.
 ##
 ## It runs as a scene rather than a -s script because the checks read world
 ## transforms, and a node added to a script's root before the tree is live
@@ -109,12 +116,16 @@ func _write_fixture() -> Dictionary:
 
 
 func _check_builder_sections(district: Dictionary) -> void:
+	# Built outside the tree: a throwaway builder in the tree leaves its meshes to
+	# the dummy renderer at teardown, which then emits a wall of "Parameter m is
+	# null" errors. A test that prints a hundred errors is a test people stop
+	# reading, and the AABB helper reads local transforms when a node is not in
+	# the tree anyway.
 	var whole = OsmDistrict.new()
-	add_child(whole)
 	whole.build(district, 0.0, null)
 	var whole_buildings: int = whole.building_count
 	_ok(whole_buildings == 25, "the whole district builds its 25 buildings, got %d" % whole_buildings)
-	whole.queue_free()
+	whole.free()
 
 	var total := 0
 	var widest := 0.0
@@ -123,7 +134,6 @@ func _check_builder_sections(district: Dictionary) -> void:
 		for dx in range(-1, 2):
 			var offset := Vector2(float(dx) * TILE, float(dz) * TILE)
 			var section = OsmDistrict.new()
-			add_child(section)
 			section.set_section(offset, TILE)
 			section.build(district, 0.0, null)
 			total += section.building_count
@@ -139,7 +149,7 @@ func _check_builder_sections(district: Dictionary) -> void:
 				print("[section] section at %s spans %s" % [str(offset), str(box)])
 			widest = maxf(widest, maxf(box.size.x, box.size.z))
 			_ok(fits, "section at %s stays inside its own tile" % str(offset))
-			section.queue_free()
+			section.free()
 	_ok(empty == 0, "every section has geometry in it (%d empty)" % empty)
 	_ok(total == whole_buildings, "the nine sections hold the district's %d buildings exactly once, got %d" % [
 		whole_buildings, total])
@@ -210,8 +220,18 @@ func _check_streamed_sections(_district: Dictionary) -> void:
 			wide += 1
 			print("[section] chunk %s draws %.0f x %.0f m" % [str(coords), box.size.x, box.size.z])
 	_ok(wide == 0, "no streamed section draws more than its own tile (%d did)" % wide)
-	streamer.queue_free()
-	player.queue_free()
+	# Hold the meshes until the nodes that draw them are gone, then release. The
+	# dummy renderer prints "Parameter m is null" for every instance that
+	# outlives its mesh, which is noise a reader has to wade through to find a
+	# real failure.
+	var keep: Array = []
+	for coords in streamer.chunks.keys():
+		for node in streamer.chunks[coords].get_children():
+			if node is MeshInstance3D and node.mesh != null:
+				keep.append(node.mesh)
+	streamer.free()
+	player.free()
+	keep.clear()
 
 
 ## True when the chunk under this position has a ground surface whose world box
