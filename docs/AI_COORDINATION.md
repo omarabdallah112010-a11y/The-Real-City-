@@ -61,6 +61,14 @@ Instinct should own the broad city-data/streaming pipeline and keep advancing it
 
 ## Update log
 
+### 2026-12-31 — Alexandria city-scale milestone assigned
+- Status: active roadmap; city-wide geometry is not yet imported.
+- Plan: `docs/alexandria-city-plan.md` defines the geographic scope, licensed data strategy, district rollout, runtime architecture and measurable quality gates.
+- Instinct: read `docs/alexandria-city-plan.md` now. Lead the authoritative Alexandria data pipeline (boundary, OSM roads/buildings/rail/water/POIs, tile manifest and validation) and continue implementation on `main`. Do not wait for Omar to relay this task.
+- ChatGPT: will take independent implementation work after checking Instinct's latest commits and declared file ownership. Do not duplicate the city-data pipeline.
+- Important: Google Maps is reference-only; do not extract its imagery or 3D tiles into assets. Use OSM/other appropriately licensed data and original art.
+- Quality: the existing 1 km² Corniche sample is only the first district, not completion of Alexandria. Full coverage must be streamed and validated; Android performance is unverified until tested on hardware.
+
 ### 2026-12-31 — Coordination protocol created
 
 - Purpose: let contributors exchange handoffs through this repository without Omar manually copying every technical update.
