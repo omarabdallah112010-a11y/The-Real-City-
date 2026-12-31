@@ -31,6 +31,39 @@ STOREY_M = 3.1
 DEFAULT_LEVELS = 4
 
 
+def repair_ring(points):
+    """Make an OSM ring something a triangulator will accept.
+
+    Real footprints carry repeated points, collinear runs and a closing point
+    that duplicates the first. None of that is wrong data, it is just data, and
+    a triangulator rejects it. This drops consecutive duplicates, drops points
+    that sit on the straight line between their neighbours, and leaves the ring
+    closed.
+    """
+    cleaned = []
+    for point in points:
+        if not cleaned or abs(point[0] - cleaned[-1][0]) > 0.01 or abs(point[1] - cleaned[-1][1]) > 0.01:
+            cleaned.append(point)
+    if len(cleaned) > 1 and abs(cleaned[0][0] - cleaned[-1][0]) <= 0.01 and abs(cleaned[0][1] - cleaned[-1][1]) <= 0.01:
+        cleaned.pop()
+    changed = True
+    while changed and len(cleaned) > 3:
+        changed = False
+        result = []
+        count = len(cleaned)
+        for i in range(count):
+            a = cleaned[(i - 1) % count]
+            b = cleaned[i]
+            c = cleaned[(i + 1) % count]
+            cross = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+            if abs(cross) < 0.05:
+                changed = True
+                continue
+            result.append(b)
+        cleaned = result
+    return cleaned
+
+
 def to_world(lon, lat):
     return ((lon - ORIGIN_LON) * M_PER_DEG_LON, -(lat - ORIGIN_LAT) * M_PER_DEG_LAT)
 
@@ -61,6 +94,7 @@ def main():
     header = data.get("the_real_city", {})
     box = header.get("bounding_box_wgs84", {})
     buildings, roads = [], []
+    skipped_rings = [0]
     xs, zs = [], []
     for element in data.get("elements", []):
         tags = element.get("tags", {})
@@ -72,7 +106,9 @@ def main():
             xs.append(x)
             zs.append(z)
         if "building" in tags:
+            points = repair_ring(points)
             if len(points) < 3:
+                skipped_rings[0] += 1
                 continue
             buildings.append({
                 "id": "way/%d" % element["id"],
@@ -107,17 +143,22 @@ def main():
         roads = [r for r in roads if line_inside(r)]
         print("[convert] cropped to %.0f m around the building centroid: %d buildings, %d road ways" % (
             crop, len(buildings), len(roads)))
-        xs = [p[0] for b in buildings for p in b["outline"]]
-        zs = [p[1] for b in buildings for p in b["outline"]]
-        min_x, max_x = min(xs), max(xs)
-        min_z, max_z = min(zs), max(zs)
-        centre_x, centre_z = (min_x + max_x) * 0.5, (min_z + max_z) * 0.5
-        for b in buildings:
-            b["outline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in b["outline"]]
-        for r in roads:
-            r["centreline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in r["centreline"]]
-        lon = ORIGIN_LON + centre_x / M_PER_DEG_LON
-        lat = ORIGIN_LAT - centre_z / M_PER_DEG_LAT
+
+    # Everything below happens in the district's own local frame. This matters
+    # more than it looks: world coordinates here are around 490,000 m from the
+    # projection origin, and a float32 loses enough precision at that magnitude
+    # that Godot's triangulator rejects perfectly good footprints - 99 of 194
+    # buildings went missing for exactly that reason before this shift existed.
+    xs = [p[0] for b in buildings for p in b["outline"]]
+    zs = [p[1] for b in buildings for p in b["outline"]]
+    centre_x = (min(xs) + max(xs)) * 0.5
+    centre_z = (min(zs) + max(zs)) * 0.5
+    for b in buildings:
+        b["outline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in b["outline"]]
+    for r in roads:
+        r["centreline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in r["centreline"]]
+    xs = [p[0] for b in buildings for p in b["outline"]]
+    zs = [p[1] for b in buildings for p in b["outline"]]
     min_x, max_x = min(xs), max(xs)
     min_z, max_z = min(zs), max(zs)
     centre_x, centre_z = (min_x + max_x) * 0.5, (min_z + max_z) * 0.5
@@ -130,6 +171,8 @@ def main():
     size = max(max_x - min_x, max_z - min_z)
     lon = ORIGIN_LON + centre_x / M_PER_DEG_LON
     lat = ORIGIN_LAT - centre_z / M_PER_DEG_LAT
+    assert max(abs(min_x), abs(max_x)) < 5000.0, "district must be in local metres"
+    assert max(abs(min_z), abs(max_z)) < 5000.0, "district must be in local metres"
     classes = {}
     for r in roads:
         classes[r["class"]] = classes.get(r["class"], 0) + 1
@@ -155,6 +198,8 @@ def main():
         "buildings": buildings,
     }
     json.dump(district, open(OUT, "w"), indent=1, ensure_ascii=False)
+    if skipped_rings[0]:
+        print("[convert] %d rings were too degenerate to repair and were dropped" % skipped_rings[0])
     print("[convert] %d buildings, %d road ways, extent %.0f x %.0f m, anchor %.6f/%.6f" % (
         len(buildings), len(roads), max_x - min_x, max_z - min_z, lon, lat))
     print("[convert] road classes: %s" % ", ".join("%s=%d" % kv for kv in sorted(classes.items())))

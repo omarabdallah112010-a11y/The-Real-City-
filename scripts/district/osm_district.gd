@@ -178,9 +178,16 @@ func _build_buildings(buildings: Array) -> void:
 			# than dropping the building: a slightly fatter massing beats a hole
 			# in the block.
 			polygon = Geometry2D.convex_hull(polygon)
+			# convex_hull() returns a closed ring, and a duplicated closing point
+			# makes triangulate_polygon fail, which is how 99 buildings went
+			# missing in the first place.
+			if polygon.size() > 1 and polygon[0].is_equal_approx(polygon[polygon.size() - 1]):
+				polygon.remove_at(polygon.size() - 1)
 			fallback_hulls += 1
 			indices = Geometry2D.triangulate_polygon(polygon)
 			if indices.is_empty():
+				if skipped_polygons < 3:
+					print("[osm] skipped ring n=%d pts=%s" % [polygon.size(), str(polygon)])
 				skipped_polygons += 1
 				continue
 		# Roof.

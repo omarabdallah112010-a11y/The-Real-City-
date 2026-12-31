@@ -23,8 +23,10 @@ func _init() -> void:
 		builder.build(data, 0.0, font)
 		built[String(data.get("id", "?"))] = builder
 		var calls := int(builder.get("draw_calls")) if builder.get("draw_calls") != null else int(builder.get("batch_count"))
-		print("[two] %-20s buildings=%d triangles=%d draws=%d" % [
-			String(data.get("id", "?")), builder.building_count, builder.triangle_count, calls])
+		print("[two] %-20s buildings=%d triangles=%d draws=%d hulls=%d skipped=%d" % [
+			String(data.get("id", "?")), builder.building_count, builder.triangle_count, calls,
+			int(builder.get("fallback_hulls")) if builder.get("fallback_hulls") != null else -1,
+			int(builder.get("skipped_polygons")) if builder.get("skipped_polygons") != null else -1])
 	# Texture footprint, split shared against per-district.
 	var seen := {}
 	for node in _all(root):
