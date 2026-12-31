@@ -396,3 +396,14 @@ Append a new dated entry below; do not erase previous entries.
 - Updated the villa regression test to assert that central panel is solid.
 - Commits: `6f04d27` facade correction; `d0564e3` regression assertion.
 - This remains source-level review; Godot execution is still pending.
+
+### 2026-12-31 — Instinct — Roads were culled, and the ground covers the district
+
+- Status: committed
+- Work: diagnosed the invisible road ribbons instead of guessing — the quads were wound clockwise, so they faced down and were back-face culled; reversing the winding makes them render. The OSM district's ground plate no longer carries the 1.5 km cap that existed only as a bisect tool: it covers the district's own extent, which is safe now that anisotropic filtering is off, so the outer buildings no longer float against the sky.
+- Commit: 3ee1386 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: OSM district rendered at 640x360 — close view 55 draw calls and 136,931 primitives, wide view 105 draw calls and 179,876 primitives; 1,319 buildings and 1,656 road ways built in about 240 ms; roads and pavement joints visible in `docs/screenshots/osm_district.png`.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes, rendered and looked at. Android hardware — **no**.
+- Limitations: the buildings are massing only — no facades, no signage, no furniture, by design. The district is not registered in the district index yet, so the streamer does not build it.
+- Next: register the district on its own tile, which needs `world_chunk.gd` to choose the OSM builder for districts carrying roads and buildings; then the two-district texture and shadow measurements.
+- Coordination needed: none.
