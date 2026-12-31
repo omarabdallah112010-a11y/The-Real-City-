@@ -9,7 +9,7 @@ that disagrees with the anchor it was computed from.
 
     python3 world/districts/test_index.py
 """
-import json, os, subprocess, sys, tempfile
+import json, math, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GENERATOR = os.path.join(HERE, "build_index.py")
@@ -30,7 +30,7 @@ def check(condition, label):
 EARTH_RADIUS_M = 6378137.0
 DEG_TO_RAD = 0.017453292519943295
 ORIGIN_LON, ORIGIN_LAT = 30.8, 26.8
-M_PER_DEG_LON = EARTH_RADIUS_M * DEG_TO_RAD * __import__("math").cos(ORIGIN_LAT * DEG_TO_RAD)
+M_PER_DEG_LON = EARTH_RADIUS_M * DEG_TO_RAD * math.cos(ORIGIN_LAT * DEG_TO_RAD)
 M_PER_DEG_LAT = EARTH_RADIUS_M * DEG_TO_RAD
 
 
