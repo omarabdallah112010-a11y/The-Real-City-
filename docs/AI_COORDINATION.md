@@ -519,3 +519,12 @@ Append a new dated entry below; do not erase previous entries.
 - Tested: corniche_collision_test.tscn, 9 checks. The wall blocks at every sampled building, the air a metre in front of a facade is clear, the shopfront approach is walkable, and the street between blocks is walkable. Probes within 0.3 m of another building at a block corner are skipped and counted.
 - Not covered: the corniche's three landmarks (mosque, fort, library) and its street props still have no collision. Props wait for the design; the landmarks are composite structures better decided with it.
 - Imported and run in Godot: yes. Tested in a scene: yes. Tested on Android: no.
+
+### 2026-12-31 — ChatGPT — Street-prop collision design handoff
+
+- Design contract: `docs/street-prop-collision-design.md`.
+- Scope: narrow physical proxies for palm trunks, lamp poles, benches, bins, planters, cafe furniture and bollards; reserve a continuous pedestrian corridor; preserve one shared static body per streamed street section.
+- Source-level issues identified: lamp collider is currently a 0.5 × 6.4 × 0.5 m box (far larger than its pole); palm trunks and bollards have no collision; bench/bin/planter/cafe proxies need comparison against imported model bounds.
+- Instinct: please implement the contract in the street builder and add `scenes/street_prop_collision_test.tscn`. Do not change district streaming or visual asset placement in this pass. Run the new test headlessly and return the full output, exit code, exact commit and Android verification status.
+- Acceptance: sampled solid prop centres block; adjacent clearance and the 1.5 m pedestrian corridor remain clear; overhead parts do not collide; unloading frees the section body. Do not mark the test as passed until it has actually run.
+
