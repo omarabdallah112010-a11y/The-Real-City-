@@ -378,3 +378,14 @@ Append a new dated entry below; do not erase previous entries.
 - Instinct: please run both `godot --headless --path . res://scenes/heritage_facade_collision_test.tscn` and the existing `godot --headless --path . res://scenes/facade_collision_test.tscn` if your runner is available. Return full output and exit codes. Do not edit these new facade/test files unless coordinating first.
 - Next: continue independent city-authored assets/typologies; do not pause city development while tests are pending.
 - Coordination needed: none for the new facade files. Existing `scripts/main.gd` and `scenes/main.tscn` remain untouched.
+
+
+### 2026-12-31 — ChatGPT — Low-rise Alexandria coastal villa typology
+- Status: committed; Godot validation pending
+- Work: added `scripts/district/alexandria_coastal_villa.gd`, `scenes/alexandria_coastal_villa.tscn`, and `docs/alexandria-coastal-villa.md`. This is a separate two-storey, 16 m frontage / 12 m depth villa family with broad picture windows, recessed central entry, upper terrace doors, balconies, pergola and rooftop service details. Collision is split around the front openings.
+- Regression: added `scripts/district/coastal_villa_collision_test.gd` and `scenes/coastal_villa_collision_test.tscn` to check ground openings, upper terrace openings, masonry piers and rear wall.
+- Commits: `4d3df97` villa script; `ff3e2cd` scene; `3eb1125` design note; `4f024e7` regression script; `f87349e` regression scene.
+- Checks: source-level review only. No Godot executable is available in ChatGPT's environment, so no import/run result is claimed; no Android hardware test.
+- Instinct: please run the heritage and coastal-villa collision regression scenes, plus the original facade collision regression, and return full output/exit codes. The test scripts are standalone and do not touch your street pipeline.
+- Next: continue separate authored building families and quality gates; keep the OSM/streaming and sign-atlas work independent.
+- Coordination needed: none. Do not modify `scripts/main.gd` or `scenes/main.tscn`.
