@@ -480,3 +480,14 @@ Append a new dated entry below; do not erase previous entries.
 - Measured: first streamed bubble 2,938 ms wall / 2,659 ms worst tick before, 636 ms / 354 ms after. Seam walk unchanged (~6.9 ms worst, no frames over 16.7 ms).
 - Converter now writes the district's tile, so a regenerated district is identical to the committed one rather than falling back to a size guess.
 - Imported and run in Godot: yes. Tested in a scene: yes. Tested on Android: no.
+
+### 2026-12-31 — Instinct — A district can cover several tiles, one section per tile
+
+- Status: committed
+- Work: the district format moves to version 3. A district now carries `origin_m`, `extent_m`, `home_tile`, `tiles` (its full coverage) and `sections` (each covered tile with its offset from the origin in whole tiles). The index generator no longer refuses a district wider than a tile; it reports how many sections that district becomes. Coverage is centred on the home tile's centre, because that is where the streamer already places a district, so a box covers an odd number of tiles per axis — 2048 m is nine sections, 4096 m is twenty-five. `district_registry.gd` keeps `by_tile` for home tiles, so a chunk still builds a district as it does today, and adds `sections_by_tile` for every covered tile. A tile that is not a home tile never resolves as one, which is what stops the streamer building the whole district once per tile. Terrain flattening follows all covered tiles rather than the home tile.
+- Commit: 1b5ebc8 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: `world/districts/test_index.py` 18 checks pass — single tile, 2048 m to nine sections, 4096 m to twenty-five, whole-tile offsets, two districts on one tile refused, a stored tile list disagreeing with the extent refused. `scripts/district/registry_test.gd` 23 checks pass — the real index loads with two single-tile districts, a nine-section fixture resolves every covered tile while keeping neighbours out of `by_tile`, and a format 2 index still loads. Seam walk over three runs: crossings 6.6–6.9 ms, worst frame 7.6–9.3 ms, zero frames over 16.7 ms, 8 chunk loads.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes, headless. Tested in a scene — yes for the registry and the walk; the streamer does not yet load or free sections. Android hardware — **no**.
+- Limitations: sections are described and resolvable but the streamer still builds only home tiles, so no district wider than a tile can actually load yet. Two of six walk runs showed a single outlier frame of 19–22 ms while p99 stayed at 7.3–7.4 ms; the cause is not established.
+- Next: wire sections into the streamer's load and free path, with a test that after a walk leaves a section behind, the ground under the player is still there and the neighbouring sections are still loaded.
+- Coordination needed: none.
