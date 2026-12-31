@@ -22,8 +22,10 @@ const Builder := preload("res://scripts/district/district_builder.gd")
 const DISTRICT := "res://world/districts/alexandria_corniche.json"
 const SAMPLE := 25
 
-const MAX_SHAPES := 400
-const MAX_TRIANGLES := 5000
+## Raised for props: 346 building shapes, 13 landmark shapes and 256 street
+## furniture shapes come to 615 and 11,592 triangles on the real street.
+const MAX_SHAPES := 800
+const MAX_TRIANGLES := 15000
 
 var checks := 0
 var failures: PackedStringArray = PackedStringArray()
@@ -49,6 +51,7 @@ func _ready() -> void:
 	_check_boxes(space)
 	_check_street(space)
 	_check_landmarks(space, data)
+	_check_props(space)
 	print("[corniche] %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures:
 		print("[corniche] FAIL %s" % failure)
@@ -58,11 +61,14 @@ func _ready() -> void:
 
 func _check_counts() -> void:
 	_ok(builder.collision_bodies == 1, "one collision body for the district, not one per building (%d)" % builder.collision_bodies)
-	_ok(builder.collision_shapes == builder.building_count + builder.collision_landmark_shapes,
-		"every building and every landmark has a shape (%d shapes for %d buildings and %d landmark parts)" % [
-			builder.collision_shapes, builder.building_count, builder.collision_landmark_shapes])
+	_ok(builder.collision_shapes == builder.building_count + builder.collision_landmark_shapes + builder.collision_prop_shapes,
+		"every building, landmark part and prop has a shape (%d = %d + %d + %d)" % [
+			builder.collision_shapes, builder.building_count, builder.collision_landmark_shapes,
+			builder.collision_prop_shapes])
 	_ok(builder.collision_landmark_shapes > 0, "the landmarks contribute collision (%d shapes)" % builder.collision_landmark_shapes)
 	_ok(builder.building_boxes.size() == builder.building_count, "every building recorded the box it was drawn as")
+	_ok(builder.collision_prop_shapes > 0, "the street furniture contributes collision (%d shapes)" % builder.collision_prop_shapes)
+	_ok(builder.collision_prop_shapes == builder.prop_boxes.size(), "every prop shape is recorded for probing (%d)" % builder.prop_boxes.size())
 	_ok(builder.collision_shapes <= MAX_SHAPES, "shapes inside the budget (%d of %d)" % [builder.collision_shapes, MAX_SHAPES])
 	_ok(builder.collision_triangles <= MAX_TRIANGLES, "triangles inside the budget (%d of %d)" % [
 		builder.collision_triangles, MAX_TRIANGLES])
@@ -183,6 +189,70 @@ func _check_landmarks(space: PhysicsDirectSpaceState3D, data: Dictionary) -> voi
 		var at := Vector3(float(library.get("x", 0.0)), 0.0, float(library.get("z", 0.0)))
 		_expect_blocked(space, at + Vector3(0.0, 1.2, 0.0), "library: the plinth and disc are solid")
 		_expect_clear(space, at + Vector3(60.0, 1.2, 0.0), "library: the plaza beside it stays walkable")
+
+
+## Street furniture: you walk round a lamp post and you cannot walk through a
+## planter. A sample of the recorded props is probed at its own centre, and the
+## pavement between two lamps has to stay clear, because props that block each
+## other's gaps turn a promenade into a wall.
+func _check_props(space: PhysicsDirectSpaceState3D) -> void:
+	var props: Array = builder.prop_boxes
+	var step := maxi(1, props.size() / 20)
+	var blocked := 0
+	var sampled := 0
+	for i in range(0, props.size(), step):
+		var entry: Dictionary = props[i]
+		var centre: Vector3 = entry["centre"]
+		sampled += 1
+		if not _query(space, Vector3(centre.x, 1.0, centre.z)).is_empty():
+			blocked += 1
+	_ok(blocked == sampled, "every sampled prop stops the player at it (%d of %d)" % [blocked, sampled])
+	# Between two lamps on the promenade: the gap has to be walkable.
+	# The lamp posts are the cylinders sharing a z; palms are cylinders too, but
+	# they sit on another line, so group by z and take the biggest group.
+	var rows: Dictionary = {}
+	for entry in props:
+		if entry["kind"] != "cylinder":
+			continue
+		var centre: Vector3 = entry["centre"]
+		var key := "%.1f" % centre.z
+		if not rows.has(key):
+			rows[key] = []
+		rows[key].append(centre)
+	var lamps: Array = []
+	for key in rows.keys():
+		if rows[key].size() > lamps.size():
+			lamps = rows[key]
+	_ok(lamps.size() >= 2, "the promenade's lamp posts were found to test between (%d)" % lamps.size())
+	# The fort sits across part of the promenade, so pick the first gap that is
+	# not inside a landmark: a wall there is a wall, and the point of this check
+	# is the gap between two props.
+	var landmarks: Array = _landmark_origins()
+	var tested := false
+	for i in range(lamps.size() - 1):
+		var a: Vector3 = lamps[i]
+		var b: Vector3 = lamps[i + 1]
+		var mid: Vector3 = (a + b) * 0.5
+		var clear_of_landmarks := true
+		for origin in landmarks:
+			if Vector2(mid.x - origin.x, mid.z - origin.z).length() < 45.0:
+				clear_of_landmarks = false
+		if not clear_of_landmarks:
+			continue
+		_expect_clear(space, Vector3(mid.x, 1.0, mid.z), "the pavement between two lamp posts is walkable")
+		tested = true
+		break
+	_ok(tested, "a lamp gap clear of the landmarks was found to test")
+
+
+func _landmark_origins() -> Array:
+	var out: Array = []
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DISTRICT))
+	for key in ["mosque", "fort", "library"]:
+		var spec: Dictionary = data.get("landmarks", {}).get(key, {})
+		if not spec.is_empty():
+			out.append(Vector3(float(spec.get("x", 0.0)), 0.0, float(spec.get("z", 0.0))))
+	return out
 
 
 func _expect_clear(space: PhysicsDirectSpaceState3D, at: Vector3, label: String) -> void:

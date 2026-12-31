@@ -50,6 +50,10 @@ var details: Dictionary = {}
 ## the case osm_district has to decompose for.
 var collision_shapes: int = 0
 var collision_landmark_shapes: int = 0
+var collision_prop_shapes: int = 0
+## Every prop that got a shape, so a test can probe the props that exist rather
+## than positions guessed from the placement code.
+var prop_boxes: Array = []
 var collision_triangles: int = 0
 var collision_bodies: int = 0
 ## The boxes the buildings were drawn as, in world space, so a test can compare
@@ -390,6 +394,7 @@ func _build_promenade() -> void:
 		var basis := Basis(Vector3.UP, yaw).scaled(Vector3(size_scale, size_scale, size_scale))
 		_add("Palms", palm, Transform3D(basis, origin + Vector3(0.0, base_y, 0.0)),
 			Color(1.0, 1.0, 1.0), 108)
+		_prop_cylinder(origin + Vector3(0.0, base_y + 1.5, 0.0), 0.45, 3.0)
 		x += 21.0
 
 	# Lamp posts along the promenade.
@@ -398,6 +403,7 @@ func _build_promenade() -> void:
 	while x < 480.0:
 		var origin := Vector3(x, 0.2, promenade_south + 2.4)
 		_add("Lamps", pole, Transform3D(Basis(), origin + Vector3(0.0, base_y, 0.0)), _color("lamp_pole", "#33393f"), 96)
+		_prop_cylinder(origin + Vector3(0.0, base_y + 3.0, 0.0), 0.16, 6.0)
 		_add("LampHeads", _static_box,
 			Transform3D(Basis().scaled(Vector3(0.95, 0.2, 0.55)), origin + Vector3(0.0, base_y + 6.5, 0.0)),
 			_color("lamp_light", "#ffd9a0"), 12)
@@ -409,12 +415,15 @@ func _build_promenade() -> void:
 	x = -480.0
 	while x < 480.0:
 		_box("Bollards", Vector3(x, 0.45, promenade_south - 1.1), Vector3(0.22, 0.9, 0.22), Color("#2b3a3f"))
+		_prop_box(Vector3(x, base_y + 0.45, promenade_south - 1.1), Vector3(0.22, 0.9, 0.22))
 		x += 8.0
 	x = -460.0
 	while x < 470.0:
 		_box("Planters", Vector3(x, 0.45, sea_edge + 15.0), Vector3(2.6, 0.8, 1.1), Color("#b9b1a0"))
+		_prop_box(Vector3(x, base_y + 0.45, sea_edge + 15.0), Vector3(2.6, 0.8, 1.1))
 		_box("PlanterTops", Vector3(x, 0.92, sea_edge + 15.0), Vector3(2.3, 0.35, 0.85), Color("#3f6f3a"))
 		_box("Bins", Vector3(x + 4.5, 0.55, sea_edge + 15.0), Vector3(0.5, 0.9, 0.5), Color("#2f3a33"))
+		_prop_box(Vector3(x + 4.5, base_y + 0.55, sea_edge + 15.0), Vector3(0.5, 0.9, 0.5))
 		x += 46.0
 
 	# Benches facing the sea.
@@ -424,6 +433,7 @@ func _build_promenade() -> void:
 		_box("BenchSeat", origin + Vector3(0.0, 0.45, 0.0), Vector3(2.0, 0.1, 0.5), _color("shutter", "#5f4630"))
 		_box("BenchBack", origin + Vector3(0.0, 0.75, 0.25), Vector3(2.0, 0.5, 0.08), _color("shutter", "#5f4630"))
 		_box("BenchLegs", origin + Vector3(0.0, 0.2, 0.0), Vector3(1.8, 0.4, 0.4), _color("lamp_pole", "#33393f"))
+		_prop_box(origin + Vector3(0.0, base_y + 0.5, 0.1), Vector3(2.0, 1.0, 0.6))
 		x += 52.0
 
 
@@ -649,6 +659,23 @@ func _landmark_box(centre: Vector3, size: Vector3) -> void:
 	collision_shapes += 1
 	collision_landmark_shapes += 1
 	collision_triangles += 12
+
+
+## Street furniture: a shape per prop, sized to the prop and no bigger. A lamp
+## post is a pole you walk round, not a wall; a planter is a low box you cannot
+## walk through but can see over.
+func _prop_box(centre: Vector3, size: Vector3) -> void:
+	_landmark_box(centre, size)
+	collision_landmark_shapes -= 1
+	collision_prop_shapes += 1
+	prop_boxes.append({"centre": centre, "size": size, "kind": "box"})
+
+
+func _prop_cylinder(centre: Vector3, radius: float, height: float) -> void:
+	_landmark_cylinder(centre, radius, height)
+	collision_landmark_shapes -= 1
+	collision_prop_shapes += 1
+	prop_boxes.append({"centre": centre, "size": Vector3(radius * 2.0, height, radius * 2.0), "kind": "cylinder"})
 
 
 func _landmark_cylinder(centre: Vector3, radius: float, height: float, tilt: Basis = Basis.IDENTITY) -> void:
