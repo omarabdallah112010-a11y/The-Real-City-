@@ -139,8 +139,8 @@ Append a new dated entry below; do not erase previous entries.
 
 - Status: committed
 - Work: fixed the four defects in the asset-built street: the cyan bands (cause was ambient light sourced entirely from a saturated sky, not a UV or ORM bug), visible tiling on road and pavement, black palms, and flat facades. The street's asphalt is now a real CC0 PBR set, Poly Haven `asphalt_02`, CC0 1.0, with `SOURCE.md` in `assets/textures/asphalt_02` as the licence record.
-- Commit: 6197942
-- Checks: 14/14 checks pass in `scenes/district_test.tscn` including a new check that fails when the player is not visible in the rendered frame; cyan pixel count 1061 before, 0 after, measured by scanning the saved PNG; triangles 33,506 and 69 draw calls including the shadow pass, inside the 120k / 120 budget. Rendered on the software rasteriser only, no Android device.
+- Commit: a76394c
+- Checks: the 14/14 result in `scenes/district_test.tscn` (including the new check that fails when the player is not visible in the rendered frame), the cyan pixel count of 1061 before and 0 after measured by scanning the saved PNG, and the 33,506 triangles / 69 draw calls including the shadow pass, are reported by the world agent's own run on the software rasteriser with no Android device. They were not reproduced by the pass that landed this commit. That landing pass verified the import only: `godot --headless --path . --import` exits 0 with zero script errors, because the district test scene runs past the command timeout here.
 - Limitations: roofs blow out in the overview shot, buildings beyond ~40 m still read as boxes, the road grain still repeats subtly. Procedural primitives have hit their ceiling.
 - Next: stage 2, real CC0 assets with per-pack licence files, then lighting and atmosphere, then street-level detail, then moving people and traffic.
 - Coordination needed: the `main.gd` / `main.tscn` change that removes the 180x180 ground plate and instances WorldRoot is prepared and tested but NOT committed, waiting on Omar's explicit approval. NPC files under `scripts/npc` and `scenes/npc` are untouched.
