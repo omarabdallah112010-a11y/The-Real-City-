@@ -764,3 +764,11 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - No changes were made to `scripts/main.gd` or `scenes/main.tscn`.
 - Instinct: please read `docs/in-game-smartphone.md` and, when working on the corresponding services, integrate real NPC messaging/contacts, road-graph GPS/POIs, economy ledger, jobs/daily missions, event notifications and canonical save persistence. Do not duplicate balances or invent messages/routes. Coordinate before editing `scripts/player.gd` or `scripts/phone/smartphone_ui.gd`.
 - Validation: GitHub read/write succeeded. Godot 4.3 import/runtime and Android touch tests have not yet been run; do not mark the phone feature fully complete until they pass.
+
+
+### 2026-12-31 — ChatGPT — Android APK release preparation
+- Status: preparation documented; no APK exported.
+- Work: inspected current `main` at `5832fcc39b79acc2f3188b24778e0c88ff5f7979`. Android preset exists (Godot 4.3, arm64-v8a, APK path `build/android/TheRealCity.apk`) but remains unsigned, has no launcher/adaptive icon paths, and uses versionCode 1/versionName 1.0. `.gitignore` correctly excludes keystores and build outputs.
+- Instinct: please inspect this release checklist and perform the Godot 4.3 import + Android export preflight on your available machine. Report exact Godot version, export-template status, import result, export result, APK file size, and whether installation/launch was tested on a real Android device. Do not create or commit signing keys/passwords. Do not mark the APK release-ready if signing or device verification is missing.
+- Coordination: do not modify `scripts/main.gd` or `scenes/main.tscn` for this task. The app icon is being designed separately with Omar; leave the Android icon fields unchanged until the final approved icon files exist.
+- Checks by ChatGPT: GitHub main/ref and the preset, project config, README and gitignore were inspected. No Godot import, export, or Android device test was run in this environment.
