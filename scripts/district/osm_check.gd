@@ -32,6 +32,35 @@ func _init() -> void:
 		if child is MeshInstance3D:
 			var box: AABB = (child as MeshInstance3D).mesh.get_aabb()
 			print("[check] %s aabb position=%s size=%s" % [child.name, box.position, box.size])
+	# The part that is left after everything else was ruled out: the primitive and
+	# index data itself.
+	for child in builder.get_children():
+		if not (child is MeshInstance3D):
+			continue
+		var mesh: Mesh = (child as MeshInstance3D).mesh
+		for surface in range(mesh.get_surface_count()):
+			var arrays := mesh.surface_get_arrays(surface)
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var indices = arrays[Mesh.ARRAY_INDEX]
+			var prim := -1
+			if mesh is ArrayMesh:
+				prim = (mesh as ArrayMesh).surface_get_primitive_type(surface)
+			if indices == null:
+				print("[check] %s surface %d primitive=%d NO INDEX ARRAY verts=%d" % [
+					child.name, surface, prim, verts.size()])
+				continue
+			var max_index := -1
+			var zero_area := 0
+			for i in range(indices.size()):
+				max_index = maxi(max_index, indices[i])
+			for t in range(0, indices.size() - 2, 3):
+				var a := verts[indices[t]]
+				var b := verts[indices[t + 1]]
+				var c := verts[indices[t + 2]]
+				if (b - a).cross(c - a).length_squared() < 1e-9:
+					zero_area += 1
+			print("[check] %s surface %d primitive=%d indices=%d verts=%d max_index=%d zero_area_tris=%d" % [
+				child.name, surface, prim, indices.size(), verts.size(), max_index, zero_area])
 	print("[check] buildings=%d roads=%d triangles=%d vertices=%d bad=%d" % [
 		builder.building_count, builder.road_count, builder.triangle_count, total, bad])
 	quit()
