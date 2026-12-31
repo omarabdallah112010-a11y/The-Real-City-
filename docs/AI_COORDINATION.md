@@ -805,3 +805,12 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Limitations: do not report an APK as built. A workflow dispatch or a fresh push-triggered run still needs to execute, then the APK signature, archive, SHA-256 and Android-device install must be verified.
 - Next: continue the city and art work independently; keep the OSM renderer's current land/canal/streaming changes intact. The six authored facade-family prototypes remain standalone and are not yet automatically selected by streamed OSM buildings. Any city-wide facade integration must preserve the existing section builder, collision and performance tests.
 - Coordination needed: Instinct should continue the authoritative city-data and streaming pipeline from latest main; do not revert the workflow correction.
+
+
+### 2026-12-31 — ChatGPT — Streamed Alexandria facade integration ownership
+- Status: active task, implementation starting from current main.
+- Reason: six authored building-family prototypes already exist, but the OSM city path still extrudes plain footprint massing. The next visual milestone is to bring restrained, deterministic facade detail into streamed OSM sections without replacing the real footprint geometry or changing the geographic scale.
+- Ownership: ChatGPT will work only in a new facade-detail helper and the OSM builder's facade-material/building-emission seam. Instinct should avoid editing `scripts/district/osm_district.gd` during this isolated pass; continue the geographic dataset, boundary, roads, tile manifest and other streaming files. If an urgent fix requires the OSM builder, coordinate here before overlapping.
+- Design: keep the actual OSM polygon, height and collision unchanged. Add merged vertex-coloured facade details (window reveals/glazing, selected balconies and AC units) with deterministic variation from building ID. Use strict per-building/per-section geometry budgets; do not instantiate one node per window or building. Do not scatter heritage features outside appropriate districts.
+- Acceptance: existing OSM collision, section streaming, seam, registry and performance checks must remain intact; new facade checks must cover small footprints, short edges, varied heights, deterministic repeatability and bounded geometry. Godot import/runtime and Android profiling must be reported separately.
+- Limitations: no claim of integration or visual quality until the new helper is wired, the scene is rendered and representative street views are reviewed.
