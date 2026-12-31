@@ -21,22 +21,31 @@ var building_count: int = 0
 var sign_count: int = 0
 var draw_calls: int = 0
 var merged_surfaces: int = 0
+var model_count: int = 0
+var model_triangles: int = 0
 
 var _tools: Dictionary = {}
 var _materials: Dictionary = {}
 var _font: Font = null
 var _rng := RandomNumberGenerator.new()
+## Separate stream for rooftop clutter, so adding detail on the roofs does not
+## shift the building widths that another contributor's shape work depends on.
+var _clutter := RandomNumberGenerator.new()
 var _box: BoxMesh = null
 var _cylinder: CylinderMesh = null
 var _shop_names: Array = []
 var _colliders: Array = []
 var _collision_body: StaticBody3D = null
+var _model_transforms: Dictionary = {}
+var _model_tris: Dictionary = {}
+var _model_shadow: Dictionary = {}
 
 
 func build(font: Font, shop_names: Array) -> void:
 	_font = font
 	_shop_names = shop_names
 	_rng.seed = 99117
+	_clutter.seed = 7717
 	if _box == null:
 		_box = BoxMesh.new()
 		_box.size = Vector3.ONE
@@ -50,6 +59,7 @@ func build(font: Font, shop_names: Array) -> void:
 	_build_road()
 	_build_blocks()
 	_build_furniture()
+	_build_props()
 	_commit()
 
 
@@ -65,6 +75,15 @@ func _setup_materials() -> void:
 	_materials["wood"] = _flat_material(Color("#6a4a30"), 0.8)
 	_materials["metal"] = _flat_material(Color("#3a4148"), 0.55, 0.35)
 	_materials["roof"] = _flat_material(Color("#9c9488"), 0.95)
+	_materials["dish"] = _flat_material(Color("#d8d4cc"), 0.6, 0.2)
+	# Faded canvas, the way an awning looks after two summers on the corniche.
+	_materials["awning_teal"] = _flat_material(Color("#5f8f8a"), 0.9)
+	_materials["awning_maroon"] = _flat_material(Color("#8d5a52"), 0.9)
+	_materials["awning_ochre"] = _flat_material(Color("#b99a63"), 0.9)
+	_materials["awning_green"] = _flat_material(Color("#6f8460"), 0.9)
+	_materials["cloth_0"] = _flat_material(Color("#d9d3c6"), 0.95)
+	_materials["cloth_1"] = _flat_material(Color("#9db4c0"), 0.95)
+	_materials["cloth_2"] = _flat_material(Color("#c2a48e"), 0.95)
 
 
 func _wall_material(color: Color) -> StandardMaterial3D:
@@ -171,9 +190,12 @@ func _add_box(material_name: String, centre: Vector3, size: Vector3, yaw: float 
 	triangle_count += 12
 
 
-func _add_cylinder(material_name: String, centre: Vector3, radius: float, height: float, yaw: float = 0.0) -> void:
+func _add_cylinder(material_name: String, centre: Vector3, radius: float, height: float, yaw: float = 0.0, pitch: float = 0.0) -> void:
+	var rot := Basis(Vector3.UP, yaw)
+	if pitch != 0.0:
+		rot = rot * Basis(Vector3.RIGHT, pitch)
 	_tool(material_name).append_from(_cylinder, 0,
-		Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(radius * 2.0, height, radius * 2.0)), centre + Vector3(0.0, base_y, 0.0)))
+		Transform3D(rot.scaled(Vector3(radius * 2.0, height, radius * 2.0)), centre + Vector3(0.0, base_y, 0.0)))
 	triangle_count += 60
 
 
@@ -181,6 +203,81 @@ func _add_cylinder(material_name: String, centre: Vector3, radius: float, height
 ## Cheap for a phone and enough to keep a body out of a wall.
 func _add_collider(centre: Vector3, size: Vector3, yaw: float = 0.0) -> void:
 	_colliders.append({"centre": centre + Vector3(0.0, base_y, 0.0), "size": size, "yaw": yaw})
+
+
+## Queue a real imported glTF model (Poly Haven, CC0, see
+## assets/models/<name>/SOURCE.md). Instances are collected here and baked into
+## one mesh per material in _bake_models(), so 50 props cost a handful of draw
+## calls instead of one per node, which is what an Android frame budget wants.
+func _add_model(path: String, tris: int, pos: Vector3, yaw: float, scl: float, casts_shadow: bool = false) -> void:
+	if not _model_transforms.has(path):
+		_model_transforms[path] = []
+		_model_tris[path] = tris
+		_model_shadow[path] = casts_shadow
+	elif casts_shadow:
+		_model_shadow[path] = true
+	_model_transforms[path].append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scl, scl, scl)),
+		pos + Vector3(0.0, base_y, 0.0)))
+	model_count += 1
+	model_triangles += tris
+
+
+## Bake every queued model instance into merged geometry, one surface per
+## material. Keeps the models' own PBR materials, which is the whole point of
+## using them, and keeps the draw-call count low.
+func _bake_models() -> void:
+	var tools: Dictionary = {}
+	var shadow: Dictionary = {}
+	for path in _model_transforms.keys():
+		var scene: PackedScene = load(String(path))
+		if scene == null:
+			push_warning("street: model missing %s" % path)
+			continue
+		var root: Node = scene.instantiate()
+		var casts: bool = bool(_model_shadow.get(path, false))
+		for xf in _model_transforms[path]:
+			_bake_node(root, xf, tools)
+		root.free()
+		for material in tools.keys():
+			shadow[material] = bool(shadow.get(material, false)) or casts
+	for material in tools.keys():
+		var tool: SurfaceTool = tools[material]
+		var mesh: ArrayMesh = tool.commit()
+		if mesh.get_surface_count() == 0:
+			continue
+		mesh.surface_set_material(0, material)
+		var node := MeshInstance3D.new()
+		node.name = "Props_%d" % merged_surfaces
+		node.mesh = mesh
+		# Small props do not need a shadow pass: on a phone that is a draw call
+		# each. Lamp posts keep theirs because their shadow is the point.
+		if not bool(shadow.get(material, false)):
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+		draw_calls += 1
+		merged_surfaces += 1
+
+
+func _bake_node(node: Node, parent_xf: Transform3D, tools: Dictionary) -> void:
+	var xf := parent_xf
+	if node is Node3D:
+		xf = parent_xf * (node as Node3D).transform
+	if node is MeshInstance3D:
+		var mesh: Mesh = (node as MeshInstance3D).mesh
+		if mesh != null:
+			for surface in range(mesh.get_surface_count()):
+				var material: Material = mesh.surface_get_material(surface)
+				if material == null:
+					material = (node as MeshInstance3D).get_active_material(surface)
+				if material == null:
+					continue
+				if not tools.has(material):
+					var tool := SurfaceTool.new()
+					tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+					tools[material] = tool
+				tools[material].append_from(mesh, surface, xf)
+	for child in node.get_children():
+		_bake_node(child, xf, tools)
 
 
 ## Ground height at a world position, asked instead of assumed. Casts down
@@ -198,6 +295,7 @@ func ground_height_at(world_pos: Vector3) -> float:
 
 
 func _commit() -> void:
+	_bake_models()
 	for material_name in _tools.keys():
 		var tool: SurfaceTool = _tools[material_name]
 		var mesh: ArrayMesh = tool.commit()
@@ -207,6 +305,11 @@ func _commit() -> void:
 		var node := MeshInstance3D.new()
 		node.name = "Merged_%s" % material_name
 		node.mesh = mesh
+		# Glass, cloth, dishes and awnings cast no shadow anyone can see, and on
+		# a phone every shadow pass is another draw call.
+		if material_name.begins_with("glass") or material_name.begins_with("cloth") \
+				or material_name.begins_with("awning") or material_name in ["dish", "wood"]:
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)
 		draw_calls += 1
 		merged_surfaces += 1
@@ -326,10 +429,21 @@ func _residential(origin: Vector3, width: float, depth: float, floors: int, yaw:
 	# Cornice and parapet.
 	_add_box("trim", origin + Vector3(0.0, height + 0.15, 0.0), Vector3(width + 0.5, 0.35, depth + 0.5), yaw)
 	_add_box(wall, origin + Vector3(0.0, height + 0.7, -depth * 0.5 + 0.2), Vector3(width, 1.0, 0.35), yaw)
-	# Roof furniture: water tanks and a stair box.
-	_add_cylinder("roof", origin + Vector3(width * 0.22, height + 1.4, depth * 0.15), 1.1, 1.9)
-	_add_cylinder("roof", origin + Vector3(width * 0.05, height + 1.3, -depth * 0.2), 0.9, 1.6)
+	# Roof clutter. A flat Alexandria roof is never empty: water tanks in every
+	# size, satellite dishes, a stair box. All procedural.
 	_add_box(wall, origin + Vector3(-width * 0.28, height + 1.2, 0.0), Vector3(3.0, 2.4, 3.2), yaw)
+	for t in range(_clutter.randi_range(2, 4)):
+		var tx := _clutter.randf_range(-width * 0.42, width * 0.42)
+		var tz := _clutter.randf_range(-depth * 0.34, depth * 0.34)
+		var tr := _clutter.randf_range(0.5, 0.95)
+		var th := _clutter.randf_range(1.0, 1.9)
+		_add_cylinder("roof", origin + Vector3(tx, height + th * 0.5 + 0.1, tz), tr, th, _clutter.randf_range(0.0, TAU))
+	for d in range(_clutter.randi_range(1, 3)):
+		var dx := _clutter.randf_range(-width * 0.4, width * 0.4)
+		var dz := _clutter.randf_range(-depth * 0.3, depth * 0.3)
+		_add_box("metal", origin + Vector3(dx, height + 0.3, dz), Vector3(0.07, 0.6, 0.07))
+		_add_cylinder("dish", origin + Vector3(dx, height + 0.62, dz), 0.44, 0.05,
+			_clutter.randf_range(0.0, TAU), deg_to_rad(38.0))
 
 	var normal := Vector3(sin(yaw), 0.0, cos(yaw))
 	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
@@ -348,6 +462,10 @@ func _residential(origin: Vector3, width: float, depth: float, floors: int, yaw:
 				else:
 					_add_box("glass", centre - normal * 0.06, Vector3(1.1, 1.3, 0.1), yaw)
 					_add_box("wood", centre + right * 0.75 + normal * 0.02, Vector3(0.5, 1.3, 0.08), yaw)
+					# Window grille over the street-level glass.
+					for g in range(4):
+						_add_box("metal", centre + normal * 0.12 + right * (-0.45 + float(g) * 0.3),
+							Vector3(0.05, 1.35, 0.05), yaw)
 				continue
 			# Reveal, glass, sill and a shutter half the time.
 			_add_box("trim", centre + normal * 0.03, Vector3(1.4, 1.8, 0.22), yaw)
@@ -362,6 +480,12 @@ func _residential(origin: Vector3, width: float, depth: float, floors: int, yaw:
 				_add_box("metal", slab + normal * 0.66 + Vector3(0.0, 0.5, 0.0), Vector3(2.4, 0.85, 0.08), yaw)
 				_add_box("metal", slab + right * 1.16 + Vector3(0.0, 0.5, 0.0), Vector3(0.08, 0.85, 1.4), yaw)
 				_add_box("metal", slab - right * 1.16 + Vector3(0.0, 0.5, 0.0), Vector3(0.08, 0.85, 1.4), yaw)
+				# Washing line across the balcony, cloth hanging from it.
+				var line := slab + normal * 0.55 + Vector3(0.0, 1.15, 0.0)
+				_add_box("metal", line, Vector3(2.2, 0.02, 0.02), yaw)
+				for c in range(3):
+					_add_box("cloth_%d" % (c % 3), line + right * (-0.72 + float(c) * 0.72) + Vector3(0.0, -0.26, 0.0),
+						Vector3(0.44, 0.48, 0.03), yaw)
 			# Air-conditioning box on some windows.
 			if (bay * 3 + floor_index) % 4 == 1:
 				_add_box("metal", centre + right * 0.95 + normal * 0.2 + Vector3(0.0, -0.55, 0.0), Vector3(0.7, 0.5, 0.35), yaw)
@@ -394,10 +518,16 @@ func _commercial(origin: Vector3, width: float, depth: float, wall: String, yaw:
 		_add_box("trim", centre + normal * 0.1 + Vector3(0.0, 1.75, 0.0), Vector3(width / float(bays) * 0.86, 0.9, 0.18), yaw)
 		# Awning with thickness and a hanging valance.
 		var awning_centre := centre + normal * 1.1 + Vector3(0.0, 1.05, 0.0)
-		_add_box("wall_ochre", awning_centre, Vector3(width / float(bays) * 0.8, 0.14, 2.0), yaw, deg_to_rad(-14.0))
-		_add_box("wall_ochre", awning_centre + normal * 1.0 + Vector3(0.0, -0.3, 0.0),
+		var awning_key: String = ["awning_teal", "awning_maroon", "awning_ochre", "awning_green"][(bay + int(origin.x)) % 4]
+		_add_box(awning_key, awning_centre, Vector3(width / float(bays) * 0.8, 0.14, 2.0), yaw, deg_to_rad(-14.0))
+		_add_box(awning_key, awning_centre + normal * 1.0 + Vector3(0.0, -0.3, 0.0),
 			Vector3(width / float(bays) * 0.8, 0.42, 0.06), yaw)
-		if sign_count < 12 and _font != null and not _shop_names.is_empty():
+		# Real roller shutter (Poly Haven, CC0) on some shops, some of them half open.
+		if (bay + int(origin.x / 7.0)) % 3 != 1:
+			var lift := 0.0 if (bay % 2 == 0) else 0.62
+			_add_model("res://assets/models/rollershutter_window_01/rollershutter_window_01_1k.gltf", 1104,
+				centre + normal * 0.2 - Vector3(0.0, 1.25 - lift, 0.0), atan2(normal.x, normal.z), 1.05)
+		if sign_count < 8 and _font != null and not _shop_names.is_empty():
 			var text := String(_shop_names[sign_count % _shop_names.size()])
 			var label := Label3D.new()
 			label.text = text
@@ -441,29 +571,30 @@ func _build_furniture() -> void:
 		x += 18.0
 	_add_multimesh("Palms", palm, palm_transforms, 260)
 
-	# Parked cars.
-	var car := _car_mesh()
-	var car_transforms: Array = []
+	# Parked cars in four paints, plus taxis marked as taxis: white body, black
+	# front and rear panels, a sign on the roof. All procedural, all our own mesh.
+	var paints := [
+		["car_light", Color("#cfcabd"), false],
+		["taxi", Color("#e8e2d2"), true],
+	]
+	var car_transforms: Dictionary = {}
+	for paint in paints:
+		car_transforms[paint[0]] = []
 	x = -LENGTH * 0.5 + 16.0
 	while x < LENGTH * 0.5 - 10.0:
 		var side := 1.0 if _rng.randf() < 0.5 else -1.0
 		var basis := Basis(Vector3.UP, PI * 0.5 + _rng.randf_range(-0.02, 0.02))
 		var car_pos := Vector3(x, base_y + 0.05, side * (ROAD_HALF - 1.4))
-		car_transforms.append(Transform3D(basis, car_pos))
+		var roll := _rng.randf()
+		var key: String = "taxi" if roll > 0.72 else "car_light"
+		car_transforms[key].append(Transform3D(basis, car_pos))
 		_add_collider(car_pos + Vector3(0.0, 0.75, 0.0), Vector3(1.9, 1.5, 4.4), PI * 0.5)
 		x += _rng.randf_range(14.0, 26.0)
-	_add_multimesh("Cars", car, car_transforms, 300)
+	for paint in paints:
+		_add_multimesh(String(paint[0]), _car_mesh(paint[1], paint[2]), car_transforms[paint[0]], 340)
 
-	# Lamp posts, bollards and bins are static merged geometry.
-	x = -LENGTH * 0.5 + 12.0
-	while x < LENGTH * 0.5:
-		for side in [-1.0, 1.0]:
-			var base := Vector3(x, 0.0, side * (ROAD_HALF + 0.9))
-			_add_cylinder("metal", base + Vector3(0.0, 3.2, 0.0), 0.09, 6.4)
-			_add_collider(base + Vector3(0.0, 3.2, 0.0), Vector3(0.3, 6.4, 0.3))
-			_add_box("metal", base + Vector3(0.0, 6.3, 0.0), Vector3(1.2, 0.12, 0.12))
-			_add_box("trim", base + Vector3(0.55, 6.2, 0.0), Vector3(0.5, 0.22, 0.3))
-		x += 26.0
+	# Bollards are static merged geometry; lamp posts are real models, placed in
+	# _build_props().
 	x = -LENGTH * 0.5 + 6.0
 	while x < LENGTH * 0.5:
 		for side in [-1.0, 1.0]:
@@ -471,6 +602,51 @@ func _build_furniture() -> void:
 			if int(x) % 3 == 0:
 				_add_box("metal", Vector3(x + 2.0, 0.55, side * (ROAD_HALF + PAVEMENT - 0.8)), Vector3(0.5, 0.9, 0.5))
 		x += 12.0
+
+
+## Real CC0 models along the street: lamp posts, benches, bins, planters and
+## cafe sets. Poly Haven, glTF, recorded in assets/models/<name>/SOURCE.md.
+## Roller shutters are placed on the shopfronts in _commercial().
+func _build_props() -> void:
+	var pavement_y := 0.14
+	var x := -LENGTH * 0.5 + 24.0
+	while x < LENGTH * 0.5 - 12.0:
+		for side in [-1.0, 1.0]:
+			var yaw := 0.0 if side > 0.0 else PI
+			_add_model("res://assets/models/street_lamp_01/street_lamp_01_1k.gltf", 30610,
+				Vector3(x, pavement_y, side * (ROAD_HALF + 0.85)), yaw, 1.55, true)
+			_add_collider(Vector3(x, 3.2, side * (ROAD_HALF + 0.85)), Vector3(0.5, 6.4, 0.5))
+		x += 78.0
+
+	# Benches on the residential pavement, facing the road.
+	x = -LENGTH * 0.5 + 44.0
+	while x < LENGTH * 0.5 - 30.0:
+		_add_model("res://assets/models/modular_street_seating/modular_street_seating_1k.gltf", 25156,
+			Vector3(x, pavement_y + 0.29, ROAD_HALF + 4.6), PI, 1.0)
+		_add_collider(Vector3(x, pavement_y + 0.35, ROAD_HALF + 4.6), Vector3(1.9, 0.7, 1.2), PI)
+		x += 132.0
+
+	x = -LENGTH * 0.5 + 50.0
+	while x < LENGTH * 0.5 - 20.0:
+		for side in [-1.0, 1.0]:
+			_add_model("res://assets/models/metal_trash_can/metal_trash_can_1k.gltf", 13960,
+				Vector3(x, pavement_y + 0.08, side * (ROAD_HALF + 1.7)), _rng.randf_range(0.0, TAU), 1.0)
+			_add_collider(Vector3(x, pavement_y + 0.5, side * (ROAD_HALF + 1.7)), Vector3(0.7, 1.0, 0.7))
+		x += 104.0
+
+	x = -LENGTH * 0.5 + 34.0
+	while x < LENGTH * 0.5 - 20.0:
+		_add_model("res://assets/models/planter_box_02/planter_box_02_1k.gltf", 10944,
+			Vector3(x, pavement_y, -(ROAD_HALF + PAVEMENT + 0.4)), 0.0, 1.1)
+		_add_collider(Vector3(x, pavement_y + 0.25, -(ROAD_HALF + PAVEMENT + 0.4)), Vector3(1.4, 0.5, 0.6))
+		x += 78.0
+
+	x = -LENGTH * 0.5 + 62.0
+	while x < LENGTH * 0.5 - 20.0:
+		_add_model("res://assets/models/outdoor_table_chair_set_01/outdoor_table_chair_set_01_1k.gltf", 9828,
+			Vector3(x, pavement_y, ROAD_HALF + 5.4), _rng.randf_range(-0.4, 0.4), 1.0)
+		_add_collider(Vector3(x, pavement_y + 0.4, ROAD_HALF + 5.4), Vector3(1.0, 0.9, 1.8))
+		x += 120.0
 
 
 func _add_multimesh(node_name: String, mesh: Mesh, transforms: Array, tris_per_instance: int) -> void:
@@ -529,12 +705,12 @@ func _palm_mesh() -> ArrayMesh:
 	return tool.commit()
 
 
-func _car_mesh() -> ArrayMesh:
+func _car_mesh(paint: Color = Color("#c9c2b4"), taxi: bool = false) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var body := BoxMesh.new()
 	body.size = Vector3(1.8, 0.7, 4.3)
-	tool.set_color(Color("#c9c2b4"))
+	tool.set_color(paint)
 	tool.append_from(body, 0, Transform3D(Basis(), Vector3(0.0, 0.6, 0.0)))
 	var cabin := BoxMesh.new()
 	cabin.size = Vector3(1.66, 0.6, 2.0)
@@ -549,4 +725,16 @@ func _car_mesh() -> ArrayMesh:
 	for sx in [-0.9, 0.9]:
 		for sz in [-1.3, 1.3]:
 			tool.append_from(wheel, 0, Transform3D(Basis(Vector3.FORWARD, deg_to_rad(90.0)), Vector3(sx, 0.32, sz)))
+	if taxi:
+		# The black panels front and rear that make an Egyptian taxi a taxi,
+		# and the lit sign on the roof.
+		var panel := BoxMesh.new()
+		panel.size = Vector3(1.82, 0.46, 0.6)
+		tool.set_color(Color("#20242a"))
+		tool.append_from(panel, 0, Transform3D(Basis(), Vector3(0.0, 0.34, 1.9)))
+		tool.append_from(panel, 0, Transform3D(Basis(), Vector3(0.0, 0.34, -1.9)))
+		var sign := BoxMesh.new()
+		sign.size = Vector3(0.62, 0.2, 0.26)
+		tool.set_color(Color("#f0c33c"))
+		tool.append_from(sign, 0, Transform3D(Basis(), Vector3(0.0, 1.64, -0.1)))
 	return tool.commit()

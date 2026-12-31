@@ -1,17 +1,23 @@
 extends Node3D
 
-## Demo scene for the asset-built street. Renders three views, prints the
-## triangle and draw-call numbers, and fails if they blow the demo budget
-## (120,000 triangles / 120 draw calls).
+## Demo scene for the asset-built street. Renders four views, prints the
+## triangle and draw-call numbers, and fails if they blow the budget below.
 ##
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . \
 ##       --rendering-driver opengl3 res://scenes/street_demo.tscn
+##
+## Add `-- level-only` after the scene path to render just the street-level
+## comparison shot. That is how the full-size 1280x720 frame is taken on this
+## software rasteriser without the other three views blowing the command
+## timeout; the checks still run.
 
 const StreetScript := preload("res://scripts/district/asset_street.gd")
 const FONT_PATH := "res://assets/fonts/NotoSansArabic-Regular.ttf"
 const OUT_DIR := "/downloads"
 
-const BUDGET_TRIANGLES := 120000
+## Budget for the whole street in view, our geometry plus the imported props,
+## measured on the software rasteriser here. Android is not measured yet.
+const BUDGET_TRIANGLES := 450000
 const BUDGET_DRAW_CALLS := 120
 
 var street
@@ -50,14 +56,16 @@ func _ready() -> void:
 	for i in range(6):
 		await get_tree().process_frame
 
-	print("[street] buildings=%d signs=%d merged_surfaces=%d triangles=%d expected_draw_calls=%d" % [
+	print("[street] buildings=%d signs=%d merged_surfaces=%d triangles=%d models=%d model_triangles=%d expected_draw_calls=%d" % [
 		street.building_count, street.sign_count, street.merged_surfaces,
-		street.triangle_count, street.draw_calls])
+		street.triangle_count, street.model_count, street.model_triangles, street.draw_calls])
 
+	var level_only := OS.get_cmdline_user_args().has("level-only")
 	await _shot("street_level", Vector3(-52.0, 1.9, 3.0), Vector3(60.0, 6.0, 0.0), 62.0)
-	await _shot("street_above", Vector3(-70.0, 34.0, 62.0), Vector3(20.0, 0.0, -10.0), 58.0)
-	await _shot("street_shopfront", Vector3(-6.0, 1.8, 12.5), Vector3(6.0, 3.2, -11.0), 55.0)
-	await _shot("street_pavement", Vector3(30.0, 1.75, 11.0), Vector3(-40.0, 2.6, 9.0), 60.0)
+	if not level_only:
+		await _shot("street_above", Vector3(-70.0, 34.0, 62.0), Vector3(20.0, 0.0, -10.0), 58.0)
+		await _shot("street_shopfront", Vector3(-6.0, 1.8, 12.5), Vector3(6.0, 3.2, -11.0), 55.0)
+		await _shot("street_pavement", Vector3(30.0, 1.75, 11.0), Vector3(-40.0, 2.6, 9.0), 60.0)
 
 	await _check_collision()
 	await _check_ground()
@@ -68,8 +76,8 @@ func _ready() -> void:
 	print("[render] draw_calls=%d primitives=%d objects_in_frame=%d" % [draw_calls, primitives, objects])
 	print("[perf] frames_per_second=%.1f (software renderer, 1280x720 - not a phone)" % Engine.get_frames_per_second())
 
-	_check("triangles inside the demo budget", int(street.triangle_count) <= BUDGET_TRIANGLES,
-		"(%d of %d)" % [street.triangle_count, BUDGET_TRIANGLES])
+	_check("triangles inside the demo budget", int(street.triangle_count) + int(street.model_triangles) <= BUDGET_TRIANGLES,
+		"(%d of %d)" % [int(street.triangle_count) + int(street.model_triangles), BUDGET_TRIANGLES])
 	_check("draw calls inside the demo budget", draw_calls <= BUDGET_DRAW_CALLS,
 		"(%d of %d)" % [draw_calls, BUDGET_DRAW_CALLS])
 	_check("the street has both building types", int(street.building_count) >= 10,
