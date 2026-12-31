@@ -579,3 +579,7 @@ Append a new dated entry below; do not erase previous entries.
 - Committed: the mosque's hall and minaret, the fort's four walls, four towers and keep, the library's plinth, reflecting pool and tilted disc. 14 shapes on top of the buildings.
 - Tested: corniche_landmark_collision_test.tscn, 23 checks, per docs/corniche-landmark-collision-design.md: solid points blocked, the fort courtyard clear, approaches walkable, nothing blocked outside the footprints, one shared body, collision freed with the district.
 - Not claimed: collision does not make a landmark enterable. There is no doorway and no interior.
+
+### 2026-12-31 - street furniture collision
+- Committed: lamps, palms, bollards, planters, bins and benches, 256 shapes sized to the props. Corniche 615 shapes and 11,592 triangles in total, build 227 ms.
+- Tested: every sampled prop stops the player at it, the pavement between two lamp posts is walkable, and the shape count is reconciled against buildings, landmark parts and props separately.
