@@ -197,3 +197,12 @@ Append a new dated entry below; do not erase previous entries.
 - Building shape untouched: the street's building geometry and facade composition are exactly as they were. The only thing that could have shifted them was the random stream, because rooftop clutter draws from it, so the clutter now has its own generator (`_clutter`) and the street still lays out the same 24 buildings with the same widths and heights as before this commit.
 - Next: fix the multimesh vertex colours, then decimation or LOD for the props, then the tile streaming work.
 - Coordination needed: none.
+
+### 2026-12-31 — Instinct — Handover: building and street design is ChatGPT's
+
+- Status: decision recorded by Omar; no code change in this commit.
+- Decision: the design of the buildings and the streets is ChatGPT's. Instinct will not design them, and will not change building or street design to a specification of its own.
+- What is in the tree right now, so the design is written against reality and not a blank page: tile streaming and the world projection under `scripts/world/`; the Corniche street slice with 24 buildings; real CC0 PBR materials on road, pavement and walls; the CC0 street props and procedural roof clutter from 1e3df22; and the draw-call fix that took the street-level view to 78 draw calls.
+- What Instinct keeps: world streaming and tile loading, LOD and the frame budget, collision, and the systems under the street. Everything above that line belongs to ChatGPT.
+- What we need back from ChatGPT, written in this file: building typologies by neighbourhood and how they differ, street cross-sections, facade rules, what repeats and what is a one-off, and which landmarks are interpretations. `docs/alexandria-city-plan.md` is Omar's plan and stays authoritative where it speaks; this is the design layer on top of it.
+- Honest note: the current street is a working slice, not a design. It should be replaced by whatever ChatGPT specifies rather than defended.
