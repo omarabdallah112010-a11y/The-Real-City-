@@ -190,8 +190,13 @@ Exit criteria for the milestone, all measurable:
 
 ## 10. Not built yet — the honest list
 
-* **No collision anywhere.** Tiles are visual only. The player in
-  `scenes/main.tscn` still walks on the old 180 × 180 m box.
+* **Collision is partial.** Authored district buildings carry it: the facade
+  prototypes (five collision tests) and, since 2026-12-31, every OSM footprint
+  in a streamed section (`scripts/district/osm_collision_test.gd`). What has
+  none: street props (lamps, planters, benches, bins), procedural tiles, and the
+  player in `scenes/main.tscn`, who still walks on the old 180 × 180 m box.
+  Prop collision is a known gap, deliberately not built: props are placed by the
+  design, so their collision will be regenerated from wherever they land.
 * **No sub-tile detail.** 42.7 m terrain cells are fine from a car, useless on
   foot. Stage A above.
 * **Region shapes are rectangles.** Visible in the overview screenshot.
@@ -219,7 +224,25 @@ godot --headless --path . res://scenes/world_test.tscn
 # rendered screenshots into /downloads (needs a GL context)
 xvfb-run -a -s "-screen 0 1280x720x24" godot --path . \
     --rendering-driver opengl3 res://scenes/world_shot.tscn
+
+# streaming seams: frame-time distribution across tile boundaries
+OSM_WALK=1 godot --headless --path . res://scenes/stream_walk.tscn
+
+# districts: index and registry, then sections, then collision
+python3 world/districts/test_index.py
+godot --headless --path . -s res://scripts/district/registry_test.gd
+xvfb-run -a -s "-screen 0 640x360x24" godot --path . --rendering-driver opengl3 \
+    --resolution 320x180 res://scenes/section_stream_test.tscn
+xvfb-run -a -s "-screen 0 640x360x24" godot --path . --rendering-driver opengl3 \
+    --resolution 320x180 res://scenes/osm_collision_test.tscn
 ```
+
+Geometry and physics tests run with a renderer, not `--headless`. The dummy
+renderer prints `ERROR: Parameter "m" is null` from `mesh_get_surface_count`
+once per mesh instance that outlives its mesh, which for the section test is
+about 135 lines around 21 passing checks. It is engine noise rather than a
+GDScript error, but a test that prints a hundred lines of noise is a test people
+stop reading, and the GL run prints none.
 
 The headless run prints the boundary summary, thirteen land/sea samples, the
 loaded tile list with per-tile LOD and triangle counts, and the streaming
@@ -238,3 +261,62 @@ mesh is freed; it does not appear with a real renderer (checked in the GL run,
   world/data/egypt_outline.json 1200`.
 * Everything else in this folder and in `scripts/world/` is original code for
   this project.
+
+## 13. Traps this project has already paid for
+
+Written down because each of these cost a session or nearly did, and none of
+them is visible from reading the code that survived.
+
+**A test can pass without testing anything.** Two ways, both hit on 2026-12-31
+in the section test. The first version ran as a `-s` script and added its nodes
+to the script's root before the tree was live, so every global transform was
+identity, the player never moved, and the neighbour check passed by never
+looking at anything. The second version awaited `process_frame` inside `_ready`;
+the run ended after the first step and still printed PASS for the part it had
+reached. Both were caught by asking what the test had actually done, not by
+reading PASS. Run scene tests as scenes, drive simulation by hand or await
+`physics_frame`, and make a half-run impossible rather than unlikely.
+
+**A single sample is not a measurement.** The district probe read the draw-call
+monitor once, one frame after each change, so it reported the previous frame's
+number: 134 and 137 draw calls for "everything casting" against 139 for a
+reduced policy, which is impossible. Discard frames after a change, take a
+median of a fixed count, and print the count. For frame times assert the
+distribution (p99 inside budget, nothing past the stutter line) and print the
+worst frame beside it: a shared machine produces single 19-22 ms outliers with
+p99 at 7.3 ms, and a hard check on the worst frame fails on noise until someone
+loosens it into meaninglessness.
+
+**World coordinates lose precision; districts are built in local metres.** About
+490 km from the projection origin, float32 has centimetres of resolution, and
+Godot's `triangulate_polygon` silently rejects valid footprints: 99 of 194
+buildings vanished without an error. A district is written in its own local
+frame and placed by its chunk.
+
+**Anisotropic filtering on huge surfaces stalls the rasteriser.** A 1.5 km
+ground plate at a 60x uv scale with anisotropic filtering never produced a
+frame; the same plate with trilinear mipmapping rendered immediately. Ground,
+road and wall materials set `anisotropic = false`. The comment in
+`osm_district.gd` said so before two rounds were lost ignoring it: read the
+comments as evidence.
+
+**A box round an L-shaped footprint walls the notch; a hull fills it.** Use
+`Geometry2D.decompose_polygon_in_convex` and build one convex shape per piece,
+with the hull as a fallback when a footprint decomposes into too many pieces.
+The notch in `osm_collision_test.gd` is the check that decides it.
+
+**A district that covers several tiles must not be built once per tile.** Only
+the home tile may build a district as a whole; every other covered tile must
+resolve to a section. If every covered tile were a home tile the whole district
+would be built once per tile and the draw calls would multiply silently.
+
+**A road assigned to the section its midpoint fell in leaves a dead end.** A
+kilometre-long way belongs to one section, so its neighbours get a road that
+stops at their edge. Clip each segment to the section instead.
+
+**`git fetch` can fail on a corrupt loose object** (`did not send all necessary
+objects`). Delete the `.git/objects/xx/...` file it names and fetch again with
+`--no-tags --force origin '+refs/heads/main:refs/remotes/origin/main'`. Pushing
+from this environment does not work at all; delivery is `git format-patch
+--binary` cut against the current upstream head, with the coordination entry
+kept out of the patch and sent as text.
