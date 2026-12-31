@@ -491,3 +491,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: sections are described and resolvable but the streamer still builds only home tiles, so no district wider than a tile can actually load yet. Two of six walk runs showed a single outlier frame of 19–22 ms while p99 stayed at 7.3–7.4 ms; the cause is not established.
 - Next: wire sections into the streamer's load and free path, with a test that after a walk leaves a section behind, the ground under the player is still there and the neighbouring sections are still loaded.
 - Coordination needed: none.
+
+### 2026-12-31 — Instinct — Streaming a district section by section
+
+- Status: committed
+- Work: `world_chunk.gd` now builds a section rather than a district — it asks the registry for the tile's section and, for a multi-tile district, passes the offset to a builder that can section before offsetting the node into its tile. A builder that cannot section is only ever asked for the home section and says so if asked for more. `osm_district.gd` gains section support: ground for its own tile only, buildings whose centroid falls in the section, and road segments clipped to the section with Liang-Barsky, because assigning a whole way to the section its midpoint fell in left neighbours with a road that stopped dead at their edge. `world_streamer.gd` treats a covered tile as land so a section on water loads. The seam walk now asserts the distribution rather than the single worst frame.
+- Commit: 81aa2f4 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: `scenes/section_stream_test.tscn` 21 checks pass. At the builder, the nine sections of a 2048 m district hold its 25 buildings exactly once and no section draws more than a tile. At the streamer, a player walked across the district and out the far side: ground under the player at all 85 steps with zero holes, 6 unloads behind it, the tile under the player and every covered neighbour inside the radius loaded. No regression: central builds in 185 ms, corniche in 214 ms at 7 and 46 draw calls, seam walk p99 7.25 ms with zero frames over budget and a 6.90 ms median.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes, including a walk across a multi-tile district. Android hardware — **no**.
+- Limitations: the corniche builder cannot section — it is one authored single-tile street and errors rather than duplicating itself if asked for a neighbour section. The OSM converter still crops to 1 km, so no real district exercises more than one tile yet; the multi-tile path is proven with a synthetic 2048 m district.
+- Next: a real extract wider than a tile, after the design lands.
+- Coordination needed: none.
