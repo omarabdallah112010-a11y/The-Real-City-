@@ -24,6 +24,7 @@ var failures: PackedStringArray = PackedStringArray()
 func _init() -> void:
 	_check_real_index()
 	_check_multi_tile_fixture()
+	_check_cache()
 	_check_format_two_still_loads()
 	print("[registry] %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures:
@@ -112,6 +113,36 @@ func _check_multi_tile_fixture() -> void:
 	_ok(far["offset_m"] == Vector2(TILE, 0.0), "a neighbour section carries its tile offset, got %s" % str(far.get("offset_m", "none")))
 	_ok(String(far["id"]) == "fixture_wide", "a neighbour section names its district")
 	_ok(registry.tiles_of("fixture_wide").size() == 9, "tiles_of reports all nine tiles")
+
+
+## The loader has to be observable, not just believed: a district is parsed when
+## a section needs it, held while sections use it, and dropped when the last one
+## goes. At a few hundred districts a leak here kills the game after ten minutes
+## of walking and never shows up in a frame time.
+func _check_cache() -> void:
+	var registry = Registry.new()
+	registry.load_all()
+	var empty: Dictionary = registry.cache_stats()
+	_ok(empty["districts_loaded"] == 0, "loading the index parses no district payloads (%d)" % empty["districts_loaded"])
+	_ok(empty["bytes_loaded"] == 0, "and holds no bytes (%d)" % empty["bytes_loaded"])
+	var loaded: Dictionary = registry.load_district("alexandria_central")
+	_ok(not loaded.is_empty(), "a district loads on demand")
+	var after: Dictionary = registry.cache_stats()
+	_ok(after["districts_loaded"] == 1, "exactly one district is cached after one load (%d)" % after["districts_loaded"])
+	_ok(after["bytes_loaded"] > 100000, "the cache reports the bytes it holds (%d)" % after["bytes_loaded"])
+	registry.note_section_loaded("alexandria_central")
+	registry.note_section_freed("alexandria_central")
+	var released: Dictionary = registry.cache_stats()
+	_ok(released["districts_loaded"] == 0, "the payload is released when its last section frees (%d)" % released["districts_loaded"])
+	_ok(released["bytes_loaded"] == 0, "and the bytes go with it (%d)" % released["bytes_loaded"])
+	# Two sections holding the same district: the first free must not drop it.
+	registry.load_district("alexandria_central")
+	registry.note_section_loaded("alexandria_central")
+	registry.note_section_loaded("alexandria_central")
+	registry.note_section_freed("alexandria_central")
+	_ok(registry.cache_stats()["districts_loaded"] == 1, "one free of two does not release the payload")
+	registry.note_section_freed("alexandria_central")
+	_ok(registry.cache_stats()["districts_loaded"] == 0, "the second free does")
 
 
 func _check_format_two_still_loads() -> void:

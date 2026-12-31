@@ -75,7 +75,7 @@ def test_single_tile():
         print(out)
         return
     entry = by_id(index)["one"]
-    check(index["format"] == "the-real-city/districts/3", "the index is format 3")
+    check(index["format"] == "the-real-city/districts/4", "the index is format 4")
     check(len(entry["tiles"]) == 1, "a 1000 m district covers one tile")
     check(entry["home_tile"] == entry["tiles"][0], "its home tile is the tile it covers")
     check(entry["origin_m"] == [512.0, 512.0], "OSM origin is the exact projected geographic anchor")

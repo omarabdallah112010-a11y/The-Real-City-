@@ -100,7 +100,12 @@ func set_building_lod(level: int) -> void:
 
 
 func _build_district(p_coords: Vector2i, p_world_seed: int, section: Dictionary) -> void:
-	var district_data: Dictionary = section.get("district", {})
+	# The payload is loaded on demand and released when the last section using it
+	# is freed, so a city does not hold every district's JSON in memory.
+	var district_data: Dictionary = districts.load_district(String(section.get("id", ""))) if districts.has_method("load_district") else section.get("district", {})
+	if district_data.is_empty():
+		push_error("district %s could not be loaded for tile %s" % [String(section.get("id", "?")), str(p_coords)])
+		return
 	var offset: Vector2 = section.get("offset_m", Vector2.ZERO)
 	lod = Lod.DETAIL
 	world_seed = p_world_seed
@@ -142,6 +147,8 @@ func _build_district(p_coords: Vector2i, p_world_seed: int, section: Dictionary)
 			district_id, String(district_data.get("builder", "?"))])
 	builder.build(district_data, GROUND_OFFSET + FOOT_STAND_OFFSET, font)
 	add_child(builder)
+	if districts.has_method("note_section_loaded"):
+		districts.note_section_loaded(String(section.get("id", "")))
 	triangle_count = builder.triangle_count
 	building_count = builder.building_count
 	district_buildings = builder.building_count

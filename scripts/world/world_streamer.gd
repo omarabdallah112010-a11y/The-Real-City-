@@ -169,6 +169,10 @@ func _free_chunk(coords: Vector2i, count_as_unload: bool = true) -> void:
 		return
 	chunks.erase(coords)
 	remove_child(chunk)
+	# Release the district payload when the last section that used it goes: a
+	# city holds only the districts it is standing in.
+	if districts != null and districts.has_method("note_section_freed") and String(chunk.district_id) != "":
+		districts.note_section_freed(String(chunk.district_id))
 	chunk.queue_free()
 	if count_as_unload:
 		unloads_total += 1

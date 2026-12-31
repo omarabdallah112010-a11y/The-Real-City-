@@ -120,7 +120,7 @@ func _check_real_budget() -> void:
 			continue
 		var builder = osm.new()
 		builder.set_section(section["offset_m"], 1024.0)
-		builder.build(section["district"], 0.0, null)
+		builder.build(registry.load_district(String(section["id"])), 0.0, null)
 		sections += 1
 		if builder.building_count > 0 and builder.collision_shapes == 0:
 			missing += 1
