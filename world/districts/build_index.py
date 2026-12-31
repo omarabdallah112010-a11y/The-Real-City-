@@ -73,6 +73,10 @@ def coverage(anchor, extent, authored_tile_origin=False):
     each axis it fills exactly.
     """
     x, z = world_of(float(anchor["lon"]), float(anchor["lat"]))
+    # The lon/lat anchor is commonly rounded to 6 decimals. Quantise the
+    # projected result to micrometres before tile-boundary arithmetic so a
+    # floating-point residue cannot invent an extra tile at an exact boundary.
+    x, z = round(x, 6), round(z, 6)
     width = float(extent.get("x", TILE))
     depth = float(extent.get("z", TILE))
     home = (math.floor(x / TILE), math.floor(z / TILE))
@@ -91,7 +95,8 @@ def coverage(anchor, extent, authored_tile_origin=False):
         centre_x = (tile[0] + 0.5) * TILE
         centre_z = (tile[1] + 0.5) * TILE
         sections.append({"tile": tile,
-                         "offset_m": [centre_x - origin[0], centre_z - origin[1]]})
+                         "offset_m": [round(centre_x - origin[0], 6),
+                                      round(centre_z - origin[1], 6)]})
     return tiles, list(home), origin, sections
 
 
