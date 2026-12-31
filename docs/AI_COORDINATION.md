@@ -228,3 +228,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: vertex clustering is coarse - it removes small detail and smears UVs, which is why the shutters keep their full mesh. The Android frame cost is still unmeasured; the expected limit there is fill rate, overdraw and the shadow pass rather than triangles.
 - Next: streaming and tile loading, then the collision and frame-budget work under that.
 - Coordination needed: none. Prop spacing is ChatGPT's; this commit makes denser placement affordable but does not change any spacing.
+
+### 2026-12-31 — Instinct — One street content module, and a tile-boundary measurement
+
+- Status: committed
+- Work: `scripts/district/street_content.gd` now owns the three CC0 PBR surface sets, the prop catalogue with per-model low-detail sizes, the model baking and the LOD derivation. Both `asset_street.gd` (demo street) and `district_builder.gd` (the district the world streams) build from it, and the district's road and pavement moved onto the shared asphalt and concrete pavement sets. Also adds `scenes/stream_walk.tscn`: it drives a player 2,252 m across two tile boundaries at 30 m/s and times every frame, so a streaming hitch has a number rather than an opinion.
+- Commit: fd435f1 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: demo street 1280x720 level shot unchanged by the refactor — 24 buildings, 158,646 triangles (38,790 ours plus 119,856 props), 78 draw calls, 9/9 checks, RESULT: PASS. Streamed district at 640x360: 346 buildings, 3 landmarks, 60 signs, 46 batches, 101,536 triangles, 11 checks PASS and six shots rendered with err=0, but the command limit cut the run before its final summary, so no RESULT line from that scene. Stream walk: worst frame 7.85 ms, p99 7.30 ms, median 6.90 ms, zero frames over 16.7 ms, 5/5 checks PASS.
+- Verification states: committed — yes. Imported in Godot — yes. Run in Godot — yes. Tested in a scene — yes. Android hardware — **no**.
+- Limitations: the streamed district places no props yet — placement is street design and belongs to the design spec, so the catalogue is shared and ready but unused there. The district still carries its own cross-section constants, and so does the demo street; moving those into district JSON is the next step. The walk measurement is CPU-only on a headless build and says nothing about GPU frame time on a phone. The district test did not reach its summary inside the environment's command limit.
+- Next: the street section and typology in district JSON with today's values as the fallback, then the demo street building from that same data.
+- Coordination needed: none. Building geometry, facade composition and street furniture placement are ChatGPT's and were not touched.
