@@ -177,9 +177,10 @@ Append a new dated entry below; do not erase previous entries.
 - Coordination needed: none. Building shells stay separate meshes on the module grid so interiors can be added later as their own modules.
 
 
-### 2026-12-31 — Omar — Project scope locked to Alexandria only
+### 2026-12-31 — Omar — Alexandria launch scope; future Egypt expansion remains possible
 
-- Decision: The Real City is an Alexandria-only game. Do not expand the playable-world scope to Egypt as a whole or add other Egyptian cities.
-- Priority: complete Alexandria's connected real-world footprint, districts, roads, buildings, street life, transport, interiors and gameplay; retain real scale and use streaming/LOD for Android.
-- Regional authenticity: use Egyptian details only as they specifically apply to Alexandria and its districts; do not make a generic nationwide city mix.
-- Coordination: all contributors, including Instinct, should treat `docs/alexandria-city-plan.md` as the scope authority and avoid work on other cities.
+- Decision: Alexandria is the only city in the current playable-world scope. The project may expand to other Egyptian cities/regions in future releases if Omar chooses; this is not a current commitment.
+- Architecture: keep shared gameplay systems separate from city-specific region data/assets where practical. Structure cities as independently loadable region packs with manifests, geography/source/licence records and versioning.
+- Current priority: finish Alexandria to the agreed quality and geographic coverage before spending production effort on other cities.
+- Authenticity: every future city must use its own verified geography, architecture, transport and local details.
+- Coordination: all contributors should follow `docs/alexandria-city-plan.md`; do not interpret Alexandria-only launch scope as a permanent ban on future expansion.
