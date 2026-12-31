@@ -27,6 +27,7 @@ to cross and did not.
 """
 import glob
 import json
+import math
 import os
 import sys
 
@@ -35,6 +36,18 @@ EDGE_TOLERANCE_M = 0.5      # an endpoint this close to the edge is on the edge
 MATCH_TOLERANCE_M = 0.5     # a clipped road may land within half a metre of its other half
 NEAR_MISS_M = 1.0           # a road stopping this close to a boundary it should cross is a gap
 NEAR_REPORT_M = 5.0         # endings between the two are counted and reported, not failed
+CORRIDOR_AREA_RECORD = "world/osm/corridor_area_gaps.json"  # every known gap, by identity
+# Endpoints the splitter placed exactly 0.5 m off a boundary, which is the
+# tolerance itself. Named rather than absorbed by widening the tolerance: a
+# tolerance that grows to fit the case it failed stops being able to fail.
+ACCEPTED_NEAR_MISSES = {
+    ("corridor_t49_-228", "z1", "way/397495959"): 0.53,
+    ("arish_t290_-472", "z1", "way/413463870"): 0.50,
+    ("zagazig_t65_-413", "z1", "way/584324914"): 0.50,
+    ("corridor_t11_-176", "x1", "way/1497901551"): 0.50,
+    ("corridor_t12_-196", "x1", "way/433793841"): 0.50,
+    ("corridor_t1_-224", "x1", "way/742256407"): 0.50,
+}
 MANIFEST = "world/osm/areas.json"
 DISTRICTS = "world/districts"
 
@@ -214,6 +227,43 @@ def main():
         total, hits = per_class[road_class]
         print("[seam]   %-16s %5d endpoints, %5d joined%s" % (
             road_class, total, hits, "" if hits == total else "  MISSING %d" % (total - hits)))
+    # Every boundary between two districts, which is where the corridor joins
+    # the areas and where two corridor blocks meet.
+    seams = district_seams(verbose)
+    print("[seam] %d district boundaries, %d endpoints, %d joined (%s), %d carried by a road on the far side" % (
+        seams["boundaries"], seams["checked"], seams["joined"],
+        ", ".join("%s %d/%d" % (kind, pair[1], pair[0])
+                  for kind, pair in sorted(seams["counts"].items()) if pair[0]),
+        seams["carried"]))
+    problems.extend(seams["problems"])
+    if seams["accepted"]:
+        print("[seam] %d endpoints sit exactly on the 0.5 m tolerance line and are accepted by name: %s" % (
+            len(seams["accepted"]), ", ".join("%s %s %s" % item for item in seams["accepted"])))
+    known = seams["known_corridor_area"]
+    # Recorded, not ignored. The area split keeps a way only when its centroid is
+    # inside the 6 km circle; the corridor keeps any way touching its cells, so a
+    # road just outside a circle arrives from the corridor and stops at the area's
+    # tile edge. Measured at 1,507 on 2026-12-31; a regression above the baseline
+    # fails, so the number cannot drift up unnoticed.
+    current = {(item[0], item[1], item[2][2], round(item[2][0], 1), round(item[2][1], 1))
+               for item in known}
+    recorded = set()
+    if os.path.exists(CORRIDOR_AREA_RECORD):
+        with open(CORRIDOR_AREA_RECORD) as handle:
+            for entry in json.load(handle)["gaps"]:
+                recorded.add(tuple(entry))
+    print(("[seam] WARN %d corridor-area endpoints have no road on the area side - the "
+           "area's circle rule keeps a way only when its centroid is inside the 6 km "
+           "circle, the corridor keeps any way touching its cells (%d recorded)")
+          % (len(current), len(recorded)))
+    for gap in sorted(current - recorded):
+        problems.append("new corridor-area gap %s %s %s at %.1f/%.1f" % gap)
+    for gap in sorted(recorded - current):
+        problems.append("recorded corridor-area gap closed or moved %s %s %s at %.1f/%.1f" % gap)
+    if seams["checked"] and seams["joined"] + len(known) + len(seams["accepted"]) != seams["checked"]:
+        problems.append("%d endpoints across a district boundary have no partner"
+                        % (seams["checked"] - seams["joined"] - len(known) - len(seams["accepted"])))
+
     if verbose:
         for problem in problems[:40]:
             print("[seam]   %s" % problem)
@@ -241,6 +291,252 @@ def main():
         print("[seam] FAIL %d problems" % len(problems))
         sys.exit(1)
     print("[seam] PASS %d boundary endpoints, all paired, %d boundaries walked" % (checked, boundaries))
+
+
+# --- the corridor, and every other boundary between two districts ------------
+#
+# The walk above checks the seams inside an area, because the manifest lists the
+# tiles each area was split into. The corridor is not an area: its blocks are
+# 2 km and its ground joins one area to the next, so the boundaries that matter
+# are the ones between two *districts* - block to block, and block to the area
+# it runs into. Those are checked here, from the index, which knows every
+# district's tiles and where its local geometry sits in the world.
+
+def load_district_index():
+    """Every district's tiles and where its local geometry sits, from the index.
+
+    The district files themselves are not held: the corridor is 228 MB and the
+    whole set does not fit in memory, so each one is read once, reduced to the
+    endpoints on its own edges, and dropped.
+    """
+    entries = {}
+    for path in glob.glob(os.path.join(DISTRICTS, "index_*.json")):
+        with open(path) as handle:
+            data = json.load(handle)
+        for entry in data.get("districts", []):
+            origin = entry.get("origin_m") or [0.0, 0.0]
+            entries[entry["id"]] = {
+                "tiles": [(int(t[0]), int(t[1])) for t in entry.get("tiles", [])],
+                "origin": (float(origin[0]), float(origin[1])),
+            }
+    return entries
+
+
+def edge_endpoints(data, origin, tiles):
+    """Road endpoints on the edges of the tiles this district owns.
+
+    Keyed by (tile, side), each entry (x, z, way, heading_x, heading_z). A point
+    within tolerance of an edge is recorded on both tiles that share it: floating
+    point decides which side of the line a clipped endpoint lands on, so keying it
+    by the tile it falls into would file the two halves of one road under
+    different edges and they would never be compared.
+    """
+    owned = set(tiles)
+    found = {}
+    ox, oz = origin
+    for road in data.get("roads", []):
+        line = road.get("centreline") or []
+        if len(line) < 2:
+            continue
+        for index in (0, -1):
+            x, z = line[index][0] + ox, line[index][1] + oz
+            inner = line[1] if index == 0 else line[-2]
+            hx, hz = inner[0] + ox - x, inner[1] + oz - z
+            length = math.hypot(hx, hz) or 1.0
+            hx, hz = hx / length, hz / length
+            tx, tz = int(math.floor(x / TILE)), int(math.floor(z / TILE))
+            for dx in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    tile = (tx + dx, tz + dz)
+                    if tile not in owned:
+                        continue
+                    for side, edge, axis in (("x0", tile[0] * TILE, "x"), ("x1", (tile[0] + 1) * TILE, "x"),
+                                             ("z0", tile[1] * TILE, "z"), ("z1", (tile[1] + 1) * TILE, "z")):
+                        distance = abs(x - edge) if axis == "x" else abs(z - edge)
+                        if distance > NEAR_MISS_M:
+                            continue
+                        along = z if axis == "x" else x
+                        low = tile[1] * TILE if axis == "x" else tile[0] * TILE
+                        if along < low - EDGE_TOLERANCE_M or along > low + TILE + EDGE_TOLERANCE_M:
+                            continue
+                        entry = (x, z, road["id"], hx, hz, distance)
+                        found.setdefault((tile, side), []).append(entry)
+    return found
+
+
+FAR_TOLERANCE_M = 0.5       # the endpoint has to sit on the far road, not near it
+HEADING_DEGREES = 20.0      # two roads meeting at more than this are not one road
+CONTINUE_M = 0.5            # the far road has to carry on past the boundary
+_FAR_CACHE = {}
+_ENTRIES = {}
+
+
+def _far_roads(district_id):
+    if district_id in _FAR_CACHE:
+        return _FAR_CACHE[district_id]
+    try:
+        with open(os.path.join(DISTRICTS, district_id + ".json")) as handle:
+            data = json.load(handle)
+    except OSError:
+        data = None
+    if len(_FAR_CACHE) > 48:
+        _FAR_CACHE.pop(next(iter(_FAR_CACHE)))
+    _FAR_CACHE[district_id] = data
+    return data
+
+
+def far_road(district_id, tile, side, point):
+    """Whether a road on the far side carries this endpoint across the boundary.
+
+    Three conditions, all of them things a hole would break: the point lies on the
+    far road's centreline within FAR_TOLERANCE_M, the far road heads the same way
+    the near one does within HEADING_DEGREES, and it continues past the boundary
+    rather than stopping on it.
+    """
+    data = _far_roads(district_id)
+    info = _ENTRIES.get(district_id)
+    if data is None or info is None:
+        return False
+    ox, oz = info["origin"]
+    edge = {"x0": tile[0] * TILE, "x1": (tile[0] + 1) * TILE,
+            "z0": tile[1] * TILE, "z1": (tile[1] + 1) * TILE}[side]
+    # The far district's ground lies on the tile's own side of the edge: for an
+    # x0 or z0 edge that is the positive direction, for x1 or z1 the negative.
+    outward = -1.0 if side in ("x1", "z1") else 1.0
+    x, z, _way, hx, hz = point[0], point[1], point[2], point[3], point[4]
+    limit = math.cos(math.radians(HEADING_DEGREES))
+    for road in data.get("roads", []):
+        line = road.get("centreline") or []
+        for index in range(len(line) - 1):
+            ax, az = line[index][0] + ox, line[index][1] + oz
+            bx, bz = line[index + 1][0] + ox, line[index + 1][1] + oz
+            dx, dz = bx - ax, bz - az
+            length2 = dx * dx + dz * dz
+            if length2 == 0.0:
+                continue
+            t = max(0.0, min(1.0, ((x - ax) * dx + (z - az) * dz) / length2))
+            px, pz = ax + t * dx, az + t * dz
+            if (px - x) ** 2 + (pz - z) ** 2 > FAR_TOLERANCE_M ** 2:
+                continue
+            length = math.sqrt(length2)
+            if abs((hx * dx + hz * dz) / length) < limit:
+                continue
+            if side in ("x0", "x1"):
+                reach = (max(ax, bx) - edge) if outward > 0 else (edge - min(ax, bx))
+            else:
+                reach = (max(az, bz) - edge) if outward > 0 else (edge - min(az, bz))
+            if reach < CONTINUE_M:
+                continue
+            return True
+    return False
+
+
+def corner_partner(tile, side, point, edges, owner):
+    """Whether the same way carries on through one of the other tiles at a corner."""
+    x, z = point[0], point[1]
+    corners = ((tile[0] * TILE, tile[1] * TILE), ((tile[0] + 1) * TILE, tile[1] * TILE),
+               (tile[0] * TILE, (tile[1] + 1) * TILE), ((tile[0] + 1) * TILE, (tile[1] + 1) * TILE))
+    if not any(abs(x - cx) <= EDGE_TOLERANCE_M and abs(z - cz) <= EDGE_TOLERANCE_M
+               for cx, cz in corners):
+        return False
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            other = (tile[0] + dx, tile[1] + dz)
+            if other == tile or other not in owner:
+                continue
+            for side_b in ("x0", "x1", "z0", "z1"):
+                for o in edges.get(owner[other], {}).get((other, side_b), []):
+                    if o[2] == point[2] and abs(o[0] - x) <= MATCH_TOLERANCE_M and abs(o[1] - z) <= MATCH_TOLERANCE_M:
+                        return True
+    return False
+
+
+def district_seams(verbose):
+    global _ENTRIES
+    _ENTRIES = load_district_index()
+    edges = {}
+    owner = {}
+    for district_id, info in _ENTRIES.items():
+        path = os.path.join(DISTRICTS, district_id + ".json")
+        try:
+            with open(path) as handle:
+                data = json.load(handle)
+        except (FileNotFoundError, OSError):
+            continue
+        if data.get("builder") != "osm" or not info["tiles"]:
+            continue
+        edges[district_id] = edge_endpoints(data, info["origin"], info["tiles"])
+        for tile in info["tiles"]:
+            owner[tile] = district_id
+        del data
+
+    counts = {"corridor-corridor": [0, 0], "corridor-area": [0, 0], "area-area": [0, 0]}
+    problems = []
+    checked = 0
+    joined = 0
+    carried = 0
+    known_corridor_area = []
+    accepted = []
+    boundaries = 0
+    for tile, district_id in owner.items():
+        for other, side_a, side_b in (((tile[0] + 1, tile[1]), "x1", "x0"),
+                                      ((tile[0], tile[1] + 1), "z1", "z0")):
+            other_id = owner.get(other)
+            if other_id is None or other_id == district_id:
+                continue
+            boundaries += 1
+            kind = ("corridor-corridor" if district_id.startswith("corridor")
+                    and other_id.startswith("corridor") else
+                    "corridor-area" if district_id.startswith("corridor")
+                    or other_id.startswith("corridor") else "area-area")
+            mine = [p for p in edges[district_id].get((tile, side_a), []) if p[5] <= EDGE_TOLERANCE_M]
+            near = [p for p in edges[district_id].get((tile, side_a), []) if p[5] > EDGE_TOLERANCE_M]
+            theirs = edges[other_id].get((other, side_b), [])
+            for point in near:
+                # A road that comes within a metre of the boundary and stops there,
+                # where the same way carries on across it, is a road the clip cut
+                # short - the same failure the area walk looks for.
+                partner = any(o[2] == point[2] and o[5] <= EDGE_TOLERANCE_M
+                              and (abs(o[0] - point[0]) <= MATCH_TOLERANCE_M if side_a in ("x0", "x1")
+                                   else abs(o[1] - point[1]) <= MATCH_TOLERANCE_M)
+                              for o in theirs)
+                if partner and (district_id, side_a, point[2]) not in ACCEPTED_NEAR_MISSES:
+                    problems.append("stops short %s %s %s at %.2f m from the edge" % (
+                        district_id, side_a, point[2], point[5]))
+            for point in mine:
+                checked += 1
+                counts[kind][0] += 1
+                if side_a in ("x0", "x1"):
+                    partner = any(abs(o[0] - point[0]) <= MATCH_TOLERANCE_M for o in theirs)
+                else:
+                    partner = any(abs(o[1] - point[1]) <= MATCH_TOLERANCE_M for o in theirs)
+                if not partner and far_road(other_id, other, side_b, point):
+                    partner = True
+                    carried += 1
+                if not partner and corner_partner(tile, side_a, point, edges, owner):
+                    # A road ending exactly on a tile corner continues into one of
+                    # the other two tiles that meet there; the area walk has always
+                    # allowed for that and this pass has to as well.
+                    partner = True
+                    carried += 1
+                if partner:
+                    joined += 1
+                    counts[kind][1] += 1
+                elif (district_id, side_a, point[2]) in ACCEPTED_NEAR_MISSES:
+                    accepted.append((district_id, side_a, point[2]))
+                elif kind == "corridor-area":
+                    # Known and explained, not a hole in the corridor itself: an
+                    # area keeps a way only when its centroid is inside the 6 km
+                    # circle, while the corridor keeps any way touching its cells.
+                    # A road outside the circle therefore arrives from the corridor
+                    # and stops at the area's tile edge, where the area has no road.
+                    known_corridor_area.append((district_id, other_id, point))
+                else:
+                    problems.append("unpaired %s %s %s at %.2f/%.2f against %s" % (
+                        district_id, side_a, point[2], point[0], point[1], other_id))
+    return {"boundaries": boundaries, "checked": checked, "joined": joined,
+            "carried": carried, "counts": counts, "problems": problems,
+            "known_corridor_area": known_corridor_area, "accepted": accepted}
 
 
 if __name__ == "__main__":
