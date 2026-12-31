@@ -56,6 +56,10 @@ var skipped_polygons: int = 0
 ## footprint becomes a box when it is a rectangle and convex pieces when it is
 ## not, because a box round an L-shaped block puts a wall across the notch and a
 ## single hull fills the notch with air nobody can walk through.
+## Set before build() to skip collision. A check that only wants to know what
+## geometry a section builds does not need physics, and building it makes a
+## country-wide walk take minutes instead of seconds.
+var skip_collision: bool = false
 var collision_shapes: int = 0
 var collision_triangles: int = 0
 var collision_bodies: int = 0
@@ -449,7 +453,8 @@ func _build_buildings(buildings: Array) -> void:
 					print("[osm] skipped ring n=%d pts=%s" % [polygon.size(), str(polygon)])
 				skipped_polygons += 1
 				continue
-		_build_collision(polygon, height)
+		if not skip_collision:
+			_build_collision(polygon, height)
 		# Roof.
 		for index in indices:
 			var point := polygon[index]

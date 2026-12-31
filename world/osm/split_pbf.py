@@ -226,18 +226,24 @@ def main():
     parser.add_argument("--centre", default=None, help="lat,lon to clip around")
     parser.add_argument("--cities", default=None,
                         help="JSON list of {name, lat, lon} to clip every city in one pass")
+    parser.add_argument("--manifest", default=None,
+                        help="areas.json to merge each area's centre, radius and tiles into")
     parser.add_argument("--radius-km", type=float, default=None)
     parser.add_argument("--limit-tiles", type=int, default=0)
     args = parser.parse_args()
 
     radius_m = (args.radius_km or 6.0) * 1000.0
+    centre_latlon = {}
     if args.cities:
         with open(args.cities) as handle:
             listed = json.load(handle)
-        cities = [(str(item["name"]), to_world(float(item["lon"]), float(item["lat"])), radius_m)
-                  for item in listed]
+        cities = []
+        for item in listed:
+            centre_latlon[str(item["name"])] = (float(item["lat"]), float(item["lon"]))
+            cities.append((str(item["name"]), to_world(float(item["lon"]), float(item["lat"])), radius_m))
     elif args.centre:
         lat, lon = [float(part) for part in args.centre.split(",")]
+        centre_latlon["area"] = (lat, lon)
         cities = [("area", to_world(lon, lat), radius_m)]
     else:
         cities = [("area", None, 0.0)]
@@ -272,6 +278,24 @@ def main():
             with open(os.path.join(out_dir, "tile_%d_%d_%s.meta.json" % (tile[0], tile[1], stamp_date)), "w") as handle:
                 json.dump({"source_timestamp": stamp, "bounding_box_wgs84": box, "city": name}, handle)
         totals.append((name, len(tiles), elements))
+        if args.manifest:
+            # Record the input as well as the output. A manifest that lists the
+            # tiles an area produced but not the centre and radius it was split
+            # around cannot reproduce itself: the same extract, split around a
+            # slightly different centre, gives a different set of tiles, and a
+            # rebuild then "fails" against numbers that were never wrong.
+            manifest = {}
+            if os.path.exists(args.manifest):
+                with open(args.manifest) as handle:
+                    manifest = json.load(handle)
+            manifest.setdefault("areas", {})[name] = {
+                "centre": [centre_latlon[name][0], centre_latlon[name][1]],
+                "radius_km": radius_m / 1000.0,
+                "tiles": [[t[0], t[1]] for t in tiles],
+                "tile_count": len(tiles),
+            }
+            with open(args.manifest, "w") as handle:
+                json.dump(manifest, handle, indent=1)
         print("[split] %s: %d tiles, %d elements" % (name, len(tiles), elements))
 
     print("[split] %.1f s for the whole file, %d ways kept, %d outside the clip, %d with invalid locations" % (

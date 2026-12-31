@@ -25,23 +25,103 @@ var _meta: Dictionary = {}              ## district id -> {builder, file, tiles,
 ## used one is freed. Parsing every district up front cost 4.3 MB and 53 ms for
 ## one real district; a city of a few hundred would be minutes and gigabytes,
 ## held for the life of the process.
+var _regions: Array = []                ## manifest entries: area, file, tiles
+var _loaded_regions: Dictionary = {}    ## area -> true once its file is read
+var _region_tiles: Dictionary = {}      ## area -> tile count, for reporting
+var _region_of_tile: Dictionary = {}    ## tile -> area, from the manifest
 var _loaded: Dictionary = {}            ## district id -> parsed district JSON
 var _bytes_loaded: Dictionary = {}      ## district id -> bytes on disk
 var _sections_using: Dictionary = {}    ## district id -> number of live sections
 
 
+## Load the whole country. Every area's file is read and merged, which is what
+## the tests and the tools want: they walk every district and would see nothing
+## from an area that was never asked for.
 func load_all(path: String = INDEX_PATH) -> bool:
+	_reset()
+	if not _read_manifest(path):
+		return false
+	for region in _regions:
+		_load_region(String(region["area"]))
+	return not by_tile.is_empty()
+
+
+## Load the index's list of areas and nothing else. Sections for a tile are then
+## loaded the first time that tile is asked for, so walking one city costs one
+## area's index rather than the country's. This is what the streamer uses.
+func load_manifest(path: String = INDEX_PATH) -> bool:
+	_reset()
+	if not _read_manifest(path):
+		return false
+	for region in _regions:
+		_region_tiles[String(region["area"])] = (region.get("tiles", []) as Array).size()
+	return true
+
+
+func _reset() -> void:
 	by_tile.clear()
 	sections_by_tile.clear()
 	_tiles_of.clear()
 	load_errors.clear()
+	_meta.clear()
+	_regions.clear()
+	_loaded_regions.clear()
+	_region_tiles.clear()
+	_region_of_tile.clear()
+
+
+## Read the manifest, which is either a list of areas (format 5) or the districts
+## themselves (format 4 and older), in which case there is one implicit area.
+func _read_manifest(path: String) -> bool:
 	if not FileAccess.file_exists(path):
 		return false
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(parsed) != TYPE_DICTIONARY:
 		load_errors.append("could not parse %s" % path)
 		return false
-	var entries: Array = parsed.get("districts", [])
+	var regions: Array = parsed.get("regions", [])
+	if regions.is_empty():
+		# A monolithic index still loads: treat it as one area already in hand.
+		_regions = [{"area": "", "file": path, "tiles": []}]
+		_loaded_regions[""] = true
+		_add_entries(parsed.get("districts", []))
+		return true
+	for region in regions:
+		_regions.append(region)
+		for tile in region.get("tiles", []):
+			_region_of_tile[Vector2i(int(tile[0]), int(tile[1]))] = String(region.get("area", ""))
+	return true
+
+
+func _load_region(area: String) -> void:
+	if _loaded_regions.has(area):
+		return
+	_loaded_regions[area] = true
+	for region in _regions:
+		if String(region.get("area", "")) != area:
+			continue
+		var path := String(region.get("file", ""))
+		if not FileAccess.file_exists(path):
+			load_errors.append("missing %s" % path)
+			return
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if typeof(parsed) != TYPE_DICTIONARY:
+			load_errors.append("could not parse %s" % path)
+			return
+		_add_entries(parsed.get("districts", []))
+		return
+
+
+## Load the area a tile belongs to, if it is not loaded yet.
+func _ensure_region(tile: Vector2i) -> void:
+	if _loaded_regions.has(""):
+		return
+	var area: String = String(_region_of_tile.get(tile, ""))
+	if area != "":
+		_load_region(area)
+
+
+func _add_entries(entries: Array) -> void:
 	var needs_osm := false
 	var osm_files: Array = []
 	for entry in entries:
@@ -95,7 +175,6 @@ func load_all(path: String = INDEX_PATH) -> bool:
 		# stay eager. The per-district bucketing does not: it moves to first use,
 		# inside osm_district, keyed by district.
 		load("res://scripts/district/osm_district.gd").warm_materials()
-	return not by_tile.is_empty()
 
 
 func _coords(value) -> Vector2i:
@@ -155,11 +234,13 @@ func cache_stats() -> Dictionary:
 
 
 func has_tile(coords: Vector2i) -> bool:
+	_ensure_region(coords)
 	return by_tile.has(coords)
 
 
 ## The district a home tile builds, as its payload. Loads on demand.
 func district_for(coords: Vector2i) -> Dictionary:
+	_ensure_region(coords)
 	var district_id = by_tile.get(coords, "")
 	if String(district_id) == "":
 		return {}
@@ -167,10 +248,12 @@ func district_for(coords: Vector2i) -> Dictionary:
 
 
 func has_section(coords: Vector2i) -> bool:
+	_ensure_region(coords)
 	return sections_by_tile.has(coords)
 
 
 func section_for(coords: Vector2i) -> Dictionary:
+	_ensure_region(coords)
 	return sections_by_tile.get(coords, {})
 
 
