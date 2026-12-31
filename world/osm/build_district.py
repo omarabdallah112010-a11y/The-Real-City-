@@ -185,8 +185,8 @@ def main():
     # anchor belongs to the cropped district, not to the whole extract.
     xs = [p[0] for b in buildings for p in b["outline"]]
     zs = [p[1] for b in buildings for p in b["outline"]]
-    world_centre_x = (min(xs) + max(xs)) * 0.5
-    world_centre_z = (min(zs) + max(zs)) * 0.5
+    world_centre_x = round((min(xs) + max(xs)) * 0.5, 6)
+    world_centre_z = round((min(zs) + max(zs)) * 0.5, 6)
     # Everything below happens in the district's own local frame. This matters
     # more than it looks: world coordinates here are around 490,000 m from the
     # projection origin, and a float32 loses enough precision at that magnitude
@@ -225,7 +225,7 @@ def main():
         "name": DISTRICT_NAME,
         "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
         "size_m": round(size, 1),
-        "anchor_lonlat": {"lon": round(lon, 6), "lat": round(lat, 6)},
+        "anchor_lonlat": {"lon": round(lon, 8), "lat": round(lat, 8)},
         "source": {
             "dataset": "OpenStreetMap extract, %s" % DISTRICT_NAME,
             "endpoint": "https://overpass-api.de/api/interpreter",
