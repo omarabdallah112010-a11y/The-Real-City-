@@ -144,3 +144,13 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: roofs blow out in the overview shot, buildings beyond ~40 m still read as boxes, the road grain still repeats subtly. Procedural primitives have hit their ceiling.
 - Next: stage 2, real CC0 assets with per-pack licence files, then lighting and atmosphere, then street-level detail, then moving people and traffic.
 - Coordination needed: the `main.gd` / `main.tscn` change that removes the 180x180 ground plate and instances WorldRoot is prepared and tested but NOT committed, waiting on Omar's explicit approval. NPC files under `scripts/npc` and `scenes/npc` are untouched.
+
+
+### 2026-12-31 — Omar — Real places, Egyptian street life, jobs and interiors approved
+
+- Status: approved scope added to the Alexandria plan.
+- Work required: preserve real named POIs and commercial streets from licensed/verified data; model actual shop categories and local clusters; include district-appropriate taxis, tuk-tuks, microbuses, buses and rail/public transport; add a playable job/economy system; make meaningful buildings enterable with appropriate interiors.
+- Read next: `docs/alexandria-city-plan.md`, sections "Verified local places, shops and everyday commerce", "Egyptian transport and street character", "Work, jobs and local economy gameplay", and "Enterable places and interiors".
+- Implementation rules: do not invent exact shop locations or copy proprietary Google Maps listings; record POI source/date/confidence; do not distribute tuk-tuks uniformly where they are not locally characteristic; do not present planned transit as operating; use real interior spaces and streamed reusable modules, not empty-room placeholders.
+- Suggested first playable job loops: delivery, mechanic and taxi. Expand only after each full loop works and saves/reloads.
+- Coordination: Instinct should continue its active asset/streaming work and claim only independent files after checking latest main. Keep the broad OSM city-data pipeline separate from job-system and interior implementation where possible.
