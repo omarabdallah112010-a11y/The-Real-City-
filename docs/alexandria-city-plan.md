@@ -86,3 +86,32 @@ The authored rollout should cover, at minimum, the following connected areas. Na
 - City-wide authoritative geometry: not yet imported.
 - Full city road/building coverage: not yet implemented.
 - Android performance for the full Alexandria footprint: not yet measured.
+
+
+## Verified local places, shops and everyday commerce
+
+- Treat mapped, named places as real POIs with their real geographic position and name. The POI inventory should include landmarks, squares, stations, beaches, parks, schools, hospitals, clinics, pharmacies, supermarkets, groceries, bakeries, produce shops, fish markets, clothing/shoe shops, phone shops, workshops, cafés, restaurants, hotels, malls, banks, fuel/service stations and government/service buildings where the source data supports them.
+- Build the commercial street pattern from verified road/POI data, not from invented shop clusters. Important central shopping references include Raml Station, Saad Zaghloul/Safeya Zaghloul streets, Nabi Daniel, Fouad Street, Attarin Market, Zan'et El Settat, Souq El Kheit, Souq El Turk and Mansheya/France Market. Eastern commercial references include Khaled Ibn El Waleed and Gamal Abdel Nasser streets around Miami/Sidi Bishr, plus verified retail centres such as San Stefano Grand Plaza, Green Plaza and City Centre Alexandria. These are anchors for research and validation, not a complete or permanently current store directory.
+- Store POI source, capture date, name, category and confidence. Shop tenants and opening status change; refresh the source before claiming a named business is still present. Use OpenStreetMap under ODbL with attribution for imported OSM data. Other business directories may guide manual verification, but do not bulk-copy proprietary listings or Google Maps data into the game.
+- Where an exact business is not reliably mapped, create a plausible generic Egyptian shop of the verified category and street context, without falsely assigning a real brand/name.
+
+## Egyptian transport and street character
+
+- The street population and traffic mix should be district-specific and grounded in observed local patterns: private cars, black-and-white/local taxis where appropriate, tuk-tuks in areas where they are actually present, microbuses, minibuses, public buses, delivery motorcycles/bicycles, trucks, and service vehicles.
+- Do not place tuk-tuks uniformly across central/eastern/western Alexandria. Record where the vehicle type is observed or supported by reliable local data; otherwise keep it out of that district's default traffic mix.
+- Represent the real public-transport network and its changing state carefully: tram/rail corridors, stations and replacement/upgrade works, buses, and the Abu Qir metro project only to the extent verified for the selected data snapshot. Never present a planned or under-construction service as already operating.
+- Add Egyptian street details: Arabic shop signs, mixed Arabic/English typography, kiosks, awnings, balconies, rooftop water tanks, AC units, utility cables, pavement vendors, local road markings, bus stops and realistic parking/traffic behaviour. Keep the look contemporary; preserve older architecture only in the real locations where it exists.
+
+## Work, jobs and local economy gameplay
+
+- Add an in-game job system connected to actual districts and workplaces. Initial job families: shop assistant/cashier, café or restaurant worker, delivery courier, taxi driver, tuk-tuk driver only in appropriate districts, microbus/bus driver, mechanic/workshop assistant, construction/maintenance worker, hotel worker, fishing/port logistics and general service roles.
+- Every job needs a workplace or dispatch point, shift/time rules, tasks, skill progression, pay rules, reputation and clear completion feedback. Job availability and NPC density should vary by district and time of day.
+- Let players apply/start work at relevant locations, receive tasks, travel to destinations, interact with customers/NPCs, complete the work and receive in-game payment. Keep the economy balanced and save job, level, reputation and earnings in player progress.
+- Start with a small number of fully playable job loops (for example delivery, mechanic and taxi) before expanding the catalogue. Do not mark a job complete until its full loop is playable and saved/reloaded successfully.
+
+## Enterable places and interiors
+
+- The design goal is that the player can enter buildings and meaningful public/commercial places throughout the city, not hit decorative locked doors everywhere.
+- Use building-use classification to select an appropriate interior archetype (home, shop, café, office, clinic, school, workshop, hotel, public facility). Populate ordinary buildings with modular, reusable interiors; give major landmarks and selected businesses bespoke layouts.
+- Every entrance must lead to a real interior space with collision, lighting, navigation, doors and usable interactions. Do not use an empty room or a teleport-only placeholder as the final implementation.
+- For scale and Android performance, stream interiors on entry and unload them on exit; use reusable room modules, occlusion and LOD. Track interior coverage separately from exterior building coverage so the team does not claim all interiors are finished prematurely.
