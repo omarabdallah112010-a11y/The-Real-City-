@@ -60,21 +60,21 @@ func _ready() -> void:
 	print("[data] district tile %s centre world %.0f, %.0f" % [str(district_tile), origin.x, origin.z])
 
 	# Stand on the corniche, mid-district.
-	player.global_position = origin + Vector3(-60.0, 0.0, -430.0)
+	player.global_position = origin + Vector3(-60.0, 0.0, -420.0)
 	world.attach_player(player)
 	await _frames(SETTLE)
 
 	_check_district_loaded()
-	await _shot("district_corniche_air", origin + Vector3(0.0, 62.0, -650.0), origin + Vector3(0.0, 10.0, -390.0), 58.0)
-	await _shot("district_above", origin + Vector3(-40.0, 330.0, -520.0), origin + Vector3(0.0, 0.0, -230.0), 62.0)
+	await _shot("district_corniche_air", origin + Vector3(0.0, 34.0, -640.0), origin + Vector3(0.0, 14.0, -400.0), 55.0)
+	await _shot("district_above", origin + Vector3(-40.0, 240.0, -470.0), origin + Vector3(0.0, 0.0, -200.0), 62.0)
 	await _frames(2)
-	await _shot("district_street", origin + Vector3(-300.0, 47.6, -378.0), origin + Vector3(150.0, 50.0, -378.0), 64.0)
+	await _shot("district_street", origin + Vector3(-300.0, 2.2, -395.0), origin + Vector3(190.0, 4.2, -392.0), 64.0)
 	var sign_node := _first_sign()
 	if sign_node != null:
 		var sign_pos: Vector3 = sign_node.global_position
 		print("[sign] first sign '%s' at %.1f, %.1f, %.1f" % [sign_node.text, sign_pos.x, sign_pos.y, sign_pos.z])
 		await _shot("district_sign", sign_pos + Vector3(0.0, 0.4, -7.0), sign_pos, 40.0)
-	await _shot("district_shopfront", origin + Vector3(-30.0, 48.2, -381.0), origin + Vector3(-12.0, 49.6, -372.0), 58.0)
+	await _shot("district_shopfront", origin + Vector3(-36.0, 2.0, -397.0), origin + Vector3(-14.0, 3.4, -386.0), 58.0)
 	await _frames(2)
 	await _player_check()
 	await _walk_test()
@@ -152,8 +152,14 @@ func _player_check() -> void:
 	print("[feet] rendered frame: capsule ends at row %d, road starts at row %d, gap %d px" % [
 		measured[0], measured[1], measured[1] - measured[0] - 1])
 	print("[shot] %s/district_ingame.png draw_calls=%d" % [OUT_DIR, _perf(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
+	# A check that passes on a frame with no player in it hides bugs, so the
+	# player being visible at all is part of the assertion.
+	var player_visible: bool = measured[0] >= 0 and measured[1] >= 0
+	_check("the player is visible in the rendered frame", player_visible,
+		"(capsule row %d, road row %d)" % [measured[0], measured[1]])
 	_check("no gap or overlap between the capsule and the road in the render",
-		absf(float(measured[1] - measured[0] - 1)) <= 2.0, "(%d px)" % (measured[1] - measured[0] - 1))
+		player_visible and absf(float(measured[1] - measured[0] - 1)) <= 2.0,
+		"(%d px)" % (measured[1] - measured[0] - 1))
 	body.queue_free()
 	camera.current = true
 

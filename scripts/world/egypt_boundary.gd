@@ -121,7 +121,7 @@ func contains_point_manual(p: Vector2) -> bool:
 ## Vertical ribbon along every ring, so the country's shape is visible from
 ## above and from the ground. Returns the mesh and writes its triangle count
 ## into `out_triangles` (an Array of one int, used as an out-parameter).
-func build_wall_mesh(height: float, out_triangles: Array) -> ArrayMesh:
+func build_wall_mesh(height: float, out_triangles: Array, skip_rects: Array = []) -> ArrayMesh:
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var indices := PackedInt32Array()
@@ -134,6 +134,14 @@ func build_wall_mesh(height: float, out_triangles: Array) -> ArrayMesh:
 				var b: Vector2 = ring[(i + 1) % n]
 				var segment := b - a
 				if segment.length() < 1.0:
+					continue
+				var midpoint := (a + b) * 0.5
+				var skipped := false
+				for rect in skip_rects:
+					if (rect as Rect2).has_point(midpoint):
+						skipped = true
+						break
+				if skipped:
 					continue
 				var outward := Vector3(segment.y, 0.0, -segment.x).normalized()
 				var base := vertices.size()

@@ -4,21 +4,21 @@ extends Node3D
 ## Builds one authored district out of primitives and generated textures.
 ##
 ## Nothing here is a downloaded model or a traced map. Facade textures are drawn
-## pixel by pixel at load time (greyscale, tinted per instance), signage is real
-## Arabic text shaped by the engine's text server, and every repeated element is
-## a MultiMesh so the whole district costs a couple of dozen draw calls.
+## pixel by pixel at load time, signage is real Arabic text shaped by the
+## engine's text server, and every repeated element is a MultiMesh so the whole
+## district costs a couple of dozen draw calls.
 ##
 ## Layout, local to the tile centre: +X east, +Z south, sea to the north.
 
 const TILE_SIZE := 1024.0
 const SEA_EDGE := -455.0        ## where the water meets the quay
-const PROMENADE_SOUTH := -410.0
-const CORNICHE_ROAD_SOUTH := -385.0
-const PAVEMENT_SOUTH := -372.0
+const PROMENADE_SOUTH := -428.0
+const CORNICHE_ROAD_SOUTH := -402.0
+const PAVEMENT_SOUTH := -389.0
 
 var data: Dictionary = {}
 var palette: Dictionary = {}
-var base_y: float = 45.0
+var base_y: float = 0.0
 var triangle_count: int = 0
 var building_count: int = 0
 var sign_count: int = 0
@@ -31,6 +31,7 @@ var _font: Font = null
 var _rng := RandomNumberGenerator.new()
 var _shop_index := 0
 var _static_box: BoxMesh = null
+var _textures: Dictionary = {}
 
 
 func build(district_data: Dictionary, ground_y: float, font: Font) -> void:
@@ -66,6 +67,25 @@ func _add(key: String, mesh: Mesh, xform: Transform3D, color: Color, tris: int) 
 func _box(key: String, centre: Vector3, size: Vector3, color: Color, yaw: float = 0.0) -> void:
 	var basis := Basis(Vector3.UP, yaw).scaled(size)
 	_add(key, _static_box, Transform3D(basis, centre + Vector3(0.0, base_y, 0.0)), color, 12)
+
+
+## A single textured slab: road, pavement, promenade. Its own node so the texture
+## can tile at the right scale instead of stretching once across 1 km.
+func _slab(node_name: String, centre: Vector3, size: Vector3, texture: Texture2D, uv_scale: Vector2, color: Color, roughness: float = 0.95) -> void:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var node := MeshInstance3D.new()
+	node.name = node_name
+	node.mesh = mesh
+	node.position = centre + Vector3(0.0, base_y, 0.0)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.albedo_texture = texture
+	material.uv1_scale = Vector3(uv_scale.x, uv_scale.y, 1.0)
+	material.roughness = roughness
+	node.material_override = material
+	add_child(node)
+	triangle_count += 12
 
 
 func _flush() -> void:
@@ -114,6 +134,47 @@ func _wall_color() -> Color:
 	return Color(String(walls[_rng.randi_range(0, walls.size() - 1)]))
 
 
+# ---------------------------------------------------------------- textures
+
+## Patchy noise used as asphalt wear, concrete stain and sea ripple.
+func _noise_texture(base: Color, strength: float, size: int = 256, seed_value: int = 7, lines: int = 0) -> ImageTexture:
+	var key := "%s|%.2f|%d|%d|%d" % [base.to_html(), strength, size, seed_value, lines]
+	if _textures.has(key):
+		return _textures[key]
+	var image := Image.create(size, size, false, Image.FORMAT_RGB8)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	# Coarse blotches, then per-pixel grain, so it never reads as a flat colour.
+	var blotches: Array = []
+	for i in range(24):
+		blotches.append(Vector3(rng.randf() * float(size), rng.randf() * float(size), rng.randf_range(8.0, 34.0)))
+	for y in range(size):
+		for x in range(size):
+			var value := 1.0
+			for blotch in blotches:
+				var dx: float = fposmod(float(x) - blotch.x + float(size) * 0.5, float(size)) - float(size) * 0.5
+				var dy: float = fposmod(float(y) - blotch.y + float(size) * 0.5, float(size)) - float(size) * 0.5
+				var d := sqrt(dx * dx + dy * dy)
+				if d < blotch.z:
+					value -= (1.0 - d / blotch.z) * 0.10 * strength
+			value += rng.randf_range(-0.05, 0.05) * strength
+			image.set_pixel(x, y, Color(base.r * value, base.g * value, base.b * value))
+	if lines > 0:
+		var step := size / lines
+		for i in range(lines + 1):
+			for x in range(size):
+				var y0: int = mini(i * step, size - 1)
+				var c := image.get_pixel(x, y0)
+				image.set_pixel(x, y0, c.darkened(0.35))
+			for y in range(size):
+				var x0: int = mini(i * step, size - 1)
+				var c2 := image.get_pixel(x0, y)
+				image.set_pixel(x0, y, c2.darkened(0.30))
+	var texture := ImageTexture.create_from_image(image)
+	_textures[key] = texture
+	return texture
+
+
 # ---------------------------------------------------------------- terrain
 
 func _build_sea() -> void:
@@ -124,103 +185,141 @@ func _build_sea() -> void:
 	node.mesh = sea
 	node.position = Vector3(0.0, base_y - 2.2, -455.0 - 4300.0)
 	var material := StandardMaterial3D.new()
-	material.albedo_color = _color("sea", "#1b5c78")
-	material.roughness = 0.22
-	material.metallic = 0.2
+	material.albedo_color = Color("#2b7f96")
+	material.albedo_texture = _noise_texture(Color("#9fd2de"), 1.6, 256, 31)
+	material.roughness = 0.12
+	material.metallic = 0.55
+	material.uv1_scale = Vector3(120.0, 120.0, 1.0)
 	node.material_override = material
 	add_child(node)
+
+	# Shallows: a lighter band hugging the quay so the water has depth near land.
+	var shallow := PlaneMesh.new()
+	shallow.size = Vector2(TILE_SIZE, 26.0)
+	var shallow_node := MeshInstance3D.new()
+	shallow_node.name = "Shallows"
+	shallow_node.mesh = shallow
+	shallow_node.position = Vector3(0.0, base_y - 2.05, SEA_EDGE - 13.0)
+	var shallow_material := StandardMaterial3D.new()
+	shallow_material.albedo_color = Color("#6fc0c8")
+	shallow_material.roughness = 0.08
+	shallow_material.metallic = 0.3
+	shallow_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shallow_material.albedo_color.a = 0.75
+	shallow_node.material_override = shallow_material
+	add_child(shallow_node)
+	triangle_count += 4
 
 
 func _build_ground() -> void:
-	# The district plate itself, so no generated terrain pokes through.
-	var plate := PlaneMesh.new()
-	plate.size = Vector2(TILE_SIZE, TILE_SIZE)
-	var node := MeshInstance3D.new()
-	node.name = "Ground"
-	node.mesh = plate
-	node.position = Vector3(0.0, base_y - 0.35, 0.0)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = _color("pavement", "#cdc5b4")
-	material.roughness = 1.0
-	node.material_override = material
-	add_child(node)
-	triangle_count += 2
+	_slab("Ground", Vector3(0.0, -0.35, 0.0), Vector3(TILE_SIZE, 0.7, TILE_SIZE),
+		_noise_texture(_color("pavement", "#cdc5b4"), 0.9, 256, 5, 8), Vector2(64.0, 64.0),
+		_color("pavement", "#cdc5b4"))
 
-	# Quay wall along the water.
-	_box("QuayWall", Vector3(0.0, -3.0, SEA_EDGE), Vector3(TILE_SIZE, 6.0, 6.0), _color("stone_dark", "#a8926f"))
-	_box("QuayCap", Vector3(0.0, 0.15, SEA_EDGE), Vector3(TILE_SIZE, 0.5, 7.0), _color("stone", "#c9b79a"))
+	# Quay wall along the water, with a wet dark band where the sea meets it.
+	_slab("QuayWall", Vector3(0.0, -3.0, SEA_EDGE), Vector3(TILE_SIZE, 6.0, 6.0),
+		_noise_texture(_color("stone_dark", "#a8926f"), 1.4, 256, 11, 6), Vector2(48.0, 1.0),
+		_color("stone_dark", "#a8926f"), 0.9)
+	_slab("QuayWet", Vector3(0.0, -0.4, SEA_EDGE - 3.4), Vector3(TILE_SIZE, 1.6, 1.2), null, Vector2.ONE, Color("#2a3b3a"), 0.6)
+	_slab("QuayCap", Vector3(0.0, 0.15, SEA_EDGE), Vector3(TILE_SIZE, 0.5, 7.0),
+		_noise_texture(_color("stone", "#c9b79a"), 1.0, 256, 3, 12), Vector2(64.0, 1.0),
+		_color("stone", "#c9b79a"))
 
 
 # ---------------------------------------------------------------- corniche
 
 func _build_promenade() -> void:
 	var paving := _color("pavement", "#cdc5b4")
-	var curb := _color("curb", "#e4ddcd")
-	_box("Promenade", Vector3(0.0, 0.05, (SEA_EDGE + PROMENADE_SOUTH) * 0.5),
-		Vector3(TILE_SIZE, 0.3, PROMENADE_SOUTH - SEA_EDGE), paving)
-	# Sea railing: a rail and posts, cheap boxes.
-	var rail := _color("railing", "#1d3b46")
-	_box("SeaRailTop", Vector3(0.0, 1.1, SEA_EDGE + 1.2), Vector3(TILE_SIZE, 0.1, 0.1), rail)
-	_box("SeaRailMid", Vector3(0.0, 0.65, SEA_EDGE + 1.2), Vector3(TILE_SIZE, 0.08, 0.08), rail)
-	for i in range(int(TILE_SIZE / 4.0)):
-		_box("SeaRailPosts", Vector3(-TILE_SIZE * 0.5 + 2.0 + float(i) * 4.0, 0.55, SEA_EDGE + 1.2),
-			Vector3(0.12, 1.1, 0.12), rail)
-	# Curb between promenade and road.
-	_box("CurbNorth", Vector3(0.0, 0.2, PROMENADE_SOUTH), Vector3(TILE_SIZE, 0.4, 0.6), curb)
-	_box("CurbSouth", Vector3(0.0, 0.2, CORNICHE_ROAD_SOUTH), Vector3(TILE_SIZE, 0.4, 0.6), curb)
-	_box("Pavement", Vector3(0.0, 0.12, (CORNICHE_ROAD_SOUTH + PAVEMENT_SOUTH) * 0.5),
-		Vector3(TILE_SIZE, 0.35, PAVEMENT_SOUTH - CORNICHE_ROAD_SOUTH), paving)
+	var concrete := _noise_texture(paving, 1.1, 256, 5, 10)
+	var length := PROMENADE_SOUTH - SEA_EDGE
+	_slab("Promenade", Vector3(0.0, 0.05, (SEA_EDGE + PROMENADE_SOUTH) * 0.5),
+		Vector3(TILE_SIZE, 0.3, length), concrete, Vector2(48.0, length / 21.0), paving)
 
-	# Palms along the promenade.
+	# Sea railing: top rail, mid rail, posts and a kick plate.
+	var rail := _color("railing", "#1d3b46")
+	_box("SeaRailTop", Vector3(0.0, 1.12, SEA_EDGE + 1.2), Vector3(TILE_SIZE, 0.09, 0.09), rail)
+	_box("SeaRailMid", Vector3(0.0, 0.62, SEA_EDGE + 1.2), Vector3(TILE_SIZE, 0.07, 0.07), rail)
+	_box("SeaRailKick", Vector3(0.0, 0.22, SEA_EDGE + 1.2), Vector3(TILE_SIZE, 0.22, 0.05), rail)
+	for i in range(int(TILE_SIZE / 3.2)):
+		_box("SeaRailPosts", Vector3(-TILE_SIZE * 0.5 + 1.6 + float(i) * 3.2, 0.56, SEA_EDGE + 1.2),
+			Vector3(0.1, 1.12, 0.1), rail)
+
+	# Kerbs.
+	_slab("CurbNorth", Vector3(0.0, 0.2, PROMENADE_SOUTH), Vector3(TILE_SIZE, 0.42, 0.55),
+		_noise_texture(_color("curb", "#e4ddcd"), 0.7, 128, 9, 0), Vector2(120.0, 1.0),
+		_color("curb", "#e4ddcd"), 0.9)
+	_slab("CurbSouth", Vector3(0.0, 0.2, CORNICHE_ROAD_SOUTH), Vector3(TILE_SIZE, 0.42, 0.55),
+		_noise_texture(_color("curb", "#e4ddcd"), 0.7, 128, 13, 0), Vector2(120.0, 1.0),
+		_color("curb", "#e4ddcd"), 0.9)
+	_slab("Pavement", Vector3(0.0, 0.12, (CORNICHE_ROAD_SOUTH + PAVEMENT_SOUTH) * 0.5),
+		Vector3(TILE_SIZE, 0.36, PAVEMENT_SOUTH - CORNICHE_ROAD_SOUTH), concrete,
+		Vector2(48.0, 1.6), paving)
+
+	# Palms.
 	var palm := _palm_mesh()
-	var trunk_color := _color("palm_trunk", "#7d6549")
 	var x := -480.0
 	while x < 480.0:
-		var yaw := _rng.randf_range(-0.4, 0.4)
-		var scale := _rng.randf_range(0.85, 1.25)
-		var origin := Vector3(x + _rng.randf_range(-1.5, 1.5), 0.2, SEA_EDGE + 12.0 + _rng.randf_range(-1.0, 1.0))
-		var basis := Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale))
-		_add("Palms", palm, Transform3D(basis, origin + Vector3(0.0, base_y, 0.0)), Color.WHITE, 84)
-		x += 22.0
+		var yaw := _rng.randf_range(-0.5, 0.5)
+		var size_scale := _rng.randf_range(0.9, 1.3)
+		var origin := Vector3(x + _rng.randf_range(-1.5, 1.5), 0.2, SEA_EDGE + 9.0 + _rng.randf_range(-1.0, 1.0))
+		var basis := Basis(Vector3.UP, yaw).scaled(Vector3(size_scale, size_scale, size_scale))
+		_add("Palms", palm, Transform3D(basis, origin + Vector3(0.0, base_y, 0.0)),
+			Color(1.0, 1.0, 1.0), 108)
+		x += 21.0
 
 	# Lamp posts along the promenade.
 	var pole := _lamp_mesh()
 	x = -470.0
 	while x < 480.0:
-		var origin := Vector3(x, 0.2, PROMENADE_SOUTH + 3.0)
+		var origin := Vector3(x, 0.2, PROMENADE_SOUTH + 2.4)
 		_add("Lamps", pole, Transform3D(Basis(), origin + Vector3(0.0, base_y, 0.0)), _color("lamp_pole", "#33393f"), 96)
 		_add("LampHeads", _static_box,
-			Transform3D(Basis().scaled(Vector3(0.9, 0.18, 0.5)), origin + Vector3(0.0, base_y + 6.4, 0.0)),
+			Transform3D(Basis().scaled(Vector3(0.95, 0.2, 0.55)), origin + Vector3(0.0, base_y + 6.5, 0.0)),
 			_color("lamp_light", "#ffd9a0"), 12)
-		x += 34.0
-	_batches["LampHeads"]["emissive"] = 2.4 if _batches.has("LampHeads") else 0.0
+		x += 32.0
+	if _batches.has("LampHeads"):
+		_batches["LampHeads"]["emissive"] = 3.0
 
-	# Benches facing the sea.
+	# Bollards along the road edge, planters and bins along the promenade.
+	x = -480.0
+	while x < 480.0:
+		_box("Bollards", Vector3(x, 0.45, PROMENADE_SOUTH - 1.1), Vector3(0.22, 0.9, 0.22), Color("#2b3a3f"))
+		x += 8.0
 	x = -460.0
 	while x < 470.0:
-		var origin := Vector3(x, 0.2, SEA_EDGE + 18.0)
+		_box("Planters", Vector3(x, 0.45, SEA_EDGE + 15.0), Vector3(2.6, 0.8, 1.1), Color("#b9b1a0"))
+		_box("PlanterTops", Vector3(x, 0.92, SEA_EDGE + 15.0), Vector3(2.3, 0.35, 0.85), Color("#3f6f3a"))
+		_box("Bins", Vector3(x + 4.5, 0.55, SEA_EDGE + 15.0), Vector3(0.5, 0.9, 0.5), Color("#2f3a33"))
+		x += 46.0
+
+	# Benches facing the sea.
+	x = -455.0
+	while x < 470.0:
+		var origin := Vector3(x, 0.2, SEA_EDGE + 20.0)
 		_box("BenchSeat", origin + Vector3(0.0, 0.45, 0.0), Vector3(2.0, 0.1, 0.5), _color("shutter", "#5f4630"))
 		_box("BenchBack", origin + Vector3(0.0, 0.75, 0.25), Vector3(2.0, 0.5, 0.08), _color("shutter", "#5f4630"))
 		_box("BenchLegs", origin + Vector3(0.0, 0.2, 0.0), Vector3(1.8, 0.4, 0.4), _color("lamp_pole", "#33393f"))
-		x += 60.0
+		x += 52.0
 
 
 func _build_corniche_road() -> void:
-	var road := _color("road", "#3c3f45")
-	_box("CornicheRoad", Vector3(0.0, 0.02, (PROMENADE_SOUTH + CORNICHE_ROAD_SOUTH) * 0.5),
-		Vector3(TILE_SIZE, 0.25, CORNICHE_ROAD_SOUTH - PROMENADE_SOUTH), road)
+	var asphalt := _noise_texture(_color("road", "#3c3f45"), 1.5, 256, 17)
+	var length := CORNICHE_ROAD_SOUTH - PROMENADE_SOUTH
+	_slab("CornicheRoad", Vector3(0.0, 0.02, (PROMENADE_SOUTH + CORNICHE_ROAD_SOUTH) * 0.5),
+		Vector3(TILE_SIZE, 0.25, length), asphalt, Vector2(40.0, length / 12.0),
+		_color("road", "#3c3f45"), 0.82)
 	# Lane dashes down the middle.
 	var z_mid := (PROMENADE_SOUTH + CORNICHE_ROAD_SOUTH) * 0.5
 	var x := -490.0
 	while x < 490.0:
-		_box("LaneDashes", Vector3(x, 0.18, z_mid), Vector3(3.0, 0.02, 0.18), Color("#d9d2b8"))
+		_box("LaneDashes", Vector3(x, 0.16, z_mid), Vector3(3.0, 0.02, 0.16), Color("#d9d2b8"))
 		x += 9.0
 	# Parked cars along the promenade side.
 	var car := _car_mesh()
 	x = -440.0
 	while x < 440.0:
 		var yaw := PI * 0.5 + _rng.randf_range(-0.02, 0.02)
-		var origin := Vector3(x, 0.2, PROMENADE_SOUTH + 6.0)
+		var origin := Vector3(x, 0.2, PROMENADE_SOUTH + 5.0)
 		var tint := Color(1, 1, 1).lerp(Color("#e8e2d6"), _rng.randf_range(0.0, 0.5))
 		_add("Cars", car, Transform3D(Basis(Vector3.UP, yaw), origin + Vector3(0.0, base_y, 0.0)), tint, 156)
 		x += _rng.randf_range(16.0, 34.0)
@@ -232,11 +331,15 @@ func _build_blocks() -> void:
 	var columns := [Vector2(-480.0, -180.0), Vector2(-160.0, 140.0), Vector2(160.0, 480.0)]
 	var rows := [Vector2(PAVEMENT_SOUTH, -140.0), Vector2(-120.0, 120.0), Vector2(140.0, 470.0)]
 
-	# Street surface between the blocks.
+	var asphalt := _noise_texture(_color("road", "#3c3f45"), 1.5, 256, 19)
 	for column in columns:
-		_box("Streets", Vector3((column.x + column.y) * 0.5, 0.01, 60.0), Vector3(column.y - column.x, 0.2, 1000.0), _color("road", "#3c3f45"))
+		_slab("StreetNS", Vector3((column.x + column.y) * 0.5, 0.01, 60.0),
+			Vector3(column.y - column.x, 0.2, 1000.0), asphalt, Vector2(20.0, 60.0),
+			_color("road", "#3c3f45"), 0.82)
 	for row in rows:
-		_box("Streets", Vector3(0.0, 0.01, (row.x + row.y) * 0.5), Vector3(1000.0, 0.2, row.y - row.x), _color("road", "#3c3f45"))
+		_slab("StreetEW", Vector3(0.0, 0.01, (row.x + row.y) * 0.5),
+			Vector3(1000.0, 0.2, row.y - row.x), asphalt, Vector2(60.0, 20.0),
+			_color("road", "#3c3f45"), 0.82)
 
 	for row in rows:
 		for column in columns:
@@ -245,16 +348,15 @@ func _build_blocks() -> void:
 	# Street name plates on a few corners, in Arabic.
 	var names: Array = data.get("street_names", [])
 	for i in range(mini(names.size(), 4)):
-		var label := _sign(String(names[i]), Vector3(-150.0 + float(i) * 200.0, 4.6, -368.0), PI, Color("#f6f1e6"), 0.75)
+		var label := _sign(String(names[i]), Vector3(-150.0 + float(i) * 200.0, 4.6, PAVEMENT_SOUTH + 0.35), PI, Color("#f6f1e6"), 0.75)
 		if label != null:
-			_box("SignBoards", label.position - Vector3(0.0, 0.0, 0.14) - Vector3(0.0, base_y, 0.0),
+			_box("SignBoards", label.position - Vector3(0.0, 0.0, 0.1) - Vector3(0.0, base_y, 0.0),
 				Vector3(6.4, 1.1, 0.12), Color("#1f4f8a"))
 
 
 func _block(rect: Rect2) -> void:
 	var depth := 17.0
 	var edges := [
-		# [along-axis start, end, fixed coordinate, facing yaw, inward sign]
 		[rect.position.x, rect.end.x, rect.position.y, PI, 1.0],      # north edge, faces north (-Z)
 		[rect.position.x, rect.end.x, rect.end.y, 0.0, -1.0],        # south edge, faces south (+Z)
 	]
@@ -269,9 +371,8 @@ func _block(rect: Rect2) -> void:
 				break
 			var centre_x := x + width * 0.5
 			var z := float(edge[2]) + float(edge[4]) * depth * 0.5
-			_building(Vector3(centre_x, 0.0, z), width, depth, float(edge[3]))
+			_building(Vector3(centre_x, 0.0, z), width, depth, float(edge[3]), float(edge[2]) < PAVEMENT_SOUTH + 1.0)
 			x += width + _rng.randf_range(0.4, 2.2)
-	# One side row per block, so corners read as streets rather than gaps.
 	var z := rect.position.y + 8.0
 	while z < rect.end.y - 10.0:
 		var width := _rng.randf_range(17.0, 24.0)
@@ -279,11 +380,11 @@ func _block(rect: Rect2) -> void:
 			width = rect.end.y - z
 		if width < 11.0:
 			break
-		_building(Vector3(rect.position.x + depth * 0.5, 0.0, z + width * 0.5), depth, width, PI * 0.5)
+		_building(Vector3(rect.position.x + depth * 0.5, 0.0, z + width * 0.5), depth, width, PI * 0.5, false)
 		z += width + _rng.randf_range(0.4, 2.0)
 
 
-func _building(origin: Vector3, width: float, depth: float, yaw: float) -> void:
+func _building(origin: Vector3, width: float, depth: float, yaw: float, on_corniche: bool) -> void:
 	var floors := _rng.randi_range(4, 7)
 	var floor_height := 3.1
 	var height := float(floors) * floor_height + 1.4
@@ -294,7 +395,6 @@ func _building(origin: Vector3, width: float, depth: float, yaw: float) -> void:
 		var mesh := BoxMesh.new()
 		mesh.size = Vector3.ONE
 		_batches[key] = {"mesh": mesh, "xforms": [], "colors": [], "tris": 12, "texture": _facade_texture(floors), "emissive": 0.0}
-	_batches[key]["mesh"].size = Vector3.ONE
 	var basis := Basis(Vector3.UP, yaw).scaled(Vector3(width, height, depth))
 	_add(key, _batches[key]["mesh"], Transform3D(basis, origin + Vector3(0.0, base_y + height * 0.5, 0.0)), wall, 12)
 	building_count += 1
@@ -302,9 +402,9 @@ func _building(origin: Vector3, width: float, depth: float, yaw: float) -> void:
 	var normal := Vector3(sin(yaw), 0.0, cos(yaw))
 	var facade := origin + normal * (depth * 0.5 + 0.05)
 	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
+	var bays := maxi(2, int(width / 6.0))
 
 	# Balconies on the upper floors.
-	var bays := maxi(2, int(width / 6.0))
 	for floor_index in range(1, floors):
 		if floor_index % 2 == 0:
 			continue
@@ -319,9 +419,29 @@ func _building(origin: Vector3, width: float, depth: float, yaw: float) -> void:
 				Transform3D(rail_basis, centre + normal * 1.28 + Vector3(0.0, base_y + 0.5, 0.0)),
 				Color("#3c4a4f"), 12)
 
-	# Shopfront: awning, sign and a lit window band on the ground floor.
-	# Signs are individual Label3D nodes (one draw call each), so they are
-	# rationed: a sign on roughly half the shopfronts, hard cap on the district.
+	# Real window reveals and sills on the two lowest floors of the buildings the
+	# player can walk right past, so close-up facades are not just painted stripes.
+	if on_corniche:
+		for floor_index in range(0, 2):
+			for bay in range(bays):
+				var offset := (float(bay) + 0.5) / float(bays) - 0.5
+				var window_centre := facade + right * (offset * width * 0.78) + Vector3(0.0, float(floor_index) * floor_height + 1.9, 0.0)
+				if floor_index == 0:
+					continue  # ground floor is shopfront, handled below
+				var frame_basis := Basis(Vector3.UP, yaw).scaled(Vector3(1.35, 1.75, 0.18))
+				_add("WindowReveals", _static_box,
+					Transform3D(frame_basis, window_centre + normal * 0.02 + Vector3(0.0, base_y, 0.0)),
+					Color("#e8e1d2"), 12)
+				var glass_basis := Basis(Vector3.UP, yaw).scaled(Vector3(1.05, 1.45, 0.1))
+				_add("WindowGlass", _static_box,
+					Transform3D(glass_basis, window_centre - normal * 0.12 + Vector3(0.0, base_y, 0.0)),
+					Color("#26333c"), 12)
+				var sill_basis := Basis(Vector3.UP, yaw).scaled(Vector3(1.6, 0.09, 0.34))
+				_add("Sills", _static_box,
+					Transform3D(sill_basis, window_centre + Vector3(0.0, -0.95, 0.0) + normal * 0.12 + Vector3(0.0, base_y, 0.0)),
+					Color("#f6f1e6"), 12)
+
+	# Shopfront: awning, sign and a glazed front on the ground floor.
 	var wants_sign := sign_count < 56 and _rng.randf() < 0.55
 	if _rng.randf() < 0.72:
 		var shops: Array = data.get("shops", [])
@@ -332,23 +452,32 @@ func _building(origin: Vector3, width: float, depth: float, yaw: float) -> void:
 			_shop_index += 1
 		var shop_centre := facade + Vector3(0.0, 3.1, 0.0)
 		var awning_color := Color(String(shop.get("color", awnings[0])))
-		var awning_basis := Basis(Vector3.RIGHT, deg_to_rad(-18.0)) * Basis(Vector3.UP, yaw)
-		var awning_size := Vector3(minf(width * 0.8, 9.0), 0.12, 2.2)
+		var awning_basis := Basis(Vector3.RIGHT, deg_to_rad(-16.0)) * Basis(Vector3.UP, yaw)
+		var awning_size := Vector3(minf(width * 0.8, 9.0), 0.16, 2.4)
 		_add("Awnings", _static_box,
-			Transform3D(awning_basis.scaled(awning_size), shop_centre + normal * 1.3 + Vector3(0.0, base_y + 0.35, 0.0)),
+			Transform3D(awning_basis.scaled(awning_size), shop_centre + normal * 1.45 + Vector3(0.0, base_y + 0.3, 0.0)),
 			awning_color, 12)
-		# Glazed shop window behind the awning.
+		# Valance: the hanging flap on the front edge of the awning.
+		_add("AwningValance", _static_box,
+			Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(minf(width * 0.8, 9.0), 0.4, 0.06)),
+				shop_centre + normal * 2.6 + Vector3(0.0, base_y - 0.05, 0.0)),
+			awning_color.darkened(0.18), 12)
+		# Glazed shop window with a frame.
 		_add("ShopGlass", _static_box,
 			Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(minf(width * 0.7, 8.0), 2.4, 0.12)),
 				shop_centre + normal * 0.12 + Vector3(0.0, base_y - 0.35, 0.0)),
 			Color("#2a3238"), 12)
+		_add("ShopFrames", _static_box,
+			Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(minf(width * 0.7, 8.0) + 0.3, 0.22, 0.2)),
+				shop_centre + normal * 0.14 + Vector3(0.0, base_y + 0.95, 0.0)),
+			Color("#e8e1d2"), 12)
 		if not shop.is_empty() and wants_sign:
-			var sign_pos := shop_centre + normal * 0.35 + Vector3(0.0, base_y + 2.55, 0.0)
+			var sign_pos := shop_centre + normal * 0.06 + Vector3(0.0, base_y + 2.55, 0.0)
 			var text := String(shop.get("text", ""))
-			var label := _sign(text, sign_pos + normal * 0.16, atan2(normal.x, normal.z), Color("#fdf6e3"), 0.78)
+			var label := _sign(text, sign_pos + normal * 0.1, atan2(normal.x, normal.z), Color("#fdf6e3"), 0.8)
 			if label != null:
 				_box("SignBoards", sign_pos - Vector3(0.0, base_y, 0.0),
-					Vector3(minf(width * 0.85, 8.0), 1.25, 0.1), Color(String(shop.get("color", "#a8342a"))))
+					Vector3(minf(width * 0.85, 8.0), 1.25, 0.14), Color(String(shop.get("color", "#a8342a"))))
 
 
 func _sign(text: String, world_pos: Vector3, yaw: float, color: Color, glyph_size: float) -> Label3D:
@@ -393,10 +522,8 @@ func _mosque(origin: Vector3) -> void:
 	var trim := _color("trim", "#f6f1e6")
 	_box("MosqueBase", origin + Vector3(0.0, 5.0, 0.0), Vector3(26.0, 10.0, 22.0), stone)
 	_box("MosqueTrim", origin + Vector3(0.0, 10.2, 0.0), Vector3(27.0, 0.5, 23.0), trim)
-	# Arched entrance: three dark insets.
 	for i in range(3):
 		_box("MosqueArches", origin + Vector3(-6.0 + float(i) * 6.0, 3.4, -11.1), Vector3(2.6, 6.4, 0.5), Color("#4a3b2a"))
-	# Dome.
 	var dome := SphereMesh.new()
 	dome.radius = 8.0
 	dome.height = 9.0
@@ -413,7 +540,6 @@ func _mosque(origin: Vector3) -> void:
 	dome_node.material_override = dome_material
 	add_child(dome_node)
 	triangle_count += 24 * 10 * 2
-	# Minaret.
 	_box("MinaretShaft", origin + Vector3(12.0, 15.0, 6.0), Vector3(3.2, 30.0, 3.2), _color("minaret", "#e2d9c6"))
 	_box("MinaretBalcony", origin + Vector3(12.0, 24.0, 6.0), Vector3(4.6, 0.6, 4.6), trim)
 	_box("MinaretTop", origin + Vector3(12.0, 31.0, 6.0), Vector3(2.2, 3.0, 2.2), _color("minaret", "#e2d9c6"))
@@ -429,7 +555,6 @@ func _fort(origin: Vector3) -> void:
 	_box("FortWallS", origin + Vector3(0.0, wall_height * 0.5, side * 0.5), Vector3(side, wall_height, 6.0), stone)
 	_box("FortWallE", origin + Vector3(side * 0.5, wall_height * 0.5, 0.0), Vector3(6.0, wall_height, side), stone)
 	_box("FortWallW", origin + Vector3(-side * 0.5, wall_height * 0.5, 0.0), Vector3(6.0, wall_height, side), stone)
-	# Corner towers.
 	var tower := CylinderMesh.new()
 	tower.top_radius = 6.0
 	tower.bottom_radius = 6.6
@@ -445,12 +570,10 @@ func _fort(origin: Vector3) -> void:
 			node.material_override = material
 			add_child(node)
 			triangle_count += 14 * 2 * 4
-	# Crenellations along the north wall.
 	var x := -side * 0.5 + 2.0
 	while x < side * 0.5:
 		_box("FortCrenels", origin + Vector3(x, wall_height + 0.7, -side * 0.5), Vector3(1.6, 1.4, 1.6), stone)
 		x += 4.0
-	# Inner keep.
 	_box("FortKeep", origin + Vector3(0.0, 9.0, 6.0), Vector3(22.0, 18.0, 20.0), stone)
 	_box("FortKeepTrim", origin + Vector3(0.0, 18.4, 6.0), Vector3(23.0, 0.8, 21.0), _color("trim", "#f6f1e6"))
 	landmark_count += 1
@@ -459,9 +582,7 @@ func _fort(origin: Vector3) -> void:
 func _library(origin: Vector3) -> void:
 	var plinth := _color("stone", "#c9b79a")
 	_box("LibraryPlinth", origin + Vector3(0.0, 0.8, 0.0), Vector3(96.0, 1.6, 78.0), plinth)
-	# Reflecting pool.
 	_box("LibraryPool", origin + Vector3(0.0, 1.0, -52.0), Vector3(70.0, 0.4, 18.0), Color("#1d4a63"))
-	# The tilted disc: a wide cylinder laid at an angle, half sunk into the plinth.
 	var disc := CylinderMesh.new()
 	disc.top_radius = 34.0
 	disc.bottom_radius = 34.0
@@ -479,11 +600,9 @@ func _library(origin: Vector3) -> void:
 	node.material_override = material
 	add_child(node)
 	triangle_count += 40 * 2 * 4
-	# Ribs across the disc face, so it reads as a patterned drum, not a barrel.
 	for i in range(9):
 		var t := -1.0 + 2.0 * float(i) / 8.0
-		var rib := Vector3(t * 30.0, 0.0, 0.0)
-		_box("LibraryRibs", origin + rib + Vector3(0.0, 20.0, 12.5), Vector3(1.2, 22.0, 0.6), Color("#8f979c"))
+		_box("LibraryRibs", origin + Vector3(t * 30.0, 20.0, 12.5), Vector3(1.2, 22.0, 0.6), Color("#8f979c"))
 	landmark_count += 1
 
 
@@ -492,21 +611,42 @@ func _library(origin: Vector3) -> void:
 func _palm_mesh() -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var trunk := CylinderMesh.new()
-	trunk.top_radius = 0.22
-	trunk.bottom_radius = 0.38
-	trunk.height = 7.5
-	trunk.radial_segments = 6
-	tool.set_color(_color("palm_trunk", "#7d6549"))
-	tool.append_from(trunk, 0, Transform3D(Basis(), Vector3(0.0, 3.75, 0.0)))
+	# Trunk: three tapering segments with a slight lean, plus ring texture bands.
+	var trunk_color := _color("palm_trunk", "#7d6549")
+	var y := 0.0
+	var radius := 0.42
+	for segment in range(3):
+		var cylinder := CylinderMesh.new()
+		cylinder.top_radius = radius * 0.78
+		cylinder.bottom_radius = radius
+		cylinder.height = 2.6
+		cylinder.radial_segments = 7
+		tool.set_color(trunk_color.darkened(0.12 * float(segment)))
+		tool.append_from(cylinder, 0, Transform3D(Basis(), Vector3(0.06 * float(segment), y + 1.3, 0.0)))
+		y += 2.6
+		radius *= 0.8
+	# Crown.
+	var crown := SphereMesh.new()
+	crown.radius = 0.55
+	crown.height = 0.9
+	crown.radial_segments = 8
+	crown.rings = 4
+	tool.set_color(trunk_color.darkened(0.3))
+	tool.append_from(crown, 0, Transform3D(Basis(), Vector3(0.18, y + 0.2, 0.0)))
+	# Fronds: two rows of tapered leaves, angled down, two greens.
 	var frond := BoxMesh.new()
-	frond.size = Vector3(0.35, 0.08, 3.4)
-	var leaf := _color("palm_leaf", "#3f6f3a")
-	for i in range(7):
-		var angle := TAU * float(i) / 7.0
-		var basis := Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, deg_to_rad(-24.0))
-		tool.set_color(leaf)
-		tool.append_from(frond, 0, Transform3D(basis, Vector3(0.0, 7.4, 0.0) + basis.z * 1.6))
+	frond.size = Vector3(0.42, 0.06, 3.6)
+	var leaf_a := _color("palm_leaf", "#3f6f3a")
+	var leaf_b := leaf_a.lightened(0.18)
+	for row in range(2):
+		var count := 7 + row * 2
+		for i in range(count):
+			var angle := TAU * float(i) / float(count) + float(row) * 0.4
+			var droop := -34.0 + float(row) * 16.0
+			var basis := Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, deg_to_rad(droop))
+			var offset := basis.z * 1.7 + Vector3(0.18, y + 0.35 + float(row) * 0.25, 0.0)
+			tool.set_color(leaf_a if (i + row) % 2 == 0 else leaf_b)
+			tool.append_from(frond, 0, Transform3D(basis, offset))
 	return tool.commit()
 
 
@@ -515,7 +655,7 @@ func _lamp_mesh() -> ArrayMesh:
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var pole := CylinderMesh.new()
 	pole.top_radius = 0.09
-	pole.bottom_radius = 0.14
+	pole.bottom_radius = 0.16
 	pole.height = 6.4
 	pole.radial_segments = 8
 	tool.set_color(Color("#33393f"))
@@ -523,6 +663,12 @@ func _lamp_mesh() -> ArrayMesh:
 	var arm := BoxMesh.new()
 	arm.size = Vector3(1.4, 0.1, 0.1)
 	tool.append_from(arm, 0, Transform3D(Basis(), Vector3(0.6, 6.35, 0.0)))
+	var base := CylinderMesh.new()
+	base.top_radius = 0.24
+	base.bottom_radius = 0.3
+	base.height = 0.5
+	base.radial_segments = 8
+	tool.append_from(base, 0, Transform3D(Basis(), Vector3(0.0, 0.25, 0.0)))
 	return tool.commit()
 
 
@@ -557,17 +703,14 @@ func _facade_texture(floors: int) -> ImageTexture:
 	var image := Image.create(width, height, false, Image.FORMAT_RGBA8)
 	image.fill(Color(1.0, 1.0, 1.0))
 	var shop_height := int(float(height) / float(floors + 1))
-	# Ground floor band, at the bottom of the texture.
 	var shop_top := height - shop_height
 	image.fill_rect(Rect2i(0, shop_top, width, shop_height), Color(0.42, 0.40, 0.37))
 	image.fill_rect(Rect2i(int(width * 0.08), shop_top + int(shop_height * 0.18), int(width * 0.84), int(shop_height * 0.62)),
 		Color(0.16, 0.18, 0.20))
-	# Upper floors.
 	var floor_height := float(shop_top) / float(floors)
 	for floor_index in range(floors):
 		var top := int(float(floor_index) * floor_height)
 		var bottom := int(float(floor_index + 1) * floor_height)
-		# Floor slab line.
 		image.fill_rect(Rect2i(0, bottom - 3, width, 3), Color(0.80, 0.78, 0.74))
 		var window_h := int(float(bottom - top) * 0.44)
 		var window_w := int(float(width) * 0.13)
@@ -575,17 +718,13 @@ func _facade_texture(floors: int) -> ImageTexture:
 			var centre_x := int(float(width) * (0.22 + 0.28 * float(bay)))
 			var x0 := centre_x - window_w / 2
 			var y0 := top + int(float(bottom - top) * 0.22)
-			# Frame then glass.
 			image.fill_rect(Rect2i(x0 - 3, y0 - 3, window_w + 6, window_h + 6), Color(0.86, 0.85, 0.82))
 			image.fill_rect(Rect2i(x0, y0, window_w, window_h), Color(0.13, 0.16, 0.18))
-			# Shutter beside the window on some floors.
 			if floor_index % 2 == 1:
 				image.fill_rect(Rect2i(x0 + window_w + 2, y0, int(float(window_w) * 0.45), window_h),
 					Color(0.34, 0.28, 0.22))
-		# Air-conditioning box.
 		if floor_index % 2 == 0:
 			var ac_x := int(float(width) * 0.72)
 			image.fill_rect(Rect2i(ac_x, top + int(float(bottom - top) * 0.62), 14, 9), Color(0.55, 0.55, 0.54))
-	# Parapet at the very top.
 	image.fill_rect(Rect2i(0, 0, width, 8), Color(0.90, 0.89, 0.86))
 	return ImageTexture.create_from_image(image)

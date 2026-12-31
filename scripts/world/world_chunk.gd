@@ -348,10 +348,12 @@ func _district_flatten() -> float:
 		var distance: int = maxi(absi(district_coords.x - coords.x), absi(district_coords.y - coords.y))
 		if distance == 0:
 			return 1.0
-		if distance == 1:
-			best = maxf(best, 0.72)
+		if distance <= 1:
+			best = maxf(best, 1.0)
 		elif distance == 2:
-			best = maxf(best, 0.4)
+			best = maxf(best, 0.75)
+		elif distance == 3:
+			best = maxf(best, 0.35)
 	return best
 
 

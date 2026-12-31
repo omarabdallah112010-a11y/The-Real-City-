@@ -15,7 +15,7 @@ const DistrictRegistryScript := preload("res://scripts/district/district_registr
 const SPAWN_LON := 31.2357
 const SPAWN_LAT := 30.0444
 const SEA_LEVEL := -60.0
-const BORDER_WALL_HEIGHT := 220.0
+const BORDER_WALL_HEIGHT := 120.0
 const FAR_LAND_CELL := 8000.0
 const FAR_LAND_HEIGHT := 0.0
 
@@ -81,25 +81,49 @@ func _build_environment() -> void:
 	environment.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	var sky_material := ProceduralSkyMaterial.new()
-	sky_material.sky_top_color = Color("#3f7fbf")
-	sky_material.sky_horizon_color = Color("#cfe0ee")
-	sky_material.ground_bottom_color = Color("#7a6f5f")
-	sky_material.ground_horizon_color = Color("#cfe0ee")
+	sky_material.sky_top_color = Color("#2f6cae")
+	sky_material.sky_horizon_color = Color("#f0cfa4")
+	sky_material.sky_curve = 0.12
+	sky_material.ground_bottom_color = Color("#6b5f4c")
+	sky_material.ground_horizon_color = Color("#e2c39a")
 	sky.sky_material = sky_material
 	environment.sky = sky
+	# Sky-lit ambient: shadowed faces stay blue and dark instead of flat grey.
+	# A strongly blue sky ambient turned every white kerb and shadowed wall into
+	# a saturated cyan band. Neutral ambient with a little sky keeps shadows
+	# readable without tinting the whole street.
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color("#b8c9dc")
-	environment.ambient_light_energy = 0.65
+	environment.ambient_light_color = Color("#a9a49a")
+	environment.ambient_light_sky_contribution = 0.25
+	environment.ambient_light_energy = 0.555
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
+	environment.tonemap_exposure = 1.05
+	environment.tonemap_white = 6.0
+	environment.adjustment_enabled = true
+	environment.adjustment_contrast = 1.18
+	environment.adjustment_saturation = 1.06
 	environment.fog_enabled = true
-	environment.fog_light_color = Color("#c8d6e2")
-	environment.fog_density = 0.00003
+	environment.fog_light_color = Color("#e6c9a8")
+	environment.fog_density = 0.00005
+	environment.fog_sky_affect = 0.4
 	world.environment = environment
 	add_child(world)
 
+	# Low evening sun, from the sea, so facades facing the water are lit and the
+	# ones facing away are in readable shadow.
 	var sun := DirectionalLight3D.new()
 	sun.name = "Sun"
-	sun.rotation_degrees = Vector3(-52.0, -38.0, 0.0)
-	sun.light_energy = 1.1
+	sun.rotation_degrees = Vector3(-14.0, -58.0, 0.0)
+	sun.light_color = Color("#ffd2a1")
+	sun.light_energy = 2.3
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_max_distance = 160.0
+	sun.shadow_bias = 0.04
+	sun.shadow_normal_bias = 1.6
+	sun.shadow_blur = 1.4
+	sun.shadow_opacity = 0.9
 	add_child(sun)
 
 
@@ -204,7 +228,14 @@ func _build_ground_collider() -> void:
 
 func _build_border_wall() -> void:
 	var triangles := [0]
-	var mesh: ArrayMesh = boundary.build_wall_mesh(BORDER_WALL_HEIGHT, triangles)
+	# The border wall is a country-edge marker, not something that should cut
+	# across a coastal district's horizon.
+	var skip_rects: Array = []
+	if districts != null:
+		for coords in districts.by_tile.keys():
+			var centre := Vector3((float(coords.x) + 0.5) * 1024.0, 0.0, (float(coords.y) + 0.5) * 1024.0)
+			skip_rects.append(Rect2(centre.x - 2600.0, centre.z - 2600.0, 5200.0, 5200.0))
+	var mesh: ArrayMesh = boundary.build_wall_mesh(BORDER_WALL_HEIGHT, triangles, skip_rects)
 	boundary_triangles = int(triangles[0])
 	if boundary_triangles == 0:
 		return

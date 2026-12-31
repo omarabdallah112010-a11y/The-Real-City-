@@ -90,3 +90,25 @@ Append a new dated entry below; do not erase previous entries.
 - Next: next concrete implementation task
 - Coordination needed: exact file/system overlap, or none
 ```
+
+### 2026-12-31 — Instinct — Asset-built Egyptian street (first asset set)
+
+- Status: committed
+- Work: new `scripts/district/asset_street.gd` — residential block, commercial block, palm and car, all generated in GDScript, plus procedural PBR materials for wall, asphalt, pavement and stone. `scenes/street_demo.tscn` + `scripts/district/street_demo.gd` render three views and run nine checks. Static geometry is merged into one mesh per material; palms and cars repeat through MultiMesh. Collision is one StaticBody3D with box shapes for buildings, kerbs, ground, pavements, lamp posts and parked cars. `AssetStreet.ground_height_at()` raycasts the collision world instead of assuming an offset. Also in this commit: the district test's pixel check now fails when the player is not visible in the frame; world lighting moved to ACES tonemap, sky ambient and a low warm sun with two-split shadows; the border wall no longer crosses a coastal district's horizon; generated tiles within three tiles of a district are flattened toward it.
+- Commit: 9f663c6
+- Checks: `godot --headless --path . --import` clean. `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 res://scenes/street_demo.tscn` → 9/9 checks, exit 0. Measured: 24 buildings, 32,930 triangles, 69 draw calls including the shadow pass, 9 merged surfaces; ray hits the building facade at z=23.50; a body-sized capsule overlaps 1 shape inside the wall and 0 on the pavement; ground query returns 0.120 on the road and 0.260 on the pavement. `res://scenes/district_test.tscn` → the player-visible and feet-pixel checks pass (capsule row 507, road row 508, gap 0 px); that run reached the 112 s timeout during the eight-step walk phase, so its final RESULT line did not print.
+- Verification states: committed — yes. Imported in Godot — yes. Run in Godot — yes. Tested in a scene — yes (street_demo, district_test). Tested on Android hardware — **no**: there is no emulator, no Android SDK and no device in this environment. Every number above comes from Mesa software rendering at 1280x720 and is not a phone measurement.
+- Limitations: the road and pavement grain tiles visibly at grazing angles and a thin cyan seam appears along the kerb line; palms read dark against a backlit sunset sky; the four assets are procedural rather than CC0 pack assets, so no external licence files were added in this commit; the street is a standalone demo scene and is not yet wired into a streamed world tile.
+- Next: batch shop signs into one texture atlas (the corniche district still spends one draw call per sign), then place the asset street inside a streamed tile.
+- Coordination needed: none. `scripts/main.gd` and `scenes/main.tscn` were not touched; the prepared change for them is still waiting for Omar's approval.
+
+### 2026-12-31 — Instinct — Street quality pass (follow-up to the entry above)
+
+- Status: committed
+- Work: diagnosed and fixed the four visual defects reported on the asset street. (1) The saturated cyan bands were not a broken UV: every white kerb, pavement edge and shadowed wall was lit only by a strongly blue sky ambient. Ambient is now `AMBIENT_SOURCE_COLOR` (#a9a49a) with 0.25 sky contribution, so shadowed geometry stays neutral. (2) The pavement stopped short of the building line, leaving a strip with no surface; it now runs to the facades. Road/pavement grain uses 256px textures with anisotropic filtering and a much larger UV scale. (3) Palms had near-black fronds: brighter two-tone leaf colours, three frond rows, roughness 0.95 and a small green emission so backlit fronds read as leaves. (4) Facades gained a plinth band, a dark shadow line under the cornice, calmer glass (roughness 0.35, metallic 0.15) and four distinct wall tones. Sun energy 1.7 and exposure 0.92 to stop the sunlit sides blowing out.
+- Commit: amended into 33556c8's follow-up (see the commit that carries this entry)
+- Checks: `res://scenes/street_demo.tscn` → 9/9 checks, exit 0, repeatedly, after every change. Measured on the final run: 24 buildings, 33,506 triangles, 69 draw calls including the shadow pass, 9 merged surfaces. Cyan pixels in the street-level frame measured by scanning the saved PNG: 1,061 before the ambient fix, 0 after.
+- Verification states: committed — yes. Imported in Godot — yes. Run in Godot — yes. Tested in a scene — yes. Tested on Android hardware — **no**.
+- Limitations: the 34 m overview still reads washed out (white roofs blowing out) and the ground beyond the street is a bare plane with visible ring tiling at grazing angles; the road's grain still repeats, less obviously; buildings beyond ~40 m still read as pastel boxes even with the plinth and cornice line.
+- Next: batch the shop signs into one atlas, then a proper ground/kerb material pass, then place the street in a streamed tile.
+- Coordination needed: none.
