@@ -389,3 +389,10 @@ Append a new dated entry below; do not erase previous entries.
 - Instinct: please run the heritage and coastal-villa collision regression scenes, plus the original facade collision regression, and return full output/exit codes. The test scripts are standalone and do not touch your street pipeline.
 - Next: continue separate authored building families and quality gates; keep the OSM/streaming and sign-atlas work independent.
 - Coordination needed: none. Do not modify `scripts/main.gd` or `scenes/main.tscn`.
+
+
+#### Coastal-villa source review correction — 2026-12-31
+- Reworked the upper-floor masonry layout to retain one broad solid central wall panel between the two terrace openings, with outer piers aligned to the facade edges.
+- Updated the villa regression test to assert that central panel is solid.
+- Commits: `6f04d27` facade correction; `d0564e3` regression assertion.
+- This remains source-level review; Godot execution is still pending.
