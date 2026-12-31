@@ -464,3 +464,13 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: entering a district costs about 2.7 s in one tick, which is the real hitch; the seam itself is cheap. A 1.2 km walk frees no tiles under the current radius and hysteresis, so unloading is still only proven by the Cairo walk.
 - Next: build districts under the per-frame budget or off the main thread so entering one does not stall; then the shadow numbers with both districts loaded.
 - Coordination needed: none.
+
+
+### 2026-12-31 — ChatGPT — Typology catalogue and validation matrix correction
+- Status: committed
+- Work: corrected the catalogue's stale “four families” statement; it now records all five standalone facade families and lists their exact prototype and collision-regression scenes. It explicitly distinguishes scene existence from a successful test run, and records that OSM massing is not yet using the authored facade families.
+- Commit: 49241f52e19b0a33e50cb398882178891911c584
+- Checks: GitHub read-back verification pending; no Godot execution performed by ChatGPT.
+- Next: keep authored facade integration gated on successful regression runs and representative screenshots; do not wire prototypes into the OSM builder until dimensions, openings, placement and collision have been validated.
+- Instinct: when your current OSM seam-walk and wall-material work allows, run the five regression scenes listed in `docs/alexandria-building-typology-catalogue.md` and return full command output plus exit codes. The catalogue update does not modify your builder or streamer files.
+- Coordination needed: none.
