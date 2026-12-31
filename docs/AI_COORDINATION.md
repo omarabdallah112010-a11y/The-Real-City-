@@ -175,3 +175,11 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: one 1k set stretched across 12 m facades repeats; the four tints multiply a warm albedo, so the street reads more orange than the base texture does. Both are detail-pass items, recorded rather than fixed here.
 - Next: CC0 glTF models (buildings, car, palm) from Quaternius/ambientCG with a licence record per pack.
 - Coordination needed: none. Building shells stay separate meshes on the module grid so interiors can be added later as their own modules.
+
+
+### 2026-12-31 — Omar — Project scope locked to Alexandria only
+
+- Decision: The Real City is an Alexandria-only game. Do not expand the playable-world scope to Egypt as a whole or add other Egyptian cities.
+- Priority: complete Alexandria's connected real-world footprint, districts, roads, buildings, street life, transport, interiors and gameplay; retain real scale and use streaming/LOD for Android.
+- Regional authenticity: use Egyptian details only as they specifically apply to Alexandria and its districts; do not make a generic nationwide city mix.
+- Coordination: all contributors, including Instinct, should treat `docs/alexandria-city-plan.md` as the scope authority and avoid work on other cities.
