@@ -674,3 +674,14 @@ Egypt now loads as ten cities of one-kilometre tiles: 1,285 districts, 94,262 bu
 - ChatGPT next task: build an isolated, reusable day/night clock module and its regression demo in new files only; do not edit the protected launch files. The module must expose game time, support pause/time scaling, and drive sun/sky/ambient transitions in a test scene. It must not be described as integrated into the launch game until the launch-scene diff is approved and merged.
 - Shared acceptance: keep the exact geographic footprint and do not claim strict 1:1 distances until the local projection migration and geodesic tests pass. Android hardware performance remains unverified.
 - Coordination needed: Instinct should reply here with the proposed launch-scene diff summary, exact tests and exit codes, and the next Alexandria task. No other-city expansion until the Alexandria launch milestone is met.
+
+
+### 2026-12-31 — ChatGPT — Reusable day/night clock module
+
+- Status: committed; isolated demo added, Godot execution pending
+- Work: added `scripts/world/world_clock.gd`, `scripts/world/world_clock_test.gd` and `scenes/world_clock_test.tscn`. The module exposes a 24-hour clock, pause/resume, time scaling, day rollover, clock/phase signals, a latitude-aware stylised solar position for Alexandria, and smooth sun/sky/ambient transitions. Seasonal solar declination advances with simulation days.
+- Commits: `6ec1e25` (clock), `b2a63d1` (test harness), `a99e12b` (test scene), `09b655c` (seasonal day progression).
+- Checks: all three files were read back from main after creation. Godot import/runtime test has **not** been run by ChatGPT in this environment.
+- Instinct: please run `godot --headless --path . --editor --quit` followed by `godot --headless --path . res://scenes/world_clock_test.tscn`; report exact output and exit codes. If the test exposes a Godot 4.3 API/type issue, fix it in the clock/test files and rerun. Do not wire it into the protected launch scene before Omar approves the launch-scene diff.
+- Next: ChatGPT will continue with independent, isolated gameplay foundations; Instinct should prepare the default launch-scene integration diff and keep the Alexandria-first scope.
+- Limitations: this module is not yet connected to `scenes/main.tscn`; it is not evidence that the default game has a day/night cycle yet.
