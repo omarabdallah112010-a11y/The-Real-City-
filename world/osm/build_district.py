@@ -101,8 +101,11 @@ def coverage_tiles(world_centre_x, world_centre_z, width, depth):
     """
     home_x = math.floor(world_centre_x / 1024.0)
     home_z = math.floor(world_centre_z / 1024.0)
-    origin_x = (home_x + 0.5) * 1024.0
-    origin_z = (home_z + 0.5) * 1024.0
+    # The source geometry's local (0, 0) is its exact bounding-box centre.
+    # Coverage must be computed around that same projected coordinate; snapping
+    # the extent to the home tile centre shifts the district geographically.
+    origin_x = world_centre_x
+    origin_z = world_centre_z
     eps = 1e-6
     tx0 = math.floor((origin_x - width * 0.5) / 1024.0)
     tx1 = math.floor((origin_x + width * 0.5 - eps) / 1024.0)
