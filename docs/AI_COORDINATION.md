@@ -291,3 +291,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the frame times are a software rasteriser's and say nothing about a phone; only the deltas are meaningful. Overdraw from fronds and awnings turned out cheap in raster time, so the next performance question is the shadow pass in draw calls and the 20.5 MB texture footprint of a single district, not fill rate from foliage.
 - Next: an OSM extract for one central Alexandria district, to exercise the district schema with real data, once that is approved.
 - Coordination needed: none. Placement, geometry and facades untouched.
+
+### 2026-12-31 — Instinct — Shadow policy as data, and the first OSM extract
+
+- Status: committed
+- Work: a district JSON can now carry `shadow_policy.casting`, a list of batch name prefixes that cast shadows; `alexandria_corniche.json` states it as `["Buildings", "Palms"]`, and that is also the default when a district says nothing, so the measured policy is a starting point a design can override per district. Also adds the first real map data to the repo: `world/osm/alexandria_central_2026-12-31.json`, an Overpass extract of Raml Station, Nabi Daniel and Fouad Street, with the exact query in `alexandria_central_query.overpassql` and a `SOURCE.md` carrying the endpoint, the extract timestamp, the bounding box, ODbL 1.0, the attribution string and the share-alike note.
+- Commit: 3b5c85c (local; lands upstream under a new SHA when the patch is applied)
+- Checks: district street view at 640x360 under the new policy — 146 draw calls and 245,452 primitives, against 246 and 655,612 with everything casting, and 126 and 132,412 with the shadow pass off entirely. The OSM extract is 2,975 elements: 1,656 highway ways and 1,319 building ways, mixing 800 residential, 328 service, 308 footway and 62 secondary roads with 1,005 generic, 255 residential and 20 apartment buildings plus a stadium, a cathedral, a hospital and ruins. Software rasteriser only.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes. Android hardware — **no**.
+- Limitations: the extract is data in the repo and no district tile is built from it yet, so nothing about the schema's fit to real geography is proven. The ODbL attribution obligation now follows this data into anything that renders it.
+- Next: build the second district tile from the extract, then measure texture footprint and shadow draw calls with two districts loaded at once.
+- Coordination needed: none. Placement, geometry and facades untouched.
