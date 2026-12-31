@@ -117,6 +117,14 @@ func _queue_lod_changes() -> void:
 	_pending_rebuild.clear()
 	for coords in chunks.keys():
 		var chunk = chunks[coords]
+		# A district section has no detail tiers: it is built at full detail and
+		# stays there. Its chunk still carries a `lod` field, and the distance
+		# comparison below used to decide a far section should be COARSE, queue a
+		# rebuild, rebuild it at DETAIL, and decide the same thing again next
+		# frame. Every resident district section was rebuilt four times a frame,
+		# which at 48 sections of a real city was 50 ms of every frame.
+		if String(chunk.district_id) != "":
+			continue
 		var target := _lod_for_distance(player.global_position.distance_to(tile_center(coords)), chunk.lod)
 		if target != chunk.lod:
 			_pending_rebuild.append(coords)
@@ -145,6 +153,11 @@ func _process_queues() -> void:
 			continue
 		_build_chunk(coords)
 		budget -= 1
+		# A district section costs 20-30 ms to build, so four of them in one frame
+		# is a 60 ms hitch. One per frame keeps the entry spike near a single
+		# section and lets the budget spread the rest.
+		if districts != null and districts.has_section(coords):
+			break
 
 
 func _build_chunk(coords: Vector2i, count_as_load: bool = true) -> void:
@@ -196,6 +209,11 @@ func _update_building_lods() -> void:
 	var counts := {0: 0, 1: 0, 2: 0}
 	for coords in chunks.keys():
 		var chunk = chunks[coords]
+		# District sections draw their own geometry; there is no near/far pair to
+		# switch between, so they are left alone here for the same reason.
+		if String(chunk.district_id) != "":
+			counts[chunk.lod] += 1
+			continue
 		var distance := player.global_position.distance_to(tile_center(coords))
 		var target := 1
 		if chunk.lod == WorldChunk.Lod.DETAIL:

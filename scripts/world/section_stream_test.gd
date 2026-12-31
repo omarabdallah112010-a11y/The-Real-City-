@@ -181,7 +181,12 @@ func _check_streamed_sections(_district: Dictionary) -> void:
 		# Driven by hand rather than by frames: a walk that awaits process_frame
 		# ends the moment the main loop has nothing else to do, and a half-run
 		# test that prints PASS for the part it reached is worse than no test.
-		streamer._process(0.016)
+		# Several ticks per step, because the streamer builds one district section
+		# per frame and a step of 40 m is many frames of walking.
+		for tick in range(6):
+			streamer._process(0.016)
+			if streamer.chunks.has(streamer.world_to_tile(player.position)):
+				break
 		if not _ground_under(streamer, player.position):
 			holes += 1
 			if holes <= 3:
