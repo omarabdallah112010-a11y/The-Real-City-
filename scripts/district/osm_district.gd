@@ -12,6 +12,7 @@ extends Node3D
 ## file records the source, the extract timestamp and the query.
 
 const Content := preload("res://scripts/district/street_content.gd")
+const GROUND_MAX_M := 1500.0
 const DISTRICT_PATH := "res://world/districts/alexandria_central.json"
 
 ## Carriageway width per OSM highway class, in metres. A stated assumption, not a
@@ -62,8 +63,10 @@ func _tool(material_name: String) -> SurfaceTool:
 
 func _build_ground() -> void:
 	var extent: Dictionary = _data.get("extent_m", {})
-	var size_x := float(extent.get("x", 2000.0)) + 200.0
-	var size_z := float(extent.get("z", 2000.0)) + 200.0
+	# A plate this large is a software-rasteriser killer with anisotropic
+	# filtering across it, so it is capped and the district sits on it.
+	var size_x := minf(float(extent.get("x", 2000.0)) + 200.0, GROUND_MAX_M)
+	var size_z := minf(float(extent.get("z", 2000.0)) + 200.0, GROUND_MAX_M)
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(size_x, size_z)
 	var node := MeshInstance3D.new()
