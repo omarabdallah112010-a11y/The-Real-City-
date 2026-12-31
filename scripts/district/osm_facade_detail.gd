@@ -31,18 +31,21 @@ static func make_material() -> StandardMaterial3D:
 ## Append one building's facade detail and return the exact vertex count.
 ## The converter record contains id, kind, levels, height_m and outline.
 ## Missing OSM tags are not invented by this helper.
+static func should_detail(building: Dictionary, height_m: float) -> bool:
+	if height_m < 5.2:
+		return false
+	var building_id := String(building.get("id", ""))
+	return absi(building_id.hash()) % DETAIL_SKIP_MODULO != 0
+
+
 static func append_building(tool: SurfaceTool, polygon: PackedVector2Array,
 		height_m: float, building: Dictionary) -> int:
-	if tool == null or polygon.size() < 3 or height_m < 5.2:
+	if tool == null or polygon.size() < 3 or not should_detail(building, height_m):
 		return 0
 
 	var building_id := String(building.get("id", ""))
 	var kind := String(building.get("kind", "yes")).to_lower()
 	var seed_value := absi(building_id.hash())
-	# Keep a deterministic share of buildings as clean massing. This controls
-	# section cost and avoids turning every block into a wall of identical detail.
-	if seed_value % DETAIL_SKIP_MODULO == 0:
-		return 0
 
 	var industrial := kind in ["industrial", "warehouse", "factory", "hangar", "garages", "shed"]
 	var commercial := kind in ["commercial", "retail", "shop", "office", "hotel", "supermarket"]
