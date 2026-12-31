@@ -58,6 +58,8 @@ func load_all(path: String = INDEX_PATH) -> bool:
 			continue
 		var district_id := String(entry.get("id", "?"))
 		var home := _coords(entry.get("home_tile", tiles[0]))
+		var origin_value: Array = entry.get("origin_m", [0.0, 0.0])
+		var district_origin := Vector2(float(origin_value[0]), float(origin_value[1]))
 		var covered: Array = []
 		var sections: Array = entry.get("sections", [])
 		if sections.is_empty():
@@ -74,6 +76,7 @@ func load_all(path: String = INDEX_PATH) -> bool:
 				"home_tile": home,
 				"tile_count": sections.size(),
 				"offset_m": Vector2(float(offset_value[0]), float(offset_value[1])),
+				"origin_m": district_origin,
 			}
 			covered.append(tile)
 		_tiles_of[district_id] = covered
