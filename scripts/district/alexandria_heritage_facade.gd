@@ -41,8 +41,8 @@ func _build_ground_floor() -> void:
 	# A single narrow shop opening with a recessed timber door and side display.
 	var opening_width := 5.2
 	var opening_height := 2.85
-	_add_box("plaster", Vector3(-4.25, opening_height * 0.5, FRONT_Z - WALL_T * 0.5), Vector3(3.5, opening_height, WALL_T))
-	_add_box("plaster", Vector3(4.25, opening_height * 0.5, FRONT_Z - WALL_T * 0.5), Vector3(3.5, opening_height, WALL_T))
+	for spec in [[-5.7625, 0.475], [-3.5625, 1.925], [3.5625, 1.925], [5.7625, 0.475]]:
+		_add_box("plaster", Vector3(spec[0], opening_height * 0.5, FRONT_Z - WALL_T * 0.5), Vector3(spec[1], opening_height, WALL_T))
 	_add_box("stone", Vector3(0, opening_height + 0.10, FRONT_Z - WALL_T * 0.5), Vector3(opening_width + 0.55, 0.20, WALL_T + 0.18))
 	_add_box("timber", Vector3(-1.25, 1.38, FRONT_Z + 0.16), Vector3(2.35, 2.55, 0.12))
 	_add_box("glass", Vector3(1.35, 1.42, FRONT_Z + 0.18), Vector3(2.05, 2.45, 0.10))
@@ -71,7 +71,6 @@ func _build_upper_floors() -> void:
 		_add_box("plaster", Vector3(0, base + 0.18, FRONT_Z - WALL_T * 0.5), Vector3(WIDTH, 0.36, WALL_T))
 		_add_box("plaster", Vector3(0, base + 3.12, FRONT_Z - WALL_T * 0.5), Vector3(WIDTH, 0.42, WALL_T))
 		for x in [-4.0, 0.0, 4.0]:
-			_add_box("plaster", Vector3(x, centre_y, FRONT_Z - WALL_T * 0.5), Vector3(0.52, 2.55, WALL_T))
 			_add_box("glass", Vector3(x, centre_y, FRONT_Z + 0.16), Vector3(2.82, 2.05, 0.10))
 			_add_box("stone", Vector3(x, centre_y + 1.12, FRONT_Z - 0.16), Vector3(3.02, 0.16, 0.32))
 			_add_box("stone", Vector3(x, centre_y - 1.12, FRONT_Z - 0.20), Vector3(3.10, 0.18, 0.40))
@@ -82,6 +81,9 @@ func _build_upper_floors() -> void:
 					_add_box("metal", Vector3(x + side * 0.92, centre_y - 0.78 + float(slat) * 0.22, FRONT_Z - 0.13), Vector3(0.36, 0.035, 0.04))
 			if (floor_index + int(x)) % 2 == 0:
 				_add_balcony(x, base + 0.48)
+		# Masonry piers sit between the three openings, never through their centres.
+		for spec in [[-5.7, 0.6], [-2.0, 1.18], [2.0, 1.18], [5.7, 0.6]]:
+			_add_box("plaster", Vector3(spec[0], centre_y, FRONT_Z - WALL_T * 0.5), Vector3(spec[1], 2.55, WALL_T))
 		# Continuous shallow belt course between storeys.
 		_add_box("stone", Vector3(0, base + FLOOR_H - 0.06, FRONT_Z - 0.14), Vector3(WIDTH + 0.25, 0.14, 0.30))
 	# Corner pilasters frame the whole facade.
@@ -106,16 +108,16 @@ func _build_collision(height: float) -> void:
 		_add_collision_box(body, Vector3(side * (WIDTH * 0.5 - WALL_T * 0.5), height * 0.5, 0), Vector3(WALL_T, height, DEPTH))
 	var front_z := FRONT_Z - WALL_T * 0.5
 	# Shop piers and lintel; central entrance remains open.
-	_add_collision_box(body, Vector3(-4.25, 1.425, front_z), Vector3(3.5, 2.85, WALL_T))
-	_add_collision_box(body, Vector3(4.25, 1.425, front_z), Vector3(3.5, 2.85, WALL_T))
+	for spec in [[-5.7625, 0.475], [-3.5625, 1.925], [3.5625, 1.925], [5.7625, 0.475]]:
+		_add_collision_box(body, Vector3(spec[0], 1.425, front_z), Vector3(spec[1], 2.85, WALL_T))
 	_add_collision_box(body, Vector3(0, 2.95, front_z), Vector3(5.2, 0.20, WALL_T))
 	for floor_index in range(1, FLOORS):
 		var base := float(floor_index) * FLOOR_H
 		var y := base + 1.78
 		_add_collision_box(body, Vector3(0, base + 0.18, front_z), Vector3(WIDTH, 0.36, WALL_T))
 		_add_collision_box(body, Vector3(0, base + 3.12, front_z), Vector3(WIDTH, 0.42, WALL_T))
-		for x in [-4.0, 0.0, 4.0]:
-			_add_collision_box(body, Vector3(x, y, front_z), Vector3(0.52, 2.55, WALL_T))
+		for spec in [[-5.7, 0.6], [-2.0, 1.18], [2.0, 1.18], [5.7, 0.6]]:
+			_add_collision_box(body, Vector3(spec[0], y, front_z), Vector3(spec[1], 2.55, WALL_T))
 	add_child(body)
 
 func _add_collision_box(body: StaticBody3D, centre: Vector3, size: Vector3) -> void:
