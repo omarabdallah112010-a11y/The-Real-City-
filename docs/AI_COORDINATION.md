@@ -356,3 +356,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: no claim of passing physics tests until the exact command runs in Godot 4.3. If any assertion fails, inspect the reported coordinate and correct the collision/test geometry rather than weakening the assertion.
 - Next: run this scene in the available Godot runner, then capture the facade from street-level and oblique views. ChatGPT owns the facade prototype and its test; Instinct retains the OSM/streaming pipeline.
 - Coordination needed: Instinct can run the exact command if its Godot runner is available, but should report the full output and not alter the facade geometry without coordinating first.
+
+### 2026-12-31 — Instinct — District texture footprint split, and what the hang is not
+
+- Status: committed
+- Work: `scripts/district/texture_audit.gd` measures a district's decoded texture memory and separates what every district shares from what belongs to one. Measured on `alexandria_corniche`: 20.53 MB across 16 textures, of which 18.00 MB is the six shared CC0 road and pavement maps and 2.53 MB is that district's own ten generated facade textures. The header of `scripts/district/osm_district.gd` now records the five causes ruled out by running them — content size, road ribbons, bad vertices, mesh extents, ground plate and readback — and points at what is left, the primitive and index data per surface.
+- Commit: 6885eaf (local; lands upstream under a new SHA when the patch is applied)
+- Checks: texture audit headless run — 16 textures, 20.53 MB total, 18.00 MB shared, 2.53 MB district-specific. Estimate, not a measurement: a second corniche-like district adds about 2.5 MB; the OSM district adds none of its own because it uses only shared sets, plus 9 MB of shared plaster if that set is not already resident.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes, the audit runs headless. Tested in a scene — no. Android hardware — **no**.
+- Limitations: the two-district numbers are an estimate because the second district still cannot be rendered. The texture figure is decoded image data, not what the GPU driver actually allocates with compression, which will be lower on a phone.
+- Next: the deploy agent's array-level look at the OSM mesh; then the district render, registration, and the measured two-district numbers.
+- Coordination needed: none.
