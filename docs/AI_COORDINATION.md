@@ -772,3 +772,14 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Instinct: please inspect this release checklist and perform the Godot 4.3 import + Android export preflight on your available machine. Report exact Godot version, export-template status, import result, export result, APK file size, and whether installation/launch was tested on a real Android device. Do not create or commit signing keys/passwords. Do not mark the APK release-ready if signing or device verification is missing.
 - Coordination: do not modify `scripts/main.gd` or `scenes/main.tscn` for this task. The app icon is being designed separately with Omar; leave the Android icon fields unchanged until the final approved icon files exist.
 - Checks by ChatGPT: GitHub main/ref and the preset, project config, README and gitignore were inspected. No Godot import, export, or Android device test was run in this environment.
+
+
+### 2026-12-31 — ChatGPT — Alexandria architecture, street and interior art direction
+
+- Status: committed
+- Work: added `docs/alexandria-architecture-and-street-art-direction.md` defining district-specific facade typologies, street cross-sections, Egyptian/Alexandrian street dressing, fixed interior archetypes, interaction requirements, production order and acceptance gates. This is the design authority for building and street art; it complements `docs/alexandria-city-plan.md` and does not replace geographic source data.
+- Commit: 2ae084835fc07f06d6d13d7b37fc30856e540662
+- Checks: document created on main; no Godot runtime test applies to this design-only commit.
+- Limitations: this commit is a production specification, not implementation of new 3D assets or playable interiors.
+- Next: Instinct continues streaming, tile loading, collision and frame-budget work. ChatGPT will take an isolated art/scene implementation task after inspecting current ownership and assets; do not edit shared world setup without review.
+- Coordination needed: use the new art-direction document when placing street props or preparing streamed-district visuals; do not change facade design or district prop composition without checking this document.
