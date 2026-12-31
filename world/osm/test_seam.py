@@ -99,6 +99,26 @@ def endpoints(data, side, window, inward_only=False):
     return found
 
 
+def _on_corner(point, tile, side):
+    """True when the endpoint sits on the tile corner at the end of this edge."""
+    return point["short"] <= EDGE_TOLERANCE_M and point["along"] in (
+        tile[1] * TILE, (tile[1] + 1) * TILE, tile[0] * TILE, (tile[0] + 1) * TILE)
+
+
+def _corner_tiles(tile, side, point):
+    tx, tz = tile
+    east = point["x"] >= (tx + 1) * TILE - EDGE_TOLERANCE_M
+    north = point["z"] >= (tz + 1) * TILE - EDGE_TOLERANCE_M
+    south = point["z"] <= tz * TILE + EDGE_TOLERANCE_M
+    out = []
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            other = (tx + dx, tz + dz)
+            if other != tile:
+                out.append(other)
+    return out
+
+
 def main():
     verbose = "--verbose" in sys.argv
     manifest = load_manifest()
@@ -130,6 +150,31 @@ def main():
                 near_east = endpoints(districts[tile], side_a, NEAR_MISS_M, True)
                 near_west = endpoints(districts[other], side_b, NEAR_MISS_M, True)
                 for point in east:
+                    # A road that ends exactly on a tile corner is not crossing
+                    # this edge: the way may stop there, or continue into either of
+                    # the other two tiles that meet at the corner. Only count it
+                    # when the same way appears in a neighbouring tile, and then
+                    # look for its partner in all of them.
+                    if _on_corner(point, tile, side_a):
+                        corner_tiles = _corner_tiles(tile, side_a, point)
+                        partners = []
+                        for other_tile in corner_tiles:
+                            if other_tile in present and other_tile != tile:
+                                partners += [o for o in endpoints(districts[other_tile], "x0", EDGE_TOLERANCE_M)
+                                             + endpoints(districts[other_tile], "x1", EDGE_TOLERANCE_M)
+                                             + endpoints(districts[other_tile], "z0", EDGE_TOLERANCE_M)
+                                             + endpoints(districts[other_tile], "z1", EDGE_TOLERANCE_M)
+                                             if o["way"] == point["way"]]
+                        if not partners:
+                            continue    # the way ends here; that is the map, not the clip
+                        checked += 1
+                        if any(abs(o["x"] - point["x"]) <= MATCH_TOLERANCE_M
+                               and abs(o["z"] - point["z"]) <= MATCH_TOLERANCE_M for o in partners):
+                            joined += 1
+                        else:
+                            problems.append("unpaired corner %s %s %s at %.2f/%.2f" % (
+                                tile, side_a, point["way"], point["x"], point["z"]))
+                        continue
                     checked += 1
                     if side_a == "x1":
                         partner = any(abs(o["x"] - point["x"]) <= MATCH_TOLERANCE_M for o in west)

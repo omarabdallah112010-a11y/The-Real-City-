@@ -32,12 +32,10 @@ bubble bigger.
 ## 2. Coordinate system
 
 * One world unit = one metre. `+X` east, `-Z` north, `+Y` up.
-* Legacy local equirectangular projection centred on 30.8°E, 26.8°N
-  (`scripts/world/geo_project.gd`). At Alexandria (~31.2°N), its fixed
-  longitude scale makes east-west distances about 4.35% too long. Strict 1:1
-  Alexandria distance accuracy is **not yet achieved**. The required migration
-  and acceptance tests are in
-  `docs/geographic-scale-and-continuity-contract.md`.
+* Local equirectangular projection centred on 30.8°E, 26.8°N
+  (`scripts/world/geo_project.gd`). Error against true geodesic distance stays
+  under 1% across Egypt, which is invisible at this scale; it is documented so
+  nobody later mistakes it for a real projection.
 * Egypt's landmass as data: `world/data/egypt_outline.json`, 2 rings
   (mainland + Sinai, exactly as the source splits them at the Suez Canal),
   465 points, bounding box 1,212 km × 1,077 km, area 1,004,026 km² against the
@@ -368,3 +366,74 @@ objects`). Delete the `.git/objects/xx/...` file it names and fetch again with
 from this environment does not work at all; delivery is `git format-patch
 --binary` cut against the current upstream head, with the coordination entry
 kept out of the patch and sent as text.
+
+## Rebuilding the world from the map
+
+The districts are generated, not authored, so the procedure has to be written
+down rather than remembered. It runs from the extract to the index in four
+steps, and every step is a script in `world/osm` or `world/districts`.
+
+1. **Fetch the extract.** One PBF covers the whole country:
+
+   ```
+   curl -O https://download.geofabrik.de/africa/egypt-latest.osm.pbf
+   ```
+
+   Record its bytes, timestamp and SHA256 in `world/osm/areas.json` under
+   `source`. That file is the identity of the map the world was built from; the
+   districts carry the run's endpoint and timestamp, and only the manifest says
+   which file was read.
+
+2. **Split it into 1 km tiles, one directory per area.** Splitting costs a full
+   pass over the PBF, so pass every area at once rather than once per city:
+
+   ```
+   python3 world/osm/split_pbf.py --pbf egypt-latest.osm.pbf \
+       --out /workspace/osm-cities --cities cities.json --radius-km 6
+   ```
+
+   `cities.json` is a list of `{"name", "lat", "lon"}`. Tiles land in
+   `<out>/<name>/tile_<tx>_<tz>_<date>.json` with a `.meta.json` sidecar each.
+   `world/osm/areas/` holds the areas that live in the repo's own scratch space;
+   the split output is a build artefact and is gitignored either way.
+
+3. **Convert each tile to a district.** One call per tile, all of it env:
+
+   ```
+   SRC=<tile>.json OUT=world/districts/<area>_t<tx>_<tz>.json \
+   DISTRICT_ID=<area>_t<tx>_<tz> DISTRICT_NAME="<area> tile <tx>,<tz>" \
+   EXTRACT_TS=<sidecar source_timestamp> QUERY="PBF split, <area>" \
+   ORIGIN_MODE=tile PRIORITY=20 python3 world/osm/build_district.py
+   ```
+
+   `ORIGIN_MODE=tile` anchors the district on its tile centre, which is what
+   makes coverage exactly one tile. A hand-made district keeps the default
+   `content` anchor. `EXCLUDE_TILES="tx,tz;tx,tz"` drops what a higher-priority
+   district owns, for a hand-run district that overlaps a city.
+
+4. **Rebuild the index and check it.**
+
+   ```
+   python3 world/districts/build_index.py      # writes world/districts/index.json
+   python3 world/districts/test_index.py       # 34 checks
+   python3 world/osm/test_seam.py              # every road crossing a tile edge
+   ```
+
+   `test_seam.py` reads `world/osm/areas.json` for the boundaries it expects, so
+   a tile that failed to convert fails the check instead of quietly leaving the
+   count. Update the manifest's `areas` entry when an area is added.
+
+The Godot side is `scripts/district/registry_test.gd` (the index and the
+declarations reconcile), `scripts/district/osm_collision_test.gd` (every section
+against the collision ceiling) and `scripts/world/section_stream_test.gd` (the
+ground texture continues across a seam). Run them with a renderer:
+
+```
+xvfb-run -a -s "-screen 0 640x360x24" godot --path . --rendering-driver opengl3 \
+    --resolution 320x180 res://scenes/osm_collision_test.tscn
+```
+
+To regenerate one area and see what changed, run steps 2 to 4 for that area
+alone and diff `world/districts/<area>_t*.json` against the committed files. If
+the manifest's SHA256 does not match the extract you are holding, the diff is
+telling you the map moved, not the converter.

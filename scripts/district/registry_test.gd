@@ -17,6 +17,7 @@ const FIXTURE_INDEX := "user://fixture_index.json"
 const FIXTURE_DISTRICT := "user://fixture_district.json"
 const LEGACY_INDEX := "user://legacy_index.json"
 const TILE := 1024.0
+const MANIFEST_PATH := "res://world/osm/areas.json"
 
 var checks := 0
 var failures: PackedStringArray = PackedStringArray()
@@ -43,21 +44,53 @@ func _ok(condition: bool, label: String) -> void:
 		failures.append(label)
 
 
+## A tile district's id ends in _t<tx>_<tz>. The manifest counts them; this reads
+## the same shape out of the id so the two can be compared.
+func _is_tile_district(district_id: String) -> bool:
+	var marker := district_id.rfind("_t")
+	if marker <= 0 or marker + 2 >= district_id.length():
+		return false
+	var rest := district_id.substr(marker + 2)
+	var parts := rest.split("_")
+	if parts.size() != 2:
+		return false
+	for part in parts:
+		var text := String(part)
+		if text.is_empty():
+			return false
+		var start := 1 if text.begins_with("-") else 0
+		if start >= text.length():
+			return false
+		for i in range(start, text.length()):
+			if not "0123456789".contains(text[i]):
+				return false
+	return true
+
+
 func _check_real_index() -> void:
 	var registry = Registry.new()
 	_ok(registry.load_all(), "the committed index loads")
 	_ok(registry.load_errors.is_empty(), "the committed index loads without errors: %s" % str(registry.load_errors))
-	# The world is two cities of 1 km tile districts. Alexandria is 104 of them,
-	# Cairo 148, and one hand-run district keeps the ground the cities do not
-	# reach. The authored corniche blockout and the fully superseded
-	# alexandria_central are deliberately out of the index: their ground is real
-	# OSM data now, and a district that declares 5,983 buildings while building
-	# none is a trap for the next person and makes the sum guard meaningless.
+	# The world is a list of areas of 1 km tile districts, and the list is the
+	# manifest written when each area was split. Counting from hard-coded city
+	# prefixes was true when there were two cities and went stale the moment there
+	# were ten - the world was right and the assertion was wrong, which is the
+	# worst way for a test to fail. It counts from the manifest now, so city
+	# number eleven needs no edit here.
+	var manifest: Dictionary = {}
+	if FileAccess.file_exists(MANIFEST_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST_PATH))
+		if typeof(parsed) == TYPE_DICTIONARY:
+			manifest = parsed.get("areas", {})
+	var expected_tiles := 0
+	for area in manifest.keys():
+		expected_tiles += int(manifest[area].get("tile_count", 0))
+	_ok(expected_tiles > 0, "the area manifest lists its tiles (%d)" % expected_tiles)
 	var city := 0
 	for district_id in registry.ids():
-		if String(district_id).begins_with("alexandria_t") or String(district_id).begins_with("cairo_t"):
+		if _is_tile_district(String(district_id)):
 			city += 1
-	_ok(city >= 200, "the cities' tile districts are indexed (%d)" % city)
+	_ok(city == expected_tiles, "every tile in the manifest has an indexed district (%d of %d)" % [city, expected_tiles])
 	_ok(registry.ids().size() == city + 1, "the cities plus the one hand-run district left standing, and nothing else: %d" % registry.ids().size())
 	_ok(registry.tiles_of("alexandria_corniche").is_empty(),
 		"the authored corniche yields its tile to the city rather than drawing over it (%d)" % registry.tiles_of("alexandria_corniche").size())
