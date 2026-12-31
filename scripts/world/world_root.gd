@@ -10,6 +10,7 @@ const Geo := preload("res://scripts/world/geo_project.gd")
 const BoundaryScript := preload("res://scripts/world/egypt_boundary.gd")
 const RegionScript := preload("res://scripts/world/region_data.gd")
 const StreamerScript := preload("res://scripts/world/world_streamer.gd")
+const DistrictRegistryScript := preload("res://scripts/district/district_registry.gd")
 
 const SPAWN_LON := 31.2357
 const SPAWN_LAT := 30.0444
@@ -20,6 +21,7 @@ const FAR_LAND_HEIGHT := 0.0
 
 var boundary = null
 var regions = null
+var districts = null
 var streamer = null
 var spawn_point := Vector3.ZERO
 var boundary_triangles: int = 0
@@ -34,11 +36,12 @@ func _ready() -> void:
 	_build_sea()
 	_build_far_land()
 	_build_border_wall()
+	_build_ground_collider()
 	spawn_point = Geo.lonlat_to_world3(SPAWN_LON, SPAWN_LAT)
 	streamer = StreamerScript.new()
 	streamer.name = "WorldStreamer"
 	add_child(streamer)
-	streamer.setup(null, boundary, regions)
+	streamer.setup(null, boundary, regions, districts)
 
 
 func _load_data() -> void:
@@ -52,6 +55,11 @@ func _load_data() -> void:
 		load_report.append("regions: FAILED to load")
 	else:
 		load_report.append("regions: %d loaded (%s)" % [regions.regions.size(), ", ".join(regions.ids())])
+	districts = DistrictRegistryScript.new()
+	if districts.load_all():
+		load_report.append("districts: %d loaded (%s)" % [districts.by_tile.size(), ", ".join(districts.ids())])
+	else:
+		load_report.append("districts: none (%s)" % ", ".join(districts.load_errors))
 
 
 func attach_player(p_player: Node3D) -> void:
@@ -173,6 +181,25 @@ func _build_far_land() -> void:
 	add_child(node)
 	far_land_cells = cells
 	far_land_triangles = cells * 2
+
+
+## The world is what the player stands on: one static box under the whole
+## country at the shared ground level. Tiles add their own detail on top of it.
+func _build_ground_collider() -> void:
+	var body := StaticBody3D.new()
+	body.name = "CountryGround"
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	var size := Vector3(boundary.max_x - boundary.min_x + 200000.0, 4.0,
+		boundary.max_z - boundary.min_z + 200000.0)
+	box.size = size
+	shape.shape = box
+	body.position = Vector3(
+		(boundary.min_x + boundary.max_x) * 0.5,
+		-2.0,
+		(boundary.min_z + boundary.max_z) * 0.5)
+	body.add_child(shape)
+	add_child(body)
 
 
 func _build_border_wall() -> void:

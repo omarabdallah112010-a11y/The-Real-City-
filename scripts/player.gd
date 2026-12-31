@@ -7,6 +7,11 @@ const GRAVITY := 18.0
 const CameraOrbitScript := preload("res://scripts/camera_orbit.gd")
 const MobileControlsScript := preload("res://scripts/mobile_controls.gd")
 
+## The visual capsule sat 12 cm into the road because the body's origin is at the
+## capsule's centre, not its base. The collider is deliberately left alone: it is
+## what makes the character stand, and moving it would push the whole body down.
+const FOOT_OFFSET := 0.12
+
 var _camera_orbit: Node3D
 
 func _ready() -> void:
@@ -64,7 +69,7 @@ func _build_player_visuals() -> void:
 	material.albedo_color = Color("#16b8c8")
 	material.roughness = 0.55
 	visual.material_override = material
-	visual.position.y = 0.9
+	visual.position.y = 0.9 + FOOT_OFFSET
 	add_child(visual)
 	var collider := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()

@@ -33,6 +33,7 @@ const TILE_SIZE := WorldChunk.TILE_SIZE
 var player: Node3D = null
 var boundary = null
 var regions = null
+var districts = null
 
 var chunks: Dictionary = {}            ## Vector2i -> WorldChunk
 var loads_total: int = 0
@@ -52,10 +53,11 @@ var _center_tile := Vector2i.ZERO
 var _have_center := false
 
 
-func setup(p_player: Node3D, p_boundary, p_regions) -> void:
+func setup(p_player: Node3D, p_boundary, p_regions, p_districts = null) -> void:
 	player = p_player
 	boundary = p_boundary
 	regions = p_regions
+	districts = p_districts
 	_have_center = false
 
 
@@ -151,6 +153,7 @@ func _build_chunk(coords: Vector2i, count_as_load: bool = true) -> void:
 	chunk.position = tile_center(coords)
 	var region: Dictionary = regions.region_for_world(tile_center(coords)) if regions != null else {}
 	var level := _lod_for_distance(player.global_position.distance_to(tile_center(coords)), -1)
+	chunk.districts = districts
 	chunk.build(coords, world_seed, region, level)
 	add_child(chunk)
 	chunks[coords] = chunk
@@ -203,6 +206,8 @@ func _update_building_lods() -> void:
 
 ## True when any of nine sample points in the tile is inside Egypt.
 func _tile_touches_land(coords: Vector2i) -> bool:
+	if districts != null and districts.has_tile(coords):
+		return true
 	if boundary == null:
 		return true
 	var centre := tile_center(coords)

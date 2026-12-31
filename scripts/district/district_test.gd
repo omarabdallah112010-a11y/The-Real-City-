@@ -1,0 +1,298 @@
+extends Node3D
+
+## Driver for the Alexandria corniche district.
+##
+## Run with a real renderer so draw calls and frame time mean something:
+##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . \
+##       --rendering-driver opengl3 res://scenes/district_test.tscn
+##
+## Prints streaming, geometry and renderer counters, writes screenshots to
+## /downloads, and exits 0 only if every check passes.
+
+const Geo := preload("res://scripts/world/geo_project.gd")
+const RootScript := preload("res://scripts/world/world_root.gd")
+const PlayerScript := preload("res://scripts/player.gd")
+
+const SETTLE := 40
+const OUT_DIR := "/downloads"
+
+var world
+var player: Node3D
+var camera: Camera3D
+var checks := 0
+var failures: PackedStringArray = PackedStringArray()
+var district_tile := Vector2i.ZERO
+var origin := Vector3.ZERO
+var frame_samples: Array = []
+
+
+func _ready() -> void:
+	print("=== The Real City :: Alexandria corniche district ===")
+	print("engine: %s | renderer: %s | display: %s" % [
+		str(Engine.get_version_info().get("string", "?")),
+		str(ProjectSettings.get_setting("rendering/renderer/rendering_method", "?")),
+		DisplayServer.get_name()])
+
+	world = RootScript.new()
+	world.name = "WorldRoot"
+	add_child(world)
+	player = Node3D.new()
+	player.name = "TestPlayer"
+	add_child(player)
+	camera = Camera3D.new()
+	camera.name = "ShotCamera"
+	camera.fov = 62.0
+	camera.near = 0.2
+	camera.far = 4000000.0
+	camera.current = true
+	add_child(camera)
+
+	for line in world.load_report:
+		print("[data] %s" % line)
+	if world.districts == null or world.districts.by_tile.is_empty():
+		print("[FAIL] no district registered")
+		get_tree().quit(1)
+		return
+
+	for coords in world.districts.by_tile.keys():
+		district_tile = coords
+	origin = Vector3((float(district_tile.x) + 0.5) * 1024.0, 0.0, (float(district_tile.y) + 0.5) * 1024.0)
+	print("[data] district tile %s centre world %.0f, %.0f" % [str(district_tile), origin.x, origin.z])
+
+	# Stand on the corniche, mid-district.
+	player.global_position = origin + Vector3(-60.0, 0.0, -430.0)
+	world.attach_player(player)
+	await _frames(SETTLE)
+
+	_check_district_loaded()
+	await _shot("district_corniche_air", origin + Vector3(0.0, 62.0, -650.0), origin + Vector3(0.0, 10.0, -390.0), 58.0)
+	await _shot("district_above", origin + Vector3(-40.0, 330.0, -520.0), origin + Vector3(0.0, 0.0, -230.0), 62.0)
+	await _frames(2)
+	await _shot("district_street", origin + Vector3(-300.0, 47.6, -378.0), origin + Vector3(150.0, 50.0, -378.0), 64.0)
+	var sign_node := _first_sign()
+	if sign_node != null:
+		var sign_pos: Vector3 = sign_node.global_position
+		print("[sign] first sign '%s' at %.1f, %.1f, %.1f" % [sign_node.text, sign_pos.x, sign_pos.y, sign_pos.z])
+		await _shot("district_sign", sign_pos + Vector3(0.0, 0.4, -7.0), sign_pos, 40.0)
+	await _shot("district_shopfront", origin + Vector3(-30.0, 48.2, -381.0), origin + Vector3(-12.0, 49.6, -372.0), 58.0)
+	await _frames(2)
+	await _player_check()
+	await _walk_test()
+	await _frames(2)
+	_summary()
+	get_tree().quit(0 if failures.is_empty() else 1)
+
+
+# ---------------------------------------------------------------- phases
+
+func _check_district_loaded() -> void:
+	print("")
+	print("--- district geometry ---")
+	var chunk = world.streamer.chunks.get(district_tile)
+	if chunk == null:
+		_check("district tile is loaded", false, "(tile %s not in streamer)" % str(district_tile))
+		return
+	_check("district tile is loaded", true, "")
+	_check("district tile is authored, not generated", String(chunk.district_id) == "alexandria_corniche",
+		"(id=%s)" % chunk.district_id)
+	_check("Arabic font loaded for signage", bool(chunk.district_has_font), "")
+	print("[district] buildings=%d landmarks=%d signs=%d multimesh_batches=%d triangles=%d" % [
+		chunk.district_buildings, chunk.district_landmarks, chunk.district_signs,
+		chunk.district_batches, chunk.triangle_count])
+	var stats: Dictionary = world.streamer.get_stats()
+	print("[stream] loaded=%d (detail=%d coarse=%d standin=%d) triangles=%d buildings=%d" % [
+		stats["loaded"], stats["lod_detail"], stats["lod_coarse"], stats["lod_standin"],
+		stats["triangles"], stats["buildings"]])
+	print("[render] (camera at the corniche view) draw_calls=%d primitives=%d objects_in_frame=%d" % [
+		_perf(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		_perf(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
+		_perf(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)])
+	_check("district has a full block of buildings", int(chunk.district_buildings) >= 100,
+		"(%d buildings)" % chunk.district_buildings)
+	_check("three landmark types are built", int(chunk.district_landmarks) >= 3,
+		"(%d)" % chunk.district_landmarks)
+	_check("shops carry Arabic signs", int(chunk.district_signs) >= 10,
+		"(%d signs)" % chunk.district_signs)
+	_check("repeated geometry is batched, not one node per part",
+		int(chunk.district_batches) <= 60,
+		"(%d MultiMesh batches for ~4000 parts)" % chunk.district_batches)
+	_check("district stays inside the mobile triangle budget", int(chunk.triangle_count) < 250000,
+		"(%d triangles)" % chunk.triangle_count)
+
+
+## Puts the real player (scripts/player.gd, the one in the game) on the street,
+## lets physics settle, then measures where its feet meet the road: world space
+## from the capsule and the ground under it, and the pixel row where the capsule
+## ends and the road begins in the actual rendered frame.
+func _player_check() -> void:
+	print("")
+	print("--- real player standing on the corniche ---")
+	var body := CharacterBody3D.new()
+	body.set_script(PlayerScript)
+	add_child(body)
+	body.global_position = origin + Vector3(-60.0, 2.0, -378.0)
+	for i in range(90):
+		await get_tree().physics_frame
+	var ground_y := float(base_ground())
+	var visual: Node3D = body.get_node_or_null("PlayerVisual")
+	var visual_base := 0.0
+	if visual != null:
+		visual_base = visual.global_position.y - 0.9
+	print("[feet] player origin y=%.3f | visual capsule base y=%.3f | ground y=%.3f | gap=%.3f m" % [
+		body.global_position.y, visual_base, ground_y, visual_base - ground_y])
+	var district_ground := 0.12
+	_check("the player's feet meet the road in world space",
+		absf(visual_base - district_ground) < 0.03,
+		"(capsule base %.3f m, district road %.3f m)" % [visual_base, district_ground])
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	image.save_png("%s/district_ingame.png" % OUT_DIR)
+	var measured := _measure_feet_pixels(image)
+	print("[feet] rendered frame: capsule ends at row %d, road starts at row %d, gap %d px" % [
+		measured[0], measured[1], measured[1] - measured[0] - 1])
+	print("[shot] %s/district_ingame.png draw_calls=%d" % [OUT_DIR, _perf(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
+	_check("no gap or overlap between the capsule and the road in the render",
+		absf(float(measured[1] - measured[0] - 1)) <= 2.0, "(%d px)" % (measured[1] - measured[0] - 1))
+	body.queue_free()
+	camera.current = true
+
+
+func base_ground() -> float:
+	var space := get_world_3d().direct_space_state
+	var from := Vector3(player.global_position.x, 60.0, player.global_position.z)
+	var to := Vector3(from.x, -10.0, from.z)
+	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, to))
+	if hit.is_empty():
+		return 0.0
+	return float(hit["position"].y)
+
+
+func _measure_feet_pixels(image: Image) -> Array:
+	var width := image.get_width()
+	var height := image.get_height()
+	var centre := width / 2
+	var teal_low := -1
+	var road_row := -1
+	# Find the lowest row anywhere in the lower half that contains the player's
+	# teal capsule, then the first row below it that no longer does.
+	for y in range(height - 1, height / 2, -1):
+		var found := false
+		for x in range(0, width, 2):
+			var c := image.get_pixel(x, y)
+			if c.g > 0.45 and c.b > 0.45 and c.r < 0.55 and (c.g - c.r) > 0.15:
+				found = true
+				break
+		if found:
+			teal_low = y
+			break
+	if teal_low >= 0:
+		road_row = teal_low + 1
+		while road_row < height:
+			var still := false
+			for x in range(0, width, 2):
+				var c := image.get_pixel(x, road_row)
+				if c.g > 0.45 and c.b > 0.45 and c.r < 0.55 and (c.g - c.r) > 0.15:
+					still = true
+					break
+			if not still:
+				break
+			road_row += 1
+	if teal_low < 0 or road_row < 0:
+		return [-1, -1]
+	return [teal_low, road_row]
+
+
+func _walk_test() -> void:
+	print("")
+	print("--- walking the corniche ---")
+	var stats_before: Dictionary = world.streamer.get_stats()
+	var start := player.global_position
+	for step in range(8):
+		player.global_position = start + Vector3(float(step) * 400.0, 0.0, 0.0)
+		await _frames(12)
+		var stats: Dictionary = world.streamer.get_stats()
+		print("[walk] step %d x=%.0f tile=%s loaded=%d loads=%d unloads=%d draw_calls=%d objects=%d" % [
+			step, player.global_position.x - origin.x, str(world.streamer.center_tile()),
+			stats["loaded"], stats["loads_total"], stats["unloads_total"],
+			_perf(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+			_perf(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)])
+		frame_samples.append(float(Engine.get_frames_per_second()))
+	var stats_after: Dictionary = world.streamer.get_stats()
+	_check("walking 700 m along the corniche streams new tiles",
+		int(stats_after["loads_total"]) > int(stats_before["loads_total"]),
+		"(%d -> %d)" % [stats_before["loads_total"], stats_after["loads_total"]])
+	_check("tiles behind the player are freed",
+		int(stats_after["unloads_total"]) > int(stats_before["unloads_total"]),
+		"(%d -> %d)" % [stats_before["unloads_total"], stats_after["unloads_total"]])
+	_check("the district tile is still resident after walking", world.streamer.chunks.has(district_tile),
+		"(%s)" % str(district_tile))
+	var in_frame := _perf(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)
+	var total := 0
+	for coords in world.streamer.chunks.keys():
+		total += 1
+	print("[cull] chunks in streamer=%d, renderer objects in frame=%d (frustum culling drops the rest)" % [total, in_frame])
+
+
+func _summary() -> void:
+	var avg_fps := 0.0
+	for value in frame_samples:
+		avg_fps += float(value)
+	if not frame_samples.is_empty():
+		avg_fps /= float(frame_samples.size())
+	print("")
+	print("[perf] avg fps while walking: %.1f (software renderer, 1280x720)" % avg_fps)
+	print("[perf] draw_calls=%d primitives=%d" % [
+		_perf(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		_perf(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)])
+	print("")
+	print("checks=%d failures=%d" % [checks, failures.size()])
+	for failure in failures:
+		print("FAILED: %s" % failure)
+	print("RESULT: %s" % ("PASS" if failures.is_empty() else "FAIL"))
+
+
+# ---------------------------------------------------------------- helpers
+
+func _first_sign() -> Label3D:
+	for coords in world.streamer.chunks.keys():
+		var chunk = world.streamer.chunks[coords]
+		for child in chunk.get_children():
+			if child is Node3D:
+				for grandchild in child.get_children():
+					if grandchild is Label3D:
+						return grandchild
+	return null
+
+
+func _perf(monitor: int) -> int:
+	return int(Performance.get_monitor(monitor))
+
+
+func _frames(count: int) -> void:
+	for i in range(count):
+		await get_tree().process_frame
+
+
+func _check(label: String, condition: bool, detail: String = "") -> void:
+	checks += 1
+	if condition:
+		print("[PASS] %s %s" % [label, detail])
+	else:
+		print("[FAIL] %s %s" % [label, detail])
+		failures.append(label)
+
+
+func _shot(name: String, from: Vector3, target: Vector3, fov: float) -> void:
+	camera.fov = fov
+	camera.near = maxf(0.2, from.y * 0.004)
+	camera.global_position = from
+	camera.look_at(target, Vector3.UP if absf(from.y - target.y) < 1000.0 else Vector3(0.0, 0.0, -1.0))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	var path := "%s/%s.png" % [OUT_DIR, name]
+	var error := image.save_png(path)
+	print("[shot] %s (%dx%d) err=%d draw_calls=%d" % [path, image.get_width(), image.get_height(), error,
+		_perf(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])

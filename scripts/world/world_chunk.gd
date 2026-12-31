@@ -18,6 +18,8 @@ extends Node3D
 enum Lod { DETAIL = 0, COARSE = 1, STANDIN = 2 }
 
 const Geo := preload("res://scripts/world/geo_project.gd")
+const DistrictBuilderScript := preload("res://scripts/district/district_builder.gd")
+const DISTRICT_FONT_PATH := "res://assets/fonts/NotoSansArabic-Regular.ttf"
 const TileNoiseLib := preload("res://scripts/world/tile_noise.gd")
 
 const TILE_SIZE := 1024.0
@@ -25,7 +27,10 @@ const DETAIL_CELLS := 24
 const ROAD_HALF_WIDTH := 14.0
 ## Terrain sits above the far-land plate and well above the sea plane, which
 ## keeps the three ground layers from z-fighting at long range.
-const GROUND_OFFSET := 45.0
+const GROUND_OFFSET := 0.0
+## scripts/player.gd lifts its visual capsule by this much so the feet meet the
+## road surface; authored districts are built at the same height for the same reason.
+const FOOT_STAND_OFFSET := 0.12
 
 static var _material_cache: Dictionary = {}
 
@@ -39,6 +44,13 @@ var region_id: String = ""
 var biome: String = "desert"
 var ground_color := Color("#c9b98f")
 var world_seed: int = 0
+var districts = null
+var district_id: String = ""
+var district_signs: int = 0
+var district_batches: int = 0
+var district_buildings: int = 0
+var district_landmarks: int = 0
+var district_has_font: bool = false
 
 var _building_near: MultiMeshInstance3D = null
 var _building_far: MultiMeshInstance3D = null
@@ -48,6 +60,10 @@ func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level:
 	var started := Time.get_ticks_usec()
 	coords = p_coords
 	world_seed = p_world_seed
+	if districts != null and districts.has_tile(p_coords):
+		_build_district(p_coords, p_world_seed, districts.district_for(p_coords))
+		build_usec = Time.get_ticks_usec() - started
+		return
 	lod = lod_level
 	region_id = String(region.get("id", "unknown"))
 	biome = String(region.get("biome", "desert"))
@@ -77,6 +93,33 @@ func set_building_lod(level: int) -> void:
 		_building_near.visible = level == 0
 	if is_instance_valid(_building_far):
 		_building_far.visible = level == 1
+
+
+func _build_district(p_coords: Vector2i, p_world_seed: int, district_data: Dictionary) -> void:
+	lod = Lod.DETAIL
+	world_seed = p_world_seed
+	coords = p_coords
+	district_id = String(district_data.get("id", "district"))
+	region_id = district_id
+	biome = "district"
+	triangle_count = 0
+	building_count = 0
+	var builder = DistrictBuilderScript.new()
+	builder.name = "District"
+	var font: Font = null
+	if ResourceLoader.exists(DISTRICT_FONT_PATH):
+		font = load(DISTRICT_FONT_PATH)
+	district_has_font = font != null
+	builder.build(district_data, GROUND_OFFSET + FOOT_STAND_OFFSET, font)
+	add_child(builder)
+	triangle_count = builder.triangle_count
+	building_count = builder.building_count
+	district_buildings = builder.building_count
+	district_signs = builder.sign_count
+	district_batches = builder.batch_count
+	district_landmarks = builder.landmark_count
+	ground_color = Color(String(district_data.get("palette", {}).get("pavement", "#cdc5b4")))
+	building_lod = 0
 
 
 func lod_name() -> String:
@@ -287,7 +330,29 @@ func _height_at(local_x: float, local_z: float, amplitude: float) -> float:
 	var wz := origin.z + local_z
 	var broad := (TileNoiseLib.fbm(world_seed, wx / 9000.0, wz / 9000.0, 2) - 0.5) * 70.0
 	var fine := (TileNoiseLib.fbm(world_seed + 7717, wx / 700.0, wz / 700.0, 3) - 0.5) * amplitude * 2.0
-	return broad + fine + GROUND_OFFSET
+	var height := broad + fine + GROUND_OFFSET
+	# Authored districts are built flat, so the ring of generated tiles around
+	# one is pulled toward the same height. Without this the district sits in a
+	# hole or under a step of procedural terrain.
+	var blend := _district_flatten()
+	if blend > 0.0:
+		height = lerpf(height, GROUND_OFFSET, blend)
+	return height
+
+
+func _district_flatten() -> float:
+	if districts == null or districts.by_tile.is_empty():
+		return 0.0
+	var best := 0.0
+	for district_coords in districts.by_tile.keys():
+		var distance: int = maxi(absi(district_coords.x - coords.x), absi(district_coords.y - coords.y))
+		if distance == 0:
+			return 1.0
+		if distance == 1:
+			best = maxf(best, 0.72)
+		elif distance == 2:
+			best = maxf(best, 0.4)
+	return best
 
 
 func _tile_mean_height(amplitude: float) -> float:
