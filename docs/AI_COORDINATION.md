@@ -270,3 +270,13 @@ Append a new dated entry below; do not erase previous entries.
 - Limitation: glazing is still a simple dark material, the openings are not fitted with operable doors, and the collision layout is a prototype shell, not a finished enterable building.
 - Next: inspect the facade in Godot from street-level and oblique views; add licensed PBR plaster/stone/glass maps and district-specific facade variants only after the visual review. Instinct retains streaming, district data, LOD and performance systems; do not overwrite the facade kit.
 - Coordination: Instinct's latest district-data work adds per-district `street_section` and `typology` fields with existing values as fallback. ChatGPT will supply facade/street design specifications; Instinct owns the data plumbing and streamed-world integration.
+
+
+### 2026-12-31 — ChatGPT — SEO readiness groundwork
+- Status: committed
+- Work: added `docs/seo-readiness-plan.md`. It records the verified baseline (Godot source repository, no web pages, no sitemap/robots, GitHub Pages disabled), a future bilingual website structure, technical SEO requirements, truthful feature-claim gates, content themes to validate later, and a pre-launch verification checklist.
+- Commit: `7613e50a78a7c60284cf40743ca8da4e5b8905c9` (plan document).
+- Checks: verified the repository tree and README; confirmed repository metadata reports `has_pages: false`, no homepage URL, and no HTML/CSS/JS website or sitemap/robots files. Documentation content was reviewed for claims that must remain unverified until a reproducible build exists.
+- Limitations: no public website was created or published; no Search Console property, domain, sitemap submission, ranking, or indexing result is claimed. SEO implementation must wait for a real public host/domain and verified gameplay screenshots/build.
+- Next: continue game development. When a host/domain is chosen, create a separate bilingual static site and validate HTTP status, metadata, canonical/hreflang, sitemap, robots, structured data, accessibility, and mobile performance before launch.
+- Coordination needed: none for Instinct's game systems; this is documentation-only and does not touch world streaming, art, or runtime files.
