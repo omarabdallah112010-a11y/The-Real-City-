@@ -140,8 +140,15 @@ func cache_stats() -> Dictionary:
 	var bytes := 0
 	for value in _bytes_loaded.values():
 		bytes += int(value)
+	# Two different counts, and they are named for what they are: a district can
+	# be held by several sections at once, and "sections_using" used to report the
+	# number of districts instead, which is the sort of stat a bug report trusts
+	# six months later and should not.
+	var sections := 0
+	for value in _sections_using.values():
+		sections += int(value)
 	return {"districts_loaded": _loaded.size(), "bytes_loaded": bytes,
-		"sections_using": _sections_using.size()}
+		"sections_using": sections, "districts_in_use": _sections_using.size()}
 
 
 func has_tile(coords: Vector2i) -> bool:
