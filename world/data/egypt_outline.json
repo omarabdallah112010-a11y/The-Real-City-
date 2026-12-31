@@ -10,10 +10,10 @@
  "licence": "Public Domain (geoBoundaries gbOpen; upstream LSIB is a U.S. Government work)",
  "attribution": "Boundary data: geoBoundaries (gbOpen) / U.S. Department of State LSIB v11.4",
  "projection": {
-  "name": "equirectangular centred on latitude 26.8",
+  "name": "legacy equirectangular centred on latitude 26.8",
   "earth_radius_m": 6378137.0,
   "centre_latitude_deg": 26.8,
-  "note": "Local metres: x = lon * R * cos(lat0), y = lat * R. Error versus true geodesic distance is under 1%% across Egypt."
+  "note": "Legacy overview projection only. At Alexandria (~31.2N), east-west distances are about 4.35% too long; strict local metric accuracy requires the projection migration documented in docs/geographic-scale-and-continuity-contract.md."
  },
  "simplification": {
   "method": "Douglas-Peucker in projected metres",
