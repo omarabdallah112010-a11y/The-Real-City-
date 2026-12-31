@@ -82,6 +82,28 @@ def test_single_tile():
     check(entry["sections"][0]["offset_m"] == [0.0, 0.0], "anchor at tile centre needs no section offset")
 
 
+
+def test_single_tile_noncenter_anchor():
+    # A real OSM district's anchor is not usually the tile centre. Even a
+    # one-tile district therefore needs a non-zero section offset.
+    lon, lat = anchor_at_world(600.0, 600.0)
+    code, index, out = run({"one.json": district("one", 800.0, lon, lat)})
+    check(code == 0, "a non-centred single-tile OSM district builds")
+    if code != 0:
+        print(out)
+        return
+    entry = by_id(index)["one"]
+    check(len(entry["tiles"]) == 1, "the 800 m fixture stays inside one tile")
+    section = entry["sections"][0]
+    offset = section["offset_m"]
+    tile = section["tile"]
+    world_origin = [(tile[0] + 0.5) * TILE - offset[0],
+                    (tile[1] + 0.5) * TILE - offset[1]]
+    check(entry["origin_m"] == [600.0, 600.0], "the single-tile origin is the exact anchor")
+    check(offset == [-88.0, -88.0], "the single tile retains its non-zero anchor offset")
+    check(world_origin == entry["origin_m"], "tile-centre minus section offset restores the exact anchor")
+
+
 def test_multi_tile():
     lon, lat = anchor_at_world(512.0, 512.0)
     code, index, out = run({"wide.json": district("wide", TILE * 2.0, lon, lat)})
@@ -179,6 +201,7 @@ def test_stored_tiles_must_match():
 
 def main():
     test_single_tile()
+    test_single_tile_noncenter_anchor()
     test_multi_tile()
     test_city_sized()
     test_priority_decides_overlap()
