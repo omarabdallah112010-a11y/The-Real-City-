@@ -44,6 +44,20 @@ var sign_count: int = 0
 var batch_count: int = 0
 var landmark_count: int = 0
 var details: Dictionary = {}
+## Collision, counted so a district's cost can be asserted rather than admired.
+## Every building is an axis-aligned or yawed box, so one box shape each is the
+## whole answer here: there are no L-shaped footprints on this street, which is
+## the case osm_district has to decompose for.
+var collision_shapes: int = 0
+var collision_triangles: int = 0
+var collision_bodies: int = 0
+## The boxes the buildings were drawn as, in world space, so a test can compare
+## the collision against the geometry rather than against itself.
+var building_boxes: Array = []
+## Box shapes are shared by size: 346 buildings come from a handful of distinct
+## sizes, and creating a new shape resource per building is most of what the
+## collision pass costs.
+var _shape_cache: Dictionary = {}
 
 var _batches: Dictionary = {}
 var _font: Font = null
@@ -500,7 +514,9 @@ func _building(origin: Vector3, width: float, depth: float, yaw: float, on_corni
 		mesh.size = Vector3.ONE
 		_batches[key] = {"mesh": mesh, "xforms": [], "colors": [], "tris": 12, "texture": _facade_texture(floors), "emissive": 0.0}
 	var basis := Basis(Vector3.UP, yaw).scaled(Vector3(width, height, depth))
-	_add(key, _batches[key]["mesh"], Transform3D(basis, origin + Vector3(0.0, base_y + height * 0.5, 0.0)), wall, 12)
+	var box_centre := origin + Vector3(0.0, base_y + height * 0.5, 0.0)
+	_add(key, _batches[key]["mesh"], Transform3D(basis, box_centre), wall, 12)
+	_building_collision(box_centre, Vector3(width, height, depth), yaw)
 	building_count += 1
 
 	var normal := Vector3(sin(yaw), 0.0, cos(yaw))
@@ -582,6 +598,48 @@ func _building(origin: Vector3, width: float, depth: float, yaw: float, on_corni
 			if label != null:
 				_box("SignBoards", sign_pos - Vector3(0.0, base_y, 0.0),
 					Vector3(minf(width * 0.85, 8.0), 1.25, 0.14), Color(String(shop.get("color", "#a8342a"))))
+
+
+## One static body per district holds every building's box. A body per building
+## would be 346 bodies on this street and about 1,700 across a loaded ring, and
+## the broadphase pays for all of them while the shapes are what does the work.
+##
+## The box matches the drawn massing exactly: same centre, same size, same yaw.
+## Anything in front of it - the awning, the valance, the shop glass - is either
+## above head height or flush with the facade, so a player can walk up to a
+## shopfront and stand under the awning, and is stopped by the wall itself.
+func _building_collision(centre: Vector3, size: Vector3, yaw: float) -> void:
+	var body := _collision_body()
+	var key := "%.2f|%.2f|%.2f" % [size.x, size.y, size.z]
+	var box: BoxShape3D = _shape_cache.get(key)
+	if box == null:
+		box = BoxShape3D.new()
+		box.size = size
+		_shape_cache[key] = box
+	var node := CollisionShape3D.new()
+	node.name = "Building_%d" % collision_shapes
+	node.shape = box
+	node.transform = Transform3D(Basis(Vector3.UP, yaw), centre)
+	body.add_child(node)
+	collision_shapes += 1
+	collision_triangles += 12
+	# Recorded as centre, size and yaw rather than as one transform: the drawn
+	# basis is scaled in world axes (Basis.scaled scales globally), so reading a
+	# facade normal back out of it gives the wrong axis for a rotated building.
+	building_boxes.append({"centre": centre, "size": size, "yaw": yaw})
+
+
+func _collision_body() -> StaticBody3D:
+	var existing := get_node_or_null("DistrictCollision") as StaticBody3D
+	if existing != null:
+		return existing
+	var body := StaticBody3D.new()
+	body.name = "DistrictCollision"
+	body.collision_layer = 1
+	body.collision_mask = 1
+	add_child(body)
+	collision_bodies += 1
+	return body
 
 
 func _sign(text: String, world_pos: Vector3, yaw: float, color: Color, glyph_size: float) -> Label3D:

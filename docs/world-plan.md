@@ -191,12 +191,17 @@ Exit criteria for the milestone, all measurable:
 ## 10. Not built yet — the honest list
 
 * **Collision is partial.** Authored district buildings carry it: the facade
-  prototypes (five collision tests) and, since 2026-12-31, every OSM footprint
-  in a streamed section (`scripts/district/osm_collision_test.gd`). What has
-  none: street props (lamps, planters, benches, bins), procedural tiles, and the
+  prototypes (five collision tests), every OSM footprint in a streamed section
+  (`scripts/district/osm_collision_test.gd`), and the corniche's 346 buildings
+  (`scripts/district/corniche_collision_test.gd`), which had none until
+  2026-12-31 even though the corniche was the only district a player could walk
+  into. What has none: street props (lamps, planters, benches, bins), the
+  corniche's three landmarks (mosque, fort, library), procedural tiles, and the
   player in `scenes/main.tscn`, who still walks on the old 180 × 180 m box.
-  Prop collision is a known gap, deliberately not built: props are placed by the
-  design, so their collision will be regenerated from wherever they land.
+  Prop and landmark collision are known gaps: props are placed by the design, so
+  their collision will be regenerated from wherever they land, and the landmarks
+  are three composite structures whose collision is better decided with the
+  design than guessed at now.
 * **No sub-tile detail.** 42.7 m terrain cells are fine from a car, useless on
   foot. Stage A above.
 * **Region shapes are rectangles.** Visible in the overview screenshot.
@@ -235,6 +240,8 @@ xvfb-run -a -s "-screen 0 640x360x24" godot --path . --rendering-driver opengl3 
     --resolution 320x180 res://scenes/section_stream_test.tscn
 xvfb-run -a -s "-screen 0 640x360x24" godot --path . --rendering-driver opengl3 \
     --resolution 320x180 res://scenes/osm_collision_test.tscn
+xvfb-run -a -s "-screen 0 640x360x24" godot --path . --rendering-driver opengl3 \
+    --resolution 320x180 res://scenes/corniche_collision_test.tscn
 ```
 
 Geometry and physics tests run with a renderer, not `--headless`. The dummy
