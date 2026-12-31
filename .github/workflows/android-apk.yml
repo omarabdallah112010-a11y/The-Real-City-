@@ -1,0 +1,101 @@
+name: Android APK (debug)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/android-apk.yml"
+      - "project.godot"
+      - "export_presets.cfg"
+      - "scenes/**"
+      - "scripts/**"
+      - "assets/**"
+      - "world/**"
+      - "data/**"
+      - "addons/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-apk:
+    name: Export and verify Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/the-real-city-debug.keystore
+      GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+      GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android export tools
+        run: |
+          sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Create temporary debug signing key
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$GODOT_ANDROID_KEYSTORE_DEBUG_PATH" \
+            -storepass "$GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD" \
+            -alias "$GODOT_ANDROID_KEYSTORE_DEBUG_USER" \
+            -keypass "$GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD" \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+          test -s "$GODOT_ANDROID_KEYSTORE_DEBUG_PATH"
+
+      - name: Enable signing for this CI export
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("export_presets.cfg")
+          text = path.read_text(encoding="utf-8")
+          old = "package/signed=false"
+          if text.count(old) != 1:
+              raise SystemExit("Expected exactly one package/signed=false entry in export_presets.cfg")
+          path.write_text(text.replace(old, "package/signed=true"), encoding="utf-8")
+          PY
+
+      - name: Export Android APK with Godot 4.3
+        id: export
+        uses: firebelley/godot-export@v8.0.0
+        with:
+          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
+          relative_project_path: ./
+          use_preset_export_path: true
+          presets_to_export: Android
+          export_debug: true
+          verbose: true
+
+      - name: Verify APK and calculate SHA-256
+        run: |
+          set -euo pipefail
+          APK="build/android/TheRealCity.apk"
+          test -s "$APK"
+          unzip -t "$APK"
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner" verify --verbose --print-certs "$APK"
+          sha256sum "$APK" | tee "$APK.sha256"
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/aapt" dump badging "$APK" | head -n 3
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheRealCity-Android-debug-${{ github.run_number }}
+          path: |
+            build/android/TheRealCity.apk
+            build/android/TheRealCity.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
