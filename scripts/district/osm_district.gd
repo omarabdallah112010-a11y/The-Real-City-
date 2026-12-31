@@ -1,12 +1,11 @@
 extends Node3D
 
-## Builds a district straight from OpenStreetMap footprints and road centrelines.
+## Builds a district from OpenStreetMap footprints, roads, land and waterways.
 ##
-## This is the data-driven path the district format needed: no section constants,
-## no block layout invented in code, no facades. Buildings are extruded from the
-## footprints the extract carries, roads are ribbons along the centrelines with a
-## width per road class, and everything lands in merged geometry so a district of
-## 1,319 buildings costs a handful of draw calls.
+## Building massing and collision follow the imported footprints. A separate,
+## deterministic facade-detail pass adds restrained windows, selected balconies
+## and AC units to a share of buildings, all merged into section-level surfaces.
+## Roads, ground and canals are also merged by material to keep draw calls bounded.
 ##
 ## The ground layer is the same rule applied to land: the extract's own landuse
 ## and natural rings (farmland, orchard, water, scrub, built-up land) are drawn as
@@ -310,8 +309,9 @@ func step_build(budget_usec: int) -> bool:
 	_commit()
 	var spent := Time.get_ticks_usec() - started
 	if OS.has_environment("OSM_TIMING"):
-		print("[osm] geometry=%.0f ms (buildings=%d, roads=%d, land=%d, section %s)" % [
-			float(spent) / 1000.0, building_count, road_count, land_count, canal_count, str(section_offset)])
+		print("[osm] geometry=%.0f ms (buildings=%d, roads=%d, land=%d, canals=%d, facades=%d/%d vertices=%d, section %s)" % [
+			float(spent) / 1000.0, building_count, road_count, land_count, canal_count,
+			facade_detail_buildings, building_count, facade_detail_vertices, str(section_offset)])
 	_phase = 5
 	return true
 
@@ -485,8 +485,7 @@ func _setup_materials() -> void:
 		# joins. Triplanar world mapping makes the noise a function of position,
 		# so a boundary cannot fall inside a change of texture.
 		_materials_cache["road"] = Content.surface_material("asphalt", Vector2(40.0, 40.0), 0.9, false)
-		# Wall tones are placeholders: the design owns facades, this only needs
-		# the massing to be visible and distinct.
+		# Wall tones provide the massing base; facade details are merged separately.
 		_materials_cache["wall_a"] = Content.wall_material(Color("#dcc9a8"), 6.0, false)
 		_materials_cache["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0, false)
 		_materials_cache["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
