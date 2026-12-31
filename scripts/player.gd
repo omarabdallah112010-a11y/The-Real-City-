@@ -8,6 +8,7 @@ const SWIM_VERTICAL_SPEED := 3.2
 const SURFACE_OFFSET := 0.78
 const CameraOrbitScript := preload("res://scripts/camera_orbit.gd")
 const MobileControlsScript := preload("res://scripts/mobile_controls.gd")
+const SmartphoneScript := preload("res://scripts/phone/smartphone_ui.gd")
 const FOOT_OFFSET := 0.12
 
 var _camera_orbit: Node3D
@@ -21,6 +22,7 @@ func _ready() -> void:
 	_build_camera()
 	_build_water_sensor()
 	_build_touch_hud()
+	_build_smartphone()
 
 func _physics_process(delta: float) -> void:
 	if _water_volume != null and is_instance_valid(_water_volume):
@@ -67,7 +69,7 @@ func _camera_relative_direction() -> Vector3:
 	return direction.normalized() if direction.length() > 1.0 else direction
 
 func _add_input_actions() -> void:
-	for action in ["move_left", "move_right", "move_forward", "move_back", "jump", "swim", "dive"]:
+	for action in ["move_left", "move_right", "move_forward", "move_back", "jump", "swim", "dive", "phone_toggle"]:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
 	_bind_key("move_left", KEY_A)
@@ -79,6 +81,7 @@ func _add_input_actions() -> void:
 	_bind_key("move_back", KEY_S)
 	_bind_key("move_back", KEY_DOWN)
 	_bind_key("jump", KEY_SPACE)
+	_bind_key("phone_toggle", KEY_P)
 	_bind_key("swim", KEY_SPACE)
 	_bind_key("dive", KEY_CTRL)
 
@@ -157,3 +160,9 @@ func _build_touch_hud() -> void:
 	add_child(layer)
 	_mobile_controls = layer
 	_mobile_controls.set_swimming_visible(_water_volume != null)
+
+func _build_smartphone() -> void:
+	var phone := CanvasLayer.new()
+	phone.name = "Smartphone"
+	phone.set_script(SmartphoneScript)
+	add_child(phone)
