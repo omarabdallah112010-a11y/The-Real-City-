@@ -1,0 +1,220 @@
+{
+ "id": "cairo_t48_-352",
+ "builder": "osm",
+ "name": "Cairo tile 48,-352",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.29982791,
+  "lat": 30.0333601
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 48,-352",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   48,
+   -352
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 6
+ },
+ "roads": [
+  {
+   "id": "way/281131406",
+   "class": "residential",
+   "name": "شارع النور",
+   "centreline": [
+    [
+     -512.0,
+     32.01
+    ],
+    [
+     -438.8,
+     45.43
+    ],
+    [
+     -383.23,
+     55.76
+    ]
+   ]
+  },
+  {
+   "id": "way/689635327",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -174.69
+    ],
+    [
+     -511.74,
+     -174.62
+    ],
+    [
+     -491.28,
+     -172.09
+    ],
+    [
+     -468.1,
+     -171.19
+    ],
+    [
+     -456.44,
+     -170.75
+    ]
+   ]
+  },
+  {
+   "id": "way/689660054",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -101.94
+    ],
+    [
+     -505.77,
+     -99.32
+    ],
+    [
+     -496.89,
+     -97.5
+    ],
+    [
+     -487.82,
+     -97.45
+    ],
+    [
+     -478.79,
+     -98.01
+    ],
+    [
+     -447.11,
+     -101.39
+    ]
+   ]
+  },
+  {
+   "id": "way/715371312",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -350.5
+    ],
+    [
+     -484.18,
+     -330.18
+    ],
+    [
+     -479.35,
+     -322.59
+    ],
+    [
+     -476.03,
+     -317.49
+    ],
+    [
+     -471.3,
+     -312.64
+    ],
+    [
+     -463.39,
+     -306.72
+    ],
+    [
+     -459.83,
+     -304.11
+    ],
+    [
+     -457.34,
+     -300.53
+    ],
+    [
+     -456.16,
+     -296.35
+    ],
+    [
+     -456.44,
+     -292.05
+    ],
+    [
+     -458.14,
+     -288.05
+    ],
+    [
+     -460.63,
+     -285.47
+    ],
+    [
+     -473.59,
+     -282.04
+    ],
+    [
+     -487.2,
+     -280.78
+    ],
+    [
+     -502.13,
+     -281.23
+    ],
+    [
+     -512.0,
+     -282.44
+    ]
+   ]
+  },
+  {
+   "id": "way/715461977",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -289.16
+    ],
+    [
+     -500.98,
+     -305.45
+    ],
+    [
+     -484.18,
+     -330.18
+    ]
+   ]
+  },
+  {
+   "id": "way/715462008",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -312.97
+    ],
+    [
+     -500.98,
+     -305.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

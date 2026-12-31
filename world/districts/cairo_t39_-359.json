@@ -1,0 +1,261 @@
+{
+ "id": "cairo_t39_-359",
+ "builder": "osm",
+ "name": "Cairo tile 39,-359",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.20707634,
+  "lat": 30.09775134
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 39,-359",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   39,
+   -359
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 13
+ },
+ "roads": [
+  {
+   "id": "way/691209458",
+   "class": "residential",
+   "name": "شارع محمد عامر",
+   "centreline": [
+    [
+     511.41,
+     512.0
+    ],
+    [
+     512.0,
+     509.68
+    ]
+   ]
+  },
+  {
+   "id": "way/691209459",
+   "class": "residential",
+   "name": "شارع عبده شعراوى",
+   "centreline": [
+    [
+     472.32,
+     512.0
+    ],
+    [
+     476.08,
+     499.16
+    ],
+    [
+     480.02,
+     485.74
+    ],
+    [
+     482.37,
+     477.7
+    ],
+    [
+     485.77,
+     466.11
+    ]
+   ]
+  },
+  {
+   "id": "way/691209460",
+   "class": "residential",
+   "name": "شارع سلامه احمد الراضى",
+   "centreline": [
+    [
+     445.51,
+     512.0
+    ],
+    [
+     450.89,
+     491.87
+    ],
+    [
+     456.72,
+     470.2
+    ],
+    [
+     459.87,
+     458.46
+    ]
+   ]
+  },
+  {
+   "id": "way/691209461",
+   "class": "residential",
+   "name": "شارع عقبه بن نافع",
+   "centreline": [
+    [
+     415.07,
+     512.0
+    ],
+    [
+     424.11,
+     476.37
+    ],
+    [
+     430.42,
+     451.48
+    ]
+   ]
+  },
+  {
+   "id": "way/691209463",
+   "class": "residential",
+   "name": "شارع مسجد الايمان",
+   "centreline": [
+    [
+     383.22,
+     441.01
+    ],
+    [
+     363.08,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/691209464",
+   "class": "residential",
+   "name": "شارع طه حسين",
+   "centreline": [
+    [
+     361.04,
+     436.09
+    ],
+    [
+     339.73,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/691216968",
+   "class": "residential",
+   "name": "شارع ناصر الشويخ",
+   "centreline": [
+    [
+     504.96,
+     471.79
+    ],
+    [
+     512.0,
+     441.72
+    ]
+   ]
+  },
+  {
+   "id": "way/691238565",
+   "class": "residential",
+   "name": "شارع مسجد الهدايه",
+   "centreline": [
+    [
+     108.8,
+     491.71
+    ],
+    [
+     102.65,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/727223227",
+   "class": "residential",
+   "name": "شارع نبيل عبد العاطى سالمان",
+   "centreline": [
+    [
+     379.9,
+     512.0
+    ],
+    [
+     398.62,
+     444.43
+    ]
+   ]
+  },
+  {
+   "id": "way/727223228",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     456.72,
+     470.2
+    ],
+    [
+     482.37,
+     477.7
+    ]
+   ]
+  },
+  {
+   "id": "way/727223229",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     450.89,
+     491.87
+    ],
+    [
+     476.08,
+     499.16
+    ],
+    [
+     495.09,
+     504.65
+    ]
+   ]
+  },
+  {
+   "id": "way/727435578",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     406.99,
+     471.71
+    ],
+    [
+     424.11,
+     476.37
+    ]
+   ]
+  },
+  {
+   "id": "way/900432173",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     500.88,
+     491.21
+    ],
+    [
+     480.02,
+     485.74
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

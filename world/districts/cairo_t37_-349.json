@@ -1,0 +1,348 @@
+{
+ "id": "cairo_t37_-349",
+ "builder": "osm",
+ "name": "Cairo tile 37,-349",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.18646488,
+  "lat": 30.00576386
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 37,-349",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   37,
+   -349
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 14,
+  "primary_link": 1,
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/34886124",
+   "class": "residential",
+   "name": "شارع احمد ابراهيم",
+   "centreline": [
+    [
+     198.68,
+     -512.0
+    ],
+    [
+     194.94,
+     -450.92
+    ]
+   ]
+  },
+  {
+   "id": "way/34886876",
+   "class": "residential",
+   "name": "شارع الحريات",
+   "centreline": [
+    [
+     385.7,
+     -512.0
+    ],
+    [
+     381.43,
+     -491.84
+    ]
+   ]
+  },
+  {
+   "id": "way/674589860",
+   "class": "residential",
+   "name": "شارع صابر",
+   "centreline": [
+    [
+     512.0,
+     -424.71
+    ],
+    [
+     505.35,
+     -424.86
+    ],
+    [
+     473.45,
+     -427.98
+    ]
+   ]
+  },
+  {
+   "id": "way/674589861",
+   "class": "residential",
+   "name": "شارع عثمان بن عفان",
+   "centreline": [
+    [
+     508.01,
+     -230.67
+    ],
+    [
+     507.79,
+     -248.77
+    ],
+    [
+     507.16,
+     -301.22
+    ],
+    [
+     505.35,
+     -424.86
+    ]
+   ]
+  },
+  {
+   "id": "way/674589863",
+   "class": "residential",
+   "name": "شارع القدم شريف",
+   "centreline": [
+    [
+     462.05,
+     -511.84
+    ],
+    [
+     469.5,
+     -479.79
+    ],
+    [
+     470.17,
+     -475.39
+    ],
+    [
+     473.45,
+     -427.98
+    ],
+    [
+     486.67,
+     -301.06
+    ],
+    [
+     489.49,
+     -273.92
+    ]
+   ]
+  },
+  {
+   "id": "way/675090301",
+   "class": "residential",
+   "name": "شارع السلام",
+   "centreline": [
+    [
+     344.02,
+     -475.39
+    ],
+    [
+     352.31,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/675099840",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     296.91,
+     -455.17
+    ],
+    [
+     296.19,
+     -451.51
+    ],
+    [
+     295.81,
+     -448.72
+    ],
+    [
+     296.34,
+     -445.97
+    ],
+    [
+     297.73,
+     -443.51
+    ],
+    [
+     299.84,
+     -441.59
+    ],
+    [
+     302.46,
+     -440.4
+    ]
+   ]
+  },
+  {
+   "id": "way/682568379",
+   "class": "residential",
+   "name": "شارع عبد المنعم رياض",
+   "centreline": [
+    [
+     76.52,
+     -358.51
+    ],
+    [
+     78.03,
+     -462.37
+    ],
+    [
+     80.18,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/688683231",
+   "class": "residential",
+   "name": "شارع عبد الرازق مصطفى",
+   "centreline": [
+    [
+     317.87,
+     -463.91
+    ],
+    [
+     326.72,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/688699826",
+   "class": "residential",
+   "name": "شارع السادات",
+   "centreline": [
+    [
+     415.65,
+     -506.86
+    ],
+    [
+     416.64,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/723182231",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     507.79,
+     -248.77
+    ],
+    [
+     479.37,
+     -248.51
+    ]
+   ]
+  },
+  {
+   "id": "way/723182233",
+   "class": "residential",
+   "name": "شارع القدم شريف",
+   "centreline": [
+    [
+     440.5,
+     -502.02
+    ],
+    [
+     435.66,
+     -462.47
+    ]
+   ]
+  },
+  {
+   "id": "way/723182234",
+   "class": "residential",
+   "name": "شارع أبو بكر الصديق",
+   "centreline": [
+    [
+     486.67,
+     -301.06
+    ],
+    [
+     507.16,
+     -301.22
+    ],
+    [
+     512.0,
+     -301.26
+    ]
+   ]
+  },
+  {
+   "id": "way/723182235",
+   "class": "residential",
+   "name": "شارع الرومالى",
+   "centreline": [
+    [
+     505.35,
+     -424.86
+    ],
+    [
+     512.0,
+     -483.49
+    ]
+   ]
+  },
+  {
+   "id": "way/725889693",
+   "class": "residential",
+   "name": "شارع منصور الصناديلى",
+   "centreline": [
+    [
+     272.26,
+     -512.0
+    ],
+    [
+     257.98,
+     -437.95
+    ]
+   ]
+  },
+  {
+   "id": "way/1151533203",
+   "class": "primary",
+   "name": "شارع الاهرام",
+   "centreline": [
+    [
+     512.0,
+     -6.13
+    ],
+    [
+     492.94,
+     2.04
+    ],
+    [
+     410.84,
+     36.67
+    ],
+    [
+     357.18,
+     59.31
+    ],
+    [
+     323.59,
+     72.96
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

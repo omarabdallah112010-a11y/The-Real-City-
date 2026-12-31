@@ -1,0 +1,145 @@
+{
+ "id": "cairo_t48_-355",
+ "builder": "osm",
+ "name": "Cairo tile 48,-355",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.29982791,
+  "lat": 30.06095635
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 48,-355",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   48,
+   -355
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/699860580",
+   "class": "trunk",
+   "name": "طريق النصر",
+   "centreline": [
+    [
+     -40.38,
+     463.8
+    ],
+    [
+     -51.92,
+     471.83
+    ],
+    [
+     -63.84,
+     479.16
+    ],
+    [
+     -76.14,
+     485.89
+    ],
+    [
+     -88.77,
+     492.02
+    ],
+    [
+     -96.06,
+     495.07
+    ],
+    [
+     -104.63,
+     498.64
+    ],
+    [
+     -120.87,
+     504.3
+    ],
+    [
+     -137.45,
+     508.97
+    ],
+    [
+     -151.39,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/769870088",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     322.26
+    ],
+    [
+     -504.45,
+     312.57
+    ],
+    [
+     -503.1,
+     310.05
+    ],
+    [
+     -502.34,
+     307.91
+    ],
+    [
+     -501.74,
+     304.83
+    ],
+    [
+     -491.08,
+     231.78
+    ],
+    [
+     -488.68,
+     227.91
+    ],
+    [
+     -484.28,
+     226.11
+    ],
+    [
+     -472.7,
+     227.0
+    ],
+    [
+     -466.43,
+     225.72
+    ],
+    [
+     -461.36,
+     223.12
+    ],
+    [
+     -450.98,
+     214.36
+    ],
+    [
+     -444.11,
+     208.57
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

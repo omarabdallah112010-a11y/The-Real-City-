@@ -25,6 +25,9 @@ extends Node3D
 const Content := preload("res://scripts/district/street_content.gd")
 const Geo := preload("res://scripts/world/geo_project.gd")
 const GROUND_MAX_M := 1500.0
+## Ground texture repeat in metres. The UV is world metres over this, so the
+## pattern is a function of position and continues across a section boundary.
+const GROUND_UV_METRES := 60.0
 const DISTRICT_PATH := "res://world/districts/alexandria_central.json"
 
 ## Carriageway width per OSM highway class, in metres. A stated assumption, not a
@@ -263,6 +266,13 @@ static func warm_materials() -> void:
 func _setup_materials() -> void:
 	if _materials_cache.is_empty():
 		_materials_cache["ground"] = Content.surface_material("pavement", Vector2(60.0, 60.0), 0.6, false)
+		# The ground is one continuous surface in the world, so it is mapped in
+		# world space rather than per section. A section's plate carries UVs from
+		# 0 to 1 across its own 1024 m, so with per-plate UVs the texture phase
+		# jumps at every tile boundary - 1024 does not divide by the 60 m repeat -
+		# and a city of tiles reads as a grid of plates however well the geometry
+		# joins. Triplanar world mapping makes the noise a function of position,
+		# so a boundary cannot fall inside a change of texture.
 		_materials_cache["road"] = Content.surface_material("asphalt", Vector2(40.0, 40.0), 0.9, false)
 		# Wall tones are placeholders: the design owns facades, this only needs
 		# the massing to be visible and distinct.
@@ -300,12 +310,52 @@ func _build_ground() -> void:
 		var extent: Dictionary = _data.get("extent_m", {})
 		size_x = float(extent.get("x", 2000.0)) + 200.0
 		size_z = float(extent.get("z", 2000.0)) + 200.0
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(size_x, size_z)
+	# The ground is one continuous surface in the world, so its texture is mapped
+	# from world position rather than from the plate. A PlaneMesh carries UVs from
+	# 0 to 1 across its own plate, so with per-plate UVs the texture phase jumps at
+	# every tile boundary - 1024 m does not divide by the 60 m repeat - and a city
+	# of tiles reads as a grid of plates however well the geometry joins. The UV
+	# here is world metres divided by the repeat, so a boundary cannot fall inside
+	# a change of texture. World triplanar would do the same thing but loses it to
+	# float precision: the world is 490 km from the projection origin, and the
+	# scaled UV there quantises into a flat average colour.
+	var half_x := size_x * 0.5
+	var half_z := size_z * 0.5
+	# A section's plate is built in world metres: the node is placed at the section
+	# offset and the whole builder is translated back by that offset, so the two
+	# cancel and a corner's local coordinate is its world coordinate. A district
+	# built whole is in its own local frame, so its plate is shifted by the anchor.
+	var origin := Vector2.ZERO
+	if not section_enabled:
+		var anchor: Dictionary = _data.get("anchor_lonlat", {})
+		if anchor.has("lon") and anchor.has("lat"):
+			var projected: Vector3 = Geo.lonlat_to_world3(float(anchor["lon"]), float(anchor["lat"]))
+			origin = Vector2(projected.x, projected.z)
+	var corners := [
+		Vector3(-half_x, 0.0, -half_z), Vector3(half_x, 0.0, -half_z),
+		Vector3(half_x, 0.0, half_z), Vector3(-half_x, 0.0, half_z),
+	]
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	var verts := PackedVector3Array(corners)
+	var normals := PackedVector3Array([
+		Vector3.UP, Vector3.UP, Vector3.UP, Vector3.UP])
+	var uvs := PackedVector2Array()
+	for corner in corners:
+		uvs.append(Vector2((origin.x + corner.x) / GROUND_UV_METRES,
+			(origin.y + corner.z) / GROUND_UV_METRES))
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 1, 2, 0, 2, 3])
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var ground_material: StandardMaterial3D = _materials["ground"]
+	ground_material.uv1_scale = Vector3.ONE
 	var node := MeshInstance3D.new()
 	node.name = "Ground"
-	node.mesh = plane
-	node.material_override = _materials["ground"]
+	node.mesh = mesh
+	node.material_override = ground_material
 	if section_enabled:
 		node.position = Vector3(section_offset.x, 0.0, section_offset.y)
 	add_child(node)

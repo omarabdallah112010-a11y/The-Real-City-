@@ -1,0 +1,221 @@
+{
+ "id": "cairo_t40_-360",
+ "builder": "osm",
+ "name": "Cairo tile 40,-360",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.21738207,
+  "lat": 30.10695009
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 40,-360",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   40,
+   -360
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/29423160",
+   "class": "primary",
+   "name": "شارع كورنيش النيل",
+   "centreline": [
+    [
+     -512.0,
+     -115.09
+    ],
+    [
+     -499.6,
+     -95.66
+    ],
+    [
+     -481.08,
+     -70.86
+    ],
+    [
+     -475.5,
+     -64.61
+    ],
+    [
+     -465.62,
+     -53.55
+    ],
+    [
+     -455.44,
+     -44.83
+    ],
+    [
+     -448.35,
+     -38.75
+    ],
+    [
+     -441.5,
+     -32.88
+    ],
+    [
+     -410.13,
+     -12.0
+    ],
+    [
+     -402.32,
+     -6.8
+    ],
+    [
+     -360.53,
+     16.9
+    ],
+    [
+     -315.85,
+     42.24
+    ],
+    [
+     -300.73,
+     50.23
+    ],
+    [
+     -287.38,
+     56.07
+    ],
+    [
+     -210.36,
+     89.8
+    ],
+    [
+     -188.78,
+     98.18
+    ],
+    [
+     -175.86,
+     100.71
+    ],
+    [
+     -165.99,
+     102.65
+    ],
+    [
+     -152.61,
+     103.04
+    ],
+    [
+     -137.03,
+     102.11
+    ],
+    [
+     -119.82,
+     99.35
+    ],
+    [
+     -107.55,
+     96.78
+    ],
+    [
+     45.75,
+     64.69
+    ],
+    [
+     93.71,
+     52.49
+    ],
+    [
+     107.92,
+     50.39
+    ],
+    [
+     115.24,
+     50.7
+    ],
+    [
+     125.58,
+     53.34
+    ],
+    [
+     160.61,
+     69.89
+    ],
+    [
+     192.32,
+     90.17
+    ],
+    [
+     216.08,
+     108.84
+    ],
+    [
+     241.39,
+     132.94
+    ],
+    [
+     260.48,
+     154.83
+    ],
+    [
+     285.74,
+     192.17
+    ],
+    [
+     310.33,
+     228.34
+    ],
+    [
+     340.5,
+     272.73
+    ],
+    [
+     363.15,
+     306.06
+    ],
+    [
+     397.9,
+     357.18
+    ],
+    [
+     432.12,
+     407.53
+    ],
+    [
+     449.29,
+     433.29
+    ],
+    [
+     455.07,
+     442.84
+    ],
+    [
+     467.11,
+     462.73
+    ],
+    [
+     477.94,
+     485.23
+    ],
+    [
+     483.54,
+     499.12
+    ],
+    [
+     487.97,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

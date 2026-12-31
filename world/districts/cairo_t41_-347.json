@@ -1,0 +1,376 @@
+{
+ "id": "cairo_t41_-347",
+ "builder": "osm",
+ "name": "Cairo tile 41,-347",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.2276878,
+  "lat": 29.98736636
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 41,-347",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   41,
+   -347
+  ]
+ ],
+ "road_class_counts": {
+  "motorway_link": 3,
+  "pedestrian": 1,
+  "footway": 2,
+  "residential": 2,
+  "service": 3
+ },
+ "roads": [
+  {
+   "id": "way/174695231",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     110.1,
+     -408.48
+    ],
+    [
+     107.84,
+     -448.82
+    ],
+    [
+     109.58,
+     -455.68
+    ],
+    [
+     115.3,
+     -460.98
+    ],
+    [
+     127.56,
+     -465.38
+    ],
+    [
+     142.09,
+     -468.99
+    ],
+    [
+     159.42,
+     -473.13
+    ],
+    [
+     179.59,
+     -477.55
+    ],
+    [
+     183.8,
+     -478.68
+    ]
+   ]
+  },
+  {
+   "id": "way/174695233",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     183.8,
+     -478.68
+    ],
+    [
+     194.73,
+     -480.76
+    ],
+    [
+     207.92,
+     -482.18
+    ],
+    [
+     221.64,
+     -481.8
+    ],
+    [
+     235.9,
+     -479.34
+    ],
+    [
+     248.03,
+     -473.65
+    ],
+    [
+     260.69,
+     -464.21
+    ],
+    [
+     270.54,
+     -454.51
+    ],
+    [
+     278.67,
+     -442.88
+    ],
+    [
+     283.61,
+     -426.32
+    ],
+    [
+     285.34,
+     -408.48
+    ],
+    [
+     283.87,
+     -394.64
+    ],
+    [
+     278.67,
+     -383.4
+    ],
+    [
+     272.55,
+     -373.5
+    ],
+    [
+     264.09,
+     -361.8
+    ]
+   ]
+  },
+  {
+   "id": "way/174695434",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     63.11,
+     -512.0
+    ],
+    [
+     63.6,
+     -508.3
+    ]
+   ]
+  },
+  {
+   "id": "way/526776597",
+   "class": "pedestrian",
+   "name": "",
+   "centreline": [
+    [
+     -492.77,
+     -492.52
+    ],
+    [
+     -496.34,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/530096772",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -292.82,
+     -501.48
+    ],
+    [
+     -305.49,
+     -502.24
+    ],
+    [
+     -328.36,
+     -503.64
+    ]
+   ]
+  },
+  {
+   "id": "way/530096773",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -305.49,
+     -502.24
+    ],
+    [
+     -305.8,
+     -495.09
+    ]
+   ]
+  },
+  {
+   "id": "way/670385884",
+   "class": "residential",
+   "name": "شارع الدكتور سعد ظلام",
+   "centreline": [
+    [
+     268.94,
+     -383.79
+    ],
+    [
+     239.63,
+     -495.24
+    ],
+    [
+     235.37,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/688884133",
+   "class": "residential",
+   "name": "شارع محمد فتحي",
+   "centreline": [
+    [
+     214.77,
+     -354.9
+    ],
+    [
+     205.82,
+     -385.38
+    ],
+    [
+     194.72,
+     -425.81
+    ],
+    [
+     183.13,
+     -462.4
+    ],
+    [
+     179.59,
+     -477.55
+    ],
+    [
+     174.07,
+     -500.42
+    ],
+    [
+     171.77,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/773155828",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     383.28,
+     -428.79
+    ],
+    [
+     360.98,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/899453635",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     205.82,
+     -385.38
+    ],
+    [
+     174.47,
+     -377.97
+    ]
+   ]
+  },
+  {
+   "id": "way/900415787",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     70.93,
+     -398.39
+    ],
+    [
+     82.42,
+     -401.06
+    ],
+    [
+     100.59,
+     -405.25
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/527247033",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -296.12,
+     -492.96
+    ],
+    [
+     -310.01,
+     -496.01
+    ],
+    [
+     -310.46,
+     -488.61
+    ],
+    [
+     -296.12,
+     -486.87
+    ]
+   ]
+  },
+  {
+   "id": "way/527247034",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -372.31,
+     -512.0
+    ],
+    [
+     -372.31,
+     -490.57
+    ],
+    [
+     -322.11,
+     -489.7
+    ],
+    [
+     -322.11,
+     -497.31
+    ],
+    [
+     -329.29,
+     -497.52
+    ],
+    [
+     -327.1,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

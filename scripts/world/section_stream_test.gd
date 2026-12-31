@@ -49,11 +49,54 @@ func _ready() -> void:
 	var district := _write_fixture()
 	_check_builder_sections(district)
 	_check_streamed_sections(district)
+	_check_ground_uv_continuity(district)
 	print("[section] %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures:
 		print("[section] FAIL %s" % failure)
 	print("[section] %s" % ("PASS" if failures.is_empty() else "FAIL"))
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+
+## The ground is one surface in the world, so two neighbouring sections must map
+## their texture to the same point at the same world coordinate. With per-plate
+## UVs they do not: 1024 m does not divide by the 60 m repeat, so the pattern
+## jumps at every boundary and a city reads as a grid of plates however well the
+## geometry joins. This reads the UVs out of the built meshes rather than trusting
+## the formula, so reverting to a PlaneMesh fails here.
+func _check_ground_uv_continuity(district: Dictionary) -> void:
+	var left = _ground_uvs(district, Vector2(-TILE * 0.5, -TILE * 0.5))
+	var right = _ground_uvs(district, Vector2(TILE * 0.5, -TILE * 0.5))
+	var shared := 0
+	var worst := 0.0
+	for key in left.keys():
+		if not right.has(key):
+			continue
+		shared += 1
+		worst = maxf(worst, (left[key] - right[key]).length())
+	_ok(shared >= 2, "two neighbouring sections share a ground edge (%d shared corners)" % shared)
+	_ok(shared >= 2 and worst <= 0.0001,
+		"the ground texture continues across the seam (worst UV difference %.6f at %d shared corners)" % [worst, shared])
+
+
+## World position -> UV for one section's ground plate, keyed by rounded world XZ.
+func _ground_uvs(district: Dictionary, offset: Vector2) -> Dictionary:
+	var builder = OsmDistrict.new()
+	builder.set_section(offset, TILE)
+	builder.position = Vector3(-offset.x, 0.0, -offset.y)
+	builder.build(district, 0.0, null)
+	add_child(builder)
+	var plate: MeshInstance3D = builder.get_node_or_null("Ground")
+	var out := {}
+	if plate != null and plate.mesh != null and plate.mesh.get_surface_count() > 0:
+		var arrays := plate.mesh.surface_get_arrays(0)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+		for i in range(verts.size()):
+			var world: Vector3 = plate.global_position + verts[i]
+			out[Vector2i(roundi(world.x * 100.0), roundi(world.z * 100.0))] = uvs[i]
+	_ok(out.size() >= 4, "the ground plate carries its own UVs (%d corners)" % out.size())
+	builder.free()
+	return out
 
 
 func _ok(condition: bool, label: String) -> void:

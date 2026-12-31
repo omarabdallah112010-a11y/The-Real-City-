@@ -126,10 +126,11 @@ def coverage_tiles(world_centre_x, world_centre_z, width, depth):
     """Every tile the district's box touches, in the generator's own rule.
 
     The rule is owned by world/districts/build_index.py: the anchor picks the
-    home tile, and the box is centred on the exact projected source-geometry
-    centre. It is duplicated here only so a regenerated district file carries
-    the same tiles the committed one does; the generator validates these
-    against its own computation and fails if the two ever drift apart.
+    home tile, and the box is centred on that tile's centre because that is
+    where the streamer places the district. It is duplicated here only so a
+    regenerated district file carries the same tiles the committed one does;
+    the generator validates these against its own computation and fails the
+    build if the two ever drift apart.
     """
     home_x = math.floor(world_centre_x / 1024.0)
     home_z = math.floor(world_centre_z / 1024.0)
@@ -183,12 +184,22 @@ def main():
                 "outline": [[round(x, 2), round(z, 2)] for x, z in points],
             })
         elif "highway" in tags:
-            roads.append({
+            road = {
                 "id": "way/%d" % element["id"],
                 "class": tags["highway"],
                 "name": tags.get("name", ""),
                 "centreline": [[round(x, 2), round(z, 2)] for x, z in points],
-            })
+            }
+            # A closed way is a loop, and a loop that crosses a tile edge is
+            # clipped into open pieces whose ends do not have to meet anything on
+            # the far side - the loop turns back into itself. Recording that is
+            # what lets the seam check tell a clipped loop from a road that stops
+            # in the middle of nowhere.
+            if len(geometry) > 2:
+                first, last = geometry[0], geometry[-1]
+                if abs(first["lon"] - last["lon"]) < 1e-9 and abs(first["lat"] - last["lat"]) < 1e-9:
+                    road["closed"] = True
+            roads.append(road)
     # A tile with roads but no buildings is still a real place: the corniche at
     # the edge of the clip, the desert road out of town, the port apron. Dropping
     # it does not leave a hole, it hands the tile to the generated fallback,

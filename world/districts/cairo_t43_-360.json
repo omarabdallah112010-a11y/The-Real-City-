@@ -1,0 +1,116 @@
+{
+ "id": "cairo_t43_-360",
+ "builder": "osm",
+ "name": "Cairo tile 43,-360",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.24829926,
+  "lat": 30.10695009
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 43,-360",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   43,
+   -360
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/25049545",
+   "class": "primary",
+   "name": "شارع شبرا",
+   "centreline": [
+    [
+     -246.54,
+     356.69
+    ],
+    [
+     -257.05,
+     351.21
+    ],
+    [
+     -261.39,
+     350.61
+    ],
+    [
+     -264.78,
+     352.02
+    ],
+    [
+     -267.74,
+     354.53
+    ],
+    [
+     -285.01,
+     388.33
+    ],
+    [
+     -292.05,
+     403.75
+    ],
+    [
+     -297.17,
+     426.11
+    ],
+    [
+     -301.73,
+     511.55
+    ],
+    [
+     -301.73,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/29184405",
+   "class": "primary",
+   "name": "شارع شبرا",
+   "centreline": [
+    [
+     -291.78,
+     512.0
+    ],
+    [
+     -291.19,
+     501.64
+    ]
+   ]
+  },
+  {
+   "id": "way/52042432",
+   "class": "trunk",
+   "name": "شارع كورنيش النيل",
+   "centreline": [
+    [
+     -383.34,
+     322.11
+    ],
+    [
+     -512.0,
+     417.65
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

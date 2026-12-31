@@ -1,0 +1,53 @@
+{
+ "id": "cairo_t44_-360",
+ "builder": "osm",
+ "name": "Cairo tile 44,-360",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.25860499,
+  "lat": 30.10695009
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 44,-360",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   44,
+   -360
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/46718019",
+   "class": "primary",
+   "name": "شارع احمد حلمي",
+   "centreline": [
+    [
+     -253.12,
+     512.0
+    ],
+    [
+     -253.44,
+     426.83
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

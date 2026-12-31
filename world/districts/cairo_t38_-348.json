@@ -1,0 +1,182 @@
+{
+ "id": "cairo_t38_-348",
+ "builder": "osm",
+ "name": "Cairo tile 38,-348",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.19677061,
+  "lat": 29.99656511
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 38,-348",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   38,
+   -348
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 8
+ },
+ "roads": [
+  {
+   "id": "way/48040012",
+   "class": "residential",
+   "name": "شارع صبحى المحامى",
+   "centreline": [
+    [
+     156.67,
+     -512.0
+    ],
+    [
+     258.52,
+     -505.7
+    ],
+    [
+     286.68,
+     -506.11
+    ],
+    [
+     345.05,
+     -506.97
+    ],
+    [
+     358.38,
+     -507.23
+    ],
+    [
+     386.33,
+     -509.8
+    ],
+    [
+     396.1,
+     -510.92
+    ],
+    [
+     405.45,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/48040626",
+   "class": "residential",
+   "name": "شارع بورسعيد",
+   "centreline": [
+    [
+     358.38,
+     -507.23
+    ],
+    [
+     358.11,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/48040645",
+   "class": "residential",
+   "name": "شارع المعصراوى",
+   "centreline": [
+    [
+     396.1,
+     -510.92
+    ],
+    [
+     396.05,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/533356571",
+   "class": "residential",
+   "name": "شارع أبو ربيه",
+   "centreline": [
+    [
+     258.26,
+     -512.0
+    ],
+    [
+     258.52,
+     -505.7
+    ]
+   ]
+  },
+  {
+   "id": "way/533356572",
+   "class": "residential",
+   "name": "شارع جمال الدين عماره",
+   "centreline": [
+    [
+     286.68,
+     -506.11
+    ],
+    [
+     286.44,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/688937190",
+   "class": "residential",
+   "name": "شارع هاشم المصرى",
+   "centreline": [
+    [
+     481.82,
+     -512.0
+    ],
+    [
+     491.95,
+     -369.71
+    ]
+   ]
+  },
+  {
+   "id": "way/724078205",
+   "class": "residential",
+   "name": "حارة الاشرم",
+   "centreline": [
+    [
+     391.04,
+     -446.09
+    ],
+    [
+     366.7,
+     -444.97
+    ]
+   ]
+  },
+  {
+   "id": "way/724078206",
+   "class": "residential",
+   "name": "حارة مهدي",
+   "centreline": [
+    [
+     388.87,
+     -475.4
+    ],
+    [
+     365.22,
+     -474.89
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

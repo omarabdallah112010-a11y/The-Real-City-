@@ -1,0 +1,89 @@
+{
+ "id": "cairo_t47_-349",
+ "builder": "osm",
+ "name": "Cairo tile 47,-349",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.28952218,
+  "lat": 30.00576386
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 47,-349",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   47,
+   -349
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/1104368384",
+   "class": "tertiary",
+   "name": "شارع كورنيش الاهرام",
+   "centreline": [
+    [
+     26.28,
+     -319.94
+    ],
+    [
+     -65.9,
+     -353.67
+    ],
+    [
+     -161.38,
+     -388.35
+    ],
+    [
+     -227.26,
+     -413.81
+    ],
+    [
+     -276.71,
+     -431.98
+    ],
+    [
+     -345.69,
+     -457.11
+    ],
+    [
+     -356.89,
+     -460.95
+    ],
+    [
+     -430.52,
+     -488.39
+    ],
+    [
+     -448.98,
+     -495.9
+    ],
+    [
+     -466.94,
+     -504.43
+    ],
+    [
+     -480.8,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

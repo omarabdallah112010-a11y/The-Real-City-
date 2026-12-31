@@ -1,0 +1,211 @@
+{
+ "id": "cairo_t36_-356",
+ "builder": "osm",
+ "name": "Cairo tile 36,-356",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.17615915,
+  "lat": 30.0701551
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 36,-356",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   36,
+   -356
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 11
+ },
+ "roads": [
+  {
+   "id": "way/387383307",
+   "class": "residential",
+   "name": "شارع مكه",
+   "centreline": [
+    [
+     489.79,
+     158.74
+    ],
+    [
+     510.37,
+     160.0
+    ],
+    [
+     512.0,
+     160.1
+    ]
+   ]
+  },
+  {
+   "id": "way/688901996",
+   "class": "residential",
+   "name": "شارع سيد عطوه",
+   "centreline": [
+    [
+     356.47,
+     404.02
+    ],
+    [
+     363.8,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/688957795",
+   "class": "residential",
+   "name": "شارع محمد أبو سريع",
+   "centreline": [
+    [
+     300.65,
+     512.0
+    ],
+    [
+     292.93,
+     395.37
+    ]
+   ]
+  },
+  {
+   "id": "way/688957796",
+   "class": "residential",
+   "name": "شارع الحبيب",
+   "centreline": [
+    [
+     323.2,
+     399.29
+    ],
+    [
+     331.2,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/689121036",
+   "class": "residential",
+   "name": "شارع الحاج امين عثمان",
+   "centreline": [
+    [
+     508.38,
+     426.19
+    ],
+    [
+     512.0,
+     492.9
+    ]
+   ]
+  },
+  {
+   "id": "way/689121038",
+   "class": "residential",
+   "name": "شارع الحرمين",
+   "centreline": [
+    [
+     484.29,
+     512.0
+    ],
+    [
+     479.49,
+     421.28
+    ]
+   ]
+  },
+  {
+   "id": "way/689121039",
+   "class": "residential",
+   "name": "شارع عمر بن الخطاب",
+   "centreline": [
+    [
+     459.82,
+     512.0
+    ],
+    [
+     455.32,
+     417.84
+    ]
+   ]
+  },
+  {
+   "id": "way/689121041",
+   "class": "residential",
+   "name": "شارع بيومى الشيخ",
+   "centreline": [
+    [
+     393.65,
+     512.0
+    ],
+    [
+     394.25,
+     504.67
+    ],
+    [
+     388.12,
+     408.27
+    ]
+   ]
+  },
+  {
+   "id": "way/689166623",
+   "class": "residential",
+   "name": "شارع المستشار شعبان بسطاوى",
+   "centreline": [
+    [
+     495.37,
+     414.51
+    ],
+    [
+     510.37,
+     160.0
+    ]
+   ]
+  },
+  {
+   "id": "way/723528502",
+   "class": "residential",
+   "name": "شارع السلام",
+   "centreline": [
+    [
+     425.49,
+     413.67
+    ],
+    [
+     431.22,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/892242325",
+   "class": "residential",
+   "name": "شارع احمد عبد العزيز",
+   "centreline": [
+    [
+     441.04,
+     415.84
+    ],
+    [
+     446.96,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

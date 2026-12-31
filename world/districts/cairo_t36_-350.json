@@ -1,0 +1,204 @@
+{
+ "id": "cairo_t36_-350",
+ "builder": "osm",
+ "name": "Cairo tile 36,-350",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.17615915,
+  "lat": 30.0149626
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Cairo tile 36,-350",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/cairo_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   36,
+   -350
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/192489301",
+   "class": "tertiary",
+   "name": "شارع ابراهيم نافع",
+   "centreline": [
+    [
+     512.0,
+     15.18
+    ],
+    [
+     487.92,
+     17.81
+    ],
+    [
+     469.21,
+     20.14
+    ],
+    [
+     454.6,
+     21.81
+    ],
+    [
+     422.04,
+     25.49
+    ],
+    [
+     380.33,
+     30.28
+    ],
+    [
+     336.01,
+     35.1
+    ],
+    [
+     298.53,
+     39.51
+    ],
+    [
+     267.12,
+     43.2
+    ]
+   ]
+  },
+  {
+   "id": "way/688174860",
+   "class": "residential",
+   "name": "شارع حسين الضو",
+   "centreline": [
+    [
+     435.17,
+     -441.83
+    ],
+    [
+     460.71,
+     -454.91
+    ],
+    [
+     493.29,
+     -471.6
+    ],
+    [
+     512.0,
+     -478.25
+    ]
+   ]
+  },
+  {
+   "id": "way/1588073129",
+   "class": "tertiary",
+   "name": "شارع مساكن كفر طهرمس",
+   "centreline": [
+    [
+     512.0,
+     42.14
+    ],
+    [
+     499.65,
+     43.4
+    ],
+    [
+     472.9,
+     45.79
+    ],
+    [
+     467.13,
+     46.43
+    ],
+    [
+     346.2,
+     62.07
+    ],
+    [
+     296.94,
+     68.48
+    ],
+    [
+     291.54,
+     69.9
+    ],
+    [
+     285.83,
+     72.18
+    ],
+    [
+     272.88,
+     77.72
+    ],
+    [
+     254.61,
+     87.66
+    ],
+    [
+     246.14,
+     91.92
+    ],
+    [
+     240.16,
+     94.91
+    ],
+    [
+     231.05,
+     98.84
+    ],
+    [
+     222.38,
+     102.74
+    ],
+    [
+     215.49,
+     105.52
+    ],
+    [
+     201.59,
+     110.66
+    ],
+    [
+     191.6,
+     113.47
+    ],
+    [
+     166.28,
+     120.06
+    ],
+    [
+     126.57,
+     129.49
+    ],
+    [
+     102.98,
+     133.9
+    ],
+    [
+     84.7,
+     137.27
+    ],
+    [
+     62.47,
+     140.17
+    ],
+    [
+     49.33,
+     141.31
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

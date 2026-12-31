@@ -97,9 +97,10 @@ func _ready() -> void:
 ## factor of three: the densest real tile in Alexandria is 2,946 buildings,
 ## 3,141 collision shapes and 32,964 triangles.
 ##
-## These ceilings are re-derived from the built city. The city is 90 sections,
-## 18,433 buildings, 429,298 triangles and 24,725 collision shapes; the densest
-## tile is alexandria_t-81_-481 at 3,141 shapes and 32,964 triangles. The ceiling
+## These ceilings are re-derived from the built cities. Alexandria and Cairo
+## together are 257 sections, 53,040 buildings, 1,361,928 triangles and 81,903
+## collision shapes; the densest tile is still alexandria_t-81_-481 at 3,137
+## shapes and 32,938 triangles, with Cairo's densest below it. The ceiling
 ## sits about 25% above that: enough that a slightly denser block than anything
 ## in Alexandria today does not fail the build, close enough that a tile carrying
 ## a quarter again as much collision as the worst real one does fail it. That is

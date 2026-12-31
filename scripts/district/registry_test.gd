@@ -47,20 +47,23 @@ func _check_real_index() -> void:
 	var registry = Registry.new()
 	_ok(registry.load_all(), "the committed index loads")
 	_ok(registry.load_errors.is_empty(), "the committed index loads without errors: %s" % str(registry.load_errors))
-	# The world is a city of 1 km tile districts. Alexandria is 104 of them, the
-	# two hand-run districts keep the ground the city does not reach, and the
-	# authored corniche blockout is fully superseded by the city: its tiles are
-	# real OSM data now, so it is deliberately not indexed.
+	# The world is two cities of 1 km tile districts. Alexandria is 104 of them,
+	# Cairo 148, and one hand-run district keeps the ground the cities do not
+	# reach. The authored corniche blockout and the fully superseded
+	# alexandria_central are deliberately out of the index: their ground is real
+	# OSM data now, and a district that declares 5,983 buildings while building
+	# none is a trap for the next person and makes the sum guard meaningless.
 	var city := 0
 	for district_id in registry.ids():
-		if String(district_id).begins_with("alexandria_t"):
+		if String(district_id).begins_with("alexandria_t") or String(district_id).begins_with("cairo_t"):
 			city += 1
-	_ok(city >= 100, "the city's tile districts are indexed (%d)" % city)
-	_ok(registry.ids().size() == city + 2, "the city plus the two hand-run districts, and nothing else: %d" % registry.ids().size())
+	_ok(city >= 200, "the cities' tile districts are indexed (%d)" % city)
+	_ok(registry.ids().size() == city + 1, "the cities plus the one hand-run district left standing, and nothing else: %d" % registry.ids().size())
 	_ok(registry.tiles_of("alexandria_corniche").is_empty(),
 		"the authored corniche yields its tile to the city rather than drawing over it (%d)" % registry.tiles_of("alexandria_corniche").size())
-	_ok(registry.tiles_of("alexandria_central").size() > 1, "the hand-run district keeps the ground the city does not cover (%d tiles)" % registry.tiles_of("alexandria_central").size())
-	_ok(registry.tiles_of("alexandria_sidigaber").size() > 0, "Sidi Gaber keeps its ground (%d tiles)" % registry.tiles_of("alexandria_sidigaber").size())
+	_ok(registry.tiles_of("alexandria_central").is_empty(),
+		"the fully superseded hand-run district is out of the index (%d)" % registry.tiles_of("alexandria_central").size())
+	_ok(registry.tiles_of("alexandria_sidigaber").size() > 0, "Sidi Gaber keeps the ground the city does not cover (%d tiles)" % registry.tiles_of("alexandria_sidigaber").size())
 	for coords in registry.by_tile.keys():
 		var section: Dictionary = registry.section_for(coords)
 		_ok(not section.is_empty(), "the home tile %s resolves to a section" % str(coords))
@@ -200,23 +203,23 @@ func _check_cache() -> void:
 	var empty: Dictionary = registry.cache_stats()
 	_ok(empty["districts_loaded"] == 0, "loading the index parses no district payloads (%d)" % empty["districts_loaded"])
 	_ok(empty["bytes_loaded"] == 0, "and holds no bytes (%d)" % empty["bytes_loaded"])
-	var loaded: Dictionary = registry.load_district("alexandria_central")
+	var loaded: Dictionary = registry.load_district("alexandria_t-87_-479")
 	_ok(not loaded.is_empty(), "a district loads on demand")
 	var after: Dictionary = registry.cache_stats()
 	_ok(after["districts_loaded"] == 1, "exactly one district is cached after one load (%d)" % after["districts_loaded"])
 	_ok(after["bytes_loaded"] > 100000, "the cache reports the bytes it holds (%d)" % after["bytes_loaded"])
-	registry.note_section_loaded("alexandria_central")
-	registry.note_section_freed("alexandria_central")
+	registry.note_section_loaded("alexandria_t-87_-479")
+	registry.note_section_freed("alexandria_t-87_-479")
 	var released: Dictionary = registry.cache_stats()
 	_ok(released["districts_loaded"] == 0, "the payload is released when its last section frees (%d)" % released["districts_loaded"])
 	_ok(released["bytes_loaded"] == 0, "and the bytes go with it (%d)" % released["bytes_loaded"])
 	# Two sections holding the same district: the first free must not drop it.
-	registry.load_district("alexandria_central")
-	registry.note_section_loaded("alexandria_central")
-	registry.note_section_loaded("alexandria_central")
-	registry.note_section_freed("alexandria_central")
+	registry.load_district("alexandria_t-87_-479")
+	registry.note_section_loaded("alexandria_t-87_-479")
+	registry.note_section_loaded("alexandria_t-87_-479")
+	registry.note_section_freed("alexandria_t-87_-479")
 	_ok(registry.cache_stats()["districts_loaded"] == 1, "one free of two does not release the payload")
-	registry.note_section_freed("alexandria_central")
+	registry.note_section_freed("alexandria_t-87_-479")
 	_ok(registry.cache_stats()["districts_loaded"] == 0, "the second free does")
 
 
