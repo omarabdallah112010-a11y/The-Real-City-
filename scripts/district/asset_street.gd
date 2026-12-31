@@ -68,15 +68,21 @@ func _setup_materials() -> void:
 
 
 func _wall_material(color: Color) -> StandardMaterial3D:
+	# One real CC0 plaster surface (Poly Haven, CC0 1.0, see
+	# assets/textures/plastered_wall/SOURCE.md), tinted per wall material so the
+	# street keeps four distinct building tones without four texture sets.
+	# Verified first in scenes/wall_test.tscn, then here.
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
-	material.roughness = 0.88
-	# Fine grain so a flat wall is not a flat colour under the evening sun.
-	material.albedo_texture = _grain_texture(color, 0.9, 41)
-	material.uv1_scale = Vector3(6.0, 6.0, 1.0)
+	material.albedo_texture = load("res://assets/textures/plastered_wall/plastered_wall_diff_1k.jpg")
 	material.normal_enabled = true
-	material.normal_texture = _normal_texture(41, 0.6)
-	material.normal_scale = 0.12
+	material.normal_texture = load("res://assets/textures/plastered_wall/plastered_wall_nor_gl_1k.jpg")
+	material.normal_scale = 0.5
+	material.roughness_texture = load("res://assets/textures/plastered_wall/plastered_wall_rough_1k.jpg")
+	material.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GRAYSCALE
+	material.roughness = 1.0
+	material.uv1_scale = Vector3(3.0, 3.0, 1.0)
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	return material
 
 
