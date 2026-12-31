@@ -513,3 +513,9 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the corniche's street props — lamps, planters, benches — still have no collision, so a player walks through them. Footprints decomposing into more than six convex pieces fall back to a hull, which can leave a small gap or a small overhang on unusually shaped blocks.
 - Next: none in this lane; the street props' collision is a small open question held for the design.
 - Coordination needed: none.
+
+### 2026-12-31 - corniche building collision
+- Committed: collision for the corniche's 346 buildings, one static body per district with one box shape per building, built with the geometry and freed with it. Cost on the real district: 346 shapes, 4,152 triangles, one body, build 213 ms.
+- Tested: corniche_collision_test.tscn, 9 checks. The wall blocks at every sampled building, the air a metre in front of a facade is clear, the shopfront approach is walkable, and the street between blocks is walkable. Probes within 0.3 m of another building at a block corner are skipped and counted.
+- Not covered: the corniche's three landmarks (mosque, fort, library) and its street props still have no collision. Props wait for the design; the landmarks are composite structures better decided with it.
+- Imported and run in Godot: yes. Tested in a scene: yes. Tested on Android: no.
