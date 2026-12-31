@@ -25,6 +25,10 @@ func _init() -> void:
 		var build_ms := float(Time.get_ticks_usec() - started) / 1000.0
 		built[String(data.get("id", "?"))] = builder
 		var calls := int(builder.get("draw_calls")) if builder.get("draw_calls") != null else int(builder.get("batch_count"))
+		if builder.get("collision_shapes") != null:
+			print("[two] %-20s collision bodies=%d shapes=%d triangles=%d" % [
+				String(data.get("id", "?")), int(builder.collision_bodies),
+				int(builder.collision_shapes), int(builder.collision_triangles)])
 		print("[two] %-20s build=%.0f ms buildings=%d triangles=%d draws=%d hulls=%d skipped=%d" % [
 			String(data.get("id", "?")), build_ms, builder.building_count, builder.triangle_count, calls,
 			int(builder.get("fallback_hulls")) if builder.get("fallback_hulls") != null else -1,

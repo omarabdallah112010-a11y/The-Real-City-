@@ -1,0 +1,184 @@
+extends Node3D
+
+## Collision for streamed district geometry, tested where it breaks.
+##
+##   xvfb-run -a -s "-screen 0 640x360x24" godot --path . \
+##       --rendering-driver opengl3 --resolution 320x180 \
+##       res://scenes/osm_collision_test.tscn
+##
+## Three shapes are probed, because they are the three ways a collision scheme
+## fails: a plain rectangle (a box gets it right), an L-shaped block (a box puts
+## a wall across the notch, and a single convex hull fills the notch with air
+## nobody can walk through), and a shopfront recess (walls must stop you, the
+## recess must not).
+##
+## Then the same building is probed across a tile seam, because a section owns
+## the whole footprint of a building whose centroid is in it and the player
+## walking in from the next tile must still be stopped. And the section is freed
+## at the end, because collision that outlives its geometry is an invisible wall
+## where a building used to be.
+
+const ChunkScript := preload("res://scripts/world/world_chunk.gd")
+const Registry := preload("res://scripts/district/district_registry.gd")
+
+const TILE := 1024.0
+const FIXTURE_DISTRICT := "user://collision_fixture.json"
+const FIXTURE_INDEX := "user://collision_fixture_index.json"
+
+var checks := 0
+var failures: PackedStringArray = PackedStringArray()
+var probe := BoxShape3D.new()
+var home := Vector2i(0, 0)
+
+
+func _ready() -> void:
+	probe.size = Vector3(0.4, 1.4, 0.4)
+	var district := _write_fixture()
+	var registry = Registry.new()
+	registry.load_all(FIXTURE_INDEX)
+	var chunks := {}
+	for tile in [[0, 0], [1, 0]]:
+		var coords := Vector2i(int(tile[0]), int(tile[1]))
+		var chunk = ChunkScript.new()
+		chunk.districts = registry
+		chunk.build(coords, 1, {}, ChunkScript.Lod.DETAIL)
+		chunk.position = Vector3((float(coords.x) + 0.5) * TILE, 0.0, (float(coords.y) + 0.5) * TILE)
+		add_child(chunk)
+		chunks[coords] = chunk
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+	var space := get_world_3d().direct_space_state
+	var origin := Vector3(TILE * 0.5, 0.0, TILE * 0.5)   # district-local (0,0)
+
+	# A plain rectangle at local (-300, -300), 40 x 40.
+	_expect_blocked(space, origin + Vector3(-300.0, 1.2, -300.0), "rectangle: inside the footprint")
+	_expect_clear(space, origin + Vector3(-300.0, 1.2, -240.0), "rectangle: the street outside it")
+
+	# An L at local (180..260, -220..-140) with the notch at (220..260, -180..-140).
+	_expect_blocked(space, origin + Vector3(200.0, 1.2, -200.0), "L: long arm")
+	_expect_blocked(space, origin + Vector3(240.0, 1.2, -200.0), "L: short arm")
+	_expect_clear(space, origin + Vector3(240.0, 1.2, -160.0), "L: the notch stays walkable")
+
+	# A recess: two side walls and a back wall, open to the south.
+	_expect_blocked(space, origin + Vector3(-54.0, 1.2, 150.0), "recess: left wall")
+	_expect_blocked(space, origin + Vector3(54.0, 1.2, 150.0), "recess: right wall")
+	_expect_blocked(space, origin + Vector3(0.0, 1.2, 194.0), "recess: back wall")
+	_expect_clear(space, origin + Vector3(0.0, 1.2, 150.0), "recess: the shopfront stays walkable")
+
+	# A building straddling the seam at world x = 1024, local x 480..560.
+	var seam := Vector3(TILE, 0.0, TILE * 0.5)
+	_expect_blocked(space, seam + Vector3(-30.0, 1.2, -300.0), "seam: blocked from the home tile side")
+	_expect_blocked(space, seam + Vector3(30.0, 1.2, -300.0), "seam: blocked from the neighbour tile side")
+
+	_check_budget(chunks)
+
+	# Free the neighbour section and confirm its collision went with it.
+	chunks[Vector2i(1, 0)].free()
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	space = get_world_3d().direct_space_state
+	_expect_clear(space, seam + Vector3(30.0, 1.2, -300.0), "collision is freed with its section")
+
+	print("[collision] %d checks, %d failures" % [checks, failures.size()])
+	for failure in failures:
+		print("[collision] FAIL %s" % failure)
+	print("[collision] %s" % ("PASS" if failures.is_empty() else "FAIL"))
+	get_tree().quit(0 if failures.is_empty() else 1)
+
+
+## Budget, set from the real district rather than from the fixture: one tile of
+## central Alexandria is 316 shapes, 5,456 triangles and one body. The ceiling
+## leaves headroom for a denser tile while still failing if collision starts
+## costing an order of magnitude more than the geometry it stands for.
+const MAX_SHAPES_PER_TILE := 500
+const MAX_TRIANGLES_PER_TILE := 8000
+
+
+func _check_budget(chunks: Dictionary) -> void:
+	for coords in chunks.keys():
+		var chunk = chunks[coords]
+		var builder: Node = chunk.get_node_or_null("District")
+		if builder == null:
+			continue
+		var shapes: int = int(builder.get("collision_shapes"))
+		var tris: int = int(builder.get("collision_triangles"))
+		var bodies: int = int(builder.get("collision_bodies"))
+		print("[collision] tile %s: %d bodies, %d shapes, %d triangles" % [str(coords), bodies, shapes, tris])
+		_ok(shapes > 0, "tile %s has collision (%d shapes)" % [str(coords), shapes])
+		_ok(bodies == 1, "tile %s carries one collision body, not one per building (%d)" % [str(coords), bodies])
+		_ok(shapes <= MAX_SHAPES_PER_TILE, "tile %s stays inside the shape budget (%d of %d)" % [
+			str(coords), shapes, MAX_SHAPES_PER_TILE])
+		_ok(tris <= MAX_TRIANGLES_PER_TILE, "tile %s stays inside the triangle budget (%d of %d)" % [
+			str(coords), tris, MAX_TRIANGLES_PER_TILE])
+
+
+func _expect_clear(space: PhysicsDirectSpaceState3D, at: Vector3, label: String) -> void:
+	var hits := _query(space, at)
+	_ok(hits.is_empty(), "%s (found %d)" % [label, hits.size()])
+
+
+func _expect_blocked(space: PhysicsDirectSpaceState3D, at: Vector3, label: String) -> void:
+	var hits := _query(space, at)
+	_ok(not hits.is_empty(), label)
+
+
+func _query(space: PhysicsDirectSpaceState3D, at: Vector3) -> Array:
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = probe
+	query.transform = Transform3D(Basis.IDENTITY, at)
+	query.collision_mask = 0xFFFFFFFF
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+	query.margin = 0.01
+	return space.intersect_shape(query)
+
+
+func _ok(condition: bool, label: String) -> void:
+	checks += 1
+	if condition:
+		print("[collision] ok   %s" % label)
+	else:
+		failures.append(label)
+		print("[collision] FAIL %s" % label)
+
+
+func _write_fixture() -> Dictionary:
+	var buildings: Array = [
+		{"kind": "residential", "height_m": 12.0,
+			"outline": [[-320.0, -320.0], [-280.0, -320.0], [-280.0, -280.0], [-320.0, -280.0]]},
+		{"kind": "residential", "height_m": 14.0,
+			"outline": [[180.0, -220.0], [260.0, -220.0], [260.0, -180.0], [220.0, -180.0],
+				[220.0, -140.0], [180.0, -140.0]]},
+		{"kind": "shop", "height_m": 8.0,
+			"outline": [[-60.0, 100.0], [-48.0, 100.0], [-48.0, 200.0], [-60.0, 200.0]]},
+		{"kind": "shop", "height_m": 8.0,
+			"outline": [[48.0, 100.0], [60.0, 100.0], [60.0, 200.0], [48.0, 200.0]]},
+		{"kind": "shop", "height_m": 8.0,
+			"outline": [[-60.0, 188.0], [60.0, 188.0], [60.0, 200.0], [-60.0, 200.0]]},
+		# Straddles the tile seam at local x 512.
+		{"kind": "residential", "height_m": 12.0,
+			"outline": [[480.0, -320.0], [560.0, -320.0], [560.0, -280.0], [480.0, -280.0]]},
+	]
+	var district := {"id": "collision_fixture", "builder": "osm",
+		"extent_m": {"x": TILE, "z": TILE}, "buildings": buildings, "roads": []}
+	var file := FileAccess.open(FIXTURE_DISTRICT, FileAccess.WRITE)
+	file.store_string(JSON.stringify(district, "  "))
+	file.close()
+	var sections: Array = []
+	var tiles: Array = []
+	for tile in [[0, 0], [1, 0]]:
+		tiles.append(tile)
+		sections.append({"tile": tile, "offset_m": [float(tile[0]) * TILE, float(tile[1]) * TILE]})
+	var index := FileAccess.open(FIXTURE_INDEX, FileAccess.WRITE)
+	index.store_string(JSON.stringify({
+		"format": "the-real-city/districts/3",
+		"districts": [{
+			"id": "collision_fixture", "builder": "osm", "file": FIXTURE_DISTRICT,
+			"origin_m": [TILE * 0.5, TILE * 0.5],
+			"extent_m": {"x": TILE * 2.0, "z": TILE},
+			"home_tile": [0, 0], "tiles": tiles, "sections": sections,
+		}],
+	}, "  "))
+	index.close()
+	return district

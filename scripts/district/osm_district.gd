@@ -48,6 +48,14 @@ var landmark_count: int = 0
 var ground_y: float = 0.0
 var fallback_hulls: int = 0
 var skipped_polygons: int = 0
+## Collision, counted so a tile's cost can be asserted rather than admired. A
+## footprint becomes a box when it is a rectangle and convex pieces when it is
+## not, because a box round an L-shaped block puts a wall across the notch and a
+## single hull fills the notch with air nobody can walk through.
+var collision_shapes: int = 0
+var collision_triangles: int = 0
+var collision_bodies: int = 0
+const MAX_COLLISION_PIECES := 6
 
 var _tools: Dictionary = {}
 var _tool_material: Dictionary = {}
@@ -275,6 +283,7 @@ func _build_buildings(buildings: Array) -> void:
 					print("[osm] skipped ring n=%d pts=%s" % [polygon.size(), str(polygon)])
 				skipped_polygons += 1
 				continue
+		_build_collision(polygon, height)
 		# Roof.
 		for index in indices:
 			var point := polygon[index]
@@ -300,6 +309,58 @@ func _build_buildings(buildings: Array) -> void:
 			triangle_count += 2
 		triangle_count += indices.size() / 3
 		building_count += 1
+
+
+## One static body per section, holding one shape per footprint or per convex
+## piece of one. A body per building would be 194 bodies in a real tile and
+## about 1,700 across a loaded ring, and the physics broadphase pays for every
+## one of them; the shapes are the part that actually does the work.
+##
+## The body is a child of this builder, which is a child of the chunk, so
+## collision is built when the section is built and freed when the section is
+## freed: a body that outlived its geometry would be an invisible wall where a
+## building used to be.
+func _collision_body() -> StaticBody3D:
+	var existing := get_node_or_null("DistrictCollision") as StaticBody3D
+	if existing != null:
+		return existing
+	var body := StaticBody3D.new()
+	body.name = "DistrictCollision"
+	body.collision_layer = 1
+	body.collision_mask = 1
+	add_child(body)
+	collision_bodies += 1
+	return body
+
+
+func _build_collision(polygon: PackedVector2Array, height: float) -> void:
+	if polygon.size() < 3:
+		return
+	var pieces: Array = Geometry2D.decompose_polygon_in_convex(polygon)
+	if pieces.is_empty() or pieces.size() > MAX_COLLISION_PIECES:
+		# A convex hull is the fallback rather than nothing: a slightly wrong
+		# wall beats a building you can walk through.
+		pieces = [Geometry2D.convex_hull(polygon)]
+	var body := _collision_body()
+	for piece in pieces:
+		var ring: PackedVector2Array = piece
+		if ring.size() > 1 and ring[0].is_equal_approx(ring[ring.size() - 1]):
+			ring.remove_at(ring.size() - 1)
+		if ring.size() < 3:
+			continue
+		var points := PackedVector3Array()
+		for point in ring:
+			points.append(Vector3(point.x, 0.0, point.y))
+			points.append(Vector3(point.x, height, point.y))
+		var shape := ConvexPolygonShape3D.new()
+		shape.points = points
+		var node := CollisionShape3D.new()
+		node.shape = shape
+		body.add_child(node)
+		collision_shapes += 1
+		# A prism of an n-gon costs about four triangles a side pair, which is
+		# what the convex decomposition charges the physics server.
+		collision_triangles += 4 * ring.size()
 
 
 func _commit() -> void:
