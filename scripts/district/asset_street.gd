@@ -591,7 +591,7 @@ func _build_furniture() -> void:
 		_add_collider(car_pos + Vector3(0.0, 0.75, 0.0), Vector3(1.9, 1.5, 4.4), PI * 0.5)
 		x += _rng.randf_range(14.0, 26.0)
 	for paint in paints:
-		_add_multimesh(String(paint[0]), _car_mesh(paint[1], paint[2]), car_transforms[paint[0]], 340)
+		_add_multimesh(String(paint[0]), _car_mesh(paint[1], paint[2]), car_transforms[paint[0]], 340, Color.BLACK)
 
 	# Bollards are static merged geometry; lamp posts are real models, placed in
 	# _build_props().
@@ -649,7 +649,8 @@ func _build_props() -> void:
 		x += 120.0
 
 
-func _add_multimesh(node_name: String, mesh: Mesh, transforms: Array, tris_per_instance: int) -> void:
+func _add_multimesh(node_name: String, mesh: Mesh, transforms: Array, tris_per_instance: int,
+		emission: Color = Color(0.10, 0.16, 0.06)) -> void:
 	if transforms.is_empty():
 		return
 	var multimesh := MultiMesh.new()
@@ -664,8 +665,10 @@ func _add_multimesh(node_name: String, mesh: Mesh, transforms: Array, tris_per_i
 	var material := StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
 	material.roughness = 0.95
-	material.emission_enabled = true
-	material.emission = Color(0.10, 0.16, 0.06)
+	# Palms carry a little green bounce light; cars must not, or the paint
+	# turns green.
+	material.emission_enabled = emission != Color.BLACK
+	material.emission = emission
 	material.emission_energy_multiplier = 1.0
 	node.material_override = material
 	add_child(node)
@@ -675,9 +678,52 @@ func _add_multimesh(node_name: String, mesh: Mesh, transforms: Array, tris_per_i
 
 # ---------------------------------------------------------------- assets
 
+## Coloured mesh builder. SurfaceTool.set_color() does not reach geometry added
+## with append_from(), so a mesh built that way carries no vertex colours and
+## renders black under a material that uses vertex colour as albedo. This writes
+## the colour array itself, part by part.
+class MeshBuilder:
+	var verts := PackedVector3Array()
+	var norms := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var cols := PackedColorArray()
+	var idx := PackedInt32Array()
+
+	func add(source: Mesh, xform: Transform3D, colour: Color) -> void:
+		var arrays := source.surface_get_arrays(0)
+		var src_v: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var src_n: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var src_uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV] if arrays[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
+		var src_i: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		var normal_basis := xform.basis.inverse().transposed()
+		var base := verts.size()
+		for i in range(src_v.size()):
+			verts.append(xform * src_v[i])
+			norms.append((normal_basis * src_n[i]).normalized())
+			uvs.append(src_uv[i] if i < src_uv.size() else Vector2.ZERO)
+			cols.append(colour)
+		if src_i.is_empty():
+			for i in range(src_v.size()):
+				idx.append(base + i)
+		else:
+			for i in src_i:
+				idx.append(base + i)
+
+	func build() -> ArrayMesh:
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		arrays[Mesh.ARRAY_NORMAL] = norms
+		arrays[Mesh.ARRAY_TEX_UV] = uvs
+		arrays[Mesh.ARRAY_COLOR] = cols
+		arrays[Mesh.ARRAY_INDEX] = idx
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		return mesh
+
+
 func _palm_mesh() -> ArrayMesh:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var builder := MeshBuilder.new()
 	var y := 0.0
 	var radius := 0.4
 	for segment in range(4):
@@ -686,8 +732,8 @@ func _palm_mesh() -> ArrayMesh:
 		trunk.bottom_radius = radius
 		trunk.height = 2.0
 		trunk.radial_segments = 7
-		tool.set_color(Color("#7a6247").darkened(0.1 * float(segment)))
-		tool.append_from(trunk, 0, Transform3D(Basis(), Vector3(0.05 * float(segment), y + 1.0, 0.0)))
+		builder.add(trunk, Transform3D(Basis(), Vector3(0.05 * float(segment), y + 1.0, 0.0)),
+			Color("#7a6247").darkened(0.1 * float(segment)))
 		y += 2.0
 		radius *= 0.82
 	var frond := BoxMesh.new()
@@ -700,41 +746,35 @@ func _palm_mesh() -> ArrayMesh:
 			var angle := TAU * float(i) / float(count) + float(row) * 0.42
 			var droop := -42.0 + float(row) * 16.0
 			var basis := Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, deg_to_rad(droop))
-			tool.set_color(leaf_a if (i + row) % 2 == 0 else leaf_b)
-			tool.append_from(frond, 0, Transform3D(basis, basis.z * 1.6 + Vector3(0.15, y + 0.3 + float(row) * 0.22, 0.0)))
-	return tool.commit()
+			builder.add(frond, Transform3D(basis, basis.z * 1.6 + Vector3(0.15, y + 0.3 + float(row) * 0.22, 0.0)),
+				leaf_a if (i + row) % 2 == 0 else leaf_b)
+	return builder.build()
 
 
 func _car_mesh(paint: Color = Color("#c9c2b4"), taxi: bool = false) -> ArrayMesh:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var builder := MeshBuilder.new()
 	var body := BoxMesh.new()
 	body.size = Vector3(1.8, 0.7, 4.3)
-	tool.set_color(paint)
-	tool.append_from(body, 0, Transform3D(Basis(), Vector3(0.0, 0.6, 0.0)))
+	builder.add(body, Transform3D(Basis(), Vector3(0.0, 0.6, 0.0)), paint)
 	var cabin := BoxMesh.new()
 	cabin.size = Vector3(1.66, 0.6, 2.0)
-	tool.set_color(Color("#2c3a42"))
-	tool.append_from(cabin, 0, Transform3D(Basis(), Vector3(0.0, 1.24, -0.1)))
+	builder.add(cabin, Transform3D(Basis(), Vector3(0.0, 1.24, -0.1)), Color("#2c3a42"))
 	var wheel := CylinderMesh.new()
 	wheel.top_radius = 0.32
 	wheel.bottom_radius = 0.32
 	wheel.height = 0.22
 	wheel.radial_segments = 8
-	tool.set_color(Color("#1c2026"))
 	for sx in [-0.9, 0.9]:
 		for sz in [-1.3, 1.3]:
-			tool.append_from(wheel, 0, Transform3D(Basis(Vector3.FORWARD, deg_to_rad(90.0)), Vector3(sx, 0.32, sz)))
+			builder.add(wheel, Transform3D(Basis(Vector3.FORWARD, deg_to_rad(90.0)), Vector3(sx, 0.32, sz)), Color("#1c2026"))
 	if taxi:
 		# The black panels front and rear that make an Egyptian taxi a taxi,
 		# and the lit sign on the roof.
 		var panel := BoxMesh.new()
 		panel.size = Vector3(1.82, 0.46, 0.6)
-		tool.set_color(Color("#20242a"))
-		tool.append_from(panel, 0, Transform3D(Basis(), Vector3(0.0, 0.34, 1.9)))
-		tool.append_from(panel, 0, Transform3D(Basis(), Vector3(0.0, 0.34, -1.9)))
+		builder.add(panel, Transform3D(Basis(), Vector3(0.0, 0.34, 1.9)), Color("#20242a"))
+		builder.add(panel, Transform3D(Basis(), Vector3(0.0, 0.34, -1.9)), Color("#20242a"))
 		var sign := BoxMesh.new()
 		sign.size = Vector3(0.62, 0.2, 0.26)
-		tool.set_color(Color("#f0c33c"))
-		tool.append_from(sign, 0, Transform3D(Basis(), Vector3(0.0, 1.64, -0.1)))
-	return tool.commit()
+		builder.add(sign, Transform3D(Basis(), Vector3(0.0, 1.64, -0.1)), Color("#f0c33c"))
+	return builder.build()
