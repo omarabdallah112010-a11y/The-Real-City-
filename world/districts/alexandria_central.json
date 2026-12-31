@@ -1,11 +1,12 @@
 {
  "id": "alexandria_central",
+ "builder": "osm",
  "name": "Central Alexandria — Raml Station, Nabi Daniel, Fouad Street",
  "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
  "size_m": 995.2,
  "anchor_lonlat": {
-  "lon": 30.8,
-  "lat": 26.8
+  "lon": 29.906281,
+  "lat": 31.19815
  },
  "source": {
   "dataset": "OpenStreetMap extract, central Alexandria",
@@ -15303,5 +15304,10 @@
    ]
   }
  ],
- "builder": "osm"
+ "tiles": [
+  [
+   -87,
+   -479
+  ]
+ ]
 }

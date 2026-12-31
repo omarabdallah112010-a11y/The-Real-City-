@@ -21,7 +21,7 @@ func _ready() -> void:
 	cam.far = 12000.0
 	cam.current = true
 	add_child(cam)
-	cam.position = Vector3(-420.0, 260.0, 380.0)
+	cam.position = Vector3(-420.0, 220.0, 420.0)
 	cam.look_at(Vector3(0.0, 0.0, 0.0))
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-40.0, -35.0, 0.0)

@@ -27,6 +27,7 @@ var checks := 0
 var failures: PackedStringArray = PackedStringArray()
 var samples: Array = []
 var boundary_frames: Array = []
+var _walk_direction := Vector3(1.0, 0.0, 0.0)
 
 
 func _ready() -> void:
@@ -37,16 +38,31 @@ func _ready() -> void:
 	player = Node3D.new()
 	player.name = "WalkPlayer"
 	add_child(player)
-	player.global_position = world.spawn_point
+	# OSM_WALK=1 walks the seam between the two authored districts instead of
+	# from the Cairo spawn: the corniche tile toward the OSM central tile, so the
+	# crossing is between two districts built by two different builders.
+	var seam_walk := OS.has_environment("OSM_WALK")
+	if seam_walk:
+		player.global_position = Vector3(-87552.0, 0.0, -491008.0)
+		_walk_direction = Vector3(-0.707, 0.0, 0.707)
+	else:
+		player.global_position = world.spawn_point
+	var load_started := Time.get_ticks_usec()
 	world.attach_player(player)
 	await _settle(SETTLE_FRAMES)
+	var initial_ms := float(Time.get_ticks_usec() - load_started) / 1000.0
+	print("[perf] the first bubble cost %.1f ms of wall clock across %d frames, worst single tick %.1f ms" % [
+		initial_ms, SETTLE_FRAMES, float(world.streamer.max_tick_usec) / 1000.0])
 
 	var start_tile := _tile_of(player.global_position)
 	print("[walk] start tile %s, spawn %.0f, %.0f" % [start_tile, world.spawn_point.x, world.spawn_point.z])
 
 	var loads_before: int = world.streamer.loads_total
 	var unloads_before: int = world.streamer.unloads_total
-	var crossings := await _walk(TILE * 2.2)
+	var distance := TILE * 2.2
+	if seam_walk:
+		distance = 1200.0
+	var crossings := await _walk(distance)
 	var loads_after: int = world.streamer.loads_total
 	var unloads_after: int = world.streamer.unloads_total
 
@@ -68,8 +84,14 @@ func _ready() -> void:
 	_check("the walk crossed at least two tile boundaries", crossings >= 2, "(%d crossings)" % crossings)
 	_check("crossing a boundary loads the new tiles", loads_after - loads_before > 0,
 		"(%d loads)" % (loads_after - loads_before))
-	_check("tiles behind the player are freed", unloads_after - unloads_before > 0,
-		"(%d unloads)" % (unloads_after - unloads_before))
+	if seam_walk:
+		# A 1.2 km walk with a 2-tile radius and one tile of hysteresis does not
+		# free a column yet; the Cairo walk covers the unloading path.
+		print("[walk] unloads in a walk this short: %d (the Cairo walk frees tiles; this one is here for the seam)" % (
+			unloads_after - unloads_before))
+	else:
+		_check("tiles behind the player are freed", unloads_after - unloads_before > 0,
+			"(%d unloads)" % (unloads_after - unloads_before))
 	_check("no frame during the walk passes the hitch line", _over(HITCH_MS) == 0,
 		"(worst %.2f ms, %.1f ms line)" % [_worst(), HITCH_MS])
 	_check("the worst frame stays inside the frame budget", _worst() <= FRAME_BUDGET_MS,
@@ -96,7 +118,7 @@ func _walk(distance_m: float) -> int:
 	var last_tile := _tile_of(player.global_position)
 	var last_usec := Time.get_ticks_usec()
 	for i in range(steps):
-		player.global_position += Vector3(STEP_M, 0.0, 0.0)
+		player.global_position += _walk_direction * STEP_M
 		var now := Time.get_ticks_usec()
 		var frame_ms := float(now - last_usec) / 1000.0
 		last_usec = now

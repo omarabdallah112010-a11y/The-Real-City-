@@ -126,7 +126,13 @@ def main():
             })
     if not buildings:
         sys.exit("no buildings in the extract")
-    crop = float(os.environ.get("CROP_METRES", "0"))
+    crop_raw = os.environ.get("CROP_METRES", "")
+    if crop_raw == "" and "--full" not in sys.argv:
+        sys.exit("refusing to run: this would rewrite the registered district with the whole "
+                 "extract. Pass CROP_METRES=<metres> to crop it to a district-sized box, or "
+                 "--full if you really mean the full extract (which the generator will then "
+                 "reject, because it does not fit a tile).")
+    crop = float(crop_raw) if crop_raw else 0.0
     if crop > 0.0:
         # A district occupies one 1024 m tile, so a registered district is cropped
         # to a box that fits inside one. The full extract stays on disk as source.
@@ -144,6 +150,16 @@ def main():
         print("[convert] cropped to %.0f m around the building centroid: %d buildings, %d road ways" % (
             crop, len(buildings), len(roads)))
 
+    # The anchor is a real-world coordinate, so it is computed from the world-frame
+    # centre, before the shift into local metres below. Computing it after the
+    # shift silently collapses it to the projection origin, and the generator
+    # would then place the district in the desert.
+    # Recompute from what is actually being written: if a crop happened, the
+    # anchor belongs to the cropped district, not to the whole extract.
+    xs = [p[0] for b in buildings for p in b["outline"]]
+    zs = [p[1] for b in buildings for p in b["outline"]]
+    world_centre_x = (min(xs) + max(xs)) * 0.5
+    world_centre_z = (min(zs) + max(zs)) * 0.5
     # Everything below happens in the district's own local frame. This matters
     # more than it looks: world coordinates here are around 490,000 m from the
     # projection origin, and a float32 loses enough precision at that magnitude
@@ -169,8 +185,8 @@ def main():
     for r in roads:
         r["centreline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in r["centreline"]]
     size = max(max_x - min_x, max_z - min_z)
-    lon = ORIGIN_LON + centre_x / M_PER_DEG_LON
-    lat = ORIGIN_LAT - centre_z / M_PER_DEG_LAT
+    lon = ORIGIN_LON + world_centre_x / M_PER_DEG_LON
+    lat = ORIGIN_LAT - world_centre_z / M_PER_DEG_LAT
     assert max(abs(min_x), abs(max_x)) < 5000.0, "district must be in local metres"
     assert max(abs(min_z), abs(max_z)) < 5000.0, "district must be in local metres"
     classes = {}
@@ -178,6 +194,7 @@ def main():
         classes[r["class"]] = classes.get(r["class"], 0) + 1
     district = {
         "id": "alexandria_central",
+        "builder": "osm",
         "name": "Central Alexandria — Raml Station, Nabi Daniel, Fouad Street",
         "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
         "size_m": round(size, 1),

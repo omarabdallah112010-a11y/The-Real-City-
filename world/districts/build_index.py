@@ -69,6 +69,11 @@ def main():
         if not extent and "size_m" in data:
             extent = {"x": float(data["size_m"]), "z": float(data["size_m"])}
         tiles, centre = tiles_for(anchor, extent)
+        stored = data.get("tiles")
+        if stored is not None and [[int(t[0]), int(t[1])] for t in stored] != tiles:
+            problems.append("%s: stored tiles %s do not match the tiles computed from its anchor %s; tiles are computed, not authored" % (
+                district_id, stored, tiles))
+            continue
         width = float(extent.get("x", TILE))
         depth = float(extent.get("z", TILE))
         if width > TILE or depth > TILE:
