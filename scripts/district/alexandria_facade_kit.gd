@@ -85,13 +85,26 @@ func _build_collision(height: float) -> void:
 	var body := StaticBody3D.new()
 	body.name = "FacadeCollision"
 	# Keep the shopfront bays open for later door/interior integration. Side and
-	# rear walls are solid; upper facade collision is a simple continuous shell.
+	# rear walls are solid. Front collision follows the actual masonry strips so
+	# window openings remain passable instead of being blocked by an invisible slab.
 	_add_collision_box(body, Vector3(0, height * 0.5, DEPTH * 0.5 - WALL_T * 0.5), Vector3(WIDTH, height, WALL_T))
 	for side in [-1.0, 1.0]:
 		_add_collision_box(body, Vector3(side * (WIDTH * 0.5 - WALL_T * 0.5), height * 0.5, 0), Vector3(WALL_T, height, DEPTH))
-	_add_collision_box(body, Vector3(0, (height + 3.9) * 0.5, FRONT_Z), Vector3(WIDTH, height - 3.9, WALL_T))
-	for x in [-8.7, -6.0, 0.0, 6.0, 8.7]:
-		_add_collision_box(body, Vector3(x, 1.45, FRONT_Z), Vector3(0.55, 2.9, WALL_T))
+
+	var front_wall_z := FRONT_Z - WALL_T * 0.5
+	# Ground-floor masonry piers only; the three shopfront bays stay open.
+	for x in [-6.0, 0.0, 6.0]:
+		_add_collision_box(body, Vector3(x, 1.45, front_wall_z), Vector3(0.55, 2.9, WALL_T))
+
+	# Match the five real window openings on every upper floor.
+	for floor in range(1, FLOORS):
+		var floor_bottom := float(floor) * FLOOR_H
+		_add_collision_box(body, Vector3(0, floor_bottom + 0.20, front_wall_z), Vector3(WIDTH, 0.40, WALL_T))
+		_add_collision_box(body, Vector3(0, floor_bottom + 2.92, front_wall_z), Vector3(WIDTH, 0.46, WALL_T))
+		for bay in range(5):
+			var x := -7.0 + float(bay) * 3.5
+			for side in [-1.0, 1.0]:
+				_add_collision_box(body, Vector3(x + side * 1.58, floor_bottom + 1.63, front_wall_z), Vector3(0.34, 2.30, WALL_T))
 	add_child(body)
 
 func _add_collision_box(body: StaticBody3D, centre: Vector3, size: Vector3) -> void:
