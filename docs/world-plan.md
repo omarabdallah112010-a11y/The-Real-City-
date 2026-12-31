@@ -258,6 +258,30 @@ counters after each move. In headless the dummy renderer also prints
 mesh is freed; it does not appear with a real renderer (checked in the GL run,
 0 occurrences) and it is engine noise, not a GDScript error.
 
+## 11a. The real district, and what it cost
+
+`alexandria_central` is now the real OpenStreetMap extract at its full 6 km:
+5,983 buildings and 6,584 road ways over 48 sections, converted on 2026-12-31
+from `world/osm/alexandria_central_6km_2026-12-31.json`. The authored corniche
+claims its own tile ahead of it, so the OSM district yields that tile and builds
+the other 48.
+
+Measured on the built tree:
+
+| Thing | Cost |
+|---|---|
+| Registry load, once at startup (4.2 MB JSON, surface sets, bucketing) | ~320 ms |
+| One section, after warm-up | 20-30 ms |
+| Nine sections around the player | 176 ms total, worst 32 ms |
+| The whole district as one node, for comparison | 313 ms, 155,763 triangles, 103 draw calls |
+| Densest section | 488 buildings, 11,558 triangles, 834 collision shapes |
+
+The three costs that had to move off the entry frame to get there: the five
+surface sets were being loaded per build (~165 ms each time), the footprints
+were being re-scanned per section (247 ms for an empty corner section), and the
+first section paid for bucketing the whole district (another ~60 ms). All three
+now happen once, during registry load.
+
 ## 12. Data and licences
 
 * Egypt outline: geoBoundaries `gbOpen` EGY ADM0 (simplified), upstream U.S.

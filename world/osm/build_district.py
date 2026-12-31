@@ -14,13 +14,13 @@ beyond what the tags state, or where anything is placed. Those are the design's.
 """
 import json, math, os, sys
 
-SRC = "world/osm/alexandria_central_2026-12-31.json"
-OUT = "world/districts/alexandria_central.json"
+SRC = os.environ.get("SRC", "world/osm/alexandria_central_6km_2026-12-31.json")
+OUT = os.environ.get("OUT", "world/districts/alexandria_central.json")
 EARTH_RADIUS_M = 6378137.0
 DEG_TO_RAD = 0.017453292519943295
 ORIGIN_LON, ORIGIN_LAT = 30.8, 26.8
-EXTRACT_TS = "2026-12-31T14:15:33Z"
-QUERY = "world/osm/alexandria_central_query.overpassql"
+EXTRACT_TS = os.environ.get("EXTRACT_TS", "2026-12-31T15:45:38Z")
+QUERY = os.environ.get("QUERY", "world/osm/alexandria_central_6km_query.overpassql")
 
 M_PER_DEG_LON = EARTH_RADIUS_M * DEG_TO_RAD * math.cos(math.radians(ORIGIN_LAT))
 M_PER_DEG_LAT = EARTH_RADIUS_M * DEG_TO_RAD
@@ -85,6 +85,28 @@ def height_of(tags):
         except ValueError:
             pass
     return levels_of(tags) * STOREY_M
+
+
+def coverage_tiles(world_centre_x, world_centre_z, width, depth):
+    """Every tile the district's box touches, in the generator's own rule.
+
+    The rule is owned by world/districts/build_index.py: the anchor picks the
+    home tile, and the box is centred on that tile's centre because that is
+    where the streamer places the district. It is duplicated here only so a
+    regenerated district file carries the same tiles the committed one does;
+    the generator validates these against its own computation and fails the
+    build if the two ever drift apart.
+    """
+    home_x = math.floor(world_centre_x / 1024.0)
+    home_z = math.floor(world_centre_z / 1024.0)
+    origin_x = (home_x + 0.5) * 1024.0
+    origin_z = (home_z + 0.5) * 1024.0
+    eps = 1e-6
+    tx0 = math.floor((origin_x - width * 0.5) / 1024.0)
+    tx1 = math.floor((origin_x + width * 0.5 - eps) / 1024.0)
+    tz0 = math.floor((origin_z - depth * 0.5) / 1024.0)
+    tz1 = math.floor((origin_z + depth * 0.5 - eps) / 1024.0)
+    return [[tx, tz] for tz in range(tz0, tz1 + 1) for tx in range(tx0, tx1 + 1)]
 
 
 def main():
@@ -213,7 +235,8 @@ def main():
         # Written here as well as computed by build_index.py, so a regenerated
         # district file is identical to the committed one. The generator
         # validates these against the anchor and fails if they disagree.
-        "tiles": [[math.floor(world_centre_x / 1024.0), math.floor(world_centre_z / 1024.0)]],
+        "tiles": coverage_tiles(world_centre_x, world_centre_z,
+                                round(max_x - min_x, 1), round(max_z - min_z, 1)),
         "road_class_counts": classes,
         "roads": roads,
         "buildings": buildings,

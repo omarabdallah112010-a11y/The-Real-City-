@@ -82,6 +82,11 @@ var _data: Dictionary = {}
 var section_enabled := false
 var section_offset := Vector2.ZERO
 var section_size := 0.0
+## Footprints and road segments bucketed by the tile they belong to, built once
+## per district and shared by every section of it. Without this a section build
+## scans the whole district: at 5,983 buildings and 6,584 ways an empty corner
+## section cost 247 ms, almost all of it reading data it then threw away.
+static var _bucket_cache: Dictionary = {}
 
 
 func supports_sections() -> bool:
@@ -135,21 +140,112 @@ func build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = null) ->
 	_data = district
 	ground_y = p_ground_y
 	position.y = ground_y
+	var t0 := Time.get_ticks_usec()
 	_setup_materials()
+	var t1 := Time.get_ticks_usec()
 	_build_ground()
-	_build_roads(district.get("roads", []))
-	_build_buildings(district.get("buildings", []))
+	var t2 := Time.get_ticks_usec()
+	var buckets := _buckets_for(district)
+	var t3 := Time.get_ticks_usec()
+	if section_enabled:
+		var key := Vector2i(roundi(section_offset.x / section_size), roundi(section_offset.y / section_size))
+		var bucket: Dictionary = buckets.get(key, {})
+		_build_roads(bucket.get("roads", []))
+		_build_buildings(bucket.get("buildings", []))
+	else:
+		_build_roads(buckets.get("all_roads", []))
+		_build_buildings(district.get("buildings", []))
+	var t4 := Time.get_ticks_usec()
 	_commit()
+	if OS.has_environment("OSM_TIMING"):
+		print("[osm] materials=%.0f ground=%.0f buckets=%.0f geometry=%.0f commit=%.0f ms (buildings=%d)" % [
+			float(t1 - t0) / 1000.0, float(t2 - t1) / 1000.0, float(t3 - t2) / 1000.0,
+			float(t4 - t3) / 1000.0, float(Time.get_ticks_usec() - t4) / 1000.0, building_count])
+
+
+## Bucket every footprint by the tile its centroid falls in, and every road
+## segment by the tile its midpoint falls in. The tile grid here is the
+## district's own: its origin is the centre of its home tile, so local metres
+## map to a tile index by adding half a tile and dividing.
+## Bucket a district's footprints and road segments ahead of the first section
+## that needs them, for the same reason as warm_materials: the first section
+## otherwise pays for the whole district's bucketing in one frame.
+static func warm_buckets(district: Dictionary) -> void:
+	var probe = load("res://scripts/district/osm_district.gd").new()
+	probe._buckets_for(district)
+	probe.free()
+
+
+func _buckets_for(district: Dictionary) -> Dictionary:
+	var key := "%s|%d|%d" % [String(district.get("id", "?")),
+		int(district.get("buildings", []).size()), int(district.get("roads", []).size())]
+	if _bucket_cache.has(key):
+		return _bucket_cache[key]
+	var half := section_size if section_size > 0.0 else 1024.0
+	half *= 0.5
+	var buckets: Dictionary = {}
+	var all_roads: Array = []
+	for building in district.get("buildings", []):
+		var outline: Array = building.get("outline", [])
+		if outline.is_empty():
+			continue
+		var centroid := Vector2.ZERO
+		for point in outline:
+			centroid += Vector2(float(point[0]), float(point[1]))
+		centroid /= float(outline.size())
+		var tile := Vector2i(floori((centroid.x + half) / (half * 2.0)), floori((centroid.y + half) / (half * 2.0)))
+		if not buckets.has(tile):
+			buckets[tile] = {"buildings": [], "roads": []}
+		buckets[tile]["buildings"].append(building)
+	for road in district.get("roads", []):
+		var points: Array = road.get("centreline", [])
+		for i in range(points.size() - 1):
+			var a := Vector2(float(points[i][0]), float(points[i][1]))
+			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
+			var mid := (a + b) * 0.5
+			var tile := Vector2i(floori((mid.x + half) / (half * 2.0)), floori((mid.y + half) / (half * 2.0)))
+			if not buckets.has(tile):
+				buckets[tile] = {"buildings": [], "roads": []}
+			var segment := {"class": String(road.get("class", "residential")), "a": a, "b": b}
+			buckets[tile]["roads"].append(segment)
+			all_roads.append(segment)
+	buckets["all_roads"] = all_roads
+	_bucket_cache[key] = buckets
+	return buckets
+
+
+## Built once per process and shared by every section. Loading the five surface
+## sets cost about 165 ms per build, which for a district of 48 sections is 48
+## times that for five materials that never change: it was the whole fixed cost
+## of building an empty section.
+static var _materials_cache: Dictionary = {}
+
+
+## Load the five surface sets before anything needs them. The first section that
+## builds otherwise pays for all five in one frame, which was 318 ms on the real
+## district against 20 ms for the sections after it. The registry calls this
+## while it loads, so the cost lands on startup rather than on the frame the
+## player walks into a district.
+static func warm_materials() -> void:
+	if not _materials_cache.is_empty():
+		return
+	_materials_cache["ground"] = Content.surface_material("pavement", Vector2(60.0, 60.0), 0.6, false)
+	_materials_cache["road"] = Content.surface_material("asphalt", Vector2(40.0, 40.0), 0.9, false)
+	_materials_cache["wall_a"] = Content.wall_material(Color("#dcc9a8"), 6.0, false)
+	_materials_cache["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0, false)
+	_materials_cache["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
 
 
 func _setup_materials() -> void:
-	_materials["ground"] = Content.surface_material("pavement", Vector2(60.0, 60.0), 0.6, false)
-	_materials["road"] = Content.surface_material("asphalt", Vector2(40.0, 40.0), 0.9, false)
-	# Wall tones are placeholders: the design owns facades, this only needs the
-	# massing to be visible and distinct.
-	_materials["wall_a"] = Content.wall_material(Color("#dcc9a8"), 6.0, false)
-	_materials["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0, false)
-	_materials["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
+	if _materials_cache.is_empty():
+		_materials_cache["ground"] = Content.surface_material("pavement", Vector2(60.0, 60.0), 0.6, false)
+		_materials_cache["road"] = Content.surface_material("asphalt", Vector2(40.0, 40.0), 0.9, false)
+		# Wall tones are placeholders: the design owns facades, this only needs
+		# the massing to be visible and distinct.
+		_materials_cache["wall_a"] = Content.wall_material(Color("#dcc9a8"), 6.0, false)
+		_materials_cache["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0, false)
+		_materials_cache["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
+	_materials = _materials_cache
 
 
 func _tool(material_name: String) -> SurfaceTool:
@@ -196,42 +292,38 @@ func _build_ground() -> void:
 ## A ribbon of quads along each centreline, width from the road class. Segments
 ## are joined square rather than mitred: at this scale it reads, and a proper
 ## join belongs with the real road builder.
-func _build_roads(roads: Array) -> void:
+func _build_roads(segments: Array) -> void:
 	var tool := _tool("road")
-	for road in roads:
-		var points: Array = road.get("centreline", [])
-		if points.size() < 2:
-			continue
-		var width := float(ROAD_WIDTH.get(String(road.get("class", "residential")), 6.0))
+	for segment in segments:
+		var a: Vector2 = segment.get("a", Vector2.ZERO)
+		var b: Vector2 = segment.get("b", Vector2.ZERO)
+		var width := float(ROAD_WIDTH.get(String(segment.get("class", "residential")), 6.0))
 		var half := width * 0.5
-		for i in range(points.size() - 1):
-			var a := Vector2(float(points[i][0]), float(points[i][1]))
-			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
-			# Each segment is clipped to the section rather than drawn whole by
-			# whichever section its midpoint fell in: a way that runs a kilometre
-			# would otherwise put a kilometre of ribbon in one section's draw
-			# call and leave its neighbours with a road that ends at their edge.
-			if section_enabled:
-				var clipped := _clip_to_section(a, b)
-				if clipped.is_empty():
-					continue
-				a = clipped[0]
-				b = clipped[1]
-			var direction := (b - a)
-			if direction.length() < 0.01:
+		# Each segment is clipped to the section rather than drawn whole by
+		# whichever section its midpoint fell in: a way that runs a kilometre
+		# would otherwise put a kilometre of ribbon in one section's draw call
+		# and leave its neighbours with a road that ends at their edge.
+		if section_enabled:
+			var clipped := _clip_to_section(a, b)
+			if clipped.is_empty():
 				continue
-			var normal := Vector2(-direction.y, direction.x).normalized() * half
-			var p0 := Vector3(a.x + normal.x, 0.02, a.y + normal.y)
-			var p1 := Vector3(b.x + normal.x, 0.02, b.y + normal.y)
-			var p2 := Vector3(b.x - normal.x, 0.02, b.y - normal.y)
-			var p3 := Vector3(a.x - normal.x, 0.02, a.y - normal.y)
-			# Counter-clockwise seen from above, or the quads are culled away.
-			for vertex in [p0, p2, p1, p0, p3, p2]:
-				tool.set_normal(Vector3.UP)
-				tool.set_uv(Vector2(vertex.x * 0.05, vertex.z * 0.05))
-				tool.add_vertex(vertex)
+			a = clipped[0]
+			b = clipped[1]
+		var direction := (b - a)
+		if direction.length() < 0.01:
+			continue
+		var normal := Vector2(-direction.y, direction.x).normalized() * half
+		var p0 := Vector3(a.x + normal.x, 0.02, a.y + normal.y)
+		var p1 := Vector3(b.x + normal.x, 0.02, b.y + normal.y)
+		var p2 := Vector3(b.x - normal.x, 0.02, b.y - normal.y)
+		var p3 := Vector3(a.x - normal.x, 0.02, a.y - normal.y)
+		# Counter-clockwise seen from above, or the quads are culled away.
+		for vertex in [p0, p2, p1, p0, p3, p2]:
+			tool.set_normal(Vector3.UP)
+			tool.set_uv(Vector2(vertex.x * 0.05, vertex.z * 0.05))
+			tool.add_vertex(vertex)
 		road_count += 1
-		triangle_count += 2 * (points.size() - 1)
+		triangle_count += 2
 		if road_count % ROADS_PER_CHUNK == 0:
 			_advance("road")
 

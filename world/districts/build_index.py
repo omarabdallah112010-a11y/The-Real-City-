@@ -20,10 +20,16 @@ needed, which is the hitch this project already spent a session removing.
 The district's local origin is the centre of its home tile, which is where the
 streamer places it today. Section offsets are therefore whole tiles.
 
+Authored districts take precedence over generated ones. A district whose file
+carries `priority` above another's claims its tiles first, and the other
+district yields them: real geography covers the whole of central Alexandria,
+and the hand-authored corniche sits inside it, so the authored street wins its
+own tiles and the OSM district keeps the rest.
+
 Validation, all of which fails the build rather than the game:
   * a district must name a builder from BUILDERS
   * a district's anchor must fall inside its own extent
-  * no two districts may claim the same tile
+  * no two districts of the same priority may claim the same tile
 """
 import json, math, os, sys
 
@@ -80,13 +86,24 @@ def coverage(anchor, extent):
 def main():
     entries = []
     claimed = {}
+    claimed_priority = {}
     problems = []
     spanning = []
+    files = []
     for name in sorted(os.listdir(DISTRICT_DIR)):
         if not name.endswith(".json") or name == "index.json":
             continue
+        with open(os.path.join(DISTRICT_DIR, name)) as handle:
+            peek = json.load(handle)
+        files.append((int(peek.get("priority", 0)), name, peek))
+    # Highest priority first, so an authored district claims its tiles before a
+    # generated one that happens to cover the same ground.
+    files.sort(key=lambda item: (-item[0], item[1]))
+
+    for priority, name, data in files:
+        if not name.endswith(".json") or name == "index.json":
+            continue
         path = os.path.join(DISTRICT_DIR, name)
-        data = json.load(open(path))
         district_id = data.get("id", name[:-5])
         builder = data.get("builder")
         if builder not in BUILDERS:
@@ -105,13 +122,29 @@ def main():
             problems.append("%s: stored tiles %s do not match the tiles computed from its anchor %s; tiles are computed, not authored" % (
                 district_id, stored, tiles))
             continue
+        yielded = []
+        kept = []
         for tile in tiles:
             key = (tile[0], tile[1])
             if key in claimed:
-                problems.append("%s: tile %s already claimed by %s" % (district_id, key, claimed[key]))
+                owner = claimed[key]
+                if claimed_priority.get(key, 0) > priority:
+                    # A higher-priority district owns this ground; this one
+                    # simply has nothing to build there.
+                    yielded.append(tile)
+                    continue
+                problems.append("%s: tile %s already claimed by %s" % (district_id, key, owner))
             claimed[key] = district_id
+            claimed_priority[key] = priority
+            kept.append(tile)
+        if not kept:
+            problems.append("%s: every tile it covers is claimed by a higher-priority district" % district_id)
+            continue
+        tiles = kept
         if len(tiles) > 1:
             spanning.append((district_id, len(tiles)))
+        if yielded:
+            print("[index] %s yields %d tile(s) to a higher-priority district" % (district_id, len(yielded)))
         entries.append({
             "id": district_id,
             "builder": builder,

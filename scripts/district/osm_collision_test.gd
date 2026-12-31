@@ -87,12 +87,14 @@ func _ready() -> void:
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
-## Budget, set from the real district rather than from the fixture: one tile of
-## central Alexandria is 316 shapes, 5,456 triangles and one body. The ceiling
-## leaves headroom for a denser tile while still failing if collision starts
-## costing an order of magnitude more than the geometry it stands for.
-const MAX_SHAPES_PER_TILE := 500
-const MAX_TRIANGLES_PER_TILE := 8000
+## Budget, set from the real district rather than from the fixture. Central
+## Alexandria at its full 6 km is 48 sections; the densest holds 488 buildings,
+## 834 shapes and 11,558 triangles, and the whole district is 8,672 shapes. The
+## ceiling sits above the densest real section with room for a denser city, and
+## still fails if collision starts costing an order of magnitude more than the
+## geometry it stands for.
+const MAX_SHAPES_PER_TILE := 1000
+const MAX_TRIANGLES_PER_TILE := 15000
 
 
 func _check_budget(chunks: Dictionary) -> void:
