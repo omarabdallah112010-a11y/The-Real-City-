@@ -276,6 +276,21 @@ Measured on the built tree:
 | The whole district as one node, for comparison | 313 ms, 155,763 triangles, 103 draw calls |
 | Densest section | 488 buildings, 11,558 triangles, 834 collision shapes |
 
+A second real district, `alexandria_sidigaber`, covers Sidi Gaber and Cleopatra
+about 8 km east: 1,016 buildings and 426 road ways over three tiles, converted
+from `world/osm/alexandria_sidigaber_2026-12-31.json` (extract timestamp
+2026-12-31T15:46:36Z). It exists to prove the pipeline takes more than one
+district, and it is where a player would walk to reach the Sidi Gaber station.
+
+Precedence between districts is a `priority` field, highest first, and it works
+in both directions: whichever district ranks higher claims the tile and the
+other yields it, whether the winner is authored or generated. The authored
+corniche currently outranks the real extract deliberately and temporarily,
+because it is the only street anyone can look at while the design is pending.
+When the design lands the real city wins and the corniche either moves to where
+it belongs or retires. The district file says so in its own `priority_note`, so
+the setting is not mistaken for a considered design decision.
+
 The three costs that had to move off the entry frame to get there: the five
 surface sets were being loaded per build (~165 ms each time), the footprints
 were being re-scanned per section (247 ms for an empty corner section), and the

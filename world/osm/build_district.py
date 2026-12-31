@@ -21,6 +21,8 @@ DEG_TO_RAD = 0.017453292519943295
 ORIGIN_LON, ORIGIN_LAT = 30.8, 26.8
 EXTRACT_TS = os.environ.get("EXTRACT_TS", "2026-12-31T15:45:38Z")
 QUERY = os.environ.get("QUERY", "world/osm/alexandria_central_6km_query.overpassql")
+DISTRICT_ID = os.environ.get("DISTRICT_ID", "alexandria_central")
+DISTRICT_NAME = os.environ.get("DISTRICT_NAME", "Central Alexandria - Raml Station, Nabi Daniel, Fouad Street")
 
 M_PER_DEG_LON = EARTH_RADIUS_M * DEG_TO_RAD * math.cos(math.radians(ORIGIN_LAT))
 M_PER_DEG_LAT = EARTH_RADIUS_M * DEG_TO_RAD
@@ -215,14 +217,14 @@ def main():
     for r in roads:
         classes[r["class"]] = classes.get(r["class"], 0) + 1
     district = {
-        "id": "alexandria_central",
+        "id": DISTRICT_ID,
         "builder": "osm",
-        "name": "Central Alexandria — Raml Station, Nabi Daniel, Fouad Street",
+        "name": DISTRICT_NAME,
         "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
         "size_m": round(size, 1),
         "anchor_lonlat": {"lon": round(lon, 6), "lat": round(lat, 6)},
         "source": {
-            "dataset": "OpenStreetMap extract, central Alexandria",
+            "dataset": "OpenStreetMap extract, %s" % DISTRICT_NAME,
             "endpoint": "https://overpass-api.de/api/interpreter",
             "query": QUERY,
             "extract_timestamp": EXTRACT_TS,

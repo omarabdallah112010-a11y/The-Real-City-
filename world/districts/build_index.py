@@ -138,9 +138,18 @@ def main():
             claimed_priority[key] = priority
             kept.append(tile)
         if not kept:
-            problems.append("%s: every tile it covers is claimed by a higher-priority district" % district_id)
+            # Entirely outranked. That is not an error: the data is fine, it just
+            # has nowhere to go, and the district that owns the ground is the one
+            # that will be built.
+            print("[index] %s is entirely covered by higher-priority districts and is not indexed" % district_id)
             continue
         tiles = kept
+        # Sections follow the tiles that were kept, not the coverage that was
+        # computed: a yielded tile must have no section, or the district would
+        # still build geometry on ground another district owns.
+        kept_keys = set((tile[0], tile[1]) for tile in kept)
+        sections = [section for section in sections
+                    if (section["tile"][0], section["tile"][1]) in kept_keys]
         if len(tiles) > 1:
             spanning.append((district_id, len(tiles)))
         if yielded:

@@ -97,6 +97,52 @@ def test_city_sized():
     check("spans 25 tiles" in out, "the generator reports the section count for a city-sized district")
 
 
+def test_priority_decides_overlap():
+    """Precedence has to work whichever district is on top.
+
+    The tree happens to run with the authored corniche above real data, which
+    only ever exercises one direction. A rule that is only tested in the
+    direction currently in use is half a rule, so both are checked here: the
+    generated district wins when it is the higher priority, and the authored one
+    wins when it is.
+    """
+    authored = district("authored", 1000.0, priority=10)
+    authored["builder"] = "corniche"
+    generated = district("generated", 1000.0, priority=0)
+    code, index, out = run({"a.json": authored, "b.json": generated})
+    check(code == 0, "authored above generated builds")
+    if code == 0:
+        check("authored" in by_id(index) and "generated" not in by_id(index),
+              "the lower-priority district yields every tile and is dropped")
+        check("entirely covered" in out, "the generator says the district was entirely outranked")
+
+    authored_low = district("authored_low", 1000.0, priority=0)
+    authored_low["builder"] = "corniche"
+    generated_high = district("generated_high", 1000.0, priority=10)
+    code, index, out = run({"a.json": authored_low, "b.json": generated_high})
+    check(code == 0, "generated above authored builds")
+    if code == 0:
+        check("generated_high" in by_id(index) and "authored_low" not in by_id(index),
+              "the real district wins when it outranks the authored one")
+
+
+def test_partial_yield_keeps_the_rest():
+    """A district that loses one tile keeps the others and says so."""
+    wide = district("wide", TILE * 3.0, priority=0)
+    wide["tiles"] = None
+    wide.pop("tiles")
+    small = district("small", 1000.0, priority=10)
+    # Put the small one on the wide one's home tile.
+    code, index, out = run({"wide.json": wide, "small.json": small})
+    check(code == 0, "a partial yield builds")
+    if code == 0:
+        entry = by_id(index).get("wide")
+        check(entry is not None, "the yielding district survives")
+        if entry:
+            check(len(entry["tiles"]) < 9, "it kept only the tiles nobody outranked (%d of 9)" % len(entry["tiles"]))
+        check("yields 1 tile" in out, "the generator reports the single yielded tile")
+
+
 def test_overlap_is_refused():
     code, index, out = run({
         "one.json": district("one", 1000.0),
@@ -116,6 +162,8 @@ def main():
     test_single_tile()
     test_multi_tile()
     test_city_sized()
+    test_priority_decides_overlap()
+    test_partial_yield_keeps_the_rest()
     test_overlap_is_refused()
     test_stored_tiles_must_match()
     print("[index-test] %d checks, %d failures" % (len(CHECKS), len(FAILURES)))

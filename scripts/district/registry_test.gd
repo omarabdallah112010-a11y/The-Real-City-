@@ -44,15 +44,19 @@ func _check_real_index() -> void:
 	var registry = Registry.new()
 	_ok(registry.load_all(), "the committed index loads")
 	_ok(registry.load_errors.is_empty(), "the committed index loads without errors: %s" % str(registry.load_errors))
-	_ok(registry.ids().size() == 2, "two districts are indexed")
-	_ok(registry.section_count() == 2, "each single-tile district contributes one section")
-	_ok(registry.multi_tile_ids().is_empty(), "neither committed district spans more than one tile")
+	_ok(registry.ids().size() == 3, "three districts are indexed: %s" % str(registry.ids()))
+	# The corniche is authored and single-tile; the two OSM districts are real
+	# geography and cover many tiles. Both kinds have to resolve here.
+	var corniche_sections := registry.tiles_of("alexandria_corniche").size()
+	_ok(corniche_sections == 1, "the authored corniche is one tile (%d)" % corniche_sections)
+	_ok(registry.tiles_of("alexandria_central").size() > 1, "the real district covers many tiles (%d)" % registry.tiles_of("alexandria_central").size())
 	for coords in registry.by_tile.keys():
 		var section: Dictionary = registry.section_for(coords)
 		_ok(not section.is_empty(), "the home tile %s resolves to a section" % str(coords))
 		if not section.is_empty():
 			_ok(section["offset_m"] == Vector2.ZERO, "home section %s sits at the district origin" % str(coords))
-			_ok(registry.tiles_of(String(section["id"])).size() == 1, "district %s covers one tile" % String(section["id"]))
+			var covered := registry.tiles_of(String(section["id"])).size()
+			_ok(covered >= 1, "district %s covers %d tile(s)" % [String(section["id"]), covered])
 
 
 func _check_multi_tile_fixture() -> void:
