@@ -39,6 +39,15 @@ var triangle_count: int = 0
 var building_count: int = 0
 var road_count: int = 0
 var draw_calls: int = 0
+## The streamer reads these off a district builder, so this builder offers the
+## same interface as the corniche builder even though it has no signs, no
+## landmarks and no batched instances of its own.
+var sign_count: int = 0
+var batch_count: int = 0
+var landmark_count: int = 0
+var ground_y: float = 0.0
+var fallback_hulls: int = 0
+var skipped_polygons: int = 0
 
 var _tools: Dictionary = {}
 var _tool_material: Dictionary = {}
@@ -56,8 +65,10 @@ var _materials: Dictionary = {}
 var _data: Dictionary = {}
 
 
-func build(district: Dictionary) -> void:
+func build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = null) -> void:
 	_data = district
+	ground_y = p_ground_y
+	position.y = ground_y
 	_setup_materials()
 	_build_ground()
 	_build_roads(district.get("roads", []))
@@ -162,7 +173,16 @@ func _build_buildings(buildings: Array) -> void:
 			polygon.reverse()
 		var indices := Geometry2D.triangulate_polygon(polygon)
 		if indices.is_empty():
-			continue
+			# Real footprints self-intersect and repeat points, and a ring like
+			# that cannot be triangulated. Fall back to the convex hull rather
+			# than dropping the building: a slightly fatter massing beats a hole
+			# in the block.
+			polygon = Geometry2D.convex_hull(polygon)
+			fallback_hulls += 1
+			indices = Geometry2D.triangulate_polygon(polygon)
+			if indices.is_empty():
+				skipped_polygons += 1
+				continue
 		# Roof.
 		for index in indices:
 			var point := polygon[index]

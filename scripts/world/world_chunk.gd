@@ -19,6 +19,7 @@ enum Lod { DETAIL = 0, COARSE = 1, STANDIN = 2 }
 
 const Geo := preload("res://scripts/world/geo_project.gd")
 const DistrictBuilderScript := preload("res://scripts/district/district_builder.gd")
+const OsmDistrictScript := preload("res://scripts/district/osm_district.gd")
 const DISTRICT_FONT_PATH := "res://assets/fonts/NotoSansArabic-Regular.ttf"
 const TileNoiseLib := preload("res://scripts/world/tile_noise.gd")
 
@@ -104,7 +105,19 @@ func _build_district(p_coords: Vector2i, p_world_seed: int, district_data: Dicti
 	biome = "district"
 	triangle_count = 0
 	building_count = 0
-	var builder = DistrictBuilderScript.new()
+	# The district names its builder. No content sniffing: a guess that works for
+	# two kinds of district loads the wrong builder for the third, and there is
+	# already a third kind in the tree.
+	var builder
+	match String(district_data.get("builder", "")):
+		"corniche":
+			builder = DistrictBuilderScript.new()
+		"osm":
+			builder = OsmDistrictScript.new()
+		_:
+			push_error("district %s names no known builder (%s)" % [
+				String(district_data.get("id", "?")), str(district_data.get("builder"))])
+			return
 	builder.name = "District"
 	var font: Font = null
 	if ResourceLoader.exists(DISTRICT_FONT_PATH):

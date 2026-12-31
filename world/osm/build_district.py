@@ -90,6 +90,34 @@ def main():
             })
     if not buildings:
         sys.exit("no buildings in the extract")
+    crop = float(os.environ.get("CROP_METRES", "0"))
+    if crop > 0.0:
+        # A district occupies one 1024 m tile, so a registered district is cropped
+        # to a box that fits inside one. The full extract stays on disk as source.
+        cx = sum(p[0] for b in buildings for p in b["outline"]) / sum(len(b["outline"]) for b in buildings)
+        cz = sum(p[1] for b in buildings for p in b["outline"]) / sum(len(b["outline"]) for b in buildings)
+        half = crop * 0.5
+        def inside(b):
+            xs = [p[0] for p in b["outline"]]
+            zs = [p[1] for p in b["outline"]]
+            return min(xs) >= cx - half and max(xs) <= cx + half and min(zs) >= cz - half and max(zs) <= cz + half
+        buildings = [b for b in buildings if inside(b)]
+        def line_inside(r):
+            return all(cx - half <= p[0] <= cx + half and cz - half <= p[1] <= cz + half for p in r["centreline"])
+        roads = [r for r in roads if line_inside(r)]
+        print("[convert] cropped to %.0f m around the building centroid: %d buildings, %d road ways" % (
+            crop, len(buildings), len(roads)))
+        xs = [p[0] for b in buildings for p in b["outline"]]
+        zs = [p[1] for b in buildings for p in b["outline"]]
+        min_x, max_x = min(xs), max(xs)
+        min_z, max_z = min(zs), max(zs)
+        centre_x, centre_z = (min_x + max_x) * 0.5, (min_z + max_z) * 0.5
+        for b in buildings:
+            b["outline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in b["outline"]]
+        for r in roads:
+            r["centreline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in r["centreline"]]
+        lon = ORIGIN_LON + centre_x / M_PER_DEG_LON
+        lat = ORIGIN_LAT - centre_z / M_PER_DEG_LAT
     min_x, max_x = min(xs), max(xs)
     min_z, max_z = min(zs), max(zs)
     centre_x, centre_z = (min_x + max_x) * 0.5, (min_z + max_z) * 0.5
