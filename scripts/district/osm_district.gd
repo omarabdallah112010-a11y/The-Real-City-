@@ -10,6 +10,22 @@ extends Node3D
 ##
 ## Attribution: the data is © OpenStreetMap contributors, ODbL 1.0. The district
 ## file records the source, the extract timestamp and the query.
+##
+## KNOWN OPEN PROBLEM — the frame never completes with this district's geometry.
+## The build finishes in about 250 ms and then no rendered frame arrives. Five
+## causes have been ruled out by running them, so do not spend a run on these:
+##   1. Not the content size. Ten buildings hang exactly like 1,319.
+##   2. Not the road ribbons. Buildings with the roads removed hang too.
+##   3. Not bad vertices. osm_check.gd walks all 121,177 merged vertices and finds
+##      zero NaN or infinite values.
+##   4. Not the mesh extents. The merged wall meshes sit inside 2.5 km and 37 to
+##      46 m tall, which is sane.
+##   5. Not the ground plate and not the readback. Capping the plate at 1.5 km
+##      changes nothing, and waiting for RenderingServer.frame_post_draw before
+##      reading the viewport changes nothing.
+## What is left is structural in the merged mesh itself: look at the primitive
+## and index data per surface, winding, and index count against vertex count,
+## rather than at the scene around it.
 
 const Content := preload("res://scripts/district/street_content.gd")
 const GROUND_MAX_M := 1500.0
