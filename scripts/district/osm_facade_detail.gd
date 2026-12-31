@@ -31,8 +31,14 @@ static func make_material() -> StandardMaterial3D:
 ## Append one building's facade detail and return the exact vertex count.
 ## The converter record contains id, kind, levels, height_m and outline.
 ## Missing OSM tags are not invented by this helper.
-static func should_detail(building: Dictionary, height_m: float) -> bool:
-	if height_m < 5.2:
+static func should_detail(building: Dictionary, height_m: float,
+		polygon: PackedVector2Array) -> bool:
+	if height_m < 5.2 or polygon.size() < 3:
+		return false
+	var longest_edge := 0.0
+	for i in range(polygon.size()):
+		longest_edge = maxf(longest_edge, polygon[i].distance_to(polygon[(i + 1) % polygon.size()]))
+	if longest_edge < 5.0:
 		return false
 	var building_id := String(building.get("id", ""))
 	return absi(building_id.hash()) % DETAIL_SKIP_MODULO != 0
@@ -40,7 +46,7 @@ static func should_detail(building: Dictionary, height_m: float) -> bool:
 
 static func append_building(tool: SurfaceTool, polygon: PackedVector2Array,
 		height_m: float, building: Dictionary) -> int:
-	if tool == null or polygon.size() < 3 or not should_detail(building, height_m):
+	if tool == null or not should_detail(building, height_m, polygon):
 		return 0
 
 	var building_id := String(building.get("id", ""))
