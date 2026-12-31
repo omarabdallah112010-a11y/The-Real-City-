@@ -1,0 +1,133 @@
+{
+ "id": "damietta_t92_-500",
+ "builder": "osm",
+ "name": "Damietta tile 92,-500",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.75328003,
+  "lat": 31.39477488
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 92,-500",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   92,
+   -500
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 1,
+  "residential": 1,
+  "track": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/88230799",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     469.65,
+     512.0
+    ],
+    [
+     454.28,
+     508.86
+    ]
+   ]
+  },
+  {
+   "id": "way/632493914",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     430.16,
+     348.56
+    ],
+    [
+     423.33,
+     327.3
+    ],
+    [
+     423.19,
+     324.3
+    ],
+    [
+     423.86,
+     322.59
+    ],
+    [
+     425.99,
+     320.8
+    ],
+    [
+     429.26,
+     319.15
+    ],
+    [
+     435.92,
+     316.4
+    ],
+    [
+     450.98,
+     311.06
+    ],
+    [
+     512.0,
+     292.65
+    ]
+   ]
+  },
+  {
+   "id": "way/632493917",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     395.27,
+     -349.43
+    ],
+    [
+     481.63,
+     -413.67
+    ],
+    [
+     512.0,
+     -433.85
+    ]
+   ]
+  },
+  {
+   "id": "way/974964443",
+   "class": "trunk",
+   "name": "طريق دمياط, البستان",
+   "centreline": [
+    [
+     489.53,
+     331.71
+    ],
+    [
+     512.0,
+     324.41
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

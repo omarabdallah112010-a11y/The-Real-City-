@@ -1,0 +1,77 @@
+{
+ "id": "tanta_t13_-436",
+ "builder": "osm",
+ "name": "Tanta tile 13,-436",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.93912736,
+  "lat": 30.80605498
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Tanta tile 13,-436",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, tanta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   13,
+   -436
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/713672059",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -63.64,
+     512.0
+    ],
+    [
+     -69.89,
+     505.73
+    ],
+    [
+     -95.6,
+     474.0
+    ],
+    [
+     -108.66,
+     461.56
+    ],
+    [
+     -112.2,
+     458.22
+    ],
+    [
+     -113.39,
+     455.53
+    ],
+    [
+     -113.6,
+     453.61
+    ],
+    [
+     -111.26,
+     450.85
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

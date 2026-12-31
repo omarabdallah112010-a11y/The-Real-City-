@@ -1,0 +1,96 @@
+{
+ "id": "ismailia_t148_-419",
+ "builder": "osm",
+ "name": "Ismailia tile 148,-419",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.33040092,
+  "lat": 30.64967625
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 148,-419",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   148,
+   -419
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2
+ },
+ "roads": [
+  {
+   "id": "way/89200970",
+   "class": "secondary",
+   "name": "شارع الجامعه القديمة",
+   "centreline": [
+    [
+     -230.92,
+     -512.0
+    ],
+    [
+     -278.27,
+     -324.45
+    ],
+    [
+     -312.64,
+     -161.33
+    ],
+    [
+     -354.22,
+     9.23
+    ],
+    [
+     -396.33,
+     183.14
+    ],
+    [
+     -475.14,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/89200987",
+   "class": "secondary",
+   "name": "شارع الجامعه القديمة",
+   "centreline": [
+    [
+     -457.11,
+     512.0
+    ],
+    [
+     -368.08,
+     141.26
+    ],
+    [
+     -303.58,
+     -128.97
+    ],
+    [
+     -261.2,
+     -314.94
+    ],
+    [
+     -213.6,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

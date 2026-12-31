@@ -1,0 +1,97 @@
+{
+ "id": "mansoura_t50_-466",
+ "builder": "osm",
+ "name": "Mansoura tile 50,-466",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.32043937,
+  "lat": 31.08201743
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 50,-466",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   50,
+   -466
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/304946129",
+   "class": "unclassified",
+   "name": "شارع الجزيرة",
+   "centreline": [
+    [
+     476.15,
+     390.39
+    ],
+    [
+     512.0,
+     426.32
+    ]
+   ]
+  },
+  {
+   "id": "way/673393290",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -28.31,
+     -146.36
+    ],
+    [
+     39.4,
+     -83.14
+    ],
+    [
+     140.95,
+     21.2
+    ],
+    [
+     189.08,
+     73.99
+    ],
+    [
+     318.37,
+     201.94
+    ],
+    [
+     352.02,
+     235.23
+    ],
+    [
+     452.57,
+     336.67
+    ],
+    [
+     491.94,
+     376.39
+    ],
+    [
+     512.0,
+     397.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

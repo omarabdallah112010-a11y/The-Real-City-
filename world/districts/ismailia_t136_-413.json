@@ -1,0 +1,219 @@
+{
+ "id": "ismailia_t136_-413",
+ "builder": "osm",
+ "name": "Ismailia tile 136,-413",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.20673215,
+  "lat": 30.59448376
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 136,-413",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   136,
+   -413
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "trunk": 2,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/98436214",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     395.01
+    ],
+    [
+     -382.59,
+     422.94
+    ],
+    [
+     -205.36,
+     460.99
+    ],
+    [
+     -83.03,
+     486.82
+    ],
+    [
+     -73.3,
+     488.81
+    ],
+    [
+     14.38,
+     507.89
+    ],
+    [
+     33.04,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/105699852",
+   "class": "trunk",
+   "name": "طريق القاهرة, الاسماعيليه الصحراوي",
+   "centreline": [
+    [
+     -512.0,
+     -79.54
+    ],
+    [
+     -506.52,
+     -86.13
+    ],
+    [
+     -493.83,
+     -100.67
+    ],
+    [
+     -468.54,
+     -128.1
+    ],
+    [
+     -114.07,
+     -482.46
+    ],
+    [
+     -96.09,
+     -499.45
+    ],
+    [
+     -83.5,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/145407390",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     430.8,
+     -397.04
+    ],
+    [
+     431.77,
+     -439.07
+    ],
+    [
+     432.02,
+     -443.39
+    ],
+    [
+     432.8,
+     -447.64
+    ],
+    [
+     434.11,
+     -451.77
+    ],
+    [
+     435.92,
+     -455.72
+    ],
+    [
+     438.21,
+     -459.43
+    ],
+    [
+     440.95,
+     -462.85
+    ],
+    [
+     444.1,
+     -465.92
+    ],
+    [
+     492.62,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/737563969",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     430.8,
+     -397.04
+    ],
+    [
+     495.6,
+     -421.78
+    ],
+    [
+     502.4,
+     -424.65
+    ],
+    [
+     508.85,
+     -428.21
+    ],
+    [
+     512.0,
+     -430.4
+    ]
+   ]
+  },
+  {
+   "id": "way/810788005",
+   "class": "trunk",
+   "name": "طريق القاهرة, الاسماعيليه الصحراوي",
+   "centreline": [
+    [
+     -129.01,
+     -512.0
+    ],
+    [
+     -142.18,
+     -499.65
+    ],
+    [
+     -302.71,
+     -336.92
+    ],
+    [
+     -310.76,
+     -328.89
+    ],
+    [
+     -337.08,
+     -302.88
+    ],
+    [
+     -492.79,
+     -149.05
+    ],
+    [
+     -512.0,
+     -128.97
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

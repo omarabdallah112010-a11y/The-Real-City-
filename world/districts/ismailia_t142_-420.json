@@ -1,0 +1,235 @@
+{
+ "id": "ismailia_t142_-420",
+ "builder": "osm",
+ "name": "Ismailia tile 142,-420",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.26856653,
+  "lat": 30.658875
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 142,-420",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   142,
+   -420
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "residential": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/706742051",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     240.12,
+     -71.71
+    ],
+    [
+     289.81,
+     -30.42
+    ],
+    [
+     371.09,
+     38.16
+    ],
+    [
+     425.99,
+     86.19
+    ],
+    [
+     491.02,
+     144.37
+    ],
+    [
+     507.68,
+     156.57
+    ],
+    [
+     512.0,
+     159.27
+    ]
+   ]
+  },
+  {
+   "id": "way/706744545",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     489.57
+    ],
+    [
+     495.16,
+     482.51
+    ],
+    [
+     401.48,
+     439.49
+    ],
+    [
+     401.21,
+     433.2
+    ],
+    [
+     403.08,
+     424.72
+    ],
+    [
+     445.72,
+     317.62
+    ],
+    [
+     445.98,
+     307.09
+    ],
+    [
+     444.65,
+     293.73
+    ],
+    [
+     441.18,
+     284.73
+    ],
+    [
+     433.72,
+     273.18
+    ],
+    [
+     366.3,
+     173.26
+    ],
+    [
+     289.81,
+     68.21
+    ],
+    [
+     287.07,
+     59.92
+    ],
+    [
+     286.08,
+     50.23
+    ],
+    [
+     284.01,
+     37.58
+    ],
+    [
+     281.48,
+     29.37
+    ],
+    [
+     274.88,
+     14.66
+    ],
+    [
+     261.16,
+     -10.25
+    ],
+    [
+     223.78,
+     -62.67
+    ]
+   ]
+  },
+  {
+   "id": "way/706946986",
+   "class": "unclassified",
+   "name": "طريق الرياح, الفردان الجديدة",
+   "centreline": [
+    [
+     -268.39,
+     -268.12
+    ],
+    [
+     -285.81,
+     -242.01
+    ],
+    [
+     -300.77,
+     -219.58
+    ],
+    [
+     -348.02,
+     -146.45
+    ],
+    [
+     -359.28,
+     -125.84
+    ],
+    [
+     -379.4,
+     -95.98
+    ],
+    [
+     -398.46,
+     -65.41
+    ],
+    [
+     -423.63,
+     -30.68
+    ],
+    [
+     -461.75,
+     29.94
+    ],
+    [
+     -512.0,
+     100.99
+    ]
+   ]
+  },
+  {
+   "id": "way/1596209215",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -466.55,
+     422.16
+    ],
+    [
+     -512.0,
+     394.53
+    ]
+   ]
+  },
+  {
+   "id": "way/1596209216",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     492.23
+    ],
+    [
+     -476.84,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

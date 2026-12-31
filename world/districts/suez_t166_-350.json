@@ -1,0 +1,136 @@
+{
+ "id": "suez_t166_-350",
+ "builder": "osm",
+ "name": "Suez tile 166,-350",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.51590406,
+  "lat": 30.0149626
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 166,-350",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   166,
+   -350
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/774687136",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     419.42
+    ],
+    [
+     501.65,
+     417.65
+    ],
+    [
+     458.48,
+     407.56
+    ],
+    [
+     440.63,
+     403.81
+    ],
+    [
+     427.97,
+     402.91
+    ],
+    [
+     416.37,
+     402.91
+    ],
+    [
+     400.65,
+     405.63
+    ],
+    [
+     388.92,
+     410.41
+    ],
+    [
+     376.4,
+     418.43
+    ],
+    [
+     364.67,
+     427.99
+    ],
+    [
+     355.61,
+     437.3
+    ],
+    [
+     348.41,
+     449.19
+    ],
+    [
+     343.89,
+     461.87
+    ],
+    [
+     337.49,
+     475.05
+    ],
+    [
+     327.62,
+     490.82
+    ],
+    [
+     307.1,
+     511.76
+    ],
+    [
+     306.79,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/774704827",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -190.53,
+     512.0
+    ],
+    [
+     -187.54,
+     510.99
+    ],
+    [
+     -178.48,
+     511.5
+    ],
+    [
+     -177.94,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

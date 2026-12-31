@@ -1,0 +1,235 @@
+{
+ "id": "damietta_t100_-497",
+ "builder": "osm",
+ "name": "Damietta tile 100,-497",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.83572587,
+  "lat": 31.36717863
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 100,-497",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   100,
+   -497
+  ]
+ ],
+ "road_class_counts": {
+  "track": 3,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/434064916",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     105.83,
+     107.71
+    ],
+    [
+     105.97,
+     91.64
+    ],
+    [
+     109.97,
+     83.23
+    ],
+    [
+     126.09,
+     65.13
+    ],
+    [
+     147.15,
+     41.8
+    ],
+    [
+     155.94,
+     20.64
+    ],
+    [
+     173.53,
+     -31.43
+    ],
+    [
+     174.73,
+     -35.13
+    ],
+    [
+     174.66,
+     -37.04
+    ],
+    [
+     173.13,
+     -39.15
+    ],
+    [
+     169.4,
+     -41.06
+    ],
+    [
+     124.1,
+     -59.54
+    ],
+    [
+     92.24,
+     -74.32
+    ],
+    [
+     62.39,
+     -89.12
+    ],
+    [
+     38.15,
+     -104.67
+    ],
+    [
+     32.54,
+     -109.89
+    ],
+    [
+     24.02,
+     -118.17
+    ],
+    [
+     16.69,
+     -121.74
+    ],
+    [
+     9.49,
+     -124.28
+    ],
+    [
+     2.88,
+     -125.29
+    ],
+    [
+     -5.29,
+     -127.36
+    ],
+    [
+     -30.52,
+     -137.02
+    ]
+   ]
+  },
+  {
+   "id": "way/434064928",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -119.63,
+     -10.59
+    ],
+    [
+     -99.82,
+     -49.44
+    ]
+   ]
+  },
+  {
+   "id": "way/434065038",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -119.63,
+     -10.59
+    ],
+    [
+     -124.16,
+     0.37
+    ],
+    [
+     -129.09,
+     12.35
+    ],
+    [
+     -150.01,
+     54.16
+    ],
+    [
+     -156.67,
+     66.91
+    ],
+    [
+     -173.07,
+     107.71
+    ]
+   ]
+  },
+  {
+   "id": "way/715777859",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     416.83
+    ],
+    [
+     -468.63,
+     417.08
+    ],
+    [
+     -419.85,
+     413.77
+    ],
+    [
+     -305.12,
+     406.25
+    ],
+    [
+     -200.92,
+     395.03
+    ],
+    [
+     -89.51,
+     385.09
+    ],
+    [
+     -56.46,
+     385.85
+    ],
+    [
+     -24.75,
+     390.7
+    ],
+    [
+     7.76,
+     400.63
+    ],
+    [
+     95.71,
+     440.93
+    ],
+    [
+     227.62,
+     511.91
+    ],
+    [
+     227.8,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

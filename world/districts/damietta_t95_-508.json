@@ -1,0 +1,172 @@
+{
+ "id": "damietta_t95_-508",
+ "builder": "osm",
+ "name": "Damietta tile 95,-508",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.78419722,
+  "lat": 31.46836487
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 95,-508",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   95,
+   -508
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1,
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/602181435",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     468.59
+    ],
+    [
+     -508.31,
+     472.25
+    ],
+    [
+     -472.08,
+     506.5
+    ],
+    [
+     -466.22,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/602192466",
+   "class": "tertiary",
+   "name": "طريق رأس البر, ميناء دمياط",
+   "centreline": [
+    [
+     -196.27,
+     512.0
+    ],
+    [
+     -197.99,
+     503.84
+    ],
+    [
+     -199.69,
+     491.52
+    ],
+    [
+     -209.49,
+     404.2
+    ],
+    [
+     -212.17,
+     383.0
+    ],
+    [
+     -215.14,
+     361.85
+    ],
+    [
+     -218.41,
+     340.73
+    ],
+    [
+     -223.92,
+     305.52
+    ],
+    [
+     -230.64,
+     262.61
+    ],
+    [
+     -234.51,
+     234.82
+    ],
+    [
+     -237.26,
+     206.92
+    ],
+    [
+     -240.28,
+     178.72
+    ],
+    [
+     -240.64,
+     172.86
+    ],
+    [
+     -240.12,
+     168.6
+    ],
+    [
+     -238.25,
+     164.72
+    ],
+    [
+     -235.19,
+     161.58
+    ],
+    [
+     -231.27,
+     159.51
+    ]
+   ]
+  },
+  {
+   "id": "way/731157336",
+   "class": "tertiary",
+   "name": "طريق القنال الملاحى",
+   "centreline": [
+    [
+     512.0,
+     498.65
+    ],
+    [
+     357.49,
+     425.68
+    ],
+    [
+     -106.5,
+     211.13
+    ],
+    [
+     -215.17,
+     161.6
+    ],
+    [
+     -222.42,
+     159.25
+    ],
+    [
+     -226.87,
+     158.69
+    ],
+    [
+     -231.27,
+     159.51
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

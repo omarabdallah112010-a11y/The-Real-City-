@@ -1,0 +1,141 @@
+{
+ "id": "damanhur_t-37_-466",
+ "builder": "osm",
+ "name": "Damanhur tile -37,-466",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.42384085,
+  "lat": 31.08201743
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damanhur tile -37,-466",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damanhur",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -37,
+   -466
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/192655496",
+   "class": "secondary",
+   "name": "طريق الخيرى",
+   "centreline": [
+    [
+     180.6,
+     512.0
+    ],
+    [
+     125.87,
+     421.65
+    ],
+    [
+     78.2,
+     342.98
+    ],
+    [
+     47.38,
+     292.09
+    ],
+    [
+     -0.39,
+     213.24
+    ],
+    [
+     -45.16,
+     137.39
+    ],
+    [
+     -55.03,
+     120.66
+    ],
+    [
+     -114.46,
+     20.43
+    ],
+    [
+     -146.99,
+     -34.84
+    ],
+    [
+     -166.96,
+     -67.53
+    ],
+    [
+     -184.96,
+     -98.99
+    ],
+    [
+     -201.34,
+     -132.68
+    ],
+    [
+     -213.21,
+     -160.62
+    ],
+    [
+     -235.72,
+     -229.66
+    ],
+    [
+     -236.92,
+     -248.84
+    ],
+    [
+     -235.59,
+     -263.92
+    ],
+    [
+     -231.33,
+     -282.2
+    ],
+    [
+     -224.39,
+     -300.87
+    ],
+    [
+     -213.87,
+     -327.72
+    ],
+    [
+     -194.08,
+     -372.92
+    ],
+    [
+     -169.37,
+     -428.98
+    ],
+    [
+     -137.92,
+     -494.31
+    ],
+    [
+     -132.06,
+     -511.19
+    ],
+    [
+     -131.96,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,272 @@
+{
+ "id": "portsaid_t144_-479",
+ "builder": "osm",
+ "name": "Portsaid tile 144,-479",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.289178,
+  "lat": 31.20160116
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Portsaid tile 144,-479",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, portsaid",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   144,
+   -479
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2,
+  "unclassified": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/232195726",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     345.17,
+     -248.48
+    ],
+    [
+     338.44,
+     -255.58
+    ],
+    [
+     332.86,
+     -259.02
+    ],
+    [
+     326.81,
+     -261.63
+    ],
+    [
+     320.43,
+     -263.33
+    ],
+    [
+     313.85,
+     -264.1
+    ],
+    [
+     307.22,
+     -263.92
+    ],
+    [
+     300.7,
+     -262.8
+    ],
+    [
+     235.91,
+     -249.57
+    ],
+    [
+     202.51,
+     -239.65
+    ],
+    [
+     159.76,
+     -228.82
+    ],
+    [
+     146.56,
+     -228.06
+    ],
+    [
+     125.7,
+     -226.53
+    ],
+    [
+     113.04,
+     -227.49
+    ],
+    [
+     100.65,
+     -231.45
+    ],
+    [
+     91.35,
+     -237.5
+    ],
+    [
+     84.4,
+     -242.94
+    ],
+    [
+     81.86,
+     -246.58
+    ],
+    [
+     78.07,
+     -255.19
+    ],
+    [
+     76.74,
+     -268.99
+    ],
+    [
+     76.06,
+     -278.56
+    ],
+    [
+     75.45,
+     -308.34
+    ],
+    [
+     68.91,
+     -485.0
+    ],
+    [
+     67.89,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/266731252",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     55.4,
+     -512.0
+    ],
+    [
+     62.74,
+     -315.46
+    ],
+    [
+     62.88,
+     -300.4
+    ],
+    [
+     61.14,
+     -283.92
+    ],
+    [
+     56.35,
+     -266.18
+    ],
+    [
+     49.88,
+     -253.53
+    ],
+    [
+     41.03,
+     -240.96
+    ],
+    [
+     30.4,
+     -228.12
+    ],
+    [
+     25.16,
+     -222.51
+    ],
+    [
+     16.11,
+     -214.72
+    ],
+    [
+     4.37,
+     -205.14
+    ],
+    [
+     -3.65,
+     -199.8
+    ],
+    [
+     -15.14,
+     -192.34
+    ],
+    [
+     -26.74,
+     -184.89
+    ],
+    [
+     -43.8,
+     -180.04
+    ],
+    [
+     -53.66,
+     -176.79
+    ],
+    [
+     -68.92,
+     -172.77
+    ],
+    [
+     -98.59,
+     -165.55
+    ],
+    [
+     -119.55,
+     -158.02
+    ],
+    [
+     -136.87,
+     -150.35
+    ],
+    [
+     -152.06,
+     -141.03
+    ]
+   ]
+  },
+  {
+   "id": "way/770018179",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     49.88,
+     -253.53
+    ],
+    [
+     -63.68,
+     -461.68
+    ],
+    [
+     -81.58,
+     -494.49
+    ],
+    [
+     -91.02,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1157738593",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -64.43,
+     -512.0
+    ],
+    [
+     -63.68,
+     -461.68
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

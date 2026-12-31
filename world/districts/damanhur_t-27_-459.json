@@ -1,0 +1,288 @@
+{
+ "id": "damanhur_t-27_-459",
+ "builder": "osm",
+ "name": "Damanhur tile -27,-459",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.52689815,
+  "lat": 31.01762619
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damanhur tile -27,-459",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damanhur",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -27,
+   -459
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "residential": 10
+ },
+ "roads": [
+  {
+   "id": "way/727753954",
+   "class": "primary",
+   "name": "طريق دمنهور, شبراخيت",
+   "centreline": [
+    [
+     -512.0,
+     379.16
+    ],
+    [
+     -456.2,
+     375.69
+    ],
+    [
+     -424.41,
+     373.72
+    ],
+    [
+     -381.41,
+     371.48
+    ],
+    [
+     98.86,
+     342.41
+    ],
+    [
+     325.27,
+     328.2
+    ],
+    [
+     501.04,
+     317.33
+    ],
+    [
+     512.0,
+     316.64
+    ]
+   ]
+  },
+  {
+   "id": "way/729093235",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -424.41,
+     373.72
+    ],
+    [
+     -431.03,
+     312.85
+    ],
+    [
+     -432.29,
+     292.38
+    ],
+    [
+     -437.88,
+     219.45
+    ],
+    [
+     -443.75,
+     152.15
+    ],
+    [
+     -446.82,
+     105.45
+    ],
+    [
+     -451.08,
+     54.66
+    ],
+    [
+     -455.61,
+     9.36
+    ],
+    [
+     -457.27,
+     0.79
+    ],
+    [
+     -461.08,
+     -5.09
+    ],
+    [
+     -465.07,
+     -9.57
+    ],
+    [
+     -469.0,
+     -12.38
+    ],
+    [
+     -474.73,
+     -13.47
+    ],
+    [
+     -482.06,
+     -12.19
+    ],
+    [
+     -512.0,
+     -4.5
+    ]
+   ]
+  },
+  {
+   "id": "way/729098805",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     320.45
+    ],
+    [
+     -470.66,
+     316.81
+    ],
+    [
+     -431.03,
+     312.85
+    ]
+   ]
+  },
+  {
+   "id": "way/729972651",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     89.14,
+     -490.37
+    ],
+    [
+     85.05,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/729972653",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -420.43,
+     -427.04
+    ],
+    [
+     -439.88,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/729977202",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -291.18,
+     -433.95
+    ],
+    [
+     -306.61,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1016164293",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -125.09,
+     -512.0
+    ],
+    [
+     -118.21,
+     -476.94
+    ],
+    [
+     -114.07,
+     -455.58
+    ]
+   ]
+  },
+  {
+   "id": "way/1016164294",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -21.73,
+     -512.0
+    ],
+    [
+     -14.13,
+     -473.49
+    ]
+   ]
+  },
+  {
+   "id": "way/1016459564",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -456.2,
+     375.69
+    ],
+    [
+     -440.69,
+     440.92
+    ]
+   ]
+  },
+  {
+   "id": "way/1016459569",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -501.45,
+     260.14
+    ],
+    [
+     -512.0,
+     261.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1016459577",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     383.12
+    ],
+    [
+     -493.72,
+     459.61
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

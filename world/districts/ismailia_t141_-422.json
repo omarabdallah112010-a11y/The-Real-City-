@@ -1,0 +1,57 @@
+{
+ "id": "ismailia_t141_-422",
+ "builder": "osm",
+ "name": "Ismailia tile 141,-422",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.2582608,
+  "lat": 30.6772725
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 141,-422",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   141,
+   -422
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/589904297",
+   "class": "unclassified",
+   "name": "شارع عزبة الكيلو 11, عزبة ابو عياد",
+   "centreline": [
+    [
+     464.29,
+     512.0
+    ],
+    [
+     462.6,
+     481.04
+    ],
+    [
+     452.83,
+     398.94
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

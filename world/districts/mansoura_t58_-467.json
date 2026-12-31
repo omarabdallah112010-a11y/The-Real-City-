@@ -1,0 +1,154 @@
+{
+ "id": "mansoura_t58_-467",
+ "builder": "osm",
+ "name": "Mansoura tile 58,-467",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.40288521,
+  "lat": 31.09121618
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 58,-467",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   58,
+   -467
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 4,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/685865371",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -223.26,
+     501.43
+    ],
+    [
+     -191.92,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/685865371",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -76.41,
+     512.0
+    ],
+    [
+     -68.41,
+     466.91
+    ]
+   ]
+  },
+  {
+   "id": "way/685865373",
+   "class": "residential",
+   "name": "شارع سكة الدلالة",
+   "centreline": [
+    [
+     -228.3,
+     512.0
+    ],
+    [
+     -223.26,
+     501.43
+    ],
+    [
+     -186.21,
+     426.38
+    ],
+    [
+     -149.02,
+     350.7
+    ],
+    [
+     -89.47,
+     221.95
+    ],
+    [
+     -54.01,
+     150.23
+    ],
+    [
+     -36.56,
+     110.34
+    ],
+    [
+     21.27,
+     -12.65
+    ],
+    [
+     73.78,
+     -126.68
+    ],
+    [
+     189.29,
+     -369.75
+    ]
+   ]
+  },
+  {
+   "id": "way/759969594",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -141.22,
+     130.44
+    ],
+    [
+     -512.0,
+     3.45
+    ]
+   ]
+  },
+  {
+   "id": "way/1264891510",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -135.86,
+     119.19
+    ],
+    [
+     -329.72,
+     52.3
+    ],
+    [
+     -498.96,
+     -2.93
+    ],
+    [
+     -512.0,
+     -7.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,116 @@
+{
+ "id": "zagazig_t74_-413",
+ "builder": "osm",
+ "name": "Zagazig tile 74,-413",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.56777689,
+  "lat": 30.59448376
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Zagazig tile 74,-413",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, zagazig",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   74,
+   -413
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/754957204",
+   "class": "residential",
+   "name": "شارع عبد الفتاح عبد الدايم",
+   "centreline": [
+    [
+     -512.0,
+     216.36
+    ],
+    [
+     -500.67,
+     219.41
+    ]
+   ]
+  },
+  {
+   "id": "way/754961764",
+   "class": "tertiary",
+   "name": "طريق بنى عامر, الزقازيق",
+   "centreline": [
+    [
+     -512.0,
+     458.24
+    ],
+    [
+     -484.47,
+     441.39
+    ],
+    [
+     -478.92,
+     437.28
+    ],
+    [
+     -475.06,
+     434.22
+    ],
+    [
+     -469.27,
+     429.09
+    ],
+    [
+     -465.1,
+     425.08
+    ],
+    [
+     -459.18,
+     418.78
+    ],
+    [
+     -453.65,
+     412.16
+    ],
+    [
+     -399.31,
+     347.48
+    ],
+    [
+     -393.09,
+     339.97
+    ]
+   ]
+  },
+  {
+   "id": "way/974393208",
+   "class": "residential",
+   "name": "شارع مسجد المحمديه",
+   "centreline": [
+    [
+     -512.0,
+     71.9
+    ],
+    [
+     -483.25,
+     87.4
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

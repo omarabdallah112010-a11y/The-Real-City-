@@ -1,0 +1,236 @@
+{
+ "id": "suez_t164_-349",
+ "builder": "osm",
+ "name": "Suez tile 164,-349",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.4952926,
+  "lat": 30.00576386
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 164,-349",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   164,
+   -349
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/100143178",
+   "class": "primary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     512.0,
+     -140.83
+    ],
+    [
+     503.35,
+     -147.97
+    ],
+    [
+     489.33,
+     -159.79
+    ],
+    [
+     475.44,
+     -171.75
+    ],
+    [
+     461.68,
+     -183.85
+    ],
+    [
+     429.87,
+     -211.47
+    ],
+    [
+     214.35,
+     -398.64
+    ],
+    [
+     198.67,
+     -412.13
+    ],
+    [
+     162.12,
+     -446.7
+    ],
+    [
+     133.74,
+     -474.75
+    ],
+    [
+     113.36,
+     -497.34
+    ],
+    [
+     107.58,
+     -503.75
+    ],
+    [
+     100.26,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/810226671",
+   "class": "primary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     5.65,
+     -512.0
+    ],
+    [
+     7.23,
+     -510.36
+    ],
+    [
+     17.44,
+     -499.52
+    ],
+    [
+     35.4,
+     -483.34
+    ],
+    [
+     54.86,
+     -467.38
+    ],
+    [
+     72.36,
+     -456.45
+    ],
+    [
+     84.29,
+     -449.45
+    ],
+    [
+     103.38,
+     -438.25
+    ],
+    [
+     134.41,
+     -421.62
+    ],
+    [
+     161.89,
+     -405.06
+    ],
+    [
+     170.57,
+     -399.56
+    ],
+    [
+     176.71,
+     -395.92
+    ],
+    [
+     214.54,
+     -370.39
+    ],
+    [
+     228.58,
+     -360.09
+    ],
+    [
+     242.3,
+     -349.4
+    ],
+    [
+     255.69,
+     -338.34
+    ],
+    [
+     281.21,
+     -316.45
+    ],
+    [
+     284.8,
+     -313.37
+    ],
+    [
+     297.71,
+     -302.52
+    ],
+    [
+     310.49,
+     -291.52
+    ],
+    [
+     323.13,
+     -280.37
+    ],
+    [
+     335.65,
+     -269.1
+    ],
+    [
+     347.9,
+     -258.03
+    ],
+    [
+     360.26,
+     -247.06
+    ],
+    [
+     372.71,
+     -236.2
+    ],
+    [
+     385.26,
+     -225.44
+    ],
+    [
+     418.2,
+     -197.2
+    ],
+    [
+     447.57,
+     -172.02
+    ],
+    [
+     462.04,
+     -159.3
+    ],
+    [
+     476.65,
+     -146.74
+    ],
+    [
+     491.38,
+     -134.29
+    ],
+    [
+     506.21,
+     -121.98
+    ],
+    [
+     512.0,
+     -117.22
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

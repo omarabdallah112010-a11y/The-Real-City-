@@ -1,0 +1,166 @@
+{
+ "id": "mansoura_t57_-467",
+ "builder": "osm",
+ "name": "Mansoura tile 57,-467",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.39257948,
+  "lat": 31.09121618
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 57,-467",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   57,
+   -467
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 4,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/685870802",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     1.41,
+     -166.06
+    ],
+    [
+     -8.64,
+     -131.28
+    ],
+    [
+     -53.95,
+     63.67
+    ],
+    [
+     -113.78,
+     306.2
+    ],
+    [
+     -169.48,
+     488.01
+    ],
+    [
+     -176.24,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/685930456",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -22.45
+    ],
+    [
+     -408.34,
+     -8.17
+    ],
+    [
+     -64.82,
+     40.9
+    ]
+   ]
+  },
+  {
+   "id": "way/759969593",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     1.41,
+     -166.06
+    ],
+    [
+     -15.84,
+     -172.19
+    ]
+   ]
+  },
+  {
+   "id": "way/759969594",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     3.45
+    ],
+    [
+     505.32,
+     1.17
+    ],
+    [
+     1.41,
+     -166.06
+    ]
+   ]
+  },
+  {
+   "id": "way/1264891510",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -7.14
+    ],
+    [
+     335.83,
+     -64.04
+    ],
+    [
+     189.24,
+     -113.14
+    ],
+    [
+     176.18,
+     -120.04
+    ],
+    [
+     174.05,
+     -124.89
+    ],
+    [
+     172.46,
+     -130.0
+    ],
+    [
+     168.99,
+     -131.28
+    ],
+    [
+     160.72,
+     -130.77
+    ],
+    [
+     147.66,
+     -131.03
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

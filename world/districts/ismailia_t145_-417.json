@@ -1,0 +1,203 @@
+{
+ "id": "ismailia_t145_-417",
+ "builder": "osm",
+ "name": "Ismailia tile 145,-417",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.29948373,
+  "lat": 30.63127875
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 145,-417",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   145,
+   -417
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 3
+ },
+ "roads": [
+  {
+   "id": "way/346999613",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     178.56
+    ],
+    [
+     -418.52,
+     205.48
+    ],
+    [
+     -286.85,
+     246.08
+    ],
+    [
+     -187.18,
+     281.02
+    ],
+    [
+     -112.56,
+     303.12
+    ],
+    [
+     -77.91,
+     310.82
+    ],
+    [
+     -30.47,
+     317.51
+    ],
+    [
+     284.81,
+     335.49
+    ],
+    [
+     512.0,
+     347.61
+    ]
+   ]
+  },
+  {
+   "id": "way/346999663",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -194.64,
+     116.08
+    ],
+    [
+     -180.51,
+     114.53
+    ],
+    [
+     -127.22,
+     104.13
+    ],
+    [
+     -107.89,
+     99.76
+    ],
+    [
+     -75.11,
+     90.51
+    ],
+    [
+     11.63,
+     67.0
+    ],
+    [
+     119.57,
+     39.0
+    ],
+    [
+     212.31,
+     13.56
+    ],
+    [
+     284.01,
+     -5.45
+    ],
+    [
+     348.24,
+     -21.63
+    ],
+    [
+     414.6,
+     -37.31
+    ],
+    [
+     442.32,
+     -43.22
+    ],
+    [
+     472.7,
+     -48.61
+    ],
+    [
+     511.61,
+     -52.98
+    ],
+    [
+     512.0,
+     -53.0
+    ]
+   ]
+  },
+  {
+   "id": "way/478327148",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -194.64,
+     116.08
+    ],
+    [
+     -213.83,
+     115.43
+    ],
+    [
+     -225.82,
+     112.86
+    ],
+    [
+     -236.61,
+     109.01
+    ],
+    [
+     -250.61,
+     103.23
+    ],
+    [
+     -261.4,
+     96.81
+    ],
+    [
+     -273.26,
+     89.35
+    ],
+    [
+     -290.05,
+     77.54
+    ],
+    [
+     -392.79,
+     4.31
+    ],
+    [
+     -421.45,
+     -16.49
+    ],
+    [
+     -464.89,
+     -47.07
+    ],
+    [
+     -512.0,
+     -79.63
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,65 @@
+{
+ "id": "portsaid_t138_-488",
+ "builder": "osm",
+ "name": "Portsaid tile 138,-488",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.22734361,
+  "lat": 31.2843899
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Portsaid tile 138,-488",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, portsaid",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   138,
+   -488
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/245531481",
+   "class": "primary",
+   "name": "شارع سعد زغلول",
+   "centreline": [
+    [
+     -397.57,
+     -42.29
+    ],
+    [
+     -76.6,
+     32.05
+    ],
+    [
+     137.24,
+     81.46
+    ],
+    [
+     364.48,
+     131.51
+    ],
+    [
+     512.0,
+     165.15
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

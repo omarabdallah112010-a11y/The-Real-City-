@@ -1,0 +1,92 @@
+{
+ "id": "portsaid_t148_-481",
+ "builder": "osm",
+ "name": "Portsaid tile 148,-481",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.33040092,
+  "lat": 31.21999866
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Portsaid tile 148,-481",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, portsaid",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   148,
+   -481
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2
+ },
+ "roads": [
+  {
+   "id": "way/87556975",
+   "class": "secondary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     331.72,
+     512.0
+    ],
+    [
+     345.69,
+     471.36
+    ],
+    [
+     357.67,
+     442.09
+    ],
+    [
+     446.19,
+     251.61
+    ],
+    [
+     512.0,
+     109.78
+    ]
+   ]
+  },
+  {
+   "id": "way/509633760",
+   "class": "secondary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     512.0,
+     87.42
+    ],
+    [
+     437.3,
+     248.43
+    ],
+    [
+     348.63,
+     438.99
+    ],
+    [
+     336.55,
+     467.57
+    ],
+    [
+     321.42,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

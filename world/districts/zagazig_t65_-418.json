@@ -1,0 +1,232 @@
+{
+ "id": "zagazig_t65_-418",
+ "builder": "osm",
+ "name": "Zagazig tile 65,-418",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.47502532,
+  "lat": 30.6404775
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Zagazig tile 65,-418",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, zagazig",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   65,
+   -418
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/753940577",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     184.19,
+     512.0
+    ],
+    [
+     186.16,
+     507.55
+    ],
+    [
+     189.36,
+     497.67
+    ],
+    [
+     191.36,
+     486.87
+    ],
+    [
+     193.63,
+     475.57
+    ],
+    [
+     196.16,
+     462.72
+    ],
+    [
+     199.36,
+     442.55
+    ],
+    [
+     200.42,
+     424.57
+    ],
+    [
+     201.23,
+     417.38
+    ],
+    [
+     204.16,
+     403.77
+    ],
+    [
+     209.48,
+     390.28
+    ],
+    [
+     216.55,
+     378.98
+    ],
+    [
+     224.94,
+     367.54
+    ],
+    [
+     234.27,
+     358.93
+    ],
+    [
+     244.13,
+     351.36
+    ],
+    [
+     255.99,
+     340.95
+    ],
+    [
+     268.51,
+     326.57
+    ],
+    [
+     276.24,
+     316.67
+    ],
+    [
+     282.25,
+     304.86
+    ],
+    [
+     287.71,
+     290.86
+    ],
+    [
+     289.98,
+     279.17
+    ],
+    [
+     291.17,
+     270.94
+    ],
+    [
+     292.1,
+     256.56
+    ],
+    [
+     293.97,
+     248.47
+    ],
+    [
+     297.03,
+     241.53
+    ],
+    [
+     300.5,
+     238.0
+    ],
+    [
+     304.17,
+     235.55
+    ],
+    [
+     310.49,
+     233.56
+    ],
+    [
+     321.29,
+     232.16
+    ],
+    [
+     343.27,
+     233.44
+    ],
+    [
+     392.31,
+     239.21
+    ],
+    [
+     424.29,
+     243.97
+    ],
+    [
+     444.15,
+     249.11
+    ],
+    [
+     467.6,
+     257.07
+    ],
+    [
+     480.52,
+     262.98
+    ],
+    [
+     492.39,
+     269.92
+    ],
+    [
+     512.0,
+     281.31
+    ]
+   ]
+  },
+  {
+   "id": "way/755219591",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     276.24,
+     316.67
+    ],
+    [
+     344.75,
+     357.0
+    ],
+    [
+     467.61,
+     429.26
+    ],
+    [
+     469.7,
+     429.58
+    ],
+    [
+     471.43,
+     429.33
+    ],
+    [
+     474.13,
+     427.78
+    ],
+    [
+     475.47,
+     425.95
+    ],
+    [
+     512.0,
+     355.15
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

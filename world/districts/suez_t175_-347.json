@@ -1,0 +1,152 @@
+{
+ "id": "suez_t175_-347",
+ "builder": "osm",
+ "name": "Suez tile 175,-347",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.60865563,
+  "lat": 29.98736636
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 175,-347",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   175,
+   -347
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/34421509",
+   "class": "unclassified",
+   "name": "طريق راس سدر, نفق الشهيد احمد حمدى",
+   "centreline": [
+    [
+     501.82,
+     512.0
+    ],
+    [
+     506.24,
+     437.18
+    ],
+    [
+     507.44,
+     414.43
+    ],
+    [
+     507.2,
+     393.99
+    ],
+    [
+     506.4,
+     373.45
+    ],
+    [
+     504.15,
+     353.0
+    ],
+    [
+     501.45,
+     332.7
+    ],
+    [
+     496.78,
+     313.17
+    ],
+    [
+     492.52,
+     296.62
+    ],
+    [
+     485.59,
+     273.86
+    ],
+    [
+     475.2,
+     247.61
+    ],
+    [
+     458.53,
+     212.57
+    ],
+    [
+     443.75,
+     187.1
+    ],
+    [
+     434.42,
+     168.61
+    ],
+    [
+     378.85,
+     65.16
+    ],
+    [
+     344.73,
+     3.22
+    ],
+    [
+     309.43,
+     -61.56
+    ],
+    [
+     211.22,
+     -237.94
+    ],
+    [
+     162.98,
+     -326.12
+    ],
+    [
+     109.14,
+     -425.29
+    ],
+    [
+     82.9,
+     -473.91
+    ],
+    [
+     62.02,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/329143415",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -479.71
+    ],
+    [
+     -321.14,
+     -497.06
+    ],
+    [
+     -126.58,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

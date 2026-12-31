@@ -1,0 +1,180 @@
+{
+ "id": "damietta_t94_-508",
+ "builder": "osm",
+ "name": "Damietta tile 94,-508",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.77389149,
+  "lat": 31.46836487
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 94,-508",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   94,
+   -508
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/232403494",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -390.86,
+     80.86
+    ],
+    [
+     -374.8,
+     95.12
+    ],
+    [
+     -368.47,
+     100.15
+    ],
+    [
+     -342.16,
+     115.62
+    ],
+    [
+     -309.78,
+     127.59
+    ],
+    [
+     -271.17,
+     142.25
+    ],
+    [
+     -221.06,
+     161.28
+    ],
+    [
+     -181.99,
+     176.1
+    ],
+    [
+     -164.13,
+     183.12
+    ],
+    [
+     -142.41,
+     193.94
+    ],
+    [
+     -125.09,
+     205.15
+    ],
+    [
+     -104.3,
+     222.33
+    ],
+    [
+     109.97,
+     435.24
+    ],
+    [
+     188.68,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/232403497",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     221.08,
+     512.0
+    ],
+    [
+     55.6,
+     351.2
+    ],
+    [
+     -100.04,
+     194.83
+    ],
+    [
+     -111.49,
+     185.15
+    ],
+    [
+     -121.36,
+     178.53
+    ],
+    [
+     -131.22,
+     172.54
+    ],
+    [
+     -147.34,
+     165.8
+    ],
+    [
+     -212.92,
+     141.19
+    ],
+    [
+     -248.74,
+     126.96
+    ],
+    [
+     -276.73,
+     118.55
+    ],
+    [
+     -330.96,
+     102.12
+    ],
+    [
+     -358.82,
+     91.94
+    ],
+    [
+     -373.07,
+     86.85
+    ],
+    [
+     -390.86,
+     80.86
+    ]
+   ]
+  },
+  {
+   "id": "way/602181435",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     505.05,
+     461.71
+    ],
+    [
+     512.0,
+     468.59
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

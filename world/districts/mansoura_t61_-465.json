@@ -1,0 +1,231 @@
+{
+ "id": "mansoura_t61_-465",
+ "builder": "osm",
+ "name": "Mansoura tile 61,-465",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.4338024,
+  "lat": 31.07281868
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 61,-465",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   61,
+   -465
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/93851011",
+   "class": "residential",
+   "name": "طريق ميت ميزاح",
+   "centreline": [
+    [
+     -512.0,
+     -28.74
+    ],
+    [
+     -483.04,
+     -73.75
+    ],
+    [
+     -482.63,
+     -74.26
+    ],
+    [
+     -479.04,
+     -78.85
+    ],
+    [
+     -473.84,
+     -83.6
+    ],
+    [
+     -465.31,
+     -88.85
+    ],
+    [
+     -448.28,
+     -98.41
+    ],
+    [
+     -379.42,
+     -139.07
+    ],
+    [
+     -331.39,
+     -166.21
+    ],
+    [
+     -297.54,
+     -185.38
+    ],
+    [
+     -257.03,
+     -208.27
+    ],
+    [
+     -220.92,
+     -230.01
+    ],
+    [
+     -184.35,
+     -253.44
+    ],
+    [
+     -157.91,
+     -268.16
+    ],
+    [
+     -151.03,
+     -271.98
+    ],
+    [
+     -131.11,
+     -283.33
+    ],
+    [
+     -58.72,
+     -329.35
+    ]
+   ]
+  },
+  {
+   "id": "way/674713589",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -95.0,
+     358.58
+    ],
+    [
+     -97.59,
+     369.27
+    ],
+    [
+     -99.06,
+     371.75
+    ],
+    [
+     -101.33,
+     374.0
+    ],
+    [
+     -105.99,
+     375.97
+    ],
+    [
+     -132.71,
+     379.55
+    ],
+    [
+     -162.69,
+     383.26
+    ],
+    [
+     -204.86,
+     389.02
+    ],
+    [
+     -251.97,
+     395.66
+    ],
+    [
+     -312.34,
+     405.0
+    ],
+    [
+     -327.4,
+     407.29
+    ],
+    [
+     -332.06,
+     408.57
+    ],
+    [
+     -335.91,
+     411.0
+    ],
+    [
+     -343.39,
+     417.78
+    ],
+    [
+     -365.37,
+     438.5
+    ],
+    [
+     -388.03,
+     461.52
+    ],
+    [
+     -435.33,
+     509.08
+    ],
+    [
+     -438.29,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/674713591",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     413.42
+    ],
+    [
+     -437.46,
+     401.79
+    ],
+    [
+     -341.12,
+     389.77
+    ],
+    [
+     -310.07,
+     385.69
+    ],
+    [
+     -220.39,
+     373.03
+    ],
+    [
+     -152.83,
+     364.46
+    ],
+    [
+     -95.0,
+     358.58
+    ],
+    [
+     -91.66,
+     358.03
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

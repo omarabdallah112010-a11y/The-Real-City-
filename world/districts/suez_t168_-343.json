@@ -1,0 +1,253 @@
+{
+ "id": "suez_t168_-343",
+ "builder": "osm",
+ "name": "Suez tile 168,-343",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.53651552,
+  "lat": 29.95057136
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 168,-343",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   168,
+   -343
+  ]
+ ],
+ "road_class_counts": {
+  "secondary_link": 1,
+  "secondary": 1,
+  "unclassified": 1,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/96922002",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     439.39,
+     -501.67
+    ],
+    [
+     446.45,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/96922019",
+   "class": "secondary",
+   "name": "طريق الكورنيش",
+   "centreline": [
+    [
+     251.37,
+     -512.0
+    ],
+    [
+     252.74,
+     -511.18
+    ],
+    [
+     277.66,
+     -500.26
+    ],
+    [
+     303.8,
+     -492.47
+    ],
+    [
+     330.75,
+     -487.95
+    ],
+    [
+     358.07,
+     -486.77
+    ],
+    [
+     385.32,
+     -488.95
+    ],
+    [
+     412.08,
+     -494.45
+    ],
+    [
+     439.39,
+     -501.67
+    ],
+    [
+     474.39,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/762752958",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     14.45
+    ],
+    [
+     -482.37,
+     36.76
+    ],
+    [
+     -472.46,
+     45.24
+    ],
+    [
+     -465.57,
+     54.04
+    ],
+    [
+     -460.03,
+     63.65
+    ],
+    [
+     -259.9,
+     457.8
+    ],
+    [
+     -232.22,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/771498193",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -449.04
+    ],
+    [
+     -479.63,
+     -453.32
+    ]
+   ]
+  },
+  {
+   "id": "way/929745136",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -498.42
+    ],
+    [
+     -459.94,
+     -504.66
+    ],
+    [
+     -444.95,
+     -508.97
+    ],
+    [
+     -439.84,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/142389661",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -483.13,
+     49.39
+    ],
+    [
+     -490.2,
+     40.56
+    ],
+    [
+     -494.9,
+     44.11
+    ],
+    [
+     -487.84,
+     52.94
+    ]
+   ]
+  },
+  {
+   "id": "way/142389667",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -365.85,
+     288.31
+    ],
+    [
+     -372.87,
+     308.74
+    ],
+    [
+     -366.46,
+     310.81
+    ],
+    [
+     -359.45,
+     290.38
+    ]
+   ]
+  },
+  {
+   "id": "way/142389683",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -489.97,
+     54.45
+    ],
+    [
+     -481.51,
+     65.3
+    ],
+    [
+     -474.53,
+     60.16
+    ],
+    [
+     -483.13,
+     49.39
+    ],
+    [
+     -487.84,
+     52.94
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

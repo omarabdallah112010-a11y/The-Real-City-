@@ -1,0 +1,76 @@
+{
+ "id": "mansoura_t59_-455",
+ "builder": "osm",
+ "name": "Mansoura tile 59,-455",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.41319094,
+  "lat": 30.9808312
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 59,-455",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   59,
+   -455
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/673845009",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -378.83,
+     -333.25
+    ],
+    [
+     -390.69,
+     -360.39
+    ],
+    [
+     -458.95,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/673845011",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -469.52,
+     -512.0
+    ],
+    [
+     -392.75,
+     -337.15
+    ],
+    [
+     -389.82,
+     -330.12
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

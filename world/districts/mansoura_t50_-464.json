@@ -1,0 +1,173 @@
+{
+ "id": "mansoura_t50_-464",
+ "builder": "osm",
+ "name": "Mansoura tile 50,-464",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.32043937,
+  "lat": 31.06361993
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 50,-464",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   50,
+   -464
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 4,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/685819564",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     413.39,
+     76.66
+    ],
+    [
+     404.53,
+     93.92
+    ]
+   ]
+  },
+  {
+   "id": "way/685819565",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     413.59,
+     73.59
+    ],
+    [
+     413.39,
+     76.66
+    ]
+   ]
+  },
+  {
+   "id": "way/685819567",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     154.72
+    ],
+    [
+     437.83,
+     115.72
+    ],
+    [
+     409.4,
+     100.64
+    ],
+    [
+     402.93,
+     97.51
+    ]
+   ]
+  },
+  {
+   "id": "way/685825543",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     404.53,
+     93.92
+    ],
+    [
+     402.93,
+     97.51
+    ]
+   ]
+  },
+  {
+   "id": "way/685827607",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     385.8
+    ],
+    [
+     489.0,
+     406.48
+    ],
+    [
+     477.55,
+     419.01
+    ],
+    [
+     463.16,
+     436.02
+    ],
+    [
+     449.96,
+     451.87
+    ],
+    [
+     436.91,
+     470.28
+    ],
+    [
+     429.04,
+     485.64
+    ],
+    [
+     424.78,
+     504.69
+    ],
+    [
+     423.23,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1015824173",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -488.2
+    ],
+    [
+     475.68,
+     -492.27
+    ],
+    [
+     418.38,
+     -494.46
+    ],
+    [
+     331.5,
+     -499.56
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,215 @@
+{
+ "id": "ismailia_t141_-408",
+ "builder": "osm",
+ "name": "Ismailia tile 141,-408",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.2582608,
+  "lat": 30.54849002
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 141,-408",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   141,
+   -408
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/412208318",
+   "class": "residential",
+   "name": "طريق السبع ابار غربية, الضبعيه",
+   "centreline": [
+    [
+     103.73,
+     -313.73
+    ],
+    [
+     203.3,
+     -377.54
+    ],
+    [
+     219.4,
+     -385.3
+    ],
+    [
+     234.35,
+     -387.85
+    ],
+    [
+     250.34,
+     -387.53
+    ],
+    [
+     347.18,
+     -375.57
+    ],
+    [
+     375.17,
+     -370.68
+    ],
+    [
+     457.91,
+     -355.39
+    ],
+    [
+     512.0,
+     -347.57
+    ]
+   ]
+  },
+  {
+   "id": "way/706985313",
+   "class": "residential",
+   "name": "طريق الضبعيه",
+   "centreline": [
+    [
+     50.64,
+     -318.86
+    ],
+    [
+     -63.75,
+     -457.78
+    ],
+    [
+     -116.11,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/812777734",
+   "class": "residential",
+   "name": "شارع الشهيد عمر الفرك",
+   "centreline": [
+    [
+     -284.9,
+     -512.0
+    ],
+    [
+     -282.59,
+     -510.18
+    ],
+    [
+     -118.68,
+     -358.98
+    ],
+    [
+     -37.94,
+     -271.04
+    ],
+    [
+     -34.87,
+     -266.03
+    ],
+    [
+     -33.0,
+     -261.01
+    ],
+    [
+     -32.81,
+     -254.75
+    ]
+   ]
+  },
+  {
+   "id": "way/978189525",
+   "class": "unclassified",
+   "name": "طريق السبع ابار غربية, الضبعيه",
+   "centreline": [
+    [
+     512.0,
+     -384.21
+    ],
+    [
+     397.28,
+     -404.88
+    ],
+    [
+     395.21,
+     -405.01
+    ],
+    [
+     387.15,
+     -403.98
+    ],
+    [
+     384.55,
+     -403.91
+    ],
+    [
+     330.52,
+     -415.42
+    ],
+    [
+     242.04,
+     -426.86
+    ],
+    [
+     237.5,
+     -427.25
+    ],
+    [
+     232.51,
+     -426.93
+    ],
+    [
+     199.0,
+     -420.82
+    ],
+    [
+     192.07,
+     -420.95
+    ],
+    [
+     185.27,
+     -421.84
+    ],
+    [
+     179.34,
+     -422.43
+    ],
+    [
+     172.65,
+     -421.3
+    ],
+    [
+     167.03,
+     -418.63
+    ],
+    [
+     135.37,
+     -394.66
+    ],
+    [
+     128.57,
+     -389.84
+    ],
+    [
+     70.97,
+     -352.61
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,292 @@
+{
+ "id": "mansoura_t54_-466",
+ "builder": "osm",
+ "name": "Mansoura tile 54,-466",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.36166229,
+  "lat": 31.08201743
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 54,-466",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   54,
+   -466
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 4,
+  "unclassified": 2,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/674666537",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     479.18,
+     289.86
+    ],
+    [
+     489.62,
+     296.8
+    ],
+    [
+     501.8,
+     301.85
+    ],
+    [
+     512.0,
+     303.4
+    ]
+   ]
+  },
+  {
+   "id": "way/674843371",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -89.79
+    ],
+    [
+     -468.57,
+     -150.13
+    ],
+    [
+     -449.38,
+     -179.48
+    ],
+    [
+     -428.06,
+     -209.2
+    ],
+    [
+     -393.41,
+     -256.89
+    ],
+    [
+     -354.77,
+     -308.16
+    ],
+    [
+     -332.51,
+     -340.26
+    ],
+    [
+     -304.66,
+     -378.99
+    ],
+    [
+     -275.08,
+     -421.44
+    ],
+    [
+     -247.23,
+     -462.35
+    ],
+    [
+     -213.86,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/674843372",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -145.01
+    ],
+    [
+     -506.8,
+     -152.25
+    ],
+    [
+     -481.07,
+     -188.77
+    ],
+    [
+     -440.58,
+     -245.69
+    ],
+    [
+     -397.07,
+     -309.05
+    ],
+    [
+     -342.21,
+     -386.15
+    ],
+    [
+     -307.84,
+     -434.78
+    ],
+    [
+     -255.01,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/674850491",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -486.38,
+     463.4
+    ],
+    [
+     -497.77,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/674850492",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     458.31
+    ],
+    [
+     -486.38,
+     463.4
+    ],
+    [
+     -430.19,
+     474.59
+    ],
+    [
+     -244.15,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/674850493",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     251.17
+    ],
+    [
+     -311.33,
+     300.19
+    ],
+    [
+     -283.75,
+     307.72
+    ],
+    [
+     -281.61,
+     309.52
+    ],
+    [
+     -278.95,
+     315.78
+    ],
+    [
+     -258.29,
+     382.02
+    ],
+    [
+     -250.03,
+     418.07
+    ],
+    [
+     -229.51,
+     506.04
+    ],
+    [
+     -227.21,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/674850506",
+   "class": "trunk",
+   "name": "طريق مدينة طلخا, الدولى الساحلى",
+   "centreline": [
+    [
+     512.0,
+     242.14
+    ],
+    [
+     459.06,
+     297.56
+    ],
+    [
+     449.82,
+     307.23
+    ],
+    [
+     306.01,
+     457.99
+    ],
+    [
+     262.6,
+     503.23
+    ],
+    [
+     254.19,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/674850507",
+   "class": "trunk",
+   "name": "طريق مدينة طلخا, الدولى الساحلى",
+   "centreline": [
+    [
+     266.3,
+     512.0
+    ],
+    [
+     271.33,
+     506.74
+    ],
+    [
+     327.1,
+     448.12
+    ],
+    [
+     479.18,
+     289.86
+    ],
+    [
+     512.0,
+     255.64
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

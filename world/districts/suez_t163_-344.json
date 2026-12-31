@@ -1,0 +1,109 @@
+{
+ "id": "suez_t163_-344",
+ "builder": "osm",
+ "name": "Suez tile 163,-344",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.48498687,
+  "lat": 29.95977011
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 163,-344",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   163,
+   -344
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/98052474",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -404.46
+    ],
+    [
+     485.45,
+     -389.68
+    ],
+    [
+     474.11,
+     -383.3
+    ],
+    [
+     463.99,
+     -376.9
+    ],
+    [
+     454.66,
+     -369.88
+    ],
+    [
+     442.59,
+     -360.17
+    ],
+    [
+     421.56,
+     -340.91
+    ],
+    [
+     404.22,
+     -325.25
+    ],
+    [
+     400.57,
+     -322.17
+    ]
+   ]
+  },
+  {
+   "id": "way/771892064",
+   "class": "unclassified",
+   "name": "شارع عرب الدبور",
+   "centreline": [
+    [
+     485.45,
+     -389.68
+    ],
+    [
+     475.5,
+     -449.47
+    ],
+    [
+     474.39,
+     -476.49
+    ],
+    [
+     478.26,
+     -503.26
+    ],
+    [
+     481.23,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

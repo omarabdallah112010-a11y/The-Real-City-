@@ -1,0 +1,123 @@
+{
+ "id": "zagazig_t70_-418",
+ "builder": "osm",
+ "name": "Zagazig tile 70,-418",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.52655397,
+  "lat": 30.6404775
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Zagazig tile 70,-418",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, zagazig",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   70,
+   -418
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/753368134",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -361.32,
+     460.51
+    ],
+    [
+     -346.26,
+     465.67
+    ],
+    [
+     -327.6,
+     473.64
+    ],
+    [
+     -272.47,
+     499.89
+    ],
+    [
+     -247.04,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1016067221",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -364.25,
+     280.58
+    ],
+    [
+     -351.66,
+     282.4
+    ],
+    [
+     -337.67,
+     286.05
+    ],
+    [
+     -111.63,
+     387.0
+    ],
+    [
+     35.44,
+     451.58
+    ]
+   ]
+  },
+  {
+   "id": "way/1016067222",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     7.73,
+     511.59
+    ],
+    [
+     8.61,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1426935611",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -272.47,
+     499.89
+    ],
+    [
+     -277.36,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

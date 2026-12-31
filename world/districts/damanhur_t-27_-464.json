@@ -1,0 +1,100 @@
+{
+ "id": "damanhur_t-27_-464",
+ "builder": "osm",
+ "name": "Damanhur tile -27,-464",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.52689815,
+  "lat": 31.06361993
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damanhur tile -27,-464",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damanhur",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -27,
+   -464
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/733622652",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     446.0
+    ],
+    [
+     -511.98,
+     445.99
+    ],
+    [
+     -510.38,
+     443.69
+    ],
+    [
+     -510.11,
+     440.87
+    ],
+    [
+     -512.0,
+     437.47
+    ]
+   ]
+  },
+  {
+   "id": "way/733622652",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     393.88
+    ],
+    [
+     -494.0,
+     386.23
+    ],
+    [
+     -492.77,
+     385.41
+    ],
+    [
+     -492.02,
+     384.47
+    ],
+    [
+     -491.49,
+     382.94
+    ],
+    [
+     -491.7,
+     381.02
+    ],
+    [
+     -495.77,
+     372.87
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

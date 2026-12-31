@@ -1,0 +1,147 @@
+{
+ "id": "tanta_t20_-440",
+ "builder": "osm",
+ "name": "Tanta tile 20,-440",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.01126747,
+  "lat": 30.84284997
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Tanta tile 20,-440",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, tanta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   20,
+   -440
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2,
+  "path": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/433931212",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -502.57,
+     512.0
+    ],
+    [
+     -504.81,
+     462.54
+    ]
+   ]
+  },
+  {
+   "id": "way/433939897",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     370.1,
+     475.53
+    ],
+    [
+     362.47,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/433947792",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     328.35,
+     464.22
+    ],
+    [
+     275.44,
+     454.27
+    ],
+    [
+     274.17,
+     454.65
+    ],
+    [
+     273.84,
+     455.74
+    ],
+    [
+     270.11,
+     511.82
+    ],
+    [
+     270.18,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/694453981",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -504.81,
+     462.54
+    ],
+    [
+     -512.0,
+     367.02
+    ]
+   ]
+  },
+  {
+   "id": "way/712245610",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     43.67,
+     512.0
+    ],
+    [
+     43.18,
+     492.27
+    ],
+    [
+     41.04,
+     430.24
+    ],
+    [
+     39.17,
+     366.14
+    ],
+    [
+     36.24,
+     311.54
+    ],
+    [
+     33.54,
+     258.83
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,200 @@
+{
+ "id": "suez_t169_-351",
+ "builder": "osm",
+ "name": "Suez tile 169,-351",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.54682125,
+  "lat": 30.02416135
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 169,-351",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   169,
+   -351
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "secondary_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/97384855",
+   "class": "secondary",
+   "name": "طريق المدينه الصناعيه",
+   "centreline": [
+    [
+     299.05,
+     366.8
+    ],
+    [
+     294.67,
+     381.55
+    ],
+    [
+     288.91,
+     395.84
+    ],
+    [
+     281.81,
+     409.54
+    ],
+    [
+     273.42,
+     422.55
+    ],
+    [
+     263.83,
+     434.75
+    ],
+    [
+     256.85,
+     441.4
+    ],
+    [
+     182.57,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/751768721",
+   "class": "secondary",
+   "name": "طريق المدينه الصناعيه",
+   "centreline": [
+    [
+     250.09,
+     512.0
+    ],
+    [
+     258.5,
+     509.63
+    ],
+    [
+     269.06,
+     507.29
+    ],
+    [
+     274.79,
+     505.82
+    ],
+    [
+     280.65,
+     504.94
+    ],
+    [
+     286.59,
+     504.65
+    ],
+    [
+     292.51,
+     504.96
+    ],
+    [
+     300.14,
+     506.24
+    ],
+    [
+     307.52,
+     508.51
+    ],
+    [
+     314.53,
+     511.72
+    ],
+    [
+     314.97,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1088185328",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     292.51,
+     504.96
+    ],
+    [
+     295.4,
+     499.8
+    ],
+    [
+     297.51,
+     494.3
+    ],
+    [
+     298.8,
+     488.55
+    ],
+    [
+     299.22,
+     482.69
+    ],
+    [
+     298.79,
+     476.83
+    ],
+    [
+     297.51,
+     471.09
+    ],
+    [
+     295.4,
+     465.59
+    ],
+    [
+     292.5,
+     460.42
+    ],
+    [
+     288.88,
+     455.71
+    ],
+    [
+     284.61,
+     451.55
+    ],
+    [
+     279.77,
+     448.02
+    ],
+    [
+     274.46,
+     445.18
+    ],
+    [
+     268.79,
+     443.11
+    ],
+    [
+     262.88,
+     441.84
+    ],
+    [
+     256.85,
+     441.4
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

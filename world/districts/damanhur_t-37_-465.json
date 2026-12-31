@@ -1,0 +1,286 @@
+{
+ "id": "damanhur_t-37_-465",
+ "builder": "osm",
+ "name": "Damanhur tile -37,-465",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.42384085,
+  "lat": 31.07281868
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damanhur tile -37,-465",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damanhur",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -37,
+   -465
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 8
+ },
+ "roads": [
+  {
+   "id": "way/192655496",
+   "class": "secondary",
+   "name": "طريق الخيرى",
+   "centreline": [
+    [
+     512.0,
+     42.55
+    ],
+    [
+     453.87,
+     -54.06
+    ],
+    [
+     376.58,
+     -180.65
+    ],
+    [
+     362.59,
+     -204.56
+    ],
+    [
+     329.41,
+     -261.2
+    ],
+    [
+     284.91,
+     -339.46
+    ],
+    [
+     245.46,
+     -405.95
+    ],
+    [
+     215.52,
+     -454.65
+    ],
+    [
+     203.8,
+     -473.72
+    ],
+    [
+     193.81,
+     -490.2
+    ],
+    [
+     180.6,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/727485598",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     442.33,
+     -435.96
+    ],
+    [
+     458.67,
+     -418.49
+    ],
+    [
+     463.06,
+     -413.18
+    ],
+    [
+     468.4,
+     -406.14
+    ],
+    [
+     489.45,
+     -377.31
+    ],
+    [
+     512.0,
+     -346.42
+    ]
+   ]
+  },
+  {
+   "id": "way/727490958",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     398.71,
+     -226.68
+    ],
+    [
+     432.82,
+     -158.28
+    ],
+    [
+     455.2,
+     -115.18
+    ]
+   ]
+  },
+  {
+   "id": "way/727490961",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     486.11,
+     79.3
+    ],
+    [
+     505.57,
+     68.69
+    ]
+   ]
+  },
+  {
+   "id": "way/727490962",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     505.57,
+     68.69
+    ],
+    [
+     512.0,
+     65.07
+    ]
+   ]
+  },
+  {
+   "id": "way/727490963",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     472.52,
+     87.24
+    ],
+    [
+     486.11,
+     79.3
+    ]
+   ]
+  },
+  {
+   "id": "way/727490964",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     374.78,
+     -5.09
+    ],
+    [
+     377.24,
+     -5.28
+    ],
+    [
+     379.38,
+     -5.79
+    ],
+    [
+     382.65,
+     -7.58
+    ],
+    [
+     391.3,
+     -12.83
+    ],
+    [
+     394.37,
+     -14.55
+    ],
+    [
+     397.97,
+     -16.02
+    ],
+    [
+     400.83,
+     -16.47
+    ],
+    [
+     402.97,
+     -15.95
+    ],
+    [
+     404.77,
+     -14.62
+    ],
+    [
+     406.96,
+     -12.44
+    ],
+    [
+     451.34,
+     56.16
+    ],
+    [
+     472.52,
+     87.24
+    ],
+    [
+     495.57,
+     122.91
+    ],
+    [
+     508.04,
+     145.65
+    ],
+    [
+     512.0,
+     152.87
+    ]
+   ]
+  },
+  {
+   "id": "way/863708660",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     360.94,
+     -7.78
+    ],
+    [
+     374.78,
+     -5.09
+    ]
+   ]
+  },
+  {
+   "id": "way/863708661",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     353.77,
+     -9.19
+    ],
+    [
+     360.94,
+     -7.78
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

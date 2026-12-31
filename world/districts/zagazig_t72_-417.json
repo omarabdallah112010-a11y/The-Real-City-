@@ -1,0 +1,279 @@
+{
+ "id": "zagazig_t72_-417",
+ "builder": "osm",
+ "name": "Zagazig tile 72,-417",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.54716543,
+  "lat": 30.63127875
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Zagazig tile 72,-417",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, zagazig",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   72,
+   -417
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3,
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/433659830",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     497.91
+    ],
+    [
+     -487.38,
+     488.24
+    ],
+    [
+     -253.39,
+     404.34
+    ],
+    [
+     -236.92,
+     399.4
+    ],
+    [
+     -195.02,
+     387.9
+    ],
+    [
+     -165.3,
+     381.68
+    ],
+    [
+     -146.88,
+     379.16
+    ],
+    [
+     -123.46,
+     375.95
+    ],
+    [
+     -100.54,
+     373.52
+    ],
+    [
+     -80.73,
+     372.01
+    ],
+    [
+     -56.37,
+     370.76
+    ]
+   ]
+  },
+  {
+   "id": "way/754874809",
+   "class": "residential",
+   "name": "شارع مسجد النور",
+   "centreline": [
+    [
+     -57.96,
+     356.54
+    ],
+    [
+     -99.97,
+     360.81
+    ],
+    [
+     -123.86,
+     364.04
+    ],
+    [
+     -147.02,
+     367.72
+    ],
+    [
+     -196.34,
+     376.64
+    ],
+    [
+     -221.46,
+     382.48
+    ],
+    [
+     -246.31,
+     389.29
+    ],
+    [
+     -270.86,
+     397.05
+    ],
+    [
+     -295.06,
+     405.77
+    ],
+    [
+     -491.78,
+     477.57
+    ],
+    [
+     -512.0,
+     484.82
+    ]
+   ]
+  },
+  {
+   "id": "way/754895929",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     393.23
+    ],
+    [
+     -484.81,
+     413.36
+    ]
+   ]
+  },
+  {
+   "id": "way/954191034",
+   "class": "secondary",
+   "name": "طريق الزقازيق, البحر",
+   "centreline": [
+    [
+     -512.0,
+     423.55
+    ],
+    [
+     -484.81,
+     413.36
+    ],
+    [
+     -424.49,
+     390.73
+    ],
+    [
+     -318.15,
+     350.14
+    ],
+    [
+     -289.89,
+     339.85
+    ],
+    [
+     -266.44,
+     332.92
+    ],
+    [
+     -239.26,
+     326.24
+    ],
+    [
+     -196.35,
+     317.76
+    ],
+    [
+     -145.34,
+     310.99
+    ],
+    [
+     -81.62,
+     302.59
+    ],
+    [
+     -64.29,
+     301.06
+    ],
+    [
+     43.51,
+     287.96
+    ],
+    [
+     90.68,
+     280.76
+    ],
+    [
+     126.4,
+     274.09
+    ],
+    [
+     140.78,
+     270.75
+    ],
+    [
+     155.18,
+     266.32
+    ],
+    [
+     188.36,
+     254.3
+    ],
+    [
+     211.68,
+     245.31
+    ],
+    [
+     236.19,
+     234.13
+    ],
+    [
+     261.92,
+     221.54
+    ],
+    [
+     288.03,
+     206.0
+    ],
+    [
+     306.15,
+     194.18
+    ],
+    [
+     323.88,
+     181.72
+    ],
+    [
+     375.45,
+     144.21
+    ],
+    [
+     444.87,
+     94.36
+    ],
+    [
+     469.56,
+     76.54
+    ],
+    [
+     480.99,
+     68.29
+    ],
+    [
+     500.89,
+     54.04
+    ],
+    [
+     512.0,
+     46.07
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

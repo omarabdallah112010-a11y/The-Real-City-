@@ -1,0 +1,289 @@
+{
+ "id": "damietta_t100_-498",
+ "builder": "osm",
+ "name": "Damietta tile 100,-498",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.83572587,
+  "lat": 31.37637738
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 100,-498",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   100,
+   -498
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "unclassified": 4,
+  "motorway_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/121853705",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     -250.5,
+     -512.0
+    ],
+    [
+     -292.31,
+     -496.35
+    ],
+    [
+     -344.29,
+     -478.32
+    ],
+    [
+     -393.99,
+     -461.58
+    ],
+    [
+     -490.5,
+     -429.97
+    ],
+    [
+     -512.0,
+     -423.27
+    ]
+   ]
+  },
+  {
+   "id": "way/305097714",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     -512.0,
+     -408.91
+    ],
+    [
+     -485.95,
+     -417.36
+    ],
+    [
+     -412.75,
+     -441.23
+    ],
+    [
+     -391.02,
+     -447.41
+    ],
+    [
+     -308.62,
+     -476.92
+    ],
+    [
+     -223.71,
+     -508.19
+    ],
+    [
+     -214.84,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/715777859",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -81.2,
+     -512.0
+    ],
+    [
+     -87.39,
+     -497.02
+    ],
+    [
+     -101.77,
+     -464.91
+    ],
+    [
+     -110.84,
+     -444.77
+    ],
+    [
+     -122.56,
+     -425.65
+    ],
+    [
+     -138.29,
+     -400.67
+    ],
+    [
+     -159.87,
+     -373.9
+    ],
+    [
+     -176.66,
+     -350.2
+    ],
+    [
+     -200.11,
+     -323.94
+    ],
+    [
+     -266.74,
+     -285.19
+    ],
+    [
+     -370.15,
+     -240.84
+    ],
+    [
+     -512.0,
+     -177.34
+    ]
+   ]
+  },
+  {
+   "id": "way/721921953",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -398.05
+    ],
+    [
+     -387.07,
+     -438.27
+    ],
+    [
+     -279.01,
+     -474.08
+    ],
+    [
+     -225.43,
+     -496.25
+    ],
+    [
+     -219.91,
+     -498.55
+    ],
+    [
+     -219.36,
+     -496.7
+    ],
+    [
+     -218.38,
+     -493.97
+    ],
+    [
+     -213.97,
+     -464.39
+    ],
+    [
+     -211.31,
+     -453.18
+    ],
+    [
+     -205.85,
+     -441.45
+    ],
+    [
+     -200.52,
+     -434.19
+    ],
+    [
+     -194.25,
+     -429.47
+    ],
+    [
+     -186.12,
+     -428.2
+    ],
+    [
+     -175.46,
+     -427.56
+    ],
+    [
+     -156.94,
+     -428.7
+    ],
+    [
+     -136.82,
+     -426.16
+    ],
+    [
+     -122.56,
+     -425.65
+    ]
+   ]
+  },
+  {
+   "id": "way/729135663",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -219.91,
+     -498.55
+    ],
+    [
+     -223.71,
+     -508.19
+    ]
+   ]
+  },
+  {
+   "id": "way/729142577",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -387.07,
+     -438.27
+    ],
+    [
+     -391.02,
+     -447.41
+    ]
+   ]
+  },
+  {
+   "id": "way/1500244456",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -435.78
+    ],
+    [
+     -493.81,
+     -441.58
+    ],
+    [
+     -321.91,
+     -499.07
+    ],
+    [
+     -287.69,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

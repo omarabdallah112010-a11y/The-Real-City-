@@ -1,0 +1,257 @@
+{
+ "id": "ismailia_t142_-419",
+ "builder": "osm",
+ "name": "Ismailia tile 142,-419",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.26856653,
+  "lat": 30.64967625
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 142,-419",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   142,
+   -419
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "residential": 5
+ },
+ "roads": [
+  {
+   "id": "way/97238892",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     464.46,
+     512.0
+    ],
+    [
+     142.56,
+     281.39
+    ],
+    [
+     16.75,
+     193.4
+    ],
+    [
+     6.25,
+     185.82
+    ],
+    [
+     -310.57,
+     -36.55
+    ],
+    [
+     -512.0,
+     -177.71
+    ]
+   ]
+  },
+  {
+   "id": "way/706756896",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -286.12,
+     116.48
+    ],
+    [
+     -189.11,
+     162.97
+    ],
+    [
+     -58.92,
+     226.03
+    ],
+    [
+     -0.69,
+     254.56
+    ],
+    [
+     9.47,
+     259.17
+    ]
+   ]
+  },
+  {
+   "id": "way/706756897",
+   "class": "residential",
+   "name": "شارع الشهداء",
+   "centreline": [
+    [
+     16.75,
+     193.4
+    ],
+    [
+     9.47,
+     259.17
+    ],
+    [
+     2.64,
+     320.81
+    ],
+    [
+     -3.62,
+     379.13
+    ],
+    [
+     -11.34,
+     445.47
+    ],
+    [
+     -15.5,
+     475.41
+    ],
+    [
+     -18.6,
+     505.02
+    ],
+    [
+     -19.2,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/706943066",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -0.69,
+     254.56
+    ],
+    [
+     6.25,
+     185.82
+    ]
+   ]
+  },
+  {
+   "id": "way/979816915",
+   "class": "residential",
+   "name": "شارع ترعه بورسعيد",
+   "centreline": [
+    [
+     2.64,
+     320.81
+    ],
+    [
+     -21.31,
+     317.56
+    ],
+    [
+     -44.62,
+     311.36
+    ],
+    [
+     -66.9,
+     302.3
+    ],
+    [
+     -158.6,
+     258.01
+    ],
+    [
+     -259.07,
+     207.54
+    ],
+    [
+     -348.22,
+     166.18
+    ],
+    [
+     -384.99,
+     147.04
+    ],
+    [
+     -424.71,
+     123.02
+    ],
+    [
+     -463.9,
+     103.43
+    ],
+    [
+     -500.78,
+     85.63
+    ],
+    [
+     -512.0,
+     81.57
+    ]
+   ]
+  },
+  {
+   "id": "way/1596209216",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -476.84,
+     -512.0
+    ],
+    [
+     -407.46,
+     -472.99
+    ],
+    [
+     -339.62,
+     -435.45
+    ],
+    [
+     -194.24,
+     -347.75
+    ],
+    [
+     -113.31,
+     -307.63
+    ],
+    [
+     -28.69,
+     -264.58
+    ],
+    [
+     -22.65,
+     -262.96
+    ],
+    [
+     -16.93,
+     -263.93
+    ],
+    [
+     -10.23,
+     -270.4
+    ],
+    [
+     14.62,
+     -319.27
+    ],
+    [
+     34.44,
+     -349.69
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,249 @@
+{
+ "id": "damietta_t96_-508",
+ "builder": "osm",
+ "name": "Damietta tile 96,-508",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.79450295,
+  "lat": 31.46836487
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 96,-508",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   96,
+   -508
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 4,
+  "tertiary": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/93895207",
+   "class": "primary",
+   "name": "طريق راس البر, دمياط",
+   "centreline": [
+    [
+     -288.16,
+     512.0
+    ],
+    [
+     -288.04,
+     499.55
+    ],
+    [
+     -288.35,
+     472.94
+    ],
+    [
+     -289.0,
+     312.82
+    ]
+   ]
+  },
+  {
+   "id": "way/731104100",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     507.25
+    ],
+    [
+     502.14,
+     511.26
+    ],
+    [
+     500.32,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/731157336",
+   "class": "tertiary",
+   "name": "طريق القنال الملاحى",
+   "centreline": [
+    [
+     -483.73,
+     512.0
+    ],
+    [
+     -512.0,
+     498.65
+    ]
+   ]
+  },
+  {
+   "id": "way/731739191",
+   "class": "primary",
+   "name": "طريق راس البر, دمياط",
+   "centreline": [
+    [
+     -295.2,
+     312.53
+    ],
+    [
+     -294.36,
+     472.87
+    ],
+    [
+     -294.16,
+     499.46
+    ],
+    [
+     -294.14,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/731739192",
+   "class": "primary",
+   "name": "طريق راس البر, دمياط",
+   "centreline": [
+    [
+     -291.68,
+     206.79
+    ],
+    [
+     -293.73,
+     213.7
+    ],
+    [
+     -294.95,
+     220.77
+    ],
+    [
+     -295.35,
+     227.93
+    ],
+    [
+     -295.2,
+     312.53
+    ]
+   ]
+  },
+  {
+   "id": "way/731739193",
+   "class": "primary",
+   "name": "طريق راس البر, دمياط",
+   "centreline": [
+    [
+     -289.0,
+     312.82
+    ],
+    [
+     -289.3,
+     228.07
+    ],
+    [
+     -289.61,
+     220.93
+    ],
+    [
+     -290.4,
+     213.83
+    ],
+    [
+     -291.68,
+     206.79
+    ]
+   ]
+  },
+  {
+   "id": "way/731740858",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -234.35,
+     512.0
+    ],
+    [
+     -269.93,
+     495.89
+    ],
+    [
+     -276.21,
+     492.37
+    ],
+    [
+     -276.0,
+     484.99
+    ],
+    [
+     -275.14,
+     454.6
+    ],
+    [
+     -273.13,
+     387.49
+    ],
+    [
+     -270.2,
+     326.75
+    ],
+    [
+     -270.07,
+     305.48
+    ],
+    [
+     -270.87,
+     281.41
+    ],
+    [
+     -271.13,
+     261.17
+    ],
+    [
+     -271.53,
+     251.37
+    ],
+    [
+     -272.87,
+     241.18
+    ],
+    [
+     -274.8,
+     235.83
+    ],
+    [
+     -276.67,
+     230.55
+    ],
+    [
+     -279.66,
+     224.37
+    ],
+    [
+     -283.4,
+     218.19
+    ],
+    [
+     -291.68,
+     206.79
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

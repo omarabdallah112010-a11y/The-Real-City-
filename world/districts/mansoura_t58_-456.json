@@ -1,0 +1,184 @@
+{
+ "id": "mansoura_t58_-456",
+ "builder": "osm",
+ "name": "Mansoura tile 58,-456",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.40288521,
+  "lat": 30.99002995
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 58,-456",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   58,
+   -456
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/673845009",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     393.48
+    ],
+    [
+     398.92,
+     140.79
+    ],
+    [
+     308.7,
+     -56.75
+    ],
+    [
+     241.7,
+     -204.85
+    ],
+    [
+     162.19,
+     -377.2
+    ],
+    [
+     101.23,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/673845011",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     92.2,
+     -512.0
+    ],
+    [
+     105.66,
+     -481.53
+    ],
+    [
+     152.66,
+     -375.6
+    ],
+    [
+     199.44,
+     -271.61
+    ],
+    [
+     210.56,
+     -249.28
+    ],
+    [
+     232.02,
+     -203.92
+    ],
+    [
+     248.34,
+     -168.72
+    ],
+    [
+     293.91,
+     -68.58
+    ],
+    [
+     331.69,
+     13.45
+    ],
+    [
+     373.8,
+     108.42
+    ],
+    [
+     478.61,
+     341.34
+    ],
+    [
+     512.0,
+     416.27
+    ]
+   ]
+  },
+  {
+   "id": "way/1015848338",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -387.05,
+     -512.0
+    ],
+    [
+     -387.55,
+     -509.97
+    ],
+    [
+     -394.08,
+     -479.26
+    ],
+    [
+     -399.81,
+     -461.21
+    ],
+    [
+     -407.94,
+     -436.13
+    ],
+    [
+     -413.27,
+     -419.49
+    ],
+    [
+     -415.94,
+     -408.24
+    ],
+    [
+     -419.14,
+     -387.24
+    ],
+    [
+     -421.27,
+     -381.74
+    ],
+    [
+     -425.93,
+     -372.92
+    ],
+    [
+     -446.58,
+     -344.63
+    ],
+    [
+     -501.89,
+     -275.66
+    ],
+    [
+     -512.0,
+     -262.68
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

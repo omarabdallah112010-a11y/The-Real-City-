@@ -1,0 +1,101 @@
+{
+ "id": "portsaid_t139_-486",
+ "builder": "osm",
+ "name": "Portsaid tile 139,-486",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.23764934,
+  "lat": 31.2659924
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Portsaid tile 139,-486",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, portsaid",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   139,
+   -486
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/766871707",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     38.64
+    ],
+    [
+     344.93,
+     95.41
+    ],
+    [
+     173.68,
+     148.78
+    ],
+    [
+     -2.89,
+     210.29
+    ],
+    [
+     -308.35,
+     311.74
+    ],
+    [
+     -373.53,
+     334.08
+    ],
+    [
+     -380.46,
+     337.45
+    ],
+    [
+     -386.79,
+     342.12
+    ],
+    [
+     -398.38,
+     350.16
+    ],
+    [
+     -407.58,
+     355.01
+    ],
+    [
+     -420.97,
+     359.54
+    ],
+    [
+     -435.83,
+     363.68
+    ],
+    [
+     -443.83,
+     365.99
+    ],
+    [
+     -447.28,
+     368.28
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

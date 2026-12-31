@@ -1,0 +1,161 @@
+{
+ "id": "suez_t166_-343",
+ "builder": "osm",
+ "name": "Suez tile 166,-343",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.51590406,
+  "lat": 29.95057136
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 166,-343",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   166,
+   -343
+  ]
+ ],
+ "road_class_counts": {
+  "service": 5
+ },
+ "roads": [
+  {
+   "id": "way/771504337",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -409.63
+    ],
+    [
+     -439.51,
+     -282.07
+    ]
+   ]
+  },
+  {
+   "id": "way/771504338",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -459.19
+    ],
+    [
+     -501.49,
+     -464.75
+    ],
+    [
+     -436.72,
+     -496.58
+    ],
+    [
+     -404.88,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/771504354",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     52.68,
+     -512.0
+    ],
+    [
+     55.72,
+     -473.65
+    ],
+    [
+     55.52,
+     -469.15
+    ],
+    [
+     53.38,
+     -466.04
+    ],
+    [
+     48.32,
+     -463.59
+    ],
+    [
+     -44.29,
+     -428.41
+    ],
+    [
+     -251.52,
+     -351.47
+    ],
+    [
+     -408.58,
+     -293.16
+    ],
+    [
+     -439.51,
+     -282.07
+    ],
+    [
+     -512.0,
+     -256.07
+    ]
+   ]
+  },
+  {
+   "id": "way/771504355",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -344.0,
+     -512.0
+    ],
+    [
+     -251.52,
+     -351.47
+    ]
+   ]
+  },
+  {
+   "id": "way/772157914",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -230.02
+    ],
+    [
+     -507.62,
+     -231.66
+    ],
+    [
+     43.52,
+     -431.65
+    ],
+    [
+     92.83,
+     -450.78
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

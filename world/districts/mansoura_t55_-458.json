@@ -1,0 +1,261 @@
+{
+ "id": "mansoura_t55_-458",
+ "builder": "osm",
+ "name": "Mansoura tile 55,-458",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.37196802,
+  "lat": 31.00842744
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 55,-458",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   55,
+   -458
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/694489083",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     245.28,
+     393.39
+    ],
+    [
+     254.67,
+     438.01
+    ],
+    [
+     261.87,
+     477.16
+    ],
+    [
+     270.13,
+     500.45
+    ],
+    [
+     274.13,
+     508.13
+    ],
+    [
+     279.94,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/694489084",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     348.22,
+     331.71
+    ],
+    [
+     359.68,
+     344.35
+    ],
+    [
+     365.54,
+     355.09
+    ],
+    [
+     380.47,
+     428.03
+    ],
+    [
+     398.3,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/694489085",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     494.26,
+     512.0
+    ],
+    [
+     484.14,
+     456.18
+    ],
+    [
+     461.75,
+     328.99
+    ],
+    [
+     463.09,
+     309.54
+    ],
+    [
+     467.08,
+     288.3
+    ],
+    [
+     476.26,
+     255.02
+    ]
+   ]
+  },
+  {
+   "id": "way/694496362",
+   "class": "unclassified",
+   "name": "شارع البحر",
+   "centreline": [
+    [
+     -193.0,
+     512.0
+    ],
+    [
+     -80.33,
+     444.93
+    ],
+    [
+     -67.81,
+     436.22
+    ],
+    [
+     -12.91,
+     405.51
+    ],
+    [
+     82.51,
+     351.25
+    ],
+    [
+     193.9,
+     283.18
+    ],
+    [
+     253.61,
+     251.95
+    ],
+    [
+     343.95,
+     201.03
+    ],
+    [
+     448.16,
+     138.07
+    ],
+    [
+     502.52,
+     103.52
+    ],
+    [
+     512.0,
+     97.68
+    ]
+   ]
+  },
+  {
+   "id": "way/694500545",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -238.75
+    ],
+    [
+     471.61,
+     -272.92
+    ],
+    [
+     438.96,
+     -300.05
+    ],
+    [
+     386.6,
+     -343.42
+    ],
+    [
+     336.9,
+     -388.46
+    ],
+    [
+     315.43,
+     -404.07
+    ],
+    [
+     294.92,
+     -420.57
+    ],
+    [
+     268.53,
+     -442.84
+    ],
+    [
+     236.55,
+     -471.24
+    ]
+   ]
+  },
+  {
+   "id": "way/694500546",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     236.55,
+     -471.24
+    ],
+    [
+     227.89,
+     -479.68
+    ],
+    [
+     221.36,
+     -486.47
+    ],
+    [
+     218.16,
+     -493.89
+    ],
+    [
+     217.22,
+     -497.86
+    ],
+    [
+     214.83,
+     -503.87
+    ],
+    [
+     209.76,
+     -510.78
+    ],
+    [
+     208.55,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,141 @@
+{
+ "id": "damanhur_t-37_-456",
+ "builder": "osm",
+ "name": "Damanhur tile -37,-456",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.42384085,
+  "lat": 30.99002995
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damanhur tile -37,-456",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damanhur",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -37,
+   -456
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/98812777",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -361.58,
+     28.4
+    ],
+    [
+     -359.69,
+     33.4
+    ],
+    [
+     -357.07,
+     34.46
+    ],
+    [
+     -352.03,
+     35.02
+    ],
+    [
+     -206.74,
+     26.13
+    ],
+    [
+     -135.18,
+     22.74
+    ],
+    [
+     -92.42,
+     24.03
+    ],
+    [
+     -65.32,
+     23.71
+    ],
+    [
+     -19.18,
+     20.47
+    ],
+    [
+     16.51,
+     16.42
+    ],
+    [
+     40.92,
+     15.95
+    ],
+    [
+     74.59,
+     18.04
+    ],
+    [
+     102.54,
+     20.79
+    ],
+    [
+     146.98,
+     28.07
+    ],
+    [
+     168.73,
+     30.97
+    ],
+    [
+     183.78,
+     32.99
+    ],
+    [
+     199.01,
+     35.02
+    ],
+    [
+     295.65,
+     47.3
+    ],
+    [
+     312.48,
+     49.09
+    ],
+    [
+     327.2,
+     49.9
+    ],
+    [
+     342.78,
+     50.38
+    ],
+    [
+     407.94,
+     51.84
+    ],
+    [
+     495.18,
+     56.46
+    ],
+    [
+     512.0,
+     56.89
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

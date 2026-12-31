@@ -1,0 +1,93 @@
+{
+ "id": "suez_t175_-346",
+ "builder": "osm",
+ "name": "Suez tile 175,-346",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.60865563,
+  "lat": 29.97816761
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 175,-346",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   175,
+   -346
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/34421509",
+   "class": "unclassified",
+   "name": "طريق راس سدر, نفق الشهيد احمد حمدى",
+   "centreline": [
+    [
+     424.58,
+     512.0
+    ],
+    [
+     434.02,
+     366.51
+    ],
+    [
+     446.27,
+     210.54
+    ],
+    [
+     460.13,
+     44.63
+    ],
+    [
+     466.79,
+     -28.89
+    ],
+    [
+     471.46,
+     -101.5
+    ],
+    [
+     477.73,
+     -175.54
+    ],
+    [
+     484.99,
+     -261.4
+    ],
+    [
+     486.65,
+     -283.57
+    ],
+    [
+     492.12,
+     -365.3
+    ],
+    [
+     500.78,
+     -494.49
+    ],
+    [
+     501.82,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

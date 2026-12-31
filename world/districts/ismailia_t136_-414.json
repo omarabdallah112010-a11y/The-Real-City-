@@ -1,0 +1,335 @@
+{
+ "id": "ismailia_t136_-414",
+ "builder": "osm",
+ "name": "Ismailia tile 136,-414",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.20673215,
+  "lat": 30.60368251
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 136,-414",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   136,
+   -414
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "service": 2,
+  "residential": 5
+ },
+ "roads": [
+  {
+   "id": "way/105699852",
+   "class": "trunk",
+   "name": "طريق القاهرة, الاسماعيليه الصحراوي",
+   "centreline": [
+    [
+     -83.5,
+     512.0
+    ],
+    [
+     -32.87,
+     461.51
+    ],
+    [
+     186.6,
+     238.51
+    ],
+    [
+     215.05,
+     210.62
+    ],
+    [
+     239.59,
+     186.02
+    ],
+    [
+     263.48,
+     160.84
+    ],
+    [
+     286.75,
+     135.11
+    ],
+    [
+     309.36,
+     108.84
+    ],
+    [
+     331.31,
+     82.05
+    ],
+    [
+     404.19,
+     -8.2
+    ],
+    [
+     428.83,
+     -36.9
+    ],
+    [
+     454.25,
+     -64.95
+    ],
+    [
+     480.41,
+     -92.37
+    ],
+    [
+     508.85,
+     -120.65
+    ],
+    [
+     512.0,
+     -123.78
+    ]
+   ]
+  },
+  {
+   "id": "way/145407390",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     492.62,
+     512.0
+    ],
+    [
+     512.0,
+     493.59
+    ]
+   ]
+  },
+  {
+   "id": "way/639430205",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -211.5
+    ],
+    [
+     493.39,
+     -192.96
+    ],
+    [
+     255.7,
+     43.81
+    ],
+    [
+     252.97,
+     44.44
+    ]
+   ]
+  },
+  {
+   "id": "way/639430218",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -153.59,
+     -208.75
+    ],
+    [
+     -85.32,
+     -276.16
+    ],
+    [
+     80.37,
+     -442.26
+    ],
+    [
+     150.04,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/639430221",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     88.15,
+     -111.25
+    ],
+    [
+     139.97,
+     -163.92
+    ],
+    [
+     161.48,
+     -186.09
+    ],
+    [
+     390.96,
+     -420.62
+    ],
+    [
+     406.36,
+     -436.58
+    ],
+    [
+     467.9,
+     -499.04
+    ],
+    [
+     480.67,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/639430222",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     470.03,
+     -512.0
+    ],
+    [
+     461.98,
+     -503.84
+    ],
+    [
+     400.69,
+     -441.73
+    ],
+    [
+     385.38,
+     -425.86
+    ],
+    [
+     154.26,
+     -191.82
+    ],
+    [
+     133.21,
+     -170.47
+    ],
+    [
+     81.2,
+     -117.81
+    ]
+   ]
+  },
+  {
+   "id": "way/706762127",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     461.98,
+     -503.84
+    ],
+    [
+     467.9,
+     -499.04
+    ]
+   ]
+  },
+  {
+   "id": "way/810788005",
+   "class": "trunk",
+   "name": "طريق القاهرة, الاسماعيليه الصحراوي",
+   "centreline": [
+    [
+     512.0,
+     -177.14
+    ],
+    [
+     503.16,
+     -168.21
+    ],
+    [
+     451.74,
+     -115.26
+    ],
+    [
+     426.15,
+     -87.01
+    ],
+    [
+     401.53,
+     -57.96
+    ],
+    [
+     377.92,
+     -28.15
+    ],
+    [
+     339.83,
+     18.94
+    ],
+    [
+     297.88,
+     74.5
+    ],
+    [
+     273.68,
+     105.05
+    ],
+    [
+     248.5,
+     134.86
+    ],
+    [
+     222.39,
+     163.92
+    ],
+    [
+     195.35,
+     192.17
+    ],
+    [
+     157.14,
+     227.44
+    ],
+    [
+     -121.55,
+     505.0
+    ],
+    [
+     -129.01,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1086661209",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -117.57
+    ],
+    [
+     508.85,
+     -120.65
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

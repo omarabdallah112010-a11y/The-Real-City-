@@ -1,0 +1,302 @@
+{
+ "id": "ismailia_t138_-418",
+ "builder": "osm",
+ "name": "Ismailia tile 138,-418",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.22734361,
+  "lat": 30.6404775
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 138,-418",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   138,
+   -418
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "residential": 5,
+  "track": 3,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/706925138",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     138.07,
+     299.85
+    ],
+    [
+     272.63,
+     304.21
+    ],
+    [
+     359.38,
+     305.73
+    ],
+    [
+     412.41,
+     306.65
+    ],
+    [
+     496.63,
+     309.74
+    ],
+    [
+     512.0,
+     310.05
+    ]
+   ]
+  },
+  {
+   "id": "way/706927668",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     364.28,
+     85.73
+    ],
+    [
+     499.03,
+     82.63
+    ]
+   ]
+  },
+  {
+   "id": "way/706927669",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     365.11,
+     48.45
+    ],
+    [
+     482.23,
+     46.15
+    ]
+   ]
+  },
+  {
+   "id": "way/706927670",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     359.38,
+     305.73
+    ],
+    [
+     361.78,
+     192.59
+    ],
+    [
+     364.28,
+     85.73
+    ],
+    [
+     365.11,
+     48.45
+    ],
+    [
+     368.7,
+     -86.66
+    ]
+   ]
+  },
+  {
+   "id": "way/706929301",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     284.95
+    ],
+    [
+     469.71,
+     270.56
+    ]
+   ]
+  },
+  {
+   "id": "way/706929308",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     161.3,
+     -506.94
+    ],
+    [
+     211.19,
+     -505.9
+    ],
+    [
+     278.7,
+     -504.14
+    ],
+    [
+     287.12,
+     -503.92
+    ],
+    [
+     452.96,
+     -499.63
+    ],
+    [
+     512.0,
+     -498.11
+    ]
+   ]
+  },
+  {
+   "id": "way/706976654",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     134.77,
+     512.0
+    ],
+    [
+     133.91,
+     494.58
+    ],
+    [
+     132.58,
+     434.98
+    ],
+    [
+     134.04,
+     389.25
+    ],
+    [
+     138.07,
+     299.85
+    ]
+   ]
+  },
+  {
+   "id": "way/1014544458",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     260.5,
+     -284.72
+    ],
+    [
+     371.1,
+     -283.17
+    ]
+   ]
+  },
+  {
+   "id": "way/1014544459",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     186.41,
+     -289.85
+    ],
+    [
+     260.89,
+     -289.44
+    ]
+   ]
+  },
+  {
+   "id": "way/1014544460",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     278.7,
+     -504.14
+    ],
+    [
+     260.89,
+     -289.44
+    ],
+    [
+     260.5,
+     -284.72
+    ],
+    [
+     250.37,
+     -166.81
+    ],
+    [
+     249.44,
+     -160.51
+    ],
+    [
+     246.65,
+     -157.94
+    ],
+    [
+     241.71,
+     -157.68
+    ],
+    [
+     186.01,
+     -161.16
+    ]
+   ]
+  },
+  {
+   "id": "way/1014544462",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     509.96,
+     -122.36
+    ],
+    [
+     460.91,
+     -184.02
+    ],
+    [
+     454.52,
+     -194.81
+    ],
+    [
+     451.86,
+     -210.23
+    ],
+    [
+     450.52,
+     -267.77
+    ],
+    [
+     452.96,
+     -499.63
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

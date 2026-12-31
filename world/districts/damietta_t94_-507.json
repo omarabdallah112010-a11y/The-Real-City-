@@ -1,0 +1,173 @@
+{
+ "id": "damietta_t94_-507",
+ "builder": "osm",
+ "name": "Damietta tile 94,-507",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.77389149,
+  "lat": 31.45916612
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 94,-507",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   94,
+   -507
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/232403494",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     188.68,
+     -512.0
+    ],
+    [
+     479.76,
+     -228.12
+    ],
+    [
+     512.0,
+     -197.0
+    ]
+   ]
+  },
+  {
+   "id": "way/232403497",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -229.1
+    ],
+    [
+     504.81,
+     -236.02
+    ],
+    [
+     371.09,
+     -366.23
+    ],
+    [
+     221.08,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/232403397",
+   "kind": "warehouse",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -294.11,
+     447.11
+    ],
+    [
+     -255.79,
+     411.85
+    ],
+    [
+     -162.02,
+     504.95
+    ],
+    [
+     -169.69,
+     512.0
+    ],
+    [
+     -228.75,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/232403435",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     499.4,
+     290.75
+    ],
+    [
+     512.0,
+     279.15
+    ],
+    [
+     512.0,
+     303.26
+    ]
+   ]
+  },
+  {
+   "id": "way/232403436",
+   "kind": "warehouse",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -56.21,
+     512.0
+    ],
+    [
+     -40.88,
+     497.89
+    ],
+    [
+     -26.67,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/232403450",
+   "kind": "warehouse",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -147.61,
+     436.55
+    ],
+    [
+     -126.06,
+     416.73
+    ],
+    [
+     -51.07,
+     491.18
+    ],
+    [
+     -72.62,
+     511.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

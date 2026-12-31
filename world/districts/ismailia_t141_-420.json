@@ -1,0 +1,245 @@
+{
+ "id": "ismailia_t141_-420",
+ "builder": "osm",
+ "name": "Ismailia tile 141,-420",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.2582608,
+  "lat": 30.658875
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 141,-420",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   141,
+   -420
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 3,
+  "residential": 3,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/99510895",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -242.08,
+     487.33
+    ],
+    [
+     -278.13,
+     476.48
+    ],
+    [
+     -296.68,
+     471.5
+    ],
+    [
+     -309.04,
+     468.64
+    ],
+    [
+     -331.42,
+     464.15
+    ],
+    [
+     -512.0,
+     428.08
+    ]
+   ]
+  },
+  {
+   "id": "way/589904297",
+   "class": "unclassified",
+   "name": "شارع عزبة الكيلو 11, عزبة ابو عياد",
+   "centreline": [
+    [
+     -251.21,
+     512.0
+    ],
+    [
+     -242.08,
+     487.33
+    ],
+    [
+     -220.93,
+     429.24
+    ],
+    [
+     -212.43,
+     405.87
+    ],
+    [
+     -184.87,
+     336.47
+    ],
+    [
+     -157.35,
+     274.88
+    ],
+    [
+     -132.64,
+     205.96
+    ],
+    [
+     -93.19,
+     101.23
+    ],
+    [
+     -70.38,
+     43.45
+    ],
+    [
+     -40.41,
+     -34.33
+    ],
+    [
+     -28.72,
+     -64.69
+    ],
+    [
+     10.76,
+     -165.99
+    ],
+    [
+     61.18,
+     -301.87
+    ],
+    [
+     135.31,
+     -494.04
+    ],
+    [
+     141.43,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/706946986",
+   "class": "unclassified",
+   "name": "طريق الرياح, الفردان الجديدة",
+   "centreline": [
+    [
+     512.0,
+     100.99
+    ],
+    [
+     505.75,
+     109.82
+    ],
+    [
+     480.7,
+     147.71
+    ],
+    [
+     427.06,
+     226.62
+    ],
+    [
+     385.29,
+     295.64
+    ],
+    [
+     352.65,
+     354.73
+    ],
+    [
+     325.59,
+     395.31
+    ],
+    [
+     239.84,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1389772443",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     451.51
+    ],
+    [
+     -344.7,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1389772445",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     485.44
+    ],
+    [
+     -439.99,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1596209215",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     394.53
+    ],
+    [
+     505.48,
+     390.56
+    ],
+    [
+     457.8,
+     355.65
+    ]
+   ]
+  },
+  {
+   "id": "way/1596209216",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     405.71,
+     434.2
+    ],
+    [
+     511.78,
+     492.11
+    ],
+    [
+     512.0,
+     492.23
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

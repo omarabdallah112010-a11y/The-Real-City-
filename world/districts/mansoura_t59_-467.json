@@ -1,0 +1,189 @@
+{
+ "id": "mansoura_t59_-467",
+ "builder": "osm",
+ "name": "Mansoura tile 59,-467",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.41319094,
+  "lat": 31.09121618
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 59,-467",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   59,
+   -467
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/654221809",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -346.48,
+     512.0
+    ],
+    [
+     -290.08,
+     448.25
+    ],
+    [
+     -266.76,
+     416.02
+    ],
+    [
+     -248.51,
+     392.5
+    ],
+    [
+     -239.31,
+     377.67
+    ],
+    [
+     -234.11,
+     366.52
+    ],
+    [
+     -232.85,
+     363.22
+    ],
+    [
+     -219.46,
+     322.19
+    ],
+    [
+     -213.99,
+     304.41
+    ],
+    [
+     -207.59,
+     290.73
+    ],
+    [
+     -204.26,
+     284.03
+    ],
+    [
+     -198.0,
+     271.43
+    ],
+    [
+     -193.33,
+     257.37
+    ],
+    [
+     -188.4,
+     239.47
+    ],
+    [
+     -182.81,
+     224.76
+    ],
+    [
+     -176.14,
+     208.65
+    ],
+    [
+     -166.82,
+     191.01
+    ],
+    [
+     -164.82,
+     186.66
+    ],
+    [
+     -156.16,
+     167.87
+    ],
+    [
+     -150.16,
+     149.66
+    ],
+    [
+     -148.03,
+     142.55
+    ],
+    [
+     -145.63,
+     133.99
+    ],
+    [
+     -142.84,
+     123.76
+    ],
+    [
+     -141.63,
+     118.21
+    ],
+    [
+     -139.7,
+     110.92
+    ],
+    [
+     -137.7,
+     102.95
+    ],
+    [
+     -135.83,
+     97.81
+    ],
+    [
+     -133.83,
+     93.34
+    ],
+    [
+     -116.59,
+     57.28
+    ],
+    [
+     -96.91,
+     16.14
+    ],
+    [
+     -94.73,
+     9.15
+    ],
+    [
+     -92.86,
+     -0.18
+    ],
+    [
+     -89.8,
+     -16.29
+    ],
+    [
+     -85.47,
+     -42.95
+    ],
+    [
+     -85.56,
+     -44.54
+    ],
+    [
+     -86.27,
+     -46.91
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

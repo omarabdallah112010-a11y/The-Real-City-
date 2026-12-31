@@ -1,0 +1,157 @@
+{
+ "id": "ismailia_t145_-419",
+ "builder": "osm",
+ "name": "Ismailia tile 145,-419",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.29948373,
+  "lat": 30.64967625
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 145,-419",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   145,
+   -419
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5
+ },
+ "roads": [
+  {
+   "id": "way/1318130846",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     317.71
+    ],
+    [
+     -320.31,
+     322.24
+    ],
+    [
+     -214.74,
+     326.7
+    ],
+    [
+     -144.34,
+     329.67
+    ],
+    [
+     132.05,
+     341.33
+    ]
+   ]
+  },
+  {
+   "id": "way/1318130847",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     87.18,
+     512.0
+    ],
+    [
+     132.05,
+     341.33
+    ],
+    [
+     304.7,
+     -350.82
+    ]
+   ]
+  },
+  {
+   "id": "way/1318130849",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -320.31,
+     322.24
+    ],
+    [
+     -293.47,
+     -147.46
+    ]
+   ]
+  },
+  {
+   "id": "way/1318130853",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -214.74,
+     326.7
+    ],
+    [
+     -176.96,
+     -135.79
+    ]
+   ]
+  },
+  {
+   "id": "way/1318323897",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -144.34,
+     329.67
+    ],
+    [
+     -108.32,
+     -121.01
+    ],
+    [
+     -108.23,
+     -123.57
+    ],
+    [
+     -109.22,
+     -125.94
+    ],
+    [
+     -111.14,
+     -127.71
+    ],
+    [
+     -113.64,
+     -128.57
+    ],
+    [
+     -176.96,
+     -135.79
+    ],
+    [
+     -293.47,
+     -147.46
+    ],
+    [
+     -512.0,
+     -170.05
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

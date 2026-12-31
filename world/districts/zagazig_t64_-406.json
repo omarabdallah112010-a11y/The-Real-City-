@@ -1,0 +1,189 @@
+{
+ "id": "zagazig_t64_-406",
+ "builder": "osm",
+ "name": "Zagazig tile 64,-406",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.46471959,
+  "lat": 30.53009252
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Zagazig tile 64,-406",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, zagazig",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   64,
+   -406
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/747734740",
+   "class": "unclassified",
+   "name": "طريق كفر جمعه",
+   "centreline": [
+    [
+     53.84,
+     -512.0
+    ],
+    [
+     59.91,
+     -500.65
+    ],
+    [
+     66.7,
+     -489.19
+    ],
+    [
+     74.03,
+     -478.05
+    ],
+    [
+     111.35,
+     -435.84
+    ],
+    [
+     118.62,
+     -427.77
+    ],
+    [
+     125.35,
+     -419.26
+    ],
+    [
+     131.5,
+     -410.37
+    ],
+    [
+     137.06,
+     -401.12
+    ],
+    [
+     163.71,
+     -356.92
+    ],
+    [
+     165.06,
+     -355.43
+    ],
+    [
+     166.75,
+     -354.28
+    ],
+    [
+     169.4,
+     -353.38
+    ],
+    [
+     172.22,
+     -353.35
+    ],
+    [
+     179.17,
+     -353.73
+    ],
+    [
+     244.27,
+     -356.4
+    ],
+    [
+     256.74,
+     -355.72
+    ],
+    [
+     269.17,
+     -353.75
+    ],
+    [
+     280.07,
+     -350.52
+    ],
+    [
+     292.38,
+     -346.7
+    ],
+    [
+     306.03,
+     -340.76
+    ],
+    [
+     336.71,
+     -325.63
+    ],
+    [
+     346.1,
+     -319.87
+    ],
+    [
+     355.2,
+     -313.7
+    ],
+    [
+     363.97,
+     -307.09
+    ],
+    [
+     372.42,
+     -300.1
+    ],
+    [
+     380.5,
+     -292.72
+    ],
+    [
+     398.06,
+     -273.16
+    ],
+    [
+     414.51,
+     -254.49
+    ],
+    [
+     419.29,
+     -248.69
+    ],
+    [
+     423.36,
+     -242.4
+    ],
+    [
+     426.41,
+     -236.35
+    ],
+    [
+     428.82,
+     -230.04
+    ],
+    [
+     430.56,
+     -223.53
+    ],
+    [
+     432.4,
+     -212.28
+    ],
+    [
+     433.17,
+     -198.73
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

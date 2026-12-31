@@ -1,0 +1,161 @@
+{
+ "id": "tanta_t25_-438",
+ "builder": "osm",
+ "name": "Tanta tile 25,-438",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.06279612,
+  "lat": 30.82445247
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Tanta tile 25,-438",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, tanta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   25,
+   -438
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/99209593",
+   "class": "tertiary",
+   "name": "طريق طنطا",
+   "centreline": [
+    [
+     207.81,
+     -512.0
+    ],
+    [
+     196.75,
+     -492.78
+    ],
+    [
+     172.38,
+     -448.53
+    ],
+    [
+     129.59,
+     -383.04
+    ],
+    [
+     128.05,
+     -379.26
+    ],
+    [
+     126.64,
+     -373.13
+    ],
+    [
+     126.52,
+     -369.19
+    ],
+    [
+     127.18,
+     -361.82
+    ],
+    [
+     126.56,
+     -357.21
+    ],
+    [
+     125.31,
+     -353.04
+    ],
+    [
+     116.26,
+     -335.61
+    ],
+    [
+     95.6,
+     -301.63
+    ],
+    [
+     20.84,
+     -178.18
+    ],
+    [
+     -13.52,
+     -129.72
+    ],
+    [
+     -29.45,
+     -106.65
+    ],
+    [
+     -39.39,
+     -94.85
+    ],
+    [
+     -43.21,
+     -90.14
+    ],
+    [
+     -55.64,
+     -71.51
+    ],
+    [
+     -86.06,
+     -28.65
+    ],
+    [
+     -120.41,
+     19.77
+    ],
+    [
+     -171.3,
+     98.99
+    ],
+    [
+     -188.5,
+     124.25
+    ],
+    [
+     -201.29,
+     147.26
+    ],
+    [
+     -207.75,
+     162.13
+    ],
+    [
+     -217.94,
+     197.71
+    ],
+    [
+     -231.8,
+     242.84
+    ],
+    [
+     -243.0,
+     290.02
+    ],
+    [
+     -251.53,
+     328.48
+    ],
+    [
+     -299.48,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,117 @@
+{
+ "id": "tanta_t26_-440",
+ "builder": "osm",
+ "name": "Tanta tile 26,-440",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.07310185,
+  "lat": 30.84284997
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Tanta tile 26,-440",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, tanta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   26,
+   -440
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/99209593",
+   "class": "tertiary",
+   "name": "طريق طنطا",
+   "centreline": [
+    [
+     452.06,
+     -512.0
+    ],
+    [
+     440.8,
+     -493.67
+    ],
+    [
+     403.22,
+     -436.77
+    ],
+    [
+     335.39,
+     -321.79
+    ],
+    [
+     269.96,
+     -219.89
+    ],
+    [
+     237.99,
+     -167.85
+    ],
+    [
+     211.87,
+     -126.07
+    ],
+    [
+     184.55,
+     -82.61
+    ],
+    [
+     161.5,
+     -47.24
+    ],
+    [
+     86.74,
+     64.66
+    ],
+    [
+     63.42,
+     102.6
+    ],
+    [
+     51.43,
+     122.34
+    ],
+    [
+     15.45,
+     183.86
+    ],
+    [
+     -16.0,
+     239.88
+    ],
+    [
+     -45.24,
+     285.25
+    ],
+    [
+     -87.55,
+     347.05
+    ],
+    [
+     -137.66,
+     418.57
+    ],
+    [
+     -195.23,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,116 @@
+{
+ "id": "damietta_t91_-502",
+ "builder": "osm",
+ "name": "Damietta tile 91,-502",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.7429743,
+  "lat": 31.41317238
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 91,-502",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   91,
+   -502
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/304962464",
+   "class": "trunk",
+   "name": "طريق دمياط, القاهرة السريع",
+   "centreline": [
+    [
+     8.9,
+     406.88
+    ],
+    [
+     47.62,
+     371.96
+    ],
+    [
+     115.57,
+     314.19
+    ],
+    [
+     206.99,
+     234.18
+    ],
+    [
+     424.26,
+     40.95
+    ],
+    [
+     512.0,
+     -36.86
+    ]
+   ]
+  },
+  {
+   "id": "way/304962470",
+   "class": "trunk",
+   "name": "طريق دمياط, القاهرة السريع",
+   "centreline": [
+    [
+     512.0,
+     -49.98
+    ],
+    [
+     417.25,
+     33.06
+    ],
+    [
+     329.01,
+     111.58
+    ],
+    [
+     307.67,
+     130.64
+    ],
+    [
+     199.84,
+     226.92
+    ],
+    [
+     193.71,
+     232.14
+    ],
+    [
+     190.23,
+     235.1
+    ],
+    [
+     110.54,
+     305.91
+    ],
+    [
+     34.76,
+     373.37
+    ],
+    [
+     3.66,
+     401.07
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

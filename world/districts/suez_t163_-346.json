@@ -1,0 +1,136 @@
+{
+ "id": "suez_t163_-346",
+ "builder": "osm",
+ "name": "Suez tile 163,-346",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.48498687,
+  "lat": 29.97816761
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 163,-346",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   163,
+   -346
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/96922062",
+   "class": "secondary",
+   "name": "شارع التوفيقيه",
+   "centreline": [
+    [
+     165.28,
+     -332.74
+    ],
+    [
+     260.36,
+     -379.48
+    ],
+    [
+     271.86,
+     -385.12
+    ],
+    [
+     282.45,
+     -390.45
+    ],
+    [
+     344.07,
+     -421.43
+    ],
+    [
+     439.04,
+     -469.19
+    ],
+    [
+     451.98,
+     -475.81
+    ],
+    [
+     505.9,
+     -504.81
+    ],
+    [
+     512.0,
+     -508.09
+    ]
+   ]
+  },
+  {
+   "id": "way/96922063",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     465.09,
+     -451.81
+    ],
+    [
+     512.0,
+     -404.85
+    ]
+   ]
+  },
+  {
+   "id": "way/749328611",
+   "class": "secondary",
+   "name": "شارع التوفيقيه",
+   "centreline": [
+    [
+     467.99,
+     -512.0
+    ],
+    [
+     446.31,
+     -500.62
+    ],
+    [
+     439.04,
+     -496.81
+    ],
+    [
+     426.6,
+     -489.86
+    ],
+    [
+     332.67,
+     -440.97
+    ],
+    [
+     250.25,
+     -398.06
+    ],
+    [
+     166.88,
+     -354.66
+    ],
+    [
+     156.88,
+     -349.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

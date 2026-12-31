@@ -1,0 +1,266 @@
+{
+ "id": "ismailia_t148_-414",
+ "builder": "osm",
+ "name": "Ismailia tile 148,-414",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.33040092,
+  "lat": 30.60368251
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 148,-414",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   148,
+   -414
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 4,
+  "secondary_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/688857958",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -350.81
+    ],
+    [
+     -490.14,
+     -343.86
+    ],
+    [
+     -428.44,
+     -318.94
+    ],
+    [
+     -359.81,
+     -288.48
+    ],
+    [
+     -306.78,
+     -260.34
+    ],
+    [
+     -265.34,
+     -232.85
+    ],
+    [
+     -229.76,
+     -209.08
+    ],
+    [
+     -211.36,
+     -193.78
+    ],
+    [
+     -196.04,
+     -178.62
+    ],
+    [
+     -175.79,
+     -154.86
+    ],
+    [
+     -156.86,
+     -126.32
+    ],
+    [
+     -139.42,
+     -94.59
+    ],
+    [
+     -123.82,
+     -59.51
+    ],
+    [
+     -118.22,
+     -44.22
+    ],
+    [
+     -113.17,
+     -21.61
+    ],
+    [
+     -101.84,
+     56.01
+    ],
+    [
+     -89.97,
+     84.92
+    ]
+   ]
+  },
+  {
+   "id": "way/688857959",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -89.97,
+     84.92
+    ],
+    [
+     -91.31,
+     60.12
+    ],
+    [
+     -94.24,
+     38.15
+    ],
+    [
+     -104.5,
+     -23.79
+    ],
+    [
+     -108.1,
+     -45.51
+    ],
+    [
+     -114.23,
+     -63.24
+    ],
+    [
+     -131.82,
+     -99.73
+    ],
+    [
+     -155.26,
+     -141.36
+    ],
+    [
+     -167.92,
+     -160.51
+    ],
+    [
+     -181.12,
+     -176.7
+    ],
+    [
+     -195.91,
+     -191.86
+    ],
+    [
+     -215.64,
+     -208.82
+    ],
+    [
+     -257.61,
+     -240.3
+    ],
+    [
+     -305.18,
+     -269.86
+    ],
+    [
+     -356.48,
+     -297.48
+    ],
+    [
+     -416.18,
+     -322.79
+    ],
+    [
+     -449.63,
+     -337.44
+    ],
+    [
+     -482.67,
+     -349.91
+    ],
+    [
+     -512.0,
+     -359.19
+    ]
+   ]
+  },
+  {
+   "id": "way/688857960",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -89.97,
+     84.92
+    ],
+    [
+     -86.04,
+     97.96
+    ],
+    [
+     -82.31,
+     105.15
+    ],
+    [
+     -74.05,
+     114.03
+    ],
+    [
+     -62.86,
+     121.8
+    ],
+    [
+     -45.87,
+     129.89
+    ],
+    [
+     -27.21,
+     138.12
+    ],
+    [
+     -17.22,
+     140.69
+    ]
+   ]
+  },
+  {
+   "id": "way/688857962",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -17.22,
+     140.69
+    ],
+    [
+     41.95,
+     149.68
+    ]
+   ]
+  },
+  {
+   "id": "way/728815761",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     -356.48,
+     -297.48
+    ],
+    [
+     -359.81,
+     -288.48
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

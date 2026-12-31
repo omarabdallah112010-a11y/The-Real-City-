@@ -1,0 +1,188 @@
+{
+ "id": "suez_t163_-350",
+ "builder": "osm",
+ "name": "Suez tile 163,-350",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.48498687,
+  "lat": 30.0149626
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 163,-350",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   163,
+   -350
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/100143178",
+   "class": "primary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     512.0,
+     21.94
+    ],
+    [
+     496.18,
+     8.32
+    ],
+    [
+     380.54,
+     -82.19
+    ],
+    [
+     341.15,
+     -111.07
+    ],
+    [
+     305.98,
+     -136.33
+    ],
+    [
+     273.72,
+     -158.11
+    ],
+    [
+     208.3,
+     -197.49
+    ],
+    [
+     163.44,
+     -222.57
+    ],
+    [
+     117.68,
+     -248.58
+    ],
+    [
+     34.74,
+     -291.41
+    ],
+    [
+     3.27,
+     -307.11
+    ],
+    [
+     -29.76,
+     -322.15
+    ],
+    [
+     -58.34,
+     -333.94
+    ],
+    [
+     -88.19,
+     -345.57
+    ],
+    [
+     -471.14,
+     -494.48
+    ],
+    [
+     -512.0,
+     -510.25
+    ]
+   ]
+  },
+  {
+   "id": "way/810226671",
+   "class": "primary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     -512.0,
+     -492.14
+    ],
+    [
+     -481.28,
+     -480.33
+    ],
+    [
+     -283.68,
+     -402.96
+    ],
+    [
+     -94.01,
+     -330.47
+    ],
+    [
+     -63.81,
+     -318.67
+    ],
+    [
+     -37.82,
+     -307.43
+    ],
+    [
+     -4.55,
+     -292.71
+    ],
+    [
+     27.73,
+     -276.85
+    ],
+    [
+     108.94,
+     -235.72
+    ],
+    [
+     136.57,
+     -221.61
+    ],
+    [
+     181.48,
+     -195.62
+    ],
+    [
+     262.55,
+     -147.53
+    ],
+    [
+     285.83,
+     -132.6
+    ],
+    [
+     298.2,
+     -124.41
+    ],
+    [
+     360.24,
+     -78.19
+    ],
+    [
+     381.08,
+     -62.55
+    ],
+    [
+     487.8,
+     22.83
+    ],
+    [
+     512.0,
+     43.68
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

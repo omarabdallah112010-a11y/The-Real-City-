@@ -1,0 +1,302 @@
+{
+ "id": "suez_t173_-345",
+ "builder": "osm",
+ "name": "Suez tile 173,-345",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.58804417,
+  "lat": 29.96896886
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 173,-345",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   173,
+   -345
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "primary": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/191428052",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -364.97,
+     -412.94
+    ],
+    [
+     -382.3,
+     -435.19
+    ],
+    [
+     -477.43,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/773748960",
+   "class": "primary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     -509.18,
+     512.0
+    ],
+    [
+     -407.08,
+     -150.41
+    ],
+    [
+     -382.03,
+     -295.52
+    ],
+    [
+     -364.97,
+     -412.94
+    ],
+    [
+     -353.12,
+     -477.61
+    ],
+    [
+     -348.78,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/922172175",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -252.65
+    ],
+    [
+     445.74,
+     -244.82
+    ],
+    [
+     68.36,
+     -197.23
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/784591809",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     94.24,
+     109.22
+    ],
+    [
+     84.42,
+     108.06
+    ],
+    [
+     86.7,
+     89.89
+    ],
+    [
+     96.52,
+     91.06
+    ]
+   ]
+  },
+  {
+   "id": "way/784591810",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     25.83,
+     -215.2
+    ],
+    [
+     20.67,
+     -215.47
+    ],
+    [
+     21.0,
+     -221.18
+    ],
+    [
+     26.16,
+     -220.91
+    ]
+   ]
+  },
+  {
+   "id": "way/784591811",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     17.07,
+     -89.56
+    ],
+    [
+     11.48,
+     -90.07
+    ],
+    [
+     12.08,
+     -96.17
+    ],
+    [
+     17.67,
+     -95.66
+    ]
+   ]
+  },
+  {
+   "id": "way/784591812",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     8.73,
+     35.76
+    ],
+    [
+     3.5,
+     35.12
+    ],
+    [
+     4.25,
+     29.37
+    ],
+    [
+     9.47,
+     30.01
+    ]
+   ]
+  },
+  {
+   "id": "way/784591813",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     0.69,
+     161.1
+    ],
+    [
+     -5.19,
+     160.6
+    ],
+    [
+     -4.66,
+     154.73
+    ],
+    [
+     1.23,
+     155.23
+    ]
+   ]
+  },
+  {
+   "id": "way/784591814",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -11.17,
+     286.41
+    ],
+    [
+     -17.44,
+     286.12
+    ],
+    [
+     -17.14,
+     279.98
+    ],
+    [
+     -10.88,
+     280.26
+    ]
+   ]
+  },
+  {
+   "id": "way/784591815",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -25.71,
+     411.31
+    ],
+    [
+     -31.72,
+     410.52
+    ],
+    [
+     -30.95,
+     404.98
+    ],
+    [
+     -24.94,
+     405.77
+    ]
+   ]
+  },
+  {
+   "id": "way/784594306",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     39.79,
+     -465.52
+    ],
+    [
+     33.72,
+     -465.77
+    ],
+    [
+     33.98,
+     -471.82
+    ],
+    [
+     40.05,
+     -471.58
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

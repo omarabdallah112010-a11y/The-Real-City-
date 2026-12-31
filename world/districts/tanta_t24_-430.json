@@ -1,0 +1,129 @@
+{
+ "id": "tanta_t24_-430",
+ "builder": "osm",
+ "name": "Tanta tile 24,-430",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.05249039,
+  "lat": 30.75086248
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Tanta tile 24,-430",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, tanta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   24,
+   -430
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/99209593",
+   "class": "tertiary",
+   "name": "طريق طنطا",
+   "centreline": [
+    [
+     -512.0,
+     358.69
+    ],
+    [
+     -511.18,
+     359.46
+    ],
+    [
+     -395.24,
+     489.18
+    ],
+    [
+     -387.64,
+     501.37
+    ],
+    [
+     -270.11,
+     503.94
+    ],
+    [
+     -185.23,
+     507.14
+    ],
+    [
+     -173.79,
+     507.51
+    ],
+    [
+     -140.33,
+     508.23
+    ],
+    [
+     -134.47,
+     508.81
+    ],
+    [
+     -105.33,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/433465892",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -420.28,
+     512.0
+    ],
+    [
+     -422.24,
+     509.47
+    ],
+    [
+     -431.29,
+     498.73
+    ],
+    [
+     -435.88,
+     485.97
+    ],
+    [
+     -477.13,
+     436.64
+    ],
+    [
+     -478.53,
+     434.78
+    ],
+    [
+     -492.52,
+     411.75
+    ],
+    [
+     -493.99,
+     410.01
+    ],
+    [
+     -512.0,
+     393.13
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

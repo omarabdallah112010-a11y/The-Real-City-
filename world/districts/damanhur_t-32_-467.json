@@ -1,0 +1,157 @@
+{
+ "id": "damanhur_t-32_-467",
+ "builder": "osm",
+ "name": "Damanhur tile -32,-467",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.4753695,
+  "lat": 31.09121618
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damanhur tile -32,-467",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damanhur",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -32,
+   -467
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/97824055",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     233.25
+    ],
+    [
+     479.8,
+     167.18
+    ],
+    [
+     462.54,
+     132.2
+    ],
+    [
+     442.75,
+     89.35
+    ],
+    [
+     424.52,
+     51.56
+    ],
+    [
+     407.36,
+     17.42
+    ],
+    [
+     371.77,
+     -59.0
+    ],
+    [
+     336.58,
+     -131.49
+    ],
+    [
+     311.92,
+     -182.74
+    ],
+    [
+     273.63,
+     -265.78
+    ],
+    [
+     227.53,
+     -362.43
+    ],
+    [
+     216.01,
+     -388.01
+    ],
+    [
+     198.81,
+     -426.18
+    ],
+    [
+     197.41,
+     -429.28
+    ]
+   ]
+  },
+  {
+   "id": "way/563594525",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     74.27,
+     512.0
+    ],
+    [
+     68.07,
+     489.06
+    ],
+    [
+     28.69,
+     345.0
+    ],
+    [
+     1.97,
+     252.01
+    ],
+    [
+     -32.74,
+     130.23
+    ],
+    [
+     -58.86,
+     36.88
+    ],
+    [
+     -96.89,
+     -90.89
+    ],
+    [
+     -106.88,
+     -123.7
+    ],
+    [
+     -131.86,
+     -205.69
+    ],
+    [
+     -192.0,
+     -404.35
+    ],
+    [
+     -193.91,
+     -410.66
+    ],
+    [
+     -194.72,
+     -413.34
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,136 @@
+{
+ "id": "suez_t175_-345",
+ "builder": "osm",
+ "name": "Suez tile 175,-345",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.60865563,
+  "lat": 29.96896886
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 175,-345",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   175,
+   -345
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/34421509",
+   "class": "unclassified",
+   "name": "طريق راس سدر, نفق الشهيد احمد حمدى",
+   "centreline": [
+    [
+     347.6,
+     512.0
+    ],
+    [
+     348.2,
+     504.53
+    ],
+    [
+     356.06,
+     379.07
+    ],
+    [
+     362.19,
+     307.55
+    ],
+    [
+     366.46,
+     249.87
+    ],
+    [
+     372.85,
+     182.36
+    ],
+    [
+     385.91,
+     22.37
+    ],
+    [
+     392.97,
+     -80.05
+    ],
+    [
+     400.57,
+     -173.94
+    ],
+    [
+     406.17,
+     -255.43
+    ],
+    [
+     409.37,
+     -293.19
+    ],
+    [
+     420.83,
+     -454.07
+    ],
+    [
+     424.58,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/922172175",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     406.17,
+     -255.43
+    ],
+    [
+     253.19,
+     -254.12
+    ],
+    [
+     78.36,
+     -255.16
+    ],
+    [
+     -61.83,
+     -269.13
+    ],
+    [
+     -176.42,
+     -283.1
+    ],
+    [
+     -243.59,
+     -287.75
+    ],
+    [
+     -351.26,
+     -286.21
+    ],
+    [
+     -512.0,
+     -285.69
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

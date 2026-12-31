@@ -1,0 +1,152 @@
+{
+ "id": "ismailia_t144_-420",
+ "builder": "osm",
+ "name": "Ismailia tile 144,-420",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.289178,
+  "lat": 30.658875
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 144,-420",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   144,
+   -420
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 6
+ },
+ "roads": [
+  {
+   "id": "way/706946353",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     54.84,
+     404.12
+    ],
+    [
+     53.52,
+     423.41
+    ],
+    [
+     47.15,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/706949582",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -174.05,
+     394.93
+    ],
+    [
+     -179.32,
+     431.98
+    ],
+    [
+     -180.31,
+     452.08
+    ],
+    [
+     -181.72,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/706949583",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -296.25,
+     378.26
+    ],
+    [
+     -297.45,
+     457.09
+    ]
+   ]
+  },
+  {
+   "id": "way/706949584",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -271.07,
+     382.08
+    ],
+    [
+     -273.33,
+     465.95
+    ],
+    [
+     -274.12,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/706949585",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -354.47,
+     369.44
+    ],
+    [
+     -359.95,
+     471.98
+    ],
+    [
+     -361.28,
+     497.15
+    ],
+    [
+     -361.55,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/706961806",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -349.34,
+     370.22
+    ],
+    [
+     -333.16,
+     277.8
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

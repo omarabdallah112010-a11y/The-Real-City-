@@ -1,0 +1,226 @@
+{
+ "id": "portsaid_t148_-479",
+ "builder": "osm",
+ "name": "Portsaid tile 148,-479",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.33040092,
+  "lat": 31.20160116
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Portsaid tile 148,-479",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, portsaid",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   148,
+   -479
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 4
+ },
+ "roads": [
+  {
+   "id": "way/87556975",
+   "class": "secondary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     -47.91,
+     -416.04
+    ],
+    [
+     -44.36,
+     -418.51
+    ],
+    [
+     -41.4,
+     -421.62
+    ],
+    [
+     -39.13,
+     -425.22
+    ],
+    [
+     -36.08,
+     -432.94
+    ],
+    [
+     -9.89,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/509633760",
+   "class": "secondary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     -21.03,
+     -512.0
+    ],
+    [
+     -47.32,
+     -433.07
+    ],
+    [
+     -48.03,
+     -428.84
+    ],
+    [
+     -48.37,
+     -424.55
+    ],
+    [
+     -48.32,
+     -420.27
+    ],
+    [
+     -47.91,
+     -416.04
+    ]
+   ]
+  },
+  {
+   "id": "way/647019372",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -102.51,
+     -368.09
+    ],
+    [
+     -107.58,
+     -368.35
+    ],
+    [
+     -112.56,
+     -369.2
+    ],
+    [
+     -117.4,
+     -370.64
+    ],
+    [
+     -122.0,
+     -372.67
+    ],
+    [
+     -126.29,
+     -375.23
+    ],
+    [
+     -130.22,
+     -378.29
+    ],
+    [
+     -159.27,
+     -415.45
+    ],
+    [
+     -171.52,
+     -429.73
+    ],
+    [
+     -184.05,
+     -443.79
+    ],
+    [
+     -195.8,
+     -456.54
+    ],
+    [
+     -207.77,
+     -469.08
+    ],
+    [
+     -246.9,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1175561634",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -265.72,
+     -512.0
+    ],
+    [
+     -258.14,
+     -502.91
+    ],
+    [
+     -252.84,
+     -496.23
+    ],
+    [
+     -247.09,
+     -489.89
+    ],
+    [
+     -240.13,
+     -483.25
+    ],
+    [
+     -232.69,
+     -477.12
+    ],
+    [
+     -221.5,
+     -467.41
+    ],
+    [
+     -202.17,
+     -446.44
+    ],
+    [
+     -183.38,
+     -425.02
+    ],
+    [
+     -163.6,
+     -401.27
+    ],
+    [
+     -136.24,
+     -365.74
+    ],
+    [
+     -134.0,
+     -362.93
+    ],
+    [
+     -127.55,
+     -354.79
+    ],
+    [
+     -120.76,
+     -346.79
+    ],
+    [
+     -113.84,
+     -338.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,57 @@
+{
+ "id": "suez_t163_-347",
+ "builder": "osm",
+ "name": "Suez tile 163,-347",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.48498687,
+  "lat": 29.98736636
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 163,-347",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   163,
+   -347
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/749328611",
+   "class": "secondary",
+   "name": "شارع التوفيقيه",
+   "centreline": [
+    [
+     512.0,
+     488.91
+    ],
+    [
+     493.32,
+     498.72
+    ],
+    [
+     467.99,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

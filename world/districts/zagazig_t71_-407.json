@@ -1,0 +1,81 @@
+{
+ "id": "zagazig_t71_-407",
+ "builder": "osm",
+ "name": "Zagazig tile 71,-407",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.5368597,
+  "lat": 30.53929127
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Zagazig tile 71,-407",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, zagazig",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   71,
+   -407
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/1015823427",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -386.69,
+     -210.83
+    ],
+    [
+     -372.75,
+     -232.43
+    ],
+    [
+     -359.35,
+     -256.67
+    ],
+    [
+     -352.57,
+     -280.04
+    ],
+    [
+     -337.89,
+     -330.67
+    ],
+    [
+     -328.35,
+     -376.15
+    ],
+    [
+     -319.74,
+     -424.48
+    ],
+    [
+     -305.98,
+     -486.78
+    ],
+    [
+     -299.68,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,223 @@
+{
+ "id": "zagazig_t62_-414",
+ "builder": "osm",
+ "name": "Zagazig tile 62,-414",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.44410813,
+  "lat": 30.60368251
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Zagazig tile 62,-414",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, zagazig",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   62,
+   -414
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "residential": 2,
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/879191746",
+   "class": "trunk",
+   "name": "طريق ميت غمر, الزقازيق",
+   "centreline": [
+    [
+     450.28,
+     -512.0
+    ],
+    [
+     512.0,
+     -465.8
+    ]
+   ]
+  },
+  {
+   "id": "way/879191750",
+   "class": "residential",
+   "name": "شارع عزبة الشمس",
+   "centreline": [
+    [
+     512.0,
+     -114.94
+    ],
+    [
+     493.12,
+     -72.75
+    ],
+    [
+     423.16,
+     70.27
+    ],
+    [
+     413.84,
+     91.34
+    ],
+    [
+     403.58,
+     119.36
+    ],
+    [
+     392.52,
+     144.79
+    ],
+    [
+     369.33,
+     190.55
+    ],
+    [
+     347.21,
+     233.72
+    ],
+    [
+     340.01,
+     253.25
+    ],
+    [
+     328.02,
+     279.47
+    ],
+    [
+     314.43,
+     303.62
+    ],
+    [
+     259.26,
+     412.34
+    ],
+    [
+     222.75,
+     489.7
+    ],
+    [
+     213.11,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/932898663",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -26.94,
+     512.0
+    ],
+    [
+     -1.38,
+     448.83
+    ],
+    [
+     5.14,
+     432.38
+    ],
+    [
+     9.67,
+     421.08
+    ],
+    [
+     14.6,
+     412.85
+    ],
+    [
+     17.8,
+     404.76
+    ],
+    [
+     23.27,
+     391.65
+    ]
+   ]
+  },
+  {
+   "id": "way/1014525098",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     368.3,
+     -376.6
+    ],
+    [
+     41.99,
+     -506.99
+    ]
+   ]
+  },
+  {
+   "id": "way/1014525101",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     23.27,
+     391.65
+    ],
+    [
+     57.51,
+     308.51
+    ],
+    [
+     107.88,
+     195.42
+    ],
+    [
+     163.32,
+     69.24
+    ],
+    [
+     204.23,
+     -22.76
+    ],
+    [
+     275.79,
+     -180.04
+    ],
+    [
+     286.42,
+     -203.25
+    ],
+    [
+     319.8,
+     -276.13
+    ],
+    [
+     339.48,
+     -319.07
+    ],
+    [
+     368.3,
+     -376.6
+    ],
+    [
+     435.12,
+     -510.01
+    ],
+    [
+     436.0,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

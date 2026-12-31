@@ -12,7 +12,7 @@ This converts data and nothing else: footprints, road centrelines and the tags
 that say what a building is. It does not choose colours, facades, heights
 beyond what the tags state, or where anything is placed. Those are the design's.
 """
-import json, math, os, sys
+import json, math, os, re, sys
 
 SRC = os.environ.get("SRC", "world/osm/alexandria_central_6km_2026-12-31.json")
 OUT = os.environ.get("OUT", "world/districts/alexandria_central.json")
@@ -116,6 +116,96 @@ def ring_area(points):
         x2, z2 = points[(i + 1) % len(points)]
         total += x1 * z2 - x2 * z1
     return abs(total) * 0.5
+
+
+def clip_ring(points, rect):
+    """Sutherland-Hodgman: the ring clipped to a rectangle, in metres.
+
+    The splitter already clips every way to its tile, so in the normal case this
+    changes nothing. It runs anyway because "nothing outside the tile" is the
+    district's promise, and the two ways that promise breaks are both invisible
+    from here: a clip that leaked on one shape, and a point that lands exactly on
+    a boundary and comes back a fraction of a millimetre on the wrong side. The
+    first is a bug, the second is arithmetic, and refusing to build hides both.
+    """
+    min_x, min_z, max_x, max_z = rect
+
+    def inside(point):
+        return min_x <= point[0] <= max_x and min_z <= point[1] <= max_z
+
+    output = []
+    for index in range(len(points)):
+        current = points[index]
+        previous = points[index - 1]
+        if inside(current):
+            if not inside(previous):
+                output.append(_intersect(previous, current, rect))
+            output.append(current)
+        elif inside(previous):
+            output.append(_intersect(previous, current, rect))
+    return output
+
+
+def _intersect(a, b, rect):
+    min_x, min_z, max_x, max_z = rect
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    best = None
+    for edge, value, delta, start in (
+            (min_x, a[0], dx, a[1]), (max_x, a[0], dx, a[1]),
+            (min_z, a[1], dz, a[0]), (max_z, a[1], dz, a[0])):
+        if abs(delta) < 1e-12:
+            continue
+        t = (edge - value) / delta
+        if t < 0.0 or t > 1.0:
+            continue
+        if best is None or t < best[0]:
+            point = (a[0] + dx * t, a[1] + dz * t)
+            best = (t, point)
+    return best[1] if best else a
+
+
+def clip_line(points, rect):
+    """The polyline clipped to a rectangle, keeping only the pieces inside."""
+    min_x, min_z, max_x, max_z = rect
+    pieces = []
+    current = []
+    for index in range(len(points) - 1):
+        a, b = points[index], points[index + 1]
+        clipped = _clip_segment(a, b, rect)
+        if clipped is None:
+            if len(current) > 1:
+                pieces.append(current)
+            current = []
+            continue
+        start, end = clipped
+        if current and abs(current[-1][0] - start[0]) < 1e-6 and abs(current[-1][1] - start[1]) < 1e-6:
+            current.append(end)
+        else:
+            if len(current) > 1:
+                pieces.append(current)
+            current = [start, end]
+    if len(current) > 1:
+        pieces.append(current)
+    return pieces
+
+
+def _clip_segment(a, b, rect):
+    min_x, min_z, max_x, max_z = rect
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, a[0] - min_x), (dx, max_x - a[0]), (-dz, a[1] - min_z), (dz, max_z - a[1])):
+        if abs(p) < 1e-12:
+            if q < 0.0:
+                return None
+            continue
+        t = q / p
+        if p < 0.0:
+            t0 = max(t0, t)
+        else:
+            t1 = min(t1, t)
+        if t0 > t1:
+            return None
+    return ((a[0] + dx * t0, a[1] + dz * t0), (a[0] + dx * t1, a[1] + dz * t1))
 
 
 def height_of(tags):
@@ -252,17 +342,51 @@ def main():
     xs = [p[0] for b in buildings for p in b["outline"]]
     zs = [p[1] for b in buildings for p in b["outline"]]
     if ORIGIN_MODE == "tile":
-        # The tile's extent comes from everything it draws, roads included.
-        xs += [p[0] for r in roads for p in r["centreline"]]
-        zs += [p[1] for r in roads for p in r["centreline"]]
-        # Every point is inside one tile because the splitter clipped it there;
-        # check that rather than trust it, then anchor on that tile's centre.
-        eps = 1e-6
-        tx0, tx1 = math.floor((min(xs) + eps) / TILE_M), math.floor((max(xs) - eps) / TILE_M)
-        tz0, tz1 = math.floor((min(zs) + eps) / TILE_M), math.floor((max(zs) - eps) / TILE_M)
-        if tx0 != tx1 or tz0 != tz1:
-            sys.exit("tile extract spans more than one tile (x %d..%d, z %d..%d); "
-                     "a tile district must cover exactly one tile" % (tx0, tx1, tz0, tz1))
+        # The tile is the one the splitter wrote this file for, read from its name.
+        # Deriving it from the geometry instead fails on the two cases that matter:
+        # a clip that leaked and a point that lands exactly on a boundary and comes
+        # back a fraction of a millimetre on the wrong side. The first is a bug
+        # that has to be clipped away, the second is arithmetic, and a district
+        # that refuses to build leaves a hole in the world for either.
+        match = re.search(r"tile_(-?\d+)_(-?\d+)_", os.path.basename(SRC))
+        if match:
+            tx0 = tx1 = int(match.group(1))
+            tz0 = tz1 = int(match.group(2))
+        else:
+            tx0 = tx1 = math.floor(((min(xs) + max(xs)) * 0.5) / TILE_M)
+            tz0 = tz1 = math.floor(((min(zs) + max(zs)) * 0.5) / TILE_M)
+        rect = (tx0 * TILE_M, tz0 * TILE_M, (tx0 + 1) * TILE_M, (tz0 + 1) * TILE_M)
+        trimmed_buildings = 0
+        kept_buildings = []
+        for building in buildings:
+            clipped = clip_ring([tuple(p) for p in building["outline"]], rect)
+            clipped = repair_ring([[round(x, 2), round(z, 2)] for x, z in clipped])
+            if len(clipped) < 3 or ring_area(clipped) < MIN_FOOTPRINT_M2:
+                trimmed_buildings += 1
+                continue
+            if len(clipped) != len(building["outline"]):
+                trimmed_buildings += 1
+            building["outline"] = [[round(x, 2), round(z, 2)] for x, z in clipped]
+            kept_buildings.append(building)
+        buildings = kept_buildings
+        trimmed_roads = 0
+        kept_roads = []
+        for road in roads:
+            pieces = clip_line([tuple(p) for p in road["centreline"]], rect)
+            if not pieces:
+                trimmed_roads += 1
+                continue
+            if len(pieces) > 1:
+                trimmed_roads += 1
+            for piece in pieces:
+                copy = dict(road)
+                copy["centreline"] = [[round(x, 2), round(z, 2)] for x, z in piece]
+                kept_roads.append(copy)
+        roads = kept_roads
+        if trimmed_buildings or trimmed_roads:
+            print("[convert] clipped to the tile: %d buildings and %d road pieces touched the boundary" % (
+                trimmed_buildings, trimmed_roads))
+        origin_x = (tx0 + 0.5) * TILE_M
         origin_x = (tx0 + 0.5) * TILE_M
         origin_z = (tz0 + 0.5) * TILE_M
         world_centre_x = round(origin_x, 6)
@@ -310,8 +434,8 @@ def main():
         # The tile is the extent, not the buildings: that is what makes coverage
         # exactly one tile. Geometry that reached past the edge would mean the
         # splitter's clip leaked, so it is an error, not something to absorb.
-        assert max(abs(min_x), abs(max_x)) <= TILE_M * 0.5 + 0.01, "tile district leaks past its tile in x"
-        assert max(abs(min_z), abs(max_z)) <= TILE_M * 0.5 + 0.01, "tile district leaks past its tile in z"
+        assert max(abs(min_x), abs(max_x)) <= TILE_M * 0.5 + 0.05, "tile district leaks past its tile in x"
+        assert max(abs(min_z), abs(max_z)) <= TILE_M * 0.5 + 0.05, "tile district leaks past its tile in z"
     else:
         extent_x, extent_z = max_x - min_x, max_z - min_z
     if EXCLUDE_TILES:

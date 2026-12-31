@@ -1,0 +1,108 @@
+{
+ "id": "mansoura_t61_-458",
+ "builder": "osm",
+ "name": "Mansoura tile 61,-458",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.4338024,
+  "lat": 31.00842744
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 61,-458",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   61,
+   -458
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/685705084",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -100.47,
+     -249.12
+    ],
+    [
+     -205.46,
+     -309.76
+    ],
+    [
+     -273.03,
+     -348.79
+    ],
+    [
+     -333.52,
+     -383.98
+    ],
+    [
+     -382.69,
+     -410.34
+    ],
+    [
+     -442.12,
+     -444.76
+    ],
+    [
+     -487.83,
+     -473.93
+    ],
+    [
+     -512.0,
+     -488.54
+    ]
+   ]
+  },
+  {
+   "id": "way/685820402",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -128.1,
+     49.25
+    ],
+    [
+     -155.49,
+     40.57
+    ],
+    [
+     -202.27,
+     26.11
+    ],
+    [
+     -271.16,
+     6.41
+    ],
+    [
+     -393.62,
+     -31.09
+    ],
+    [
+     -512.0,
+     -66.05
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

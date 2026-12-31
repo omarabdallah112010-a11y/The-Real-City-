@@ -1,0 +1,196 @@
+{
+ "id": "ismailia_t135_-413",
+ "builder": "osm",
+ "name": "Ismailia tile 135,-413",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.19642642,
+  "lat": 30.59448376
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 135,-413",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   135,
+   -413
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/98436214",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     404.9,
+     371.89
+    ],
+    [
+     512.0,
+     395.01
+    ]
+   ]
+  },
+  {
+   "id": "way/105699852",
+   "class": "trunk",
+   "name": "طريق القاهرة, الاسماعيليه الصحراوي",
+   "centreline": [
+    [
+     299.91,
+     512.0
+    ],
+    [
+     337.73,
+     380.02
+    ],
+    [
+     354.94,
+     318.65
+    ],
+    [
+     404.1,
+     143.34
+    ],
+    [
+     411.13,
+     119.02
+    ],
+    [
+     419.84,
+     91.27
+    ],
+    [
+     429.87,
+     63.95
+    ],
+    [
+     441.2,
+     37.09
+    ],
+    [
+     453.79,
+     10.77
+    ],
+    [
+     467.64,
+     -14.95
+    ],
+    [
+     482.7,
+     -40.05
+    ],
+    [
+     493.55,
+     -55.92
+    ],
+    [
+     505.15,
+     -71.29
+    ],
+    [
+     512.0,
+     -79.54
+    ]
+   ]
+  },
+  {
+   "id": "way/810788005",
+   "class": "trunk",
+   "name": "طريق القاهرة, الاسماعيليه الصحراوي",
+   "centreline": [
+    [
+     512.0,
+     -128.97
+    ],
+    [
+     506.91,
+     -123.65
+    ],
+    [
+     488.31,
+     -105.81
+    ],
+    [
+     473.99,
+     -90.33
+    ],
+    [
+     460.53,
+     -74.15
+    ],
+    [
+     447.94,
+     -57.32
+    ],
+    [
+     425.18,
+     -23.35
+    ],
+    [
+     410.97,
+     0.63
+    ],
+    [
+     398.32,
+     25.4
+    ],
+    [
+     387.29,
+     50.88
+    ],
+    [
+     377.92,
+     76.97
+    ],
+    [
+     370.25,
+     103.58
+    ],
+    [
+     364.3,
+     130.6
+    ],
+    [
+     350.08,
+     196.89
+    ],
+    [
+     325.59,
+     305.47
+    ],
+    [
+     313.08,
+     378.17
+    ],
+    [
+     294.12,
+     459.12
+    ],
+    [
+     280.1,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

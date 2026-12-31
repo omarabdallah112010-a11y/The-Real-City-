@@ -1,0 +1,233 @@
+{
+ "id": "zagazig_t63_-408",
+ "builder": "osm",
+ "name": "Zagazig tile 63,-408",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.45441386,
+  "lat": 30.54849002
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Zagazig tile 63,-408",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, zagazig",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   63,
+   -408
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/747088051",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     390.72,
+     -363.61
+    ],
+    [
+     421.63,
+     -322.21
+    ],
+    [
+     433.94,
+     -302.27
+    ],
+    [
+     435.33,
+     -300.48
+    ],
+    [
+     436.53,
+     -299.68
+    ],
+    [
+     437.96,
+     -299.18
+    ],
+    [
+     439.88,
+     -299.08
+    ],
+    [
+     442.37,
+     -299.93
+    ],
+    [
+     475.46,
+     -324.33
+    ]
+   ]
+  },
+  {
+   "id": "way/747273714",
+   "class": "unclassified",
+   "name": "شارع مسجد الحرمين",
+   "centreline": [
+    [
+     -134.51,
+     -254.53
+    ],
+    [
+     -122.99,
+     -255.74
+    ],
+    [
+     -111.79,
+     -256.77
+    ],
+    [
+     -49.57,
+     -260.5
+    ],
+    [
+     -38.91,
+     -261.55
+    ],
+    [
+     -29.84,
+     -264.01
+    ],
+    [
+     -22.34,
+     -266.73
+    ],
+    [
+     -15.7,
+     -270.23
+    ],
+    [
+     -7.75,
+     -274.31
+    ],
+    [
+     17.22,
+     -285.78
+    ],
+    [
+     28.58,
+     -290.64
+    ],
+    [
+     40.16,
+     -295.01
+    ],
+    [
+     50.68,
+     -298.48
+    ],
+    [
+     61.34,
+     -301.54
+    ],
+    [
+     216.02,
+     -348.19
+    ],
+    [
+     223.0,
+     -348.9
+    ],
+    [
+     229.98,
+     -348.02
+    ],
+    [
+     236.54,
+     -345.61
+    ],
+    [
+     242.44,
+     -341.94
+    ],
+    [
+     261.62,
+     -327.62
+    ],
+    [
+     274.38,
+     -318.74
+    ],
+    [
+     283.05,
+     -315.27
+    ],
+    [
+     294.78,
+     -312.57
+    ],
+    [
+     307.17,
+     -313.08
+    ],
+    [
+     316.1,
+     -315.27
+    ],
+    [
+     325.43,
+     -319.77
+    ],
+    [
+     383.78,
+     -358.46
+    ],
+    [
+     390.72,
+     -363.61
+    ],
+    [
+     398.18,
+     -369.66
+    ],
+    [
+     419.23,
+     -389.4
+    ],
+    [
+     426.49,
+     -395.53
+    ],
+    [
+     435.12,
+     -400.26
+    ],
+    [
+     443.55,
+     -402.97
+    ],
+    [
+     452.35,
+     -404.15
+    ],
+    [
+     462.08,
+     -404.21
+    ],
+    [
+     512.0,
+     -399.85
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,105 @@
+{
+ "id": "suez_t172_-348",
+ "builder": "osm",
+ "name": "Suez tile 172,-348",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.57773844,
+  "lat": 29.99656511
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 172,-348",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   172,
+   -348
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/773748960",
+   "class": "primary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     436.59,
+     512.0
+    ],
+    [
+     428.23,
+     462.3
+    ],
+    [
+     411.31,
+     352.78
+    ],
+    [
+     400.9,
+     291.49
+    ],
+    [
+     392.65,
+     239.38
+    ],
+    [
+     378.78,
+     162.19
+    ],
+    [
+     363.86,
+     87.98
+    ],
+    [
+     340.54,
+     -51.01
+    ],
+    [
+     335.48,
+     -78.81
+    ],
+    [
+     316.03,
+     -182.24
+    ],
+    [
+     301.36,
+     -260.6
+    ],
+    [
+     294.44,
+     -292.01
+    ],
+    [
+     283.25,
+     -339.72
+    ],
+    [
+     249.4,
+     -494.09
+    ],
+    [
+     245.56,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

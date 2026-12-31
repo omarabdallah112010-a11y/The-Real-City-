@@ -1,0 +1,265 @@
+{
+ "id": "mansoura_t56_-456",
+ "builder": "osm",
+ "name": "Mansoura tile 56,-456",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.38227375,
+  "lat": 30.99002995
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 56,-456",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   56,
+   -456
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "residential": 4
+ },
+ "roads": [
+  {
+   "id": "way/685628037",
+   "class": "unclassified",
+   "name": "طريق الحواوشة - بلجاي الزراعي",
+   "centreline": [
+    [
+     -512.0,
+     197.54
+    ],
+    [
+     -493.22,
+     210.03
+    ],
+    [
+     -468.17,
+     228.21
+    ],
+    [
+     -456.98,
+     237.68
+    ],
+    [
+     -444.99,
+     253.8
+    ],
+    [
+     -430.86,
+     268.4
+    ],
+    [
+     -418.07,
+     283.5
+    ],
+    [
+     -405.54,
+     292.2
+    ],
+    [
+     -387.69,
+     304.49
+    ],
+    [
+     -362.37,
+     316.26
+    ],
+    [
+     -331.19,
+     327.79
+    ],
+    [
+     -306.4,
+     341.34
+    ],
+    [
+     -268.82,
+     363.88
+    ],
+    [
+     -238.44,
+     381.53
+    ],
+    [
+     -219.52,
+     394.59
+    ],
+    [
+     -183.54,
+     420.18
+    ],
+    [
+     -163.02,
+     434.77
+    ],
+    [
+     -129.7,
+     456.54
+    ],
+    [
+     -119.31,
+     463.44
+    ],
+    [
+     -108.65,
+     472.4
+    ],
+    [
+     -103.32,
+     482.9
+    ],
+    [
+     -94.76,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/685891917",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -484.24
+    ],
+    [
+     -457.51,
+     -490.9
+    ],
+    [
+     -351.98,
+     -498.97
+    ],
+    [
+     -219.78,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/685891917",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     188.54,
+     -512.0
+    ],
+    [
+     218.89,
+     -506.64
+    ],
+    [
+     331.89,
+     -488.22
+    ],
+    [
+     512.0,
+     -458.39
+    ]
+   ]
+  },
+  {
+   "id": "way/685891920",
+   "class": "residential",
+   "name": "طريق نقيطة - الحواوشة",
+   "centreline": [
+    [
+     512.0,
+     -443.41
+    ],
+    [
+     438.09,
+     -455.07
+    ],
+    [
+     284.45,
+     -478.75
+    ],
+    [
+     184.78,
+     -494.49
+    ],
+    [
+     113.22,
+     -508.95
+    ],
+    [
+     87.16,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/685891920",
+   "class": "residential",
+   "name": "طريق نقيطة - الحواوشة",
+   "centreline": [
+    [
+     -30.93,
+     -512.0
+    ],
+    [
+     -49.75,
+     -510.36
+    ],
+    [
+     -95.05,
+     -505.11
+    ],
+    [
+     -131.56,
+     -501.27
+    ],
+    [
+     -173.41,
+     -497.3
+    ],
+    [
+     -306.93,
+     -485.92
+    ],
+    [
+     -479.64,
+     -469.8
+    ],
+    [
+     -512.0,
+     -466.32
+    ]
+   ]
+  },
+  {
+   "id": "way/685938294",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -131.56,
+     -501.27
+    ],
+    [
+     -132.73,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

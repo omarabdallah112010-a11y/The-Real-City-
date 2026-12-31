@@ -1,0 +1,298 @@
+{
+ "id": "portsaid_t148_-485",
+ "builder": "osm",
+ "name": "Portsaid tile 148,-485",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.33040092,
+  "lat": 31.25679365
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Portsaid tile 148,-485",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, portsaid",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   148,
+   -485
+  ]
+ ],
+ "road_class_counts": {
+  "service": 5,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/97810328",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -468.48,
+     -190.05
+    ],
+    [
+     -499.82,
+     -198.17
+    ]
+   ]
+  },
+  {
+   "id": "way/97810329",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -38.97
+    ],
+    [
+     -503.7,
+     -37.25
+    ],
+    [
+     -499.93,
+     -35.69
+    ],
+    [
+     -498.26,
+     -32.38
+    ],
+    [
+     -498.4,
+     -28.74
+    ],
+    [
+     -512.0,
+     33.45
+    ]
+   ]
+  },
+  {
+   "id": "way/97810330",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -201.51
+    ],
+    [
+     -507.19,
+     -200.28
+    ],
+    [
+     -499.82,
+     -198.17
+    ]
+   ]
+  },
+  {
+   "id": "way/97810332",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     104.63
+    ],
+    [
+     -479.74,
+     -38.63
+    ],
+    [
+     -478.97,
+     -42.94
+    ],
+    [
+     -478.01,
+     -48.26
+    ],
+    [
+     -476.95,
+     -57.65
+    ],
+    [
+     -472.95,
+     -124.33
+    ],
+    [
+     -468.48,
+     -190.05
+    ],
+    [
+     -463.35,
+     -296.37
+    ]
+   ]
+  },
+  {
+   "id": "way/97810334",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -178.51
+    ],
+    [
+     -507.19,
+     -200.28
+    ]
+   ]
+  },
+  {
+   "id": "way/914334850",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     443.06
+    ],
+    [
+     -490.92,
+     421.65
+    ],
+    [
+     -462.89,
+     393.19
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/97809992",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -504.24,
+     -257.32
+    ],
+    [
+     -492.8,
+     -254.58
+    ],
+    [
+     -497.1,
+     -238.08
+    ],
+    [
+     -508.56,
+     -240.82
+    ]
+   ]
+  },
+  {
+   "id": "way/97810000",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -499.22,
+     -290.84
+    ],
+    [
+     -512.0,
+     -293.66
+    ],
+    [
+     -512.0,
+     -304.25
+    ],
+    [
+     -483.53,
+     -297.95
+    ],
+    [
+     -492.21,
+     -260.01
+    ],
+    [
+     -505.36,
+     -262.64
+    ]
+   ]
+  },
+  {
+   "id": "way/315909444",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -495.6,
+     -127.47
+    ],
+    [
+     -485.42,
+     -125.42
+    ],
+    [
+     -498.74,
+     -64.79
+    ],
+    [
+     -508.92,
+     -66.84
+    ]
+   ]
+  },
+  {
+   "id": "way/315909446",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -501.24,
+     -169.69
+    ],
+    [
+     -494.4,
+     -168.34
+    ],
+    [
+     -512.0,
+     -86.21
+    ],
+    [
+     -512.0,
+     -60.53
+    ],
+    [
+     -487.02,
+     -55.62
+    ],
+    [
+     -488.23,
+     -49.98
+    ],
+    [
+     -512.0,
+     -54.65
+    ],
+    [
+     -512.0,
+     -119.48
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

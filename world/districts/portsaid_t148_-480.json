@@ -1,0 +1,130 @@
+{
+ "id": "portsaid_t148_-480",
+ "builder": "osm",
+ "name": "Portsaid tile 148,-480",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.33040092,
+  "lat": 31.21079991
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Portsaid tile 148,-480",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, portsaid",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   148,
+   -480
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 4
+ },
+ "roads": [
+  {
+   "id": "way/87556975",
+   "class": "secondary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     -9.89,
+     512.0
+    ],
+    [
+     264.33,
+     -315.9
+    ],
+    [
+     331.72,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/509633760",
+   "class": "secondary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     321.42,
+     -512.0
+    ],
+    [
+     256.56,
+     -321.57
+    ],
+    [
+     -21.03,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/647019372",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -246.9,
+     512.0
+    ],
+    [
+     -280.53,
+     475.11
+    ],
+    [
+     -379.11,
+     356.3
+    ],
+    [
+     -392.0,
+     341.24
+    ],
+    [
+     -512.0,
+     197.11
+    ]
+   ]
+  },
+  {
+   "id": "way/1175561634",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     215.76
+    ],
+    [
+     -401.53,
+     348.91
+    ],
+    [
+     -389.8,
+     362.91
+    ],
+    [
+     -373.5,
+     382.7
+    ],
+    [
+     -265.72,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

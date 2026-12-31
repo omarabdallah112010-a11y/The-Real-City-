@@ -1,0 +1,124 @@
+{
+ "id": "zagazig_t74_-411",
+ "builder": "osm",
+ "name": "Zagazig tile 74,-411",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.56777689,
+  "lat": 30.57608626
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Zagazig tile 74,-411",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, zagazig",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   74,
+   -411
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/147373446",
+   "class": "trunk",
+   "name": "طريق الزقازيق, الاسماعيلية",
+   "centreline": [
+    [
+     -47.62,
+     512.0
+    ],
+    [
+     -54.3,
+     509.38
+    ],
+    [
+     -112.8,
+     492.35
+    ],
+    [
+     -153.98,
+     480.33
+    ],
+    [
+     -204.94,
+     466.12
+    ],
+    [
+     -269.78,
+     448.26
+    ],
+    [
+     -372.72,
+     422.74
+    ],
+    [
+     -419.95,
+     411.94
+    ],
+    [
+     -512.0,
+     387.61
+    ]
+   ]
+  },
+  {
+   "id": "way/584322192",
+   "class": "trunk",
+   "name": "طريق الزقازيق, الاسماعيلية",
+   "centreline": [
+    [
+     -512.0,
+     402.02
+    ],
+    [
+     -436.35,
+     422.62
+    ],
+    [
+     -317.72,
+     450.07
+    ],
+    [
+     -256.58,
+     465.55
+    ],
+    [
+     -201.15,
+     481.74
+    ],
+    [
+     -184.06,
+     486.25
+    ],
+    [
+     -161.17,
+     492.28
+    ],
+    [
+     -127.46,
+     502.06
+    ],
+    [
+     -93.99,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

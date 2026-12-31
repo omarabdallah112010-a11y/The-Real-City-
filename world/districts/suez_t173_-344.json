@@ -1,0 +1,270 @@
+{
+ "id": "suez_t173_-344",
+ "builder": "osm",
+ "name": "Suez tile 173,-344",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.58804417,
+  "lat": 29.95977011
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 173,-344",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   173,
+   -344
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/773748960",
+   "class": "primary",
+   "name": "شارع 23 يوليو",
+   "centreline": [
+    [
+     -512.0,
+     -493.68
+    ],
+    [
+     -509.18,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/784591816",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -44.22,
+     -491.08
+    ],
+    [
+     -49.98,
+     -491.77
+    ],
+    [
+     -49.22,
+     -497.82
+    ],
+    [
+     -43.46,
+     -497.14
+    ]
+   ]
+  },
+  {
+   "id": "way/784591817",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -64.37,
+     -363.86
+    ],
+    [
+     -70.38,
+     -364.73
+    ],
+    [
+     -69.48,
+     -370.73
+    ],
+    [
+     -63.46,
+     -369.86
+    ]
+   ]
+  },
+  {
+   "id": "way/784591818",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -88.8,
+     -234.62
+    ],
+    [
+     -94.81,
+     -235.47
+    ],
+    [
+     -93.89,
+     -241.47
+    ],
+    [
+     -87.88,
+     -240.6
+    ]
+   ]
+  },
+  {
+   "id": "way/784591819",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -116.65,
+     -118.6
+    ],
+    [
+     -122.66,
+     -119.46
+    ],
+    [
+     -121.75,
+     -125.46
+    ],
+    [
+     -115.73,
+     -124.59
+    ]
+   ]
+  },
+  {
+   "id": "way/784591820",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -145.16,
+     5.06
+    ],
+    [
+     -151.18,
+     4.2
+    ],
+    [
+     -150.26,
+     -1.8
+    ],
+    [
+     -144.25,
+     -0.94
+    ]
+   ]
+  },
+  {
+   "id": "way/784591821",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -179.81,
+     126.5
+    ],
+    [
+     -185.82,
+     125.65
+    ],
+    [
+     -184.91,
+     119.65
+    ],
+    [
+     -178.9,
+     120.52
+    ]
+   ]
+  },
+  {
+   "id": "way/784591822",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -220.94,
+     264.69
+    ],
+    [
+     -226.78,
+     263.06
+    ],
+    [
+     -225.06,
+     257.24
+    ],
+    [
+     -219.22,
+     258.86
+    ]
+   ]
+  },
+  {
+   "id": "way/922172203",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -485.44,
+     -360.52
+    ],
+    [
+     -482.14,
+     -366.36
+    ],
+    [
+     -474.48,
+     -362.29
+    ],
+    [
+     -477.78,
+     -356.44
+    ]
+   ]
+  },
+  {
+   "id": "way/922172204",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -464.98,
+     -379.72
+    ],
+    [
+     -474.34,
+     -384.08
+    ],
+    [
+     -467.68,
+     -397.54
+    ],
+    [
+     -458.32,
+     -393.17
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}
