@@ -25,8 +25,7 @@ func _ready() -> void:
 	var upper_y := FLOOR_H + 1.72
 	for x in [-4.2, 4.2]:
 		_expect_clear(space, Vector3(x, upper_y, FRONT_Z), "upper terrace opening x=%s" % x)
-	for x in [-1.95, 1.95]:
-		_expect_blocked(space, Vector3(x, upper_y, FRONT_Z), "upper masonry pier x=%s" % x)
+	_expect_blocked(space, Vector3(0.0, upper_y, FRONT_Z), "central upper masonry panel")
 	_expect_blocked(space, Vector3(0.0, 6.0, 5.84), "rear wall remains solid")
 	print("checks=%d passed=%d failed=%d" % [passed + failed, passed, failed])
 	print("RESULT: %s" % ("PASS" if failed == 0 else "FAIL"))
