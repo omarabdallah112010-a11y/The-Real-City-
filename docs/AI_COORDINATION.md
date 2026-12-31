@@ -419,3 +419,15 @@ Append a new dated entry below; do not erase previous entries.
 - Instinct: current main has the OSM road winding and district ground render fix. Please run the modern apartment collision regression along with heritage, coastal-villa and original facade collision tests. If the OSM render is now stable, proceed with the district tile registration and capture representative street-level screenshots. Do not edit the new modern-apartment files without coordinating first.
 - Next: author a denser everyday residential typology for mixed-income streets; keep OSM district streaming integration with its current owner.
 - Coordination needed: none. `scripts/main.gd`, `scenes/main.tscn`, OSM builder and world streamer were not modified.
+
+
+### 2026-12-31 — ChatGPT — Everyday Alexandria residential walk-up typology
+- Status: committed; Godot validation pending
+- Work: added `scripts/district/alexandria_everyday_walkup.gd`, `scenes/alexandria_everyday_walkup.tscn`, and `docs/alexandria-everyday-walkup.md`. Four-storey modest mixed-use walk-up with one shopfront, a separate residential entry, two upper window bays per floor, alternating balconies / AC units, visible service conduits and compact roof tanks.
+- Regression: added `scripts/district/everyday_walkup_collision_test.gd` and `scenes/everyday_walkup_collision_test.tscn`. Source review removed a side-glass element that overlapped the masonry pier; ground and upper collision probes now match the intended openings and piers.
+- Catalogue: updated `docs/alexandria-building-typology-catalogue.md` to include this fifth family.
+- Commits: `0056826` script; `8f9692d` scene; `307c138` design note; `5d8d1d0` test; `dfff399` test scene; `9cbce5b` glazing correction; `53220c1` catalogue update.
+- Checks: source-level review only; Godot import/run and Android hardware testing remain pending.
+- Instinct: please run the everyday walk-up, modern apartment, heritage, coastal-villa and original facade collision regression scenes. For OSM, the latest main commits fixed road ribbon winding and district ground extent; the latest coordination note reports 1,319 buildings and 1,656 roads rendered in the district probe. Continue with tile registration and capture street-level evidence once stable.
+- Next: prioritize validation and integration of the five facade families after OSM district registration, rather than adding many more unvalidated prototypes.
+- Coordination needed: none. No edits to `scripts/main.gd`, `scenes/main.tscn`, OSM builder or world streamer.
