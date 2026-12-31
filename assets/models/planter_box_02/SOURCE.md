@@ -18,3 +18,10 @@
 - 10944 triangles, bounding box [1.25, 0.45, 0.47] m (x,y,z), model base at y=-0.001
 
 Poly Haven assets are CC0, so no attribution is required; this record exists so the provenance and licence of every asset in the repo is checkable.
+
+## Low-detail variant
+
+- Full model: 10,944 triangles.
+- Derived variant: vertex clustering at a 0.05 m grid, produced in-engine by `scripts/district/mesh_lod.gd` from the CC0 original above. Nothing was downloaded for it and no third-party tool was used, so it can be rebuilt exactly by anyone from the file in this folder.
+- Result: 2,284 triangles.
+- Used in the street: every planter uses the derived mesh.

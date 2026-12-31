@@ -39,6 +39,10 @@ var _collision_body: StaticBody3D = null
 var _model_transforms: Dictionary = {}
 var _model_tris: Dictionary = {}
 var _model_shadow: Dictionary = {}
+var _model_path: Dictionary = {}
+var _model_cell: Dictionary = {}
+var _lod_cache: Dictionary = {}
+const MeshLOD := preload("res://scripts/district/mesh_lod.gd")
 
 
 func build(font: Font, shop_names: Array) -> void:
@@ -209,14 +213,20 @@ func _add_collider(centre: Vector3, size: Vector3, yaw: float = 0.0) -> void:
 ## assets/models/<name>/SOURCE.md). Instances are collected here and baked into
 ## one mesh per material in _bake_models(), so 50 props cost a handful of draw
 ## calls instead of one per node, which is what an Android frame budget wants.
-func _add_model(path: String, tris: int, pos: Vector3, yaw: float, scl: float, casts_shadow: bool = false) -> void:
-	if not _model_transforms.has(path):
-		_model_transforms[path] = []
-		_model_tris[path] = tris
-		_model_shadow[path] = casts_shadow
+## `cell` is the vertex-clustering size in metres for this instance: 0 keeps the
+## original mesh for a hero position, anything else uses a derived low-detail
+## mesh. See scripts/district/mesh_lod.gd and the SOURCE.md of each model.
+func _add_model(path: String, tris: int, pos: Vector3, yaw: float, scl: float, casts_shadow: bool = false,
+		cell: float = 0.05) -> void:
+	var key := "%s@%.3f" % [path, cell]
+	if not _model_transforms.has(key):
+		_model_transforms[key] = []
+		_model_path[key] = path
+		_model_cell[key] = cell
+		_model_shadow[key] = casts_shadow
 	elif casts_shadow:
-		_model_shadow[path] = true
-	_model_transforms[path].append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scl, scl, scl)),
+		_model_shadow[key] = true
+	_model_transforms[key].append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scl, scl, scl)),
 		pos + Vector3(0.0, base_y, 0.0)))
 	model_count += 1
 	model_triangles += tris
@@ -228,15 +238,18 @@ func _add_model(path: String, tris: int, pos: Vector3, yaw: float, scl: float, c
 func _bake_models() -> void:
 	var tools: Dictionary = {}
 	var shadow: Dictionary = {}
-	for path in _model_transforms.keys():
-		var scene: PackedScene = load(String(path))
+	model_triangles = 0
+	for key in _model_transforms.keys():
+		var path: String = String(_model_path[key])
+		var cell: float = float(_model_cell[key])
+		var scene: PackedScene = load(path)
 		if scene == null:
 			push_warning("street: model missing %s" % path)
 			continue
 		var root: Node = scene.instantiate()
-		var casts: bool = bool(_model_shadow.get(path, false))
-		for xf in _model_transforms[path]:
-			_bake_node(root, xf, tools)
+		var casts: bool = bool(_model_shadow.get(key, false))
+		for xf in _model_transforms[key]:
+			_bake_node(root, xf, tools, cell)
 		root.free()
 		for material in tools.keys():
 			shadow[material] = bool(shadow.get(material, false)) or casts
@@ -254,16 +267,29 @@ func _bake_models() -> void:
 		if not bool(shadow.get(material, false)):
 			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)
+		for surface in range(mesh.get_surface_count()):
+			var indices = mesh.surface_get_arrays(surface)[Mesh.ARRAY_INDEX]
+			model_triangles += (indices.size() if indices != null else 0) / 3
 		draw_calls += 1
 		merged_surfaces += 1
 
 
-func _bake_node(node: Node, parent_xf: Transform3D, tools: Dictionary) -> void:
+func _lod_mesh(mesh: Mesh, cell: float) -> Mesh:
+	if cell <= 0.0:
+		return mesh
+	if _lod_cache.has(mesh):
+		return _lod_cache[mesh]
+	var decimated: Mesh = MeshLOD.decimate(mesh, cell)
+	_lod_cache[mesh] = decimated
+	return decimated
+
+
+func _bake_node(node: Node, parent_xf: Transform3D, tools: Dictionary, cell: float = 0.0) -> void:
 	var xf := parent_xf
 	if node is Node3D:
 		xf = parent_xf * (node as Node3D).transform
 	if node is MeshInstance3D:
-		var mesh: Mesh = (node as MeshInstance3D).mesh
+		var mesh: Mesh = _lod_mesh((node as MeshInstance3D).mesh, cell)
 		if mesh != null:
 			for surface in range(mesh.get_surface_count()):
 				var material: Material = mesh.surface_get_material(surface)
@@ -277,7 +303,7 @@ func _bake_node(node: Node, parent_xf: Transform3D, tools: Dictionary) -> void:
 					tools[material] = tool
 				tools[material].append_from(mesh, surface, xf)
 	for child in node.get_children():
-		_bake_node(child, xf, tools)
+		_bake_node(child, xf, tools, cell)
 
 
 ## Ground height at a world position, asked instead of assumed. Casts down
@@ -526,7 +552,7 @@ func _commercial(origin: Vector3, width: float, depth: float, wall: String, yaw:
 		if (bay + int(origin.x / 7.0)) % 3 != 1:
 			var lift := 0.0 if (bay % 2 == 0) else 0.62
 			_add_model("res://assets/models/rollershutter_window_01/rollershutter_window_01_1k.gltf", 1104,
-				centre + normal * 0.2 - Vector3(0.0, 1.25 - lift, 0.0), atan2(normal.x, normal.z), 1.05)
+				centre + normal * 0.2 - Vector3(0.0, 1.25 - lift, 0.0), atan2(normal.x, normal.z), 1.05, false, 0.0)
 		if sign_count < 8 and _font != null and not _shop_names.is_empty():
 			var text := String(_shop_names[sign_count % _shop_names.size()])
 			var label := Label3D.new()
@@ -613,8 +639,11 @@ func _build_props() -> void:
 	while x < LENGTH * 0.5 - 12.0:
 		for side in [-1.0, 1.0]:
 			var yaw := 0.0 if side > 0.0 else PI
+			# The two lamps nearest the comparison camera keep the full mesh; the
+			# rest use the derived low-detail one.
+			var cell := 0.0 if (x > -60.0 and x < 0.0) else 0.05
 			_add_model("res://assets/models/street_lamp_01/street_lamp_01_1k.gltf", 30610,
-				Vector3(x, pavement_y, side * (ROAD_HALF + 0.85)), yaw, 1.55, true)
+				Vector3(x, pavement_y, side * (ROAD_HALF + 0.85)), yaw, 1.55, true, cell)
 			_add_collider(Vector3(x, 3.2, side * (ROAD_HALF + 0.85)), Vector3(0.5, 6.4, 0.5))
 		x += 78.0
 

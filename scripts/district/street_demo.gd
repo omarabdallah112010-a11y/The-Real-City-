@@ -17,7 +17,7 @@ const OUT_DIR := "/downloads"
 
 ## Budget for the whole street in view, our geometry plus the imported props,
 ## measured on the software rasteriser here. Android is not measured yet.
-const BUDGET_TRIANGLES := 450000
+const BUDGET_TRIANGLES := 200000
 const BUDGET_DRAW_CALLS := 120
 
 var street
