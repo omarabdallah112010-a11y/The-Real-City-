@@ -55,7 +55,13 @@ func _check_real_index() -> void:
 		var section: Dictionary = registry.section_for(coords)
 		_ok(not section.is_empty(), "the home tile %s resolves to a section" % str(coords))
 		if not section.is_empty():
-			_ok(section["offset_m"] == Vector2.ZERO, "home section %s sits at the district origin" % str(coords))
+			var offset: Vector2 = section["offset_m"]
+			var origin: Vector2 = section["origin_m"]
+			var tile_centre := Vector2((float(coords.x) + 0.5) * TILE,
+				(float(coords.y) + 0.5) * TILE)
+			_ok(tile_centre - offset == origin,
+				"home section %s preserves the exact district origin (origin=%s offset=%s)" %
+				[str(coords), str(origin), str(offset)])
 			var covered := registry.tiles_of(String(section["id"])).size()
 			_ok(covered >= 1, "district %s covers %d tile(s)" % [String(section["id"]), covered])
 
