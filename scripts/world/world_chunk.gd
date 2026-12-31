@@ -61,8 +61,11 @@ func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level:
 	var started := Time.get_ticks_usec()
 	coords = p_coords
 	world_seed = p_world_seed
-	if districts != null and districts.has_tile(p_coords):
-		_build_district(p_coords, p_world_seed, districts.district_for(p_coords))
+	# A tile is built as a district section, not as a whole district. For the two
+	# single-tile districts in the tree the section is the whole district at
+	# offset zero, so nothing about them changes.
+	if districts != null and districts.has_section(p_coords):
+		_build_district(p_coords, p_world_seed, districts.section_for(p_coords))
 		build_usec = Time.get_ticks_usec() - started
 		return
 	lod = lod_level
@@ -96,7 +99,9 @@ func set_building_lod(level: int) -> void:
 		_building_far.visible = level == 1
 
 
-func _build_district(p_coords: Vector2i, p_world_seed: int, district_data: Dictionary) -> void:
+func _build_district(p_coords: Vector2i, p_world_seed: int, section: Dictionary) -> void:
+	var district_data: Dictionary = section.get("district", {})
+	var offset: Vector2 = section.get("offset_m", Vector2.ZERO)
 	lod = Lod.DETAIL
 	world_seed = p_world_seed
 	coords = p_coords
@@ -123,6 +128,18 @@ func _build_district(p_coords: Vector2i, p_world_seed: int, district_data: Dicti
 	if ResourceLoader.exists(DISTRICT_FONT_PATH):
 		font = load(DISTRICT_FONT_PATH)
 	district_has_font = font != null
+	# A builder that can emit one tile's worth of a district does so; the node is
+	# then offset back so the section lands in its own tile. A builder that cannot
+	# is only ever asked for the home section, where the offset is zero, and the
+	# whole district is the section.
+	var section_capable: bool = builder.has_method("supports_sections") and builder.supports_sections()
+	var multi_tile: bool = int(section.get("tile_count", 1)) > 1
+	if section_capable and multi_tile:
+		builder.set_section(offset, TILE_SIZE)
+		builder.position = Vector3(-offset.x, 0.0, -offset.y)
+	elif offset != Vector2.ZERO:
+		push_error("district %s spans tiles but its builder %s cannot build a section" % [
+			district_id, String(district_data.get("builder", "?"))])
 	builder.build(district_data, GROUND_OFFSET + FOOT_STAND_OFFSET, font)
 	add_child(builder)
 	triangle_count = builder.triangle_count

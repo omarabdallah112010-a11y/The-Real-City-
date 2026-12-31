@@ -63,6 +63,64 @@ var BUILDINGS_PER_CHUNK := 60
 var ROADS_PER_CHUNK := 300
 var _materials: Dictionary = {}
 var _data: Dictionary = {}
+## Section support. A district may cover several tiles; the streamer then asks
+## this builder for one tile's section at a time. The section is expressed in the
+## district's own metres, and the chunk offsets this node so the section lands in
+## the tile it belongs to. A section draws the ground for its own tile and the
+## buildings and road segments whose own centre falls inside it, so nothing is
+## drawn twice and nothing is missing: a building that straddles a seam belongs
+## to the tile its centroid is in, and stays on screen from the neighbouring
+## section's load radius while the player is near the seam.
+var section_enabled := false
+var section_offset := Vector2.ZERO
+var section_size := 0.0
+
+
+func supports_sections() -> bool:
+	return true
+
+
+func set_section(offset: Vector2, size: float) -> void:
+	section_enabled = size > 0.0
+	section_offset = offset
+	section_size = size
+
+
+## Liang-Barsky clip of a road segment against the section square. Returns
+## [start, end] inside the section, or an empty array when the segment misses it.
+func _clip_to_section(a: Vector2, b: Vector2) -> Array:
+	var half := section_size * 0.5
+	var min_x := section_offset.x - half
+	var max_x := section_offset.x + half
+	var min_y := section_offset.y - half
+	var max_y := section_offset.y + half
+	var delta := b - a
+	var t0 := 0.0
+	var t1 := 1.0
+	for edge in [[-delta.x, a.x - min_x], [delta.x, max_x - a.x],
+			[-delta.y, a.y - min_y], [delta.y, max_y - a.y]]:
+		var p := float(edge[0])
+		var q := float(edge[1])
+		if absf(p) < 0.000001:
+			if q < 0.0:
+				return []
+			continue
+		var t := q / p
+		if p < 0.0:
+			t0 = maxf(t0, t)
+		else:
+			t1 = minf(t1, t)
+		if t0 > t1:
+			return []
+	return [a + delta * t0, a + delta * t1]
+
+
+func _in_section(point: Vector2) -> bool:
+	if not section_enabled:
+		return true
+	var half := section_size * 0.5
+	return point.x >= section_offset.x - half and point.x < section_offset.x + half \
+		and point.y >= section_offset.y - half and point.y < section_offset.y + half
 
 
 func build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = null) -> void:
@@ -103,15 +161,25 @@ func _advance(material_name: String) -> void:
 
 
 func _build_ground() -> void:
-	var extent: Dictionary = _data.get("extent_m", {})
-	var size_x := float(extent.get("x", 2000.0)) + 200.0
-	var size_z := float(extent.get("z", 2000.0)) + 200.0
+	var size_x := 0.0
+	var size_z := 0.0
+	if section_enabled:
+		# One tile's worth of ground, centred on the section, so a district that
+		# covers twenty-five tiles does not draw twenty-five overlapping plates.
+		size_x = section_size
+		size_z = section_size
+	else:
+		var extent: Dictionary = _data.get("extent_m", {})
+		size_x = float(extent.get("x", 2000.0)) + 200.0
+		size_z = float(extent.get("z", 2000.0)) + 200.0
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(size_x, size_z)
 	var node := MeshInstance3D.new()
 	node.name = "Ground"
 	node.mesh = plane
 	node.material_override = _materials["ground"]
+	if section_enabled:
+		node.position = Vector3(section_offset.x, 0.0, section_offset.y)
 	add_child(node)
 	draw_calls += 1
 	triangle_count += 2
@@ -131,6 +199,16 @@ func _build_roads(roads: Array) -> void:
 		for i in range(points.size() - 1):
 			var a := Vector2(float(points[i][0]), float(points[i][1]))
 			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
+			# Each segment is clipped to the section rather than drawn whole by
+			# whichever section its midpoint fell in: a way that runs a kilometre
+			# would otherwise put a kilometre of ribbon in one section's draw
+			# call and leave its neighbours with a road that ends at their edge.
+			if section_enabled:
+				var clipped := _clip_to_section(a, b)
+				if clipped.is_empty():
+					continue
+				a = clipped[0]
+				b = clipped[1]
 			var direction := (b - a)
 			if direction.length() < 0.01:
 				continue
@@ -169,6 +247,13 @@ func _build_buildings(buildings: Array) -> void:
 		var polygon := PackedVector2Array()
 		for point in outline:
 			polygon.append(Vector2(float(point[0]), float(point[1])))
+		if section_enabled:
+			var centroid := Vector2.ZERO
+			for point in polygon:
+				centroid += point
+			centroid /= float(polygon.size())
+			if not _in_section(centroid):
+				continue
 		if Geometry2D.is_polygon_clockwise(polygon):
 			polygon.reverse()
 		var indices := Geometry2D.triangulate_polygon(polygon)

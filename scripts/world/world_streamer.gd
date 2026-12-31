@@ -206,7 +206,9 @@ func _update_building_lods() -> void:
 
 ## True when any of nine sample points in the tile is inside Egypt.
 func _tile_touches_land(coords: Vector2i) -> bool:
-	if districts != null and districts.has_tile(coords):
+	# A district section can sit on water (a corniche, a harbour) and is loaded
+	# wherever the district covers the tile, not only on its home tile.
+	if districts != null and districts.has_section(coords):
 		return true
 	if boundary == null:
 		return true

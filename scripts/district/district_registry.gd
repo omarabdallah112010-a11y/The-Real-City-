@@ -66,6 +66,7 @@ func load_all(path: String = INDEX_PATH) -> bool:
 				"id": district_id,
 				"tile": tile,
 				"home_tile": home,
+				"tile_count": sections.size(),
 				"offset_m": Vector2(float(offset_value[0]), float(offset_value[1])),
 			}
 			covered.append(tile)
