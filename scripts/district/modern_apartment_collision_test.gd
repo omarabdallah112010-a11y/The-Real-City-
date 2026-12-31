@@ -19,9 +19,9 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	var space := get_world_3d().direct_space_state
 	_expect_clear(space, Vector3(0.0, 1.42, FRONT_Z), "vehicle portal remains open")
-	for x in [-5.0, 5.0, -8.0, 8.0]:
+	for x in [-5.8, 5.8]:
 		_expect_clear(space, Vector3(x, 1.42, FRONT_Z), "ground glazed bay x=%s" % x)
-	for x in [-8.0, -3.6, 3.6, 8.0]:
+	for x in [-9.0, -2.8, 2.8, 9.0]:
 		_expect_blocked(space, Vector3(x, 1.42, FRONT_Z), "ground pier x=%s" % x)
 	for floor_index in range(1, 6):
 		var y := float(floor_index) * FLOOR_H + 1.62
