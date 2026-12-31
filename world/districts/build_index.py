@@ -119,6 +119,8 @@ def main():
     spanning = []
     files = []
     for name in sorted(os.listdir(DISTRICT_DIR)):
+        # index.json is the manifest and index_<area>.json are this script's own
+        # output; scanning either back in parses generated output as districts.
         if not name.endswith(".json") or name == "index.json" or name.startswith("index_"):
             continue
         with open(os.path.join(DISTRICT_DIR, name)) as handle:
@@ -129,6 +131,8 @@ def main():
     files.sort(key=lambda item: (-item[0], item[1]))
 
     for priority, name, data in files:
+        # index.json is the manifest and index_<area>.json are this script's own
+        # output; scanning either back in parses generated output as districts.
         if not name.endswith(".json") or name == "index.json" or name.startswith("index_"):
             continue
         path = os.path.join(DISTRICT_DIR, name)

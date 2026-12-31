@@ -18,11 +18,17 @@ to record here, so the licence obligation is discharged by this file writing
 that metadata for every tile it emits: a bug in the sidecar is a licence
 problem, not a metadata problem.
 """
-import argparse, json, math, os, time
+import argparse, json, math, os, re, time
 
 import osmium
 
 TILE = 1024.0
+# How many elements may be held across every area before they go to disk. The
+# budget is global rather than per area on purpose: a run over the whole country
+# is bounded by this number however many areas it is asked for, and a run over
+# eight cities - a hundred and sixteen thousand elements - never flushes at all,
+# so the common case keeps the speed of holding them.
+FLUSH_ELEMENTS = 150000
 ORIGIN_LON, ORIGIN_LAT = 30.8, 26.8
 EARTH_RADIUS_M = 6378137.0
 DEG_TO_RAD = 0.017453292519943295
@@ -123,11 +129,21 @@ class Splitter(osmium.SimpleHandler):
     contains it. One pass, all the cities.
     """
 
-    def __init__(self, cities):
+    def __init__(self, cities, out_dir=None, stamp_date=None):
         super().__init__()
         # cities: [(name, (x, z) centre or None, radius_m)]
         self.cities = cities
         self.tiles = {name: {} for name, _, _ in cities}
+        # Held elements are released to disk as they accumulate, so a run over
+        # every city in the country does not hold the country in memory. One pass
+        # over all 34 areas used to be OOM-killed; the buffers below are per area
+        # and flushed by count, so what is in memory is a fixed slice of each area
+        # rather than all of them.
+        self.out_dir = out_dir
+        self.stamp_date = stamp_date
+        self.buffered = {name: 0 for name, _, _ in cities}
+        self.buffered_total = 0
+        self.counts = {name: 0 for name, _, _ in cities}
         self.ways = 0
         self.skipped = 0
         self.invalid = 0
@@ -204,19 +220,48 @@ class Splitter(osmium.SimpleHandler):
         if pieces:
             self.ways += 1
 
+    def _spool_path(self, name, tile):
+        directory = os.path.join(self.out_dir, name) if len(self.cities) > 1 else self.out_dir
+        return os.path.join(directory, ".spool", "tile_%d_%d.jsonl" % (tile[0], tile[1]))
+
+    def _flush(self, name):
+        """Write one area's held elements to disk and release them."""
+        held = self.tiles[name]
+        if not held:
+            return
+        for tile, items in held.items():
+            path = self._spool_path(name, tile)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "a") as handle:
+                for item in items:
+                    handle.write(json.dumps(item))
+                    handle.write("\n")
+        held.clear()
+        self.buffered_total -= self.buffered[name]
+        self.buffered[name] = 0
+
     def _emit(self, name, tile, way, tags, points, closed=False):
-        if tile not in self.tiles[name]:
-            self.tiles[name][tile] = []
         emitted = dict(tags)
         if closed:
             emitted["__closed"] = "yes"
-        self.tiles[name][tile].append({
+        element = {
             "type": "way",
             "id": way.id,
             "tags": emitted,
             "geometry": [{"lon": ORIGIN_LON + p[0] / M_PER_DEG_LON,
                           "lat": ORIGIN_LAT - p[1] / M_PER_DEG_LAT} for p in points],
-        })
+        }
+        if self.out_dir is None:
+            self.tiles[name].setdefault(tile, []).append(element)
+            return
+        self.tiles[name].setdefault(tile, []).append(element)
+        self.counts[name] += 1
+        self.buffered[name] += 1
+        self.buffered_total += 1
+        if self.buffered_total >= FLUSH_ELEMENTS:
+            for city_name, _c, _r in self.cities:
+                if self.buffered[city_name]:
+                    self._flush(city_name)
 
 
 def main():
@@ -250,25 +295,66 @@ def main():
 
     stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.path.getmtime(args.pbf)))
     started = time.time()
-    splitter = Splitter(cities)
+    stamp_date = stamp[:10].replace("-", "")
+    splitter = Splitter(cities, out_dir=args.out, stamp_date=stamp_date)
     splitter.apply_file(args.pbf, locations=True)
     elapsed = time.time() - started
 
-    stamp_date = stamp[:10].replace("-", "")
     totals = []
     for name, _centre, _radius in cities:
         out_dir = os.path.join(args.out, name) if args.cities else args.out
         os.makedirs(out_dir, exist_ok=True)
-        tiles = sorted(splitter.tiles[name].keys())
+        spool = os.path.join(out_dir, ".spool")
+        in_memory = bool(splitter.tiles[name])
+        if not in_memory:
+            splitter._flush(name)
+        tiles = []
+        if in_memory:
+            tiles = sorted(splitter.tiles[name].keys())
+        elif os.path.isdir(spool):
+            for spooled in sorted(os.listdir(spool)):
+                match = re.match(r"tile_(-?\d+)_(-?\d+)\.jsonl$", spooled)
+                if match:
+                    tiles.append((int(match.group(1)), int(match.group(2))))
+        tiles.sort()
         if args.limit_tiles:
             tiles = tiles[:args.limit_tiles]
         elements = 0
         for tile in tiles:
-            payload = {"version": 0.6, "generator": "split_pbf.py", "elements": splitter.tiles[name][tile]}
-            path = os.path.join(out_dir, "tile_%d_%d_%s.json" % (tile[0], tile[1], stamp_date))
-            with open(path, "w") as handle:
-                json.dump(payload, handle)
-            elements += len(splitter.tiles[name][tile])
+            path = os.path.join(spool, "tile_%d_%d.jsonl" % (tile[0], tile[1]))
+            target = os.path.join(out_dir, "tile_%d_%d_%s.json" % (tile[0], tile[1], stamp_date))
+            count = 0
+            if in_memory:
+                items = splitter.tiles[name][tile]
+                with open(target, "w") as handle:
+                    handle.write('{"version": 0.6, "generator": "split_pbf.py", "elements": [')
+                    handle.write(", ".join(json.dumps(item) for item in items))
+                    handle.write("]}")
+                count = len(items)
+                elements += count
+                box = {
+                    "south": ORIGIN_LAT - (tile[1] + 1) * TILE / M_PER_DEG_LAT,
+                    "west": ORIGIN_LON + tile[0] * TILE / M_PER_DEG_LON,
+                    "north": ORIGIN_LAT - tile[1] * TILE / M_PER_DEG_LAT,
+                    "east": ORIGIN_LON + (tile[0] + 1) * TILE / M_PER_DEG_LON,
+                }
+                with open(os.path.join(out_dir, "tile_%d_%d_%s.meta.json" % (tile[0], tile[1], stamp_date)), "w") as handle:
+                    json.dump({"source_timestamp": stamp, "bounding_box_wgs84": box, "city": name}, handle)
+                continue
+            with open(path) as source, open(target, "w") as handle:
+                handle.write('{"version": 0.6, "generator": "split_pbf.py", "elements": [')
+                first = True
+                for line in source:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    if not first:
+                        handle.write(", ")
+                    handle.write(line)
+                    first = False
+                    count += 1
+                handle.write("]}")
+            elements += count
             box = {
                 "south": ORIGIN_LAT - (tile[1] + 1) * TILE / M_PER_DEG_LAT,
                 "west": ORIGIN_LON + tile[0] * TILE / M_PER_DEG_LON,
@@ -277,6 +363,10 @@ def main():
             }
             with open(os.path.join(out_dir, "tile_%d_%d_%s.meta.json" % (tile[0], tile[1], stamp_date)), "w") as handle:
                 json.dump({"source_timestamp": stamp, "bounding_box_wgs84": box, "city": name}, handle)
+        splitter.tiles[name].clear()
+        if os.path.isdir(spool):
+            import shutil
+            shutil.rmtree(spool, ignore_errors=True)
         totals.append((name, len(tiles), elements))
         if args.manifest:
             # Record the input as well as the output. A manifest that lists the
