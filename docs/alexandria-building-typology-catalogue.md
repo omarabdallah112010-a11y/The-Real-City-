@@ -1,6 +1,6 @@
 # Alexandria building typology catalogue
 
-This catalogue records the authored facade families currently available as standalone prototypes. It is not a claim that the city streamer already places them automatically.
+This catalogue records five authored facade families currently available as standalone prototypes. They are reusable art assets, not address-accurate scans, and the city streamer does not yet place them automatically.
 
 | Typology | Prototype | Intended urban context | Signature features |
 |---|---|---|---|
@@ -11,12 +11,20 @@ This catalogue records the authored facade families currently available as stand
 | Everyday walk-up | `AlexandriaEverydayWalkup` | Dense mixed-income residential side streets, including selected Sidi Bishr / Miami corridors | Four floors, one shopfront, separate residential entry, two upper window bays, alternating balconies / AC units |
 
 ## Placement policy
-- These are reusable authored families, not address-accurate scans or a substitute for OSM footprints.
-- Use parcel footprint, road width, land-use tags, local density and neighborhood typology to choose a family. Do not select only by a city-wide random seed.
-- OSM footprints can provide placement and approximate building mass; facade family selection is a separate art-direction layer. Do not claim OSM supplies facade detail it does not contain.
+- Use parcel footprint, road width, land-use tags, local density and neighbourhood typology to choose a family. Do not select only by a city-wide random seed.
+- OSM footprints provide placement and approximate building mass; facade-family selection is a separate art-direction layer. Do not claim OSM supplies facade detail it does not contain.
 - Keep a mix of heights, widths, balcony patterns, glazing ratios, materials and roof clutter. Avoid repeating the same instance next to itself.
 - Historical families should be limited to appropriate older streets; contemporary apartment families should not overwrite heritage blocks; coastal villas should not fill dense commercial corridors.
 - Any automated selector must be tested on representative street screenshots before being enabled city-wide.
 
-## Integration status
-All four families currently have standalone prototype scenes. The newer heritage, villa and contemporary apartment families have independent collision regression scenes. The prototypes are not yet wired into the streamed OSM district builder. Godot validation and Android profiling must be recorded separately from source commits.
+## Regression coverage and integration status
+
+| Family | Standalone scene | Collision regression scene | Execution status in this repository record |
+|---|---|---|---|
+| Mixed-use mid-rise | `scenes/alexandria_facade_prototype.tscn` | `scenes/facade_collision_test.tscn` | Test scene exists; latest execution result not recorded here |
+| Heritage mixed-use | `scenes/alexandria_heritage_facade.tscn` | `scenes/heritage_facade_collision_test.tscn` | Test scene exists; latest execution result not recorded here |
+| Coastal villa | `scenes/alexandria_coastal_villa.tscn` | `scenes/coastal_villa_collision_test.tscn` | Test scene exists; latest execution result not recorded here |
+| Contemporary apartment | `scenes/alexandria_modern_apartment.tscn` | `scenes/modern_apartment_collision_test.tscn` | Test scene exists; latest execution result not recorded here |
+| Everyday walk-up | `scenes/alexandria_everyday_walkup.tscn` | `scenes/everyday_walkup_collision_test.tscn` | Test scene exists; latest execution result not recorded here |
+
+The five prototypes are not yet wired into the streamed OSM district builder. The current OSM district supplies building massing; facade-family selection and placement remain a separate integration task. Do not enable automatic placement city-wide until the regression scenes run successfully and representative street screenshots confirm that family choice, scale, openings and collision are correct. Godot desktop validation and Android hardware profiling must be recorded separately.
