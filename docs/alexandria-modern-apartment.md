@@ -5,11 +5,11 @@ An original six-storey contemporary apartment block family for selected planned 
 
 ## Composition
 - 20 m frontage, 14 m depth, six occupied levels plus roof service zone.
-- Ground floor reserves a wide central vehicle portal and side glazed lobby / retail bays.
+- Ground floor reserves a wide central vehicle portal between two broad glazed lobby / retail bays; four masonry pier groups align exactly with the three opening spans.
 - Four upper window bays per floor with deep sills, alternating balcony placement and restrained vertical fins.
 - Contemporary concrete, light stone, dark glazing and metal palette.
 - Roof service zone, water tanks and low-profile solar collector panels.
-- Front collision leaves the vehicle portal open and follows upper window masonry piers.
+- Front collision leaves the vehicle portal and side glazed bays open, and follows the exact ground-floor and upper-floor masonry pier positions.
 
 ## Placement
 - Use only for contemporary mid-rise blocks and selected newer residential streets.
