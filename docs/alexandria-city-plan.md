@@ -1,15 +1,15 @@
 # Alexandria — city-scale build plan
 
-**Project scope:** The Real City represents Alexandria, Egypt only. Do not expand the game scope to other Egyptian cities or the whole country.
+**Current release scope:** The Real City launches with Alexandria, Egypt as its only playable city. The project is intentionally designed to be extensible so other Egyptian cities or regions may be added in future releases; this is a future option, not current implementation scope or a delivery promise.
 
+## Project scope and future extensibility
 
-
-## Project-wide scope lock
-
-- The playable world is Alexandria only. Other Egyptian cities and a country-wide map are out of scope.
-- Build the connected Alexandria urban footprint west-to-east and its relevant southern edge; preserve real geographic scale and use streaming/LOD for Android.
-- Egyptian culture, vehicles, architecture, signage and daily life are represented as they actually occur in Alexandria, not as a generic all-Egypt map.
-- Do not spend implementation time on Cairo, Giza, or other cities. Prioritise completing Alexandria's geography, districts, streets, buildings, people, transport, interiors and gameplay systems.
+- **Now:** focus all world-building and gameplay production on completing Alexandria's real geographic footprint, districts, streets, buildings, people, transport, interiors and city-specific activities.
+- **Later (optional):** preserve a clean path for adding other Egyptian cities/regions as separate region packs or world-data modules, without rebuilding shared gameplay systems.
+- Keep shared systems (player, vehicles, pedestrians, economy, jobs, weather, time, save data and interaction framework) separate from city-specific data and assets wherever practical.
+- Organise city content by region/district with clear manifests, coordinate reference, asset provenance/licences and versioning. Avoid hard-coding Alexandria-only assumptions into shared systems.
+- Future regions must have their own verified geography, architecture, transport patterns, points of interest and cultural details. Do not copy Alexandria's layout or genericise all cities.
+- Do not divert current development effort to Cairo, Giza or other cities until Alexandria's agreed milestone is complete and the user explicitly chooses to expand.
 
 ## Geographic scope
 
