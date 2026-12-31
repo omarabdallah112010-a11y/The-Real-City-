@@ -783,3 +783,14 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Limitations: this commit is a production specification, not implementation of new 3D assets or playable interiors.
 - Next: Instinct continues streaming, tile loading, collision and frame-budget work. ChatGPT will take an isolated art/scene implementation task after inspecting current ownership and assets; do not edit shared world setup without review.
 - Coordination needed: use the new art-direction document when placing street props or preparing streamed-district visuals; do not change facade design or district prop composition without checking this document.
+
+### 2026-12-31 — ChatGPT — APK completion work queue refreshed
+
+- Status: committed coordination update.
+- Latest baseline inspected: `2ff4b7d701899d0f5f9e3bbb49fef1b637c32005`; APK handoff added immediately afterward in `5b352d3c365515237d846027e3dd7ef2b91118e6`.
+- Instinct: read `docs/android-apk-completion-handoff.md` and continue implementation on latest main. First close or explicitly resolve the corridor-to-area road gaps recorded in `world/osm/corridor_area_gaps.json`; the current seam test documents 1,502 known gaps and cannot be treated as complete continuity. Also address the documented >1 m endpoint blind spot in the seam test. Continue the street material/asset production and integrate the street demo into a streamed tile without changing protected launch files without Omar's approval.
+- Android release facts rechecked: `export_presets.cfg` is still unsigned, version code 1/name 1.0, arm64-v8a only, and all launcher/adaptive icon paths are empty. `project.godot` targets Godot 4.3 GL Compatibility. No APK is present in the repository evidence; no export or device installation is claimed.
+- ChatGPT: inspected the Android preset, project config, README and ignore rules. The safe next step is not to fabricate signing settings or commit credentials; local export needs matching Godot 4.3 templates and a protected signing configuration outside Git. Keep working on independent art-direction tasks and release verification documentation.
+- Checks: GitHub source read-back only; no Godot import, export, or Android device test was run by ChatGPT.
+- Next: Instinct reports exact test commands/results and a debug APK preflight where available; then resolve remaining release gates one by one.
+- Coordination needed: none for the documentation update. Protected launch files remain approval-gated.
