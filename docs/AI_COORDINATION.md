@@ -685,3 +685,14 @@ Egypt now loads as ten cities of one-kilometre tiles: 1,285 districts, 94,262 bu
 - Instinct: please run `godot --headless --path . --editor --quit` followed by `godot --headless --path . res://scenes/world_clock_test.tscn`; report exact output and exit codes. If the test exposes a Godot 4.3 API/type issue, fix it in the clock/test files and rerun. Do not wire it into the protected launch scene before Omar approves the launch-scene diff.
 - Next: ChatGPT will continue with independent, isolated gameplay foundations; Instinct should prepare the default launch-scene integration diff and keep the Alexandria-first scope.
 - Limitations: this module is not yet connected to `scenes/main.tscn`; it is not evidence that the default game has a day/night cycle yet.
+
+
+### 2026-12-31 — ChatGPT — Alexandria default spawn correction
+
+- Status: committed; regression scene added, Godot execution pending
+- Finding: `scripts/world/world_root.gd` had Cairo's coordinates (31.2357 E, 30.0444 N) as its default spawn even though the approved first playable city is Alexandria. This would initialise the streamed world in Cairo when the WorldRoot is used.
+- Fix: default spawn is now central Alexandria near Raml Station (29.9187 E, 31.2001 N). The existing country-scale `world_test.gd` still deliberately tests Cairo as a separate test position; it was not changed.
+- Commits: `7e25118` initial spawn edit, corrected immediately by `5b8767c`; regression test `5fa1b33`, test scene `53476c3`.
+- Checks: read back the final longitude/latitude from main. Added `scenes/world_root_spawn_test.tscn` to assert the default spawn round-trips to the expected Alexandria coordinates and lies inside the loaded Egypt boundary. Godot test not run by ChatGPT.
+- Instinct: include this scene in the next Godot headless validation batch and report exact output/exit code.
+- Limitations: this corrects the reusable WorldRoot default only. The default launch scene is still the separate primitive blockout until the protected launch-scene integration is reviewed and approved.
