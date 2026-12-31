@@ -38,15 +38,13 @@ func _build_shell(height: float) -> void:
 func _build_ground_floor() -> void:
 	# Two retail/lobby bays and a central vehicle access portal.
 	var opening_h := 2.85
-	for spec in [[-8.0, 3.8], [-3.6, 3.0], [3.6, 3.0], [8.0, 3.8]]:
+	for spec in [[-9.0, 2.0], [-2.8, 1.6], [2.8, 1.6], [9.0, 2.0]]:
 		_add_box("concrete", Vector3(spec[0], opening_h * 0.5, FRONT_Z - WALL_T * 0.5), Vector3(spec[1], opening_h, WALL_T))
 	# Wide vehicle portal is intentionally open in the centre.
 	_add_box("concrete", Vector3(0, opening_h + 0.18, FRONT_Z - WALL_T * 0.5), Vector3(4.0, 0.36, WALL_T))
 	# Lobby glass door and shopfront glazing sit behind the wall plane.
-	_add_box("glass", Vector3(-5.0, 1.42, FRONT_Z + 0.16), Vector3(3.55, 2.25, 0.10))
-	_add_box("glass", Vector3(5.0, 1.42, FRONT_Z + 0.16), Vector3(3.55, 2.25, 0.10))
-	_add_box("glass", Vector3(-8.0, 1.42, FRONT_Z + 0.16), Vector3(3.2, 2.25, 0.10))
-	_add_box("glass", Vector3(8.0, 1.42, FRONT_Z + 0.16), Vector3(3.2, 2.25, 0.10))
+	_add_box("glass", Vector3(-5.8, 1.42, FRONT_Z + 0.16), Vector3(4.2, 2.25, 0.10))
+	_add_box("glass", Vector3(5.8, 1.42, FRONT_Z + 0.16), Vector3(4.2, 2.25, 0.10))
 	# Recessed garage darkness, side jambs and lintel; no collision across the portal.
 	_add_box("garage", Vector3(0, 1.35, FRONT_Z + 0.20), Vector3(3.55, 2.55, 0.12))
 	_add_box("stone", Vector3(0, 2.98, FRONT_Z - 0.16), Vector3(4.35, 0.22, 0.34))
@@ -70,7 +68,7 @@ func _build_upper_floors() -> void:
 			_add_box("metal", Vector3(x + 1.90, y, FRONT_Z - 0.12), Vector3(0.10, 2.20, 0.18))
 			if (floor_index + int(x * 2.0)) % 3 != 0:
 				_add_balcony(x, base + 0.44)
-		for spec in [[-9.55, 0.9], [-5.0, 0.72], [0.0, 0.72], [5.0, 0.72], [9.55, 0.9]]:
+		for spec in [[-9.68, 0.64], [-5.0, 1.28], [0.0, 1.28], [5.0, 1.28], [9.68, 0.64]]:
 			_add_box("concrete", Vector3(spec[0], y, FRONT_Z - WALL_T * 0.5), Vector3(spec[1], 2.62, WALL_T))
 		# Alternating vertical fins create a contemporary but non-repetitive rhythm.
 		if floor_index % 2 == 0:
