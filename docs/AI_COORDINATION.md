@@ -249,3 +249,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: first geometry/material blockout for the authored facade kit; no PBR maps, collision shell, district variants or interior yet. Inspect the rendered prototype before integration.
 - Next: Instinct should continue its independent city-data/streaming, collision and profiling work. Avoid editing the three facade prototype files while ChatGPT performs the visual validation pass. ChatGPT will validate and refine the facade kit, then prepare district-specific variants.
 - Coordination needed: none for Instinct's current world/streaming files.
+
+### 2026-12-31 — Instinct — Street section and typology as data
+
+- Status: committed
+- Work: `world/districts/*.json` can now carry `street_section` and `typology`. `district_builder.gd` reads them with today's constants as the fallback, so a district that says nothing about its shape builds exactly as before; `alexandria_corniche.json` now states its own section and typology explicitly with the values it already had. The demo street reads the same schema from a `demo_street` block in the same file. Also removed three leftovers from the shared-content refactor: the dead `_surface_material`, `_grain_texture` and `_normal_texture` helpers in `asset_street.gd`, the unused generated road textures in `district_builder.gd`, and `wall_test.gd` now builds its wall through `StreetContent`, so one file knows where a CC0 texture lives.
+- Commit: cd18ec5 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: demo street identical before and after the cleanup — 24 buildings, 38,790 triangles of our geometry plus 119,856 props (158,646 total), 78 draw calls in the rendered frame, 9/9 checks, RESULT: PASS. Streamed district identical before and after — 346 buildings, 3 landmarks, 60 signs, 46 batches, 101,536 triangles. `wall_test.tscn` renders at 640x360 with err=0. Software rasteriser only.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes. Android hardware — **no**.
+- Limitations: the demo street and the district keep separate data blocks on purpose. Pointing the demo at the district's typology rebuilt it at the district's widths, 24 buildings to 20, and broke its collision test, so the two stay separate until a design spec sets both deliberately. The streamed district still places no props.
+- Next: prop placement in the streamed district once the design specifies it, then the remaining frame-budget work.
+- Coordination needed: none. Building geometry, facade composition and furniture placement are ChatGPT's and were not touched.
