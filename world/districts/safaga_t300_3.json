@@ -1,0 +1,237 @@
+{
+ "id": "safaga_t300_3",
+ "builder": "osm",
+ "name": "Safaga tile 300,3",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.89687189,
+  "lat": 26.76780438
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 300,3",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   300,
+   3
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/416264245",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -139.04
+    ],
+    [
+     475.24,
+     -139.23
+    ]
+   ]
+  },
+  {
+   "id": "way/773616614",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     55.14
+    ],
+    [
+     506.42,
+     51.12
+    ],
+    [
+     467.38,
+     21.39
+    ],
+    [
+     433.13,
+     -5.27
+    ],
+    [
+     390.62,
+     -47.39
+    ],
+    [
+     357.18,
+     -78.18
+    ],
+    [
+     343.45,
+     -88.7
+    ],
+    [
+     325.99,
+     -100.84
+    ],
+    [
+     276.82,
+     -125.89
+    ],
+    [
+     240.97,
+     -143.09
+    ],
+    [
+     224.05,
+     -152.02
+    ],
+    [
+     211.13,
+     -162.28
+    ],
+    [
+     193.54,
+     -174.95
+    ],
+    [
+     177.81,
+     -184.81
+    ],
+    [
+     161.29,
+     -191.47
+    ],
+    [
+     137.71,
+     -196.54
+    ],
+    [
+     93.19,
+     -205.21
+    ],
+    [
+     6.98,
+     -220.27
+    ],
+    [
+     -54.85,
+     -229.06
+    ],
+    [
+     -73.24,
+     -233.06
+    ],
+    [
+     -90.57,
+     -238.13
+    ],
+    [
+     -107.35,
+     -242.79
+    ],
+    [
+     -124.68,
+     -247.59
+    ],
+    [
+     -144.13,
+     -255.46
+    ],
+    [
+     -158.12,
+     -262.52
+    ],
+    [
+     -174.92,
+     -271.58
+    ],
+    [
+     -188.24,
+     -278.11
+    ],
+    [
+     -203.96,
+     -282.24
+    ],
+    [
+     -219.82,
+     -283.71
+    ],
+    [
+     -232.21,
+     -282.38
+    ],
+    [
+     -244.61,
+     -278.25
+    ],
+    [
+     -269.12,
+     -265.86
+    ],
+    [
+     -297.37,
+     -249.32
+    ],
+    [
+     -320.43,
+     -239.19
+    ],
+    [
+     -344.82,
+     -230.0
+    ],
+    [
+     -359.6,
+     -225.72
+    ],
+    [
+     -372.0,
+     -223.2
+    ],
+    [
+     -385.72,
+     -222.8
+    ],
+    [
+     -397.59,
+     -223.73
+    ],
+    [
+     -415.17,
+     -230.67
+    ],
+    [
+     -440.76,
+     -245.06
+    ],
+    [
+     -472.21,
+     -264.79
+    ],
+    [
+     -493.79,
+     -276.51
+    ],
+    [
+     -512.0,
+     -284.5
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

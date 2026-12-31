@@ -1,0 +1,201 @@
+{
+ "id": "sharm_t341_-126",
+ "builder": "osm",
+ "name": "Sharm tile 341,-126",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.31940682,
+  "lat": 27.95444294
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 341,-126",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   341,
+   -126
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "trunk_link": 2,
+  "trunk": 4,
+  "cycleway": 1
+ },
+ "roads": [
+  {
+   "id": "way/771861461",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -103.16,
+     -512.0
+    ],
+    [
+     -214.6,
+     -300.02
+    ],
+    [
+     -327.88,
+     -81.38
+    ],
+    [
+     -438.21,
+     130.67
+    ],
+    [
+     -512.0,
+     272.88
+    ]
+   ]
+  },
+  {
+   "id": "way/1024559588",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -103.46
+    ],
+    [
+     462.38,
+     -30.8
+    ]
+   ]
+  },
+  {
+   "id": "way/1167577191",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     101.67,
+     512.0
+    ],
+    [
+     198.29,
+     381.33
+    ],
+    [
+     403.92,
+     131.26
+    ],
+    [
+     512.0,
+     -1.97
+    ]
+   ]
+  },
+  {
+   "id": "way/1167577193",
+   "class": "cycleway",
+   "name": "",
+   "centreline": [
+    [
+     477.52,
+     -21.36
+    ],
+    [
+     462.38,
+     -30.8
+    ]
+   ]
+  },
+  {
+   "id": "way/1167577195",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     462.38,
+     -30.8
+    ],
+    [
+     447.3,
+     -8.71
+    ],
+    [
+     438.91,
+     5.17
+    ],
+    [
+     431.32,
+     19.49
+    ],
+    [
+     424.53,
+     34.19
+    ],
+    [
+     418.58,
+     49.25
+    ],
+    [
+     413.47,
+     64.61
+    ]
+   ]
+  },
+  {
+   "id": "way/1167577196",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     477.52,
+     -21.36
+    ],
+    [
+     413.47,
+     64.61
+    ]
+   ]
+  },
+  {
+   "id": "way/1167577197",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     512.0,
+     -67.64
+    ],
+    [
+     477.52,
+     -21.36
+    ]
+   ]
+  },
+  {
+   "id": "way/1167577217",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     413.47,
+     64.61
+    ],
+    [
+     60.55,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

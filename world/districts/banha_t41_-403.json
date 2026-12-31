@@ -1,0 +1,184 @@
+{
+ "id": "banha_t41_-403",
+ "builder": "osm",
+ "name": "Banha tile 41,-403",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.2276878,
+  "lat": 30.50249628
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 41,-403",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   41,
+   -403
+  ]
+ ],
+ "road_class_counts": {
+  "trunk_link": 1,
+  "residential": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/304315966",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -216.37,
+     507.39
+    ],
+    [
+     -226.01,
+     499.53
+    ]
+   ]
+  },
+  {
+   "id": "way/740416975",
+   "class": "residential",
+   "name": "طريق الترعه",
+   "centreline": [
+    [
+     -512.0,
+     420.74
+    ],
+    [
+     -491.0,
+     423.86
+    ],
+    [
+     -463.22,
+     424.78
+    ],
+    [
+     -435.51,
+     422.57
+    ],
+    [
+     -408.28,
+     417.23
+    ],
+    [
+     -381.87,
+     408.85
+    ],
+    [
+     -258.99,
+     365.3
+    ],
+    [
+     -249.67,
+     362.58
+    ],
+    [
+     -240.15,
+     360.58
+    ],
+    [
+     -230.49,
+     359.34
+    ],
+    [
+     -220.76,
+     358.87
+    ],
+    [
+     -204.93,
+     359.69
+    ],
+    [
+     -160.27,
+     359.65
+    ],
+    [
+     -131.16,
+     358.68
+    ],
+    [
+     -119.83,
+     358.67
+    ],
+    [
+     -108.53,
+     359.41
+    ],
+    [
+     -97.32,
+     360.91
+    ]
+   ]
+  },
+  {
+   "id": "way/740675521",
+   "class": "residential",
+   "name": "طريق الترعه",
+   "centreline": [
+    [
+     -512.0,
+     433.2
+    ],
+    [
+     -499.52,
+     435.2
+    ],
+    [
+     -469.29,
+     436.87
+    ],
+    [
+     -439.03,
+     435.41
+    ],
+    [
+     -409.11,
+     430.84
+    ],
+    [
+     -219.13,
+     368.2
+    ],
+    [
+     -214.57,
+     367.11
+    ],
+    [
+     -204.88,
+     366.84
+    ]
+   ]
+  },
+  {
+   "id": "way/769868417",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -222.1,
+     451.68
+    ],
+    [
+     -245.81,
+     429.72
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

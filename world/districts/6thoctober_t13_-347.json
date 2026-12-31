@@ -1,0 +1,137 @@
+{
+ "id": "6thoctober_t13_-347",
+ "builder": "osm",
+ "name": "6thoctober tile 13,-347",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.93912736,
+  "lat": 29.98736636
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 6thoctober tile 13,-347",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 6thoctober",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   13,
+   -347
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/693293501",
+   "class": "primary",
+   "name": "شارع جمال عبد الناصر",
+   "centreline": [
+    [
+     512.0,
+     -343.3
+    ],
+    [
+     488.59,
+     -326.64
+    ],
+    [
+     433.24,
+     -283.03
+    ],
+    [
+     402.69,
+     -258.97
+    ],
+    [
+     371.79,
+     -236.71
+    ],
+    [
+     303.66,
+     -190.48
+    ],
+    [
+     293.45,
+     -182.69
+    ],
+    [
+     244.2,
+     -147.68
+    ],
+    [
+     183.95,
+     -103.79
+    ],
+    [
+     180.12,
+     -100.99
+    ],
+    [
+     176.07,
+     -98.02
+    ],
+    [
+     168.11,
+     -92.17
+    ],
+    [
+     85.5,
+     -31.92
+    ],
+    [
+     51.65,
+     -7.24
+    ],
+    [
+     34.53,
+     5.26
+    ],
+    [
+     -63.22,
+     76.77
+    ],
+    [
+     -81.82,
+     90.36
+    ],
+    [
+     -241.91,
+     207.49
+    ],
+    [
+     -259.91,
+     220.66
+    ],
+    [
+     -328.82,
+     271.09
+    ],
+    [
+     -348.71,
+     286.39
+    ],
+    [
+     -414.99,
+     333.98
+    ],
+    [
+     -512.0,
+     402.82
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

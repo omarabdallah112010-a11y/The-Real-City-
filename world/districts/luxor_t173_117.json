@@ -1,0 +1,268 @@
+{
+ "id": "luxor_t173_117",
+ "builder": "osm",
+ "name": "Luxor tile 173,117",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.58804417,
+  "lat": 25.71914705
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Luxor tile 173,117",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, luxor",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   173,
+   117
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "track": 3,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/772219991",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     426.32
+    ],
+    [
+     503.98,
+     429.29
+    ],
+    [
+     498.78,
+     431.97
+    ],
+    [
+     494.18,
+     435.68
+    ],
+    [
+     489.72,
+     439.84
+    ],
+    [
+     479.33,
+     452.49
+    ],
+    [
+     473.13,
+     460.09
+    ],
+    [
+     463.74,
+     469.64
+    ],
+    [
+     457.61,
+     474.88
+    ],
+    [
+     449.95,
+     480.53
+    ],
+    [
+     441.28,
+     486.78
+    ],
+    [
+     434.36,
+     493.44
+    ],
+    [
+     418.69,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/772219992",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     379.86,
+     350.8
+    ],
+    [
+     362.99,
+     348.45
+    ],
+    [
+     347.01,
+     345.49
+    ],
+    [
+     320.75,
+     338.49
+    ],
+    [
+     292.51,
+     328.54
+    ],
+    [
+     249.33,
+     311.76
+    ]
+   ]
+  },
+  {
+   "id": "way/772219998",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     249.33,
+     311.76
+    ],
+    [
+     282.43,
+     273.4
+    ],
+    [
+     311.59,
+     294.17
+    ],
+    [
+     329.88,
+     306.07
+    ],
+    [
+     350.21,
+     317.99
+    ],
+    [
+     379.86,
+     350.8
+    ]
+   ]
+  },
+  {
+   "id": "way/772219999",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     379.86,
+     350.8
+    ],
+    [
+     385.92,
+     352.21
+    ],
+    [
+     393.38,
+     354.64
+    ],
+    [
+     399.17,
+     357.93
+    ],
+    [
+     460.41,
+     404.53
+    ],
+    [
+     472.13,
+     412.2
+    ],
+    [
+     482.26,
+     416.64
+    ],
+    [
+     493.58,
+     420.6
+    ],
+    [
+     500.04,
+     422.56
+    ],
+    [
+     512.0,
+     424.8
+    ]
+   ]
+  },
+  {
+   "id": "way/772220001",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     168.84,
+     270.17
+    ],
+    [
+     192.83,
+     285.43
+    ],
+    [
+     208.22,
+     293.83
+    ],
+    [
+     220.41,
+     299.82
+    ],
+    [
+     249.33,
+     311.76
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/115780899",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     68.06,
+     255.72
+    ],
+    [
+     116.77,
+     215.66
+    ],
+    [
+     145.64,
+     234.79
+    ],
+    [
+     168.3,
+     262.0
+    ],
+    [
+     153.27,
+     277.4
+    ],
+    [
+     117.56,
+     314.02
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

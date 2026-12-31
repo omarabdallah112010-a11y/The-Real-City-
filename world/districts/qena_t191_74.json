@@ -1,0 +1,88 @@
+{
+ "id": "qena_t191_74",
+ "builder": "osm",
+ "name": "Qena tile 191,74",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.77354731,
+  "lat": 26.11469324
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Qena tile 191,74",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, qena",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   191,
+   74
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/835793830",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -245.41,
+     -378.28
+    ],
+    [
+     -253.27,
+     -386.46
+    ],
+    [
+     -259.78,
+     -395.77
+    ],
+    [
+     -264.8,
+     -405.96
+    ],
+    [
+     -311.7,
+     -492.7
+    ],
+    [
+     -321.39,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/835793835",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -302.2,
+     -512.0
+    ],
+    [
+     -278.38,
+     -468.16
+    ],
+    [
+     -233.46,
+     -391.47
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

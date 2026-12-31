@@ -1,0 +1,169 @@
+{
+ "id": "kharga_t-21_142",
+ "builder": "osm",
+ "name": "Kharga tile -21,142",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.58873253,
+  "lat": 25.48917834
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -21,142",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -21,
+   142
+  ]
+ ],
+ "road_class_counts": {
+  "trunk_link": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/752935981",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -473.23,
+     -139.1
+    ],
+    [
+     -473.41,
+     -143.46
+    ],
+    [
+     -475.0,
+     -147.53
+    ],
+    [
+     -477.83,
+     -150.83
+    ],
+    [
+     -481.56,
+     -153.03
+    ],
+    [
+     -485.8,
+     -153.85
+    ],
+    [
+     -490.08,
+     -153.23
+    ]
+   ]
+  },
+  {
+   "id": "way/1046189301",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -250.29,
+     512.0
+    ],
+    [
+     -245.76,
+     475.79
+    ],
+    [
+     -231.43,
+     348.67
+    ],
+    [
+     -230.19,
+     341.18
+    ],
+    [
+     -227.83,
+     334.03
+    ],
+    [
+     -224.17,
+     327.51
+    ],
+    [
+     -219.21,
+     321.9
+    ],
+    [
+     -213.2,
+     317.42
+    ],
+    [
+     -206.43,
+     314.55
+    ],
+    [
+     -191.2,
+     309.44
+    ],
+    [
+     -185.42,
+     307.29
+    ],
+    [
+     -180.62,
+     304.71
+    ],
+    [
+     -176.68,
+     300.91
+    ],
+    [
+     -173.89,
+     296.19
+    ],
+    [
+     -172.06,
+     289.79
+    ],
+    [
+     -171.01,
+     283.2
+    ],
+    [
+     -170.59,
+     276.53
+    ],
+    [
+     -166.2,
+     174.3
+    ],
+    [
+     -163.7,
+     72.28
+    ],
+    [
+     -159.38,
+     -18.47
+    ],
+    [
+     -157.13,
+     -105.25
+    ],
+    [
+     -154.12,
+     -211.59
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

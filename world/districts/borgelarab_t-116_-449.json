@@ -1,0 +1,103 @@
+{
+ "id": "borgelarab_t-116_-449",
+ "builder": "osm",
+ "name": "Borgelarab tile -116,-449",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.60968818,
+  "lat": 30.92563871
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Borgelarab tile -116,-449",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, borgelarab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -116,
+   -449
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/650569987",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     10.41
+    ],
+    [
+     -473.02,
+     -14.78
+    ],
+    [
+     -424.12,
+     -41.8
+    ],
+    [
+     -357.62,
+     -82.26
+    ],
+    [
+     -314.85,
+     -105.96
+    ],
+    [
+     -260.08,
+     -138.36
+    ]
+   ]
+  },
+  {
+   "id": "way/693013837",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -504.87,
+     -89.57
+    ],
+    [
+     -512.0,
+     -100.91
+    ]
+   ]
+  },
+  {
+   "id": "way/693016918",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -190.77
+    ],
+    [
+     -496.61,
+     -204.06
+    ],
+    [
+     -476.26,
+     -222.37
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

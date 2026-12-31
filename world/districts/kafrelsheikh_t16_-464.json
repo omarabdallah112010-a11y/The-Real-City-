@@ -1,0 +1,109 @@
+{
+ "id": "kafrelsheikh_t16_-464",
+ "builder": "osm",
+ "name": "Kafrelsheikh tile 16,-464",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.97004455,
+  "lat": 31.06361993
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafrelsheikh tile 16,-464",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafrelsheikh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   16,
+   -464
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/434259996",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     9.43
+    ],
+    [
+     478.26,
+     -99.82
+    ],
+    [
+     393.1,
+     -358.27
+    ],
+    [
+     343.92,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/736493724",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -322.91
+    ],
+    [
+     494.45,
+     -331.54
+    ],
+    [
+     489.19,
+     -334.34
+    ],
+    [
+     486.06,
+     -337.23
+    ],
+    [
+     483.99,
+     -340.36
+    ],
+    [
+     482.46,
+     -344.45
+    ],
+    [
+     471.06,
+     -382.56
+    ],
+    [
+     452.27,
+     -442.91
+    ],
+    [
+     436.95,
+     -493.04
+    ],
+    [
+     430.88,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

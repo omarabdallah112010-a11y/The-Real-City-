@@ -1,0 +1,148 @@
+{
+ "id": "sadat_t-24_-386",
+ "builder": "osm",
+ "name": "Sadat tile -24,-386",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.55781534,
+  "lat": 30.34611755
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sadat tile -24,-386",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sadat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -24,
+   -386
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2,
+  "tertiary_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/267598511",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     364.05,
+     512.0
+    ],
+    [
+     218.45,
+     446.72
+    ],
+    [
+     -30.46,
+     340.55
+    ],
+    [
+     -118.67,
+     299.84
+    ],
+    [
+     -131.47,
+     291.6
+    ],
+    [
+     -151.99,
+     272.53
+    ],
+    [
+     -178.32,
+     243.93
+    ],
+    [
+     -287.78,
+     139.96
+    ],
+    [
+     -512.0,
+     -71.19
+    ]
+   ]
+  },
+  {
+   "id": "way/670170979",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -52.38
+    ],
+    [
+     -363.73,
+     87.77
+    ],
+    [
+     -298.57,
+     151.16
+    ],
+    [
+     -227.68,
+     217.9
+    ],
+    [
+     -187.84,
+     258.1
+    ],
+    [
+     -140.66,
+     303.96
+    ],
+    [
+     -133.2,
+     309.12
+    ],
+    [
+     -123.2,
+     314.53
+    ],
+    [
+     211.6,
+     460.12
+    ],
+    [
+     269.37,
+     485.25
+    ],
+    [
+     329.3,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/723216576",
+   "class": "tertiary_link",
+   "name": "",
+   "centreline": [
+    [
+     218.45,
+     446.72
+    ],
+    [
+     211.6,
+     460.12
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

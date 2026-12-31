@@ -1,0 +1,221 @@
+{
+ "id": "benisuef_t23_-245",
+ "builder": "osm",
+ "name": "Benisuef tile 23,-245",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.04218466,
+  "lat": 29.04909401
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Benisuef tile 23,-245",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, benisuef",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   23,
+   -245
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 4,
+  "residential": 2,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/674603520",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     270.11,
+     -512.0
+    ],
+    [
+     273.77,
+     -510.6
+    ],
+    [
+     349.99,
+     -481.77
+    ],
+    [
+     453.93,
+     -442.09
+    ],
+    [
+     486.66,
+     -429.96
+    ],
+    [
+     512.0,
+     -420.57
+    ]
+   ]
+  },
+  {
+   "id": "way/674603521",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -127.18,
+     -512.0
+    ],
+    [
+     -132.4,
+     -501.2
+    ],
+    [
+     -177.17,
+     -407.12
+    ],
+    [
+     -220.34,
+     -320.06
+    ]
+   ]
+  },
+  {
+   "id": "way/705408214",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -15.61
+    ],
+    [
+     481.12,
+     -30.99
+    ],
+    [
+     401.16,
+     -65.83
+    ],
+    [
+     307.75,
+     -106.69
+    ],
+    [
+     213.67,
+     -146.09
+    ],
+    [
+     112.66,
+     -185.38
+    ],
+    [
+     -2.2,
+     -233.54
+    ],
+    [
+     -100.28,
+     -272.82
+    ],
+    [
+     -220.34,
+     -320.06
+    ]
+   ]
+  },
+  {
+   "id": "way/705436955",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     476.63,
+     512.0
+    ],
+    [
+     504.83,
+     467.97
+    ],
+    [
+     512.0,
+     456.12
+    ]
+   ]
+  },
+  {
+   "id": "way/705438367",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     22.01
+    ],
+    [
+     494.17,
+     13.34
+    ],
+    [
+     489.91,
+     12.93
+    ],
+    [
+     486.91,
+     13.45
+    ],
+    [
+     483.98,
+     15.22
+    ]
+   ]
+  },
+  {
+   "id": "way/705438368",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     483.98,
+     15.22
+    ],
+    [
+     486.78,
+     16.62
+    ],
+    [
+     492.63,
+     19.33
+    ],
+    [
+     512.0,
+     28.95
+    ]
+   ]
+  },
+  {
+   "id": "way/1015190844",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -509.09
+    ],
+    [
+     486.66,
+     -429.96
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

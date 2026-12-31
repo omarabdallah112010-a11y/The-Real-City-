@@ -1,0 +1,175 @@
+{
+ "id": "minya_t1_-142",
+ "builder": "osm",
+ "name": "Minya tile 1,-142",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.8154586,
+  "lat": 28.10162291
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile 1,-142",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   1,
+   -142
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/149176992",
+   "class": "tertiary",
+   "name": "شارع نجيب محفوظ",
+   "centreline": [
+    [
+     -468.42,
+     512.0
+    ],
+    [
+     -493.92,
+     505.12
+    ],
+    [
+     -507.35,
+     501.99
+    ],
+    [
+     -512.0,
+     500.9
+    ]
+   ]
+  },
+  {
+   "id": "way/149177000",
+   "class": "tertiary",
+   "name": "شارع نجيب محفوظ",
+   "centreline": [
+    [
+     -512.0,
+     511.76
+    ],
+    [
+     -510.97,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/601409004",
+   "class": "trunk",
+   "name": "طريق المنيا, القاهرة الصحراوى",
+   "centreline": [
+    [
+     -224.98,
+     512.0
+    ],
+    [
+     -231.05,
+     508.81
+    ],
+    [
+     -254.63,
+     496.3
+    ],
+    [
+     -281.88,
+     483.52
+    ],
+    [
+     -315.4,
+     468.31
+    ],
+    [
+     -366.36,
+     447.11
+    ],
+    [
+     -389.42,
+     437.75
+    ],
+    [
+     -411.61,
+     429.86
+    ],
+    [
+     -466.04,
+     410.44
+    ],
+    [
+     -486.03,
+     405.43
+    ],
+    [
+     -512.0,
+     398.7
+    ]
+   ]
+  },
+  {
+   "id": "way/601409013",
+   "class": "trunk",
+   "name": "طريق المنيا, القاهرة الصحراوى",
+   "centreline": [
+    [
+     -512.0,
+     435.81
+    ],
+    [
+     -508.38,
+     436.51
+    ],
+    [
+     -472.35,
+     444.65
+    ],
+    [
+     -425.4,
+     456.79
+    ],
+    [
+     -391.55,
+     466.14
+    ],
+    [
+     -361.7,
+     475.63
+    ],
+    [
+     -337.44,
+     484.84
+    ],
+    [
+     -317.32,
+     493.14
+    ],
+    [
+     -294.0,
+     503.41
+    ],
+    [
+     -277.42,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

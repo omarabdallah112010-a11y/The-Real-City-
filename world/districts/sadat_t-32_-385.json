@@ -1,0 +1,245 @@
+{
+ "id": "sadat_t-32_-385",
+ "builder": "osm",
+ "name": "Sadat tile -32,-385",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.4753695,
+  "lat": 30.3369188
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sadat tile -32,-385",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sadat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -32,
+   -385
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 1,
+  "residential": 1,
+  "service": 5
+ },
+ "roads": [
+  {
+   "id": "way/603769078",
+   "class": "motorway",
+   "name": "طريق القاهرة, الاسكندرية الصحراوي",
+   "centreline": [
+    [
+     485.49,
+     -512.0
+    ],
+    [
+     512.0,
+     -500.95
+    ]
+   ]
+  },
+  {
+   "id": "way/724290199",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -357.46,
+     -45.92
+    ],
+    [
+     -242.07,
+     -237.64
+    ],
+    [
+     -169.57,
+     -361.85
+    ],
+    [
+     -81.63,
+     -504.61
+    ],
+    [
+     -77.24,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/770654276",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     309.55,
+     217.51
+    ],
+    [
+     435.87,
+     6.28
+    ],
+    [
+     512.0,
+     -121.02
+    ]
+   ]
+  },
+  {
+   "id": "way/770654277",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -196.97
+    ],
+    [
+     464.37,
+     -229.45
+    ],
+    [
+     414.49,
+     -262.12
+    ],
+    [
+     390.73,
+     -276.21
+    ],
+    [
+     388.06,
+     -278.75
+    ],
+    [
+     386.34,
+     -281.98
+    ],
+    [
+     385.74,
+     -285.57
+    ],
+    [
+     386.33,
+     -289.15
+    ],
+    [
+     388.05,
+     -292.39
+    ],
+    [
+     431.58,
+     -365.14
+    ],
+    [
+     435.27,
+     -370.35
+    ],
+    [
+     439.67,
+     -375.0
+    ],
+    [
+     444.18,
+     -378.64
+    ],
+    [
+     449.14,
+     -381.69
+    ],
+    [
+     453.22,
+     -384.17
+    ],
+    [
+     457.02,
+     -387.06
+    ],
+    [
+     460.46,
+     -390.33
+    ],
+    [
+     463.5,
+     -393.91
+    ],
+    [
+     466.14,
+     -397.8
+    ],
+    [
+     468.32,
+     -401.93
+    ]
+   ]
+  },
+  {
+   "id": "way/1307029082",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     196.89,
+     216.67
+    ],
+    [
+     353.1,
+     -43.88
+    ],
+    [
+     464.37,
+     -229.45
+    ],
+    [
+     512.0,
+     -309.75
+    ]
+   ]
+  },
+  {
+   "id": "way/1307224566",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     353.1,
+     -43.88
+    ],
+    [
+     435.87,
+     6.28
+    ]
+   ]
+  },
+  {
+   "id": "way/1497416557",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     365.49,
+     -512.0
+    ],
+    [
+     366.91,
+     -511.57
+    ],
+    [
+     372.41,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

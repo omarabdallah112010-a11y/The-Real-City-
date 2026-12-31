@@ -1,0 +1,96 @@
+{
+ "id": "sharm_t339_-122",
+ "builder": "osm",
+ "name": "Sharm tile 339,-122",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.29879536,
+  "lat": 27.91764794
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 339,-122",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   339,
+   -122
+  ]
+ ],
+ "road_class_counts": {
+  "trunk_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/1024559594",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -178.36,
+     -512.0
+    ],
+    [
+     -210.39,
+     -467.23
+    ],
+    [
+     -214.4,
+     -459.4
+    ],
+    [
+     -217.34,
+     -451.13
+    ],
+    [
+     -219.18,
+     -442.55
+    ],
+    [
+     -219.85,
+     -433.8
+    ],
+    [
+     -219.38,
+     -425.04
+    ]
+   ]
+  },
+  {
+   "id": "way/1024559595",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -110.93,
+     -501.31
+    ],
+    [
+     -101.47,
+     -506.1
+    ],
+    [
+     -92.33,
+     -511.46
+    ],
+    [
+     -91.54,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

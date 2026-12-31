@@ -1,0 +1,224 @@
+{
+ "id": "matruh_t-336_-495",
+ "builder": "osm",
+ "name": "Matruh tile -336,-495",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.34242756,
+  "lat": 31.34878114
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -336,-495",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -336,
+   -495
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/840982792",
+   "class": "tertiary",
+   "name": "شارع علم الروم",
+   "centreline": [
+    [
+     372.38,
+     168.45
+    ],
+    [
+     361.26,
+     165.49
+    ],
+    [
+     351.15,
+     160.67
+    ],
+    [
+     341.37,
+     155.25
+    ],
+    [
+     331.97,
+     149.25
+    ],
+    [
+     322.98,
+     142.7
+    ],
+    [
+     314.45,
+     135.62
+    ],
+    [
+     267.74,
+     93.74
+    ],
+    [
+     188.07,
+     16.98
+    ],
+    [
+     132.81,
+     -36.37
+    ],
+    [
+     90.56,
+     -77.14
+    ],
+    [
+     58.0,
+     -107.84
+    ],
+    [
+     29.62,
+     -133.85
+    ],
+    [
+     -12.87,
+     -174.02
+    ],
+    [
+     -66.49,
+     -224.71
+    ],
+    [
+     -77.86,
+     -235.51
+    ],
+    [
+     -120.0,
+     -275.51
+    ],
+    [
+     -167.18,
+     -320.2
+    ],
+    [
+     -217.03,
+     -367.42
+    ],
+    [
+     -269.69,
+     -418.38
+    ],
+    [
+     -311.1,
+     -458.21
+    ],
+    [
+     -367.59,
+     -511.6
+    ],
+    [
+     -368.04,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/840982793",
+   "class": "tertiary",
+   "name": "شارع علم الروم",
+   "centreline": [
+    [
+     -390.06,
+     -512.0
+    ],
+    [
+     -326.76,
+     -454.15
+    ],
+    [
+     -320.86,
+     -448.58
+    ],
+    [
+     -235.35,
+     -365.09
+    ],
+    [
+     -164.39,
+     -297.54
+    ],
+    [
+     -126.44,
+     -261.32
+    ],
+    [
+     -89.18,
+     -225.89
+    ],
+    [
+     -51.33,
+     -189.88
+    ],
+    [
+     -19.35,
+     -159.63
+    ],
+    [
+     122.66,
+     -26.65
+    ],
+    [
+     178.4,
+     28.12
+    ],
+    [
+     298.18,
+     141.48
+    ],
+    [
+     304.54,
+     148.13
+    ],
+    [
+     310.36,
+     155.21
+    ],
+    [
+     315.62,
+     162.68
+    ],
+    [
+     320.27,
+     170.51
+    ],
+    [
+     324.29,
+     178.65
+    ],
+    [
+     328.74,
+     184.76
+    ],
+    [
+     331.46,
+     191.85
+    ],
+    [
+     334.68,
+     198.87
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,280 @@
+{
+ "id": "kafrelsheikh_t7_-468",
+ "builder": "osm",
+ "name": "Kafrelsheikh tile 7,-468",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.87729298,
+  "lat": 31.10041493
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafrelsheikh tile 7,-468",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafrelsheikh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   7,
+   -468
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 6,
+  "track": 1,
+  "unclassified": 1,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/691051433",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     476.92,
+     -465.85
+    ],
+    [
+     443.46,
+     -381.79
+    ],
+    [
+     427.65,
+     -340.89
+    ],
+    [
+     394.65,
+     -256.02
+    ],
+    [
+     386.15,
+     -231.45
+    ],
+    [
+     376.04,
+     -202.2
+    ],
+    [
+     346.27,
+     -117.91
+    ]
+   ]
+  },
+  {
+   "id": "way/691051435",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     479.81,
+     -512.0
+    ],
+    [
+     485.06,
+     -466.44
+    ]
+   ]
+  },
+  {
+   "id": "way/691056234",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     28.11
+    ],
+    [
+     395.83,
+     19.04
+    ],
+    [
+     360.68,
+     17.24
+    ],
+    [
+     304.26,
+     13.18
+    ],
+    [
+     246.29,
+     7.04
+    ],
+    [
+     152.0,
+     -0.05
+    ],
+    [
+     136.67,
+     -1.39
+    ],
+    [
+     -42.46,
+     -14.75
+    ],
+    [
+     -99.46,
+     -20.59
+    ],
+    [
+     -149.45,
+     -25.0
+    ],
+    [
+     -150.04,
+     -25.13
+    ],
+    [
+     -150.7,
+     -25.29
+    ]
+   ]
+  },
+  {
+   "id": "way/727850313",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     376.04,
+     -202.2
+    ],
+    [
+     512.0,
+     -199.7
+    ]
+   ]
+  },
+  {
+   "id": "way/727850314",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     190.2,
+     -374.52
+    ],
+    [
+     427.65,
+     -340.89
+    ]
+   ]
+  },
+  {
+   "id": "way/727850316",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     443.46,
+     -381.79
+    ],
+    [
+     512.0,
+     -382.86
+    ]
+   ]
+  },
+  {
+   "id": "way/728030123",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     179.4,
+     -258.9
+    ],
+    [
+     298.01,
+     -243.15
+    ],
+    [
+     386.15,
+     -231.45
+    ]
+   ]
+  },
+  {
+   "id": "way/728030125",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     166.28,
+     -137.34
+    ],
+    [
+     245.82,
+     -127.72
+    ],
+    [
+     306.76,
+     -119.92
+    ],
+    [
+     340.98,
+     -115.88
+    ],
+    [
+     342.94,
+     -115.72
+    ],
+    [
+     344.11,
+     -115.8
+    ],
+    [
+     345.21,
+     -116.33
+    ],
+    [
+     345.79,
+     -117.12
+    ],
+    [
+     346.27,
+     -117.91
+    ]
+   ]
+  },
+  {
+   "id": "way/728078106",
+   "class": "tertiary",
+   "name": "طريق كفر الشيخ, روينة",
+   "centreline": [
+    [
+     165.97,
+     -443.55
+    ],
+    [
+     198.25,
+     -445.86
+    ],
+    [
+     476.92,
+     -465.85
+    ],
+    [
+     485.06,
+     -466.44
+    ],
+    [
+     512.0,
+     -468.36
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

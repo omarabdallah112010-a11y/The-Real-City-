@@ -1,0 +1,183 @@
+{
+ "id": "fayoum_t-2_-276",
+ "builder": "osm",
+ "name": "Fayoum tile -2,-276",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.7845414,
+  "lat": 29.33425521
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fayoum tile -2,-276",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fayoum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -2,
+   -276
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/674908309",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     457.76,
+     512.0
+    ],
+    [
+     458.36,
+     507.42
+    ],
+    [
+     461.49,
+     491.54
+    ],
+    [
+     463.45,
+     474.69
+    ],
+    [
+     463.95,
+     469.09
+    ],
+    [
+     465.25,
+     457.02
+    ],
+    [
+     466.82,
+     448.82
+    ],
+    [
+     468.78,
+     443.42
+    ],
+    [
+     471.95,
+     438.9
+    ],
+    [
+     474.81,
+     435.57
+    ],
+    [
+     477.28,
+     430.7
+    ],
+    [
+     478.48,
+     425.23
+    ],
+    [
+     478.82,
+     417.42
+    ],
+    [
+     480.28,
+     399.85
+    ],
+    [
+     482.01,
+     391.78
+    ],
+    [
+     485.27,
+     384.23
+    ],
+    [
+     489.27,
+     376.94
+    ],
+    [
+     492.77,
+     370.8
+    ],
+    [
+     495.6,
+     366.82
+    ],
+    [
+     497.02,
+     368.61
+    ],
+    [
+     499.28,
+     371.23
+    ],
+    [
+     512.0,
+     384.98
+    ]
+   ]
+  },
+  {
+   "id": "way/858089571",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     493.36,
+     343.85
+    ],
+    [
+     503.54,
+     333.29
+    ]
+   ]
+  },
+  {
+   "id": "way/858089572",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     368.79
+    ],
+    [
+     494.27,
+     349.68
+    ],
+    [
+     493.27,
+     348.67
+    ],
+    [
+     492.67,
+     347.4
+    ],
+    [
+     492.53,
+     346.16
+    ],
+    [
+     492.77,
+     344.94
+    ],
+    [
+     493.36,
+     343.85
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

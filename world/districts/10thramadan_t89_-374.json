@@ -1,0 +1,176 @@
+{
+ "id": "10thramadan_t89_-374",
+ "builder": "osm",
+ "name": "10thramadan tile 89,-374",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.72236284,
+  "lat": 30.23573257
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 10thramadan tile 89,-374",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 10thramadan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   89,
+   -374
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/583559636",
+   "class": "tertiary",
+   "name": "شارع خوفو",
+   "centreline": [
+    [
+     457.11,
+     -512.0
+    ],
+    [
+     444.31,
+     -501.5
+    ],
+    [
+     432.6,
+     -492.01
+    ],
+    [
+     372.33,
+     -443.34
+    ],
+    [
+     356.04,
+     -430.36
+    ],
+    [
+     340.79,
+     -418.26
+    ],
+    [
+     321.25,
+     -402.76
+    ],
+    [
+     230.11,
+     -329.51
+    ]
+   ]
+  },
+  {
+   "id": "way/762999844",
+   "class": "tertiary",
+   "name": "شارع خوفو",
+   "centreline": [
+    [
+     42.57,
+     -124.99
+    ],
+    [
+     43.67,
+     -133.72
+    ],
+    [
+     43.64,
+     -140.21
+    ],
+    [
+     44.63,
+     -146.61
+    ],
+    [
+     46.62,
+     -152.8
+    ],
+    [
+     48.86,
+     -157.44
+    ],
+    [
+     51.67,
+     -161.78
+    ],
+    [
+     55.0,
+     -165.77
+    ],
+    [
+     89.37,
+     -199.07
+    ],
+    [
+     119.11,
+     -224.86
+    ],
+    [
+     148.21,
+     -248.26
+    ],
+    [
+     172.75,
+     -268.02
+    ],
+    [
+     179.67,
+     -273.91
+    ],
+    [
+     201.19,
+     -293.13
+    ],
+    [
+     223.5,
+     -310.92
+    ],
+    [
+     237.46,
+     -322.28
+    ],
+    [
+     320.46,
+     -388.19
+    ],
+    [
+     347.84,
+     -409.98
+    ],
+    [
+     362.84,
+     -421.73
+    ],
+    [
+     379.31,
+     -434.75
+    ],
+    [
+     425.13,
+     -470.99
+    ],
+    [
+     467.78,
+     -504.92
+    ],
+    [
+     476.69,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

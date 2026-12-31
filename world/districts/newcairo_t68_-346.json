@@ -1,0 +1,188 @@
+{
+ "id": "newcairo_t68_-346",
+ "builder": "osm",
+ "name": "Newcairo tile 68,-346",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.50594251,
+  "lat": 29.97816761
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Newcairo tile 68,-346",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, newcairo",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   68,
+   -346
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/174824181",
+   "class": "primary",
+   "name": "شارع العبور",
+   "centreline": [
+    [
+     -331.23,
+     502.68
+    ],
+    [
+     -330.56,
+     390.24
+    ],
+    [
+     -330.67,
+     351.89
+    ],
+    [
+     -328.16,
+     312.88
+    ],
+    [
+     -320.86,
+     233.97
+    ],
+    [
+     -318.99,
+     206.55
+    ],
+    [
+     -318.19,
+     180.56
+    ],
+    [
+     -317.13,
+     149.66
+    ],
+    [
+     -317.52,
+     120.29
+    ],
+    [
+     -318.04,
+     83.26
+    ],
+    [
+     -318.77,
+     62.6
+    ],
+    [
+     -325.21,
+     -65.42
+    ],
+    [
+     -328.39,
+     -457.25
+    ],
+    [
+     -327.94,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/719375402",
+   "class": "primary",
+   "name": "شارع العبور",
+   "centreline": [
+    [
+     -376.65,
+     -512.0
+    ],
+    [
+     -377.89,
+     -497.73
+    ],
+    [
+     -379.39,
+     -480.19
+    ],
+    [
+     -378.18,
+     -459.64
+    ],
+    [
+     -374.35,
+     -426.09
+    ],
+    [
+     -370.64,
+     -404.36
+    ],
+    [
+     -366.26,
+     -376.27
+    ],
+    [
+     -361.85,
+     -353.4
+    ],
+    [
+     -356.43,
+     -329.69
+    ],
+    [
+     -351.78,
+     -305.82
+    ],
+    [
+     -348.1,
+     -223.88
+    ],
+    [
+     -344.13,
+     -68.39
+    ],
+    [
+     -336.38,
+     99.38
+    ],
+    [
+     -337.87,
+     226.71
+    ],
+    [
+     -339.09,
+     253.62
+    ],
+    [
+     -340.63,
+     284.72
+    ],
+    [
+     -342.8,
+     310.22
+    ],
+    [
+     -346.25,
+     360.02
+    ],
+    [
+     -347.85,
+     398.95
+    ],
+    [
+     -347.79,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

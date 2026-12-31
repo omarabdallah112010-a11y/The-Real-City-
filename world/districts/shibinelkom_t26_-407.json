@@ -1,0 +1,123 @@
+{
+ "id": "shibinelkom_t26_-407",
+ "builder": "osm",
+ "name": "Shibinelkom tile 26,-407",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.07310185,
+  "lat": 30.53929127
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Shibinelkom tile 26,-407",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, shibinelkom",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   26,
+   -407
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/768100296",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -433.76
+    ],
+    [
+     -439.88,
+     -447.12
+    ],
+    [
+     -396.31,
+     -456.37
+    ],
+    [
+     -377.92,
+     -459.98
+    ],
+    [
+     -364.72,
+     -462.16
+    ],
+    [
+     -262.32,
+     -477.27
+    ]
+   ]
+  },
+  {
+   "id": "way/768100303",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     160.11
+    ],
+    [
+     -499.99,
+     157.85
+    ]
+   ]
+  },
+  {
+   "id": "way/768100305",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     253.34
+    ],
+    [
+     -489.32,
+     250.43
+    ],
+    [
+     -479.86,
+     247.6
+    ],
+    [
+     -478.39,
+     245.93
+    ],
+    [
+     -477.73,
+     243.36
+    ],
+    [
+     -478.93,
+     236.81
+    ],
+    [
+     -499.99,
+     157.85
+    ],
+    [
+     -512.0,
+     111.26
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

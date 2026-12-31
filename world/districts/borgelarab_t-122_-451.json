@@ -1,0 +1,179 @@
+{
+ "id": "borgelarab_t-122_-451",
+ "builder": "osm",
+ "name": "Borgelarab tile -122,-451",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.5478538,
+  "lat": 30.9440362
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Borgelarab tile -122,-451",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, borgelarab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -122,
+   -451
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "trunk": 2,
+  "motorway": 2
+ },
+ "roads": [
+  {
+   "id": "way/754570705",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     443.38,
+     130.96
+    ],
+    [
+     512.0,
+     231.56
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644392",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -469.19,
+     -512.0
+    ],
+    [
+     -478.06,
+     -505.9
+    ],
+    [
+     -505.19,
+     -486.6
+    ],
+    [
+     -512.0,
+     -481.51
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644393",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى الجديد",
+   "centreline": [
+    [
+     -433.18,
+     -512.0
+    ],
+    [
+     -441.94,
+     -506.26
+    ],
+    [
+     -468.95,
+     -487.59
+    ],
+    [
+     -495.74,
+     -468.54
+    ],
+    [
+     -512.0,
+     -456.09
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644394",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى الجديد",
+   "centreline": [
+    [
+     -512.0,
+     -425.53
+    ],
+    [
+     -505.78,
+     -430.57
+    ],
+    [
+     -479.48,
+     -450.52
+    ],
+    [
+     -452.75,
+     -469.58
+    ],
+    [
+     -425.47,
+     -487.88
+    ],
+    [
+     -397.65,
+     -505.39
+    ],
+    [
+     -386.4,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644395",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -398.22
+    ],
+    [
+     -492.34,
+     -414.24
+    ],
+    [
+     -465.82,
+     -434.47
+    ],
+    [
+     -439.29,
+     -453.77
+    ],
+    [
+     -413.03,
+     -472.13
+    ],
+    [
+     -384.94,
+     -490.3
+    ],
+    [
+     -352.98,
+     -509.58
+    ],
+    [
+     -348.74,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

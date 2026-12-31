@@ -1,0 +1,288 @@
+{
+ "id": "qena_t180_72",
+ "builder": "osm",
+ "name": "Qena tile 180,72",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.66018428,
+  "lat": 26.13309073
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Qena tile 180,72",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, qena",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   180,
+   72
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 6
+ },
+ "roads": [
+  {
+   "id": "way/90627291",
+   "class": "residential",
+   "name": "شارع الصحراوى",
+   "centreline": [
+    [
+     -446.99,
+     -512.0
+    ],
+    [
+     -454.82,
+     -484.21
+    ],
+    [
+     -464.88,
+     -448.4
+    ],
+    [
+     -474.34,
+     -412.41
+    ],
+    [
+     -483.17,
+     -376.26
+    ],
+    [
+     -510.43,
+     -264.46
+    ],
+    [
+     -512.0,
+     -258.49
+    ]
+   ]
+  },
+  {
+   "id": "way/90627291",
+   "class": "residential",
+   "name": "شارع الصحراوى",
+   "centreline": [
+    [
+     -512.0,
+     -135.11
+    ],
+    [
+     -215.5,
+     -78.28
+    ],
+    [
+     -121.04,
+     -59.26
+    ],
+    [
+     9.35,
+     -32.74
+    ],
+    [
+     48.53,
+     -24.75
+    ],
+    [
+     268.77,
+     20.06
+    ],
+    [
+     512.0,
+     72.63
+    ]
+   ]
+  },
+  {
+   "id": "way/418845068",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     427.11,
+     -512.0
+    ],
+    [
+     426.09,
+     -506.15
+    ],
+    [
+     423.67,
+     -490.9
+    ],
+    [
+     421.15,
+     -478.95
+    ],
+    [
+     416.76,
+     -464.33
+    ],
+    [
+     397.3,
+     -403.22
+    ],
+    [
+     364.76,
+     -301.23
+    ],
+    [
+     361.59,
+     -288.76
+    ],
+    [
+     361.18,
+     -282.32
+    ],
+    [
+     362.39,
+     -275.36
+    ],
+    [
+     362.78,
+     -262.9
+    ],
+    [
+     361.02,
+     -253.46
+    ],
+    [
+     325.87,
+     -166.8
+    ],
+    [
+     319.19,
+     -150.41
+    ],
+    [
+     312.55,
+     -138.38
+    ],
+    [
+     295.5,
+     -114.52
+    ],
+    [
+     289.1,
+     -102.2
+    ],
+    [
+     283.64,
+     -89.52
+    ],
+    [
+     281.63,
+     -77.0
+    ],
+    [
+     282.7,
+     -62.52
+    ],
+    [
+     281.77,
+     -53.82
+    ],
+    [
+     275.77,
+     -35.45
+    ],
+    [
+     273.64,
+     -24.73
+    ],
+    [
+     268.77,
+     20.06
+    ]
+   ]
+  },
+  {
+   "id": "way/418846810",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     50.78,
+     -335.17
+    ],
+    [
+     -94.82,
+     -369.7
+    ]
+   ]
+  },
+  {
+   "id": "way/769434942",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     268.77,
+     20.06
+    ],
+    [
+     251.25,
+     85.17
+    ],
+    [
+     229.93,
+     159.97
+    ],
+    [
+     128.92,
+     474.68
+    ],
+    [
+     119.59,
+     499.34
+    ],
+    [
+     125.15,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/769650569",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     35.55,
+     -512.0
+    ],
+    [
+     35.78,
+     -508.29
+    ],
+    [
+     37.24,
+     -502.4
+    ],
+    [
+     40.44,
+     -498.11
+    ],
+    [
+     46.31,
+     -496.77
+    ],
+    [
+     88.15,
+     -490.34
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

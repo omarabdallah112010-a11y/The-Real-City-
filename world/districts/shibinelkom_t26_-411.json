@@ -1,0 +1,133 @@
+{
+ "id": "shibinelkom_t26_-411",
+ "builder": "osm",
+ "name": "Shibinelkom tile 26,-411",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.07310185,
+  "lat": 30.57608626
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Shibinelkom tile 26,-411",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, shibinelkom",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   26,
+   -411
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "unclassified": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/99825517",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -428.95,
+     512.0
+    ],
+    [
+     -428.82,
+     482.25
+    ],
+    [
+     -429.09,
+     452.7
+    ],
+    [
+     -430.69,
+     368.76
+    ],
+    [
+     -432.82,
+     258.67
+    ],
+    [
+     -430.96,
+     58.03
+    ],
+    [
+     -431.49,
+     -51.87
+    ],
+    [
+     -431.82,
+     -63.76
+    ],
+    [
+     -432.22,
+     -128.8
+    ],
+    [
+     -433.08,
+     -289.33
+    ],
+    [
+     -433.89,
+     -369.79
+    ],
+    [
+     -436.02,
+     -495.49
+    ],
+    [
+     -435.94,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/645646562",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -69.59
+    ],
+    [
+     -431.82,
+     -63.76
+    ]
+   ]
+  },
+  {
+   "id": "way/645646564",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -430.69,
+     368.76
+    ],
+    [
+     -507.97,
+     354.36
+    ],
+    [
+     -512.0,
+     353.63
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

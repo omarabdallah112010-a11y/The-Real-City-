@@ -1,0 +1,272 @@
+{
+ "id": "benisuef_t25_-252",
+ "builder": "osm",
+ "name": "Benisuef tile 25,-252",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.06279612,
+  "lat": 29.11348525
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Benisuef tile 25,-252",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, benisuef",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   25,
+   -252
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 2,
+  "unclassified": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/89041137",
+   "class": "secondary",
+   "name": "طريق السادات الدائري",
+   "centreline": [
+    [
+     507.98,
+     512.0
+    ],
+    [
+     502.69,
+     498.04
+    ],
+    [
+     497.76,
+     478.74
+    ],
+    [
+     494.17,
+     459.43
+    ],
+    [
+     488.84,
+     422.13
+    ],
+    [
+     485.23,
+     394.08
+    ],
+    [
+     470.99,
+     292.21
+    ],
+    [
+     442.76,
+     90.4
+    ],
+    [
+     421.0,
+     -61.7
+    ],
+    [
+     416.61,
+     -88.77
+    ],
+    [
+     412.35,
+     -107.55
+    ],
+    [
+     408.36,
+     -123.34
+    ],
+    [
+     403.82,
+     -136.15
+    ],
+    [
+     396.89,
+     -153.47
+    ],
+    [
+     375.31,
+     -202.25
+    ],
+    [
+     346.22,
+     -270.88
+    ],
+    [
+     329.43,
+     -307.71
+    ],
+    [
+     322.34,
+     -325.19
+    ],
+    [
+     308.45,
+     -360.27
+    ],
+    [
+     294.68,
+     -399.19
+    ],
+    [
+     285.15,
+     -430.17
+    ],
+    [
+     259.3,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/230042168",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -229.02,
+     512.0
+    ],
+    [
+     -232.07,
+     503.9
+    ],
+    [
+     -239.27,
+     486.04
+    ],
+    [
+     -252.59,
+     450.69
+    ],
+    [
+     -261.52,
+     428.91
+    ],
+    [
+     -266.72,
+     416.91
+    ],
+    [
+     -273.12,
+     403.22
+    ],
+    [
+     -492.87,
+     -76.11
+    ],
+    [
+     -512.0,
+     -117.85
+    ]
+   ]
+  },
+  {
+   "id": "way/669908095",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -427.05,
+     512.0
+    ],
+    [
+     -424.43,
+     510.36
+    ],
+    [
+     -418.56,
+     508.4
+    ],
+    [
+     -413.17,
+     507.3
+    ],
+    [
+     -404.7,
+     506.78
+    ],
+    [
+     -381.72,
+     508.28
+    ],
+    [
+     -358.8,
+     511.66
+    ],
+    [
+     -357.21,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/673285212",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     436.93,
+     -63.99
+    ],
+    [
+     440.06,
+     -64.13
+    ],
+    [
+     448.93,
+     -62.82
+    ],
+    [
+     461.65,
+     -60.08
+    ],
+    [
+     475.98,
+     -56.69
+    ],
+    [
+     488.44,
+     -54.08
+    ],
+    [
+     505.83,
+     -51.01
+    ],
+    [
+     512.0,
+     -50.01
+    ]
+   ]
+  },
+  {
+   "id": "way/673548377",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     493.1,
+     291.3
+    ],
+    [
+     512.0,
+     289.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

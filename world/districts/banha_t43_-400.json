@@ -1,0 +1,53 @@
+{
+ "id": "banha_t43_-400",
+ "builder": "osm",
+ "name": "Banha tile 43,-400",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.24829926,
+  "lat": 30.47490003
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 43,-400",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   43,
+   -400
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/740143930",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     403.74
+    ],
+    [
+     -484.63,
+     408.1
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

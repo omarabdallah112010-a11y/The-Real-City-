@@ -1,0 +1,92 @@
+{
+ "id": "benisuef_t29_-241",
+ "builder": "osm",
+ "name": "Benisuef tile 29,-241",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.10401904,
+  "lat": 29.01229902
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Benisuef tile 29,-241",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, benisuef",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   29,
+   -241
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "footway": 1
+ },
+ "roads": [
+  {
+   "id": "way/182029560",
+   "class": "primary",
+   "name": "طريق المنيا, الواسطى",
+   "centreline": [
+    [
+     -197.84,
+     -512.0
+    ],
+    [
+     -352.25,
+     -412.13
+    ],
+    [
+     -512.0,
+     -309.26
+    ]
+   ]
+  },
+  {
+   "id": "way/816091087",
+   "class": "primary",
+   "name": "طريق المنيا, الواسطى",
+   "centreline": [
+    [
+     -512.0,
+     -272.71
+    ],
+    [
+     -443.41,
+     -317.05
+    ],
+    [
+     -141.05,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/816904895",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -352.25,
+     -412.13
+    ],
+    [
+     -414.69,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

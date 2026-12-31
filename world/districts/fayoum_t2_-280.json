@@ -1,0 +1,157 @@
+{
+ "id": "fayoum_t2_-280",
+ "builder": "osm",
+ "name": "Fayoum tile 2,-280",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.82576433,
+  "lat": 29.37105021
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fayoum tile 2,-280",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fayoum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   2,
+   -280
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/246422873",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     21.1,
+     512.0
+    ],
+    [
+     24.14,
+     507.11
+    ],
+    [
+     35.2,
+     491.74
+    ],
+    [
+     46.53,
+     478.61
+    ],
+    [
+     58.92,
+     471.84
+    ],
+    [
+     74.38,
+     464.56
+    ],
+    [
+     97.16,
+     453.76
+    ],
+    [
+     122.75,
+     438.28
+    ],
+    [
+     144.29,
+     421.85
+    ],
+    [
+     177.12,
+     389.35
+    ],
+    [
+     193.11,
+     375.95
+    ],
+    [
+     203.84,
+     368.19
+    ],
+    [
+     211.09,
+     362.95
+    ],
+    [
+     288.05,
+     311.71
+    ],
+    [
+     292.78,
+     308.56
+    ],
+    [
+     310.38,
+     299.97
+    ],
+    [
+     326.63,
+     294.9
+    ],
+    [
+     339.15,
+     292.56
+    ],
+    [
+     351.28,
+     291.38
+    ],
+    [
+     356.61,
+     291.38
+    ],
+    [
+     361.55,
+     291.38
+    ],
+    [
+     370.47,
+     291.51
+    ],
+    [
+     383.53,
+     292.29
+    ],
+    [
+     398.19,
+     293.98
+    ],
+    [
+     421.01,
+     296.99
+    ],
+    [
+     472.54,
+     301.92
+    ],
+    [
+     491.87,
+     303.75
+    ],
+    [
+     512.0,
+     303.98
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

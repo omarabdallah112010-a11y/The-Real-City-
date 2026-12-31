@@ -1,0 +1,145 @@
+{
+ "id": "shibinelkom_t22_-402",
+ "builder": "osm",
+ "name": "Shibinelkom tile 22,-402",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.03187893,
+  "lat": 30.49329753
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Shibinelkom tile 22,-402",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, shibinelkom",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   22,
+   -402
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/98327558",
+   "class": "tertiary",
+   "name": "شارع احمد حشمت",
+   "centreline": [
+    [
+     -133.91,
+     -512.0
+    ],
+    [
+     -133.53,
+     -482.14
+    ],
+    [
+     -132.72,
+     -461.31
+    ],
+    [
+     -132.0,
+     -456.16
+    ],
+    [
+     -130.59,
+     -451.02
+    ],
+    [
+     -122.33,
+     -424.51
+    ],
+    [
+     -112.74,
+     -410.37
+    ],
+    [
+     -103.14,
+     -399.18
+    ],
+    [
+     -71.42,
+     -365.6
+    ],
+    [
+     -41.05,
+     -335.76
+    ],
+    [
+     -15.2,
+     -319.81
+    ],
+    [
+     9.33,
+     -307.72
+    ],
+    [
+     32.24,
+     -301.28
+    ],
+    [
+     57.03,
+     -296.65
+    ],
+    [
+     71.15,
+     -294.08
+    ],
+    [
+     97.54,
+     -291.77
+    ],
+    [
+     152.17,
+     -290.22
+    ],
+    [
+     240.38,
+     -290.35
+    ],
+    [
+     283.03,
+     -290.73
+    ],
+    [
+     341.64,
+     -293.94
+    ],
+    [
+     381.1,
+     -294.59
+    ],
+    [
+     409.36,
+     -293.82
+    ],
+    [
+     447.47,
+     -290.99
+    ],
+    [
+     483.03,
+     -286.74
+    ],
+    [
+     512.0,
+     -283.11
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

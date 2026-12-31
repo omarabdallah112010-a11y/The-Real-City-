@@ -1,0 +1,136 @@
+{
+ "id": "matruh_t-339_-496",
+ "builder": "osm",
+ "name": "Matruh tile -339,-496",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.31151037,
+  "lat": 31.35797989
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -339,-496",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -339,
+   -496
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/840982792",
+   "class": "tertiary",
+   "name": "شارع علم الروم",
+   "centreline": [
+    [
+     512.0,
+     113.53
+    ],
+    [
+     479.22,
+     112.77
+    ],
+    [
+     383.49,
+     111.77
+    ],
+    [
+     224.64,
+     110.42
+    ],
+    [
+     129.85,
+     109.49
+    ],
+    [
+     79.26,
+     109.38
+    ],
+    [
+     -69.45,
+     108.56
+    ],
+    [
+     -142.08,
+     107.32
+    ],
+    [
+     -211.91,
+     107.49
+    ],
+    [
+     -383.13,
+     105.2
+    ],
+    [
+     -512.0,
+     101.82
+    ]
+   ]
+  },
+  {
+   "id": "way/840982793",
+   "class": "tertiary",
+   "name": "شارع علم الروم",
+   "centreline": [
+    [
+     -512.0,
+     115.53
+    ],
+    [
+     -380.21,
+     118.72
+    ],
+    [
+     -212.04,
+     120.62
+    ],
+    [
+     -171.24,
+     120.88
+    ],
+    [
+     -69.72,
+     122.23
+    ],
+    [
+     130.63,
+     122.23
+    ],
+    [
+     137.75,
+     122.34
+    ],
+    [
+     226.36,
+     123.53
+    ],
+    [
+     479.48,
+     126.76
+    ],
+    [
+     512.0,
+     127.5
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

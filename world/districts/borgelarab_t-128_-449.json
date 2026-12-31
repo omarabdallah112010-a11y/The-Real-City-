@@ -1,0 +1,311 @@
+{
+ "id": "borgelarab_t-128_-449",
+ "builder": "osm",
+ "name": "Borgelarab tile -128,-449",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.48601942,
+  "lat": 30.92563871
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Borgelarab tile -128,-449",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, borgelarab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -128,
+   -449
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5,
+  "track": 3
+ },
+ "roads": [
+  {
+   "id": "way/415603323",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     81.48,
+     -490.28
+    ],
+    [
+     53.61,
+     -476.45
+    ],
+    [
+     18.44,
+     -458.39
+    ],
+    [
+     -13.28,
+     -442.52
+    ],
+    [
+     -42.59,
+     -427.28
+    ],
+    [
+     -136.41,
+     -381.36
+    ],
+    [
+     -146.23,
+     -369.32
+    ],
+    [
+     -147.93,
+     -364.78
+    ],
+    [
+     -149.06,
+     -359.53
+    ],
+    [
+     -149.19,
+     -355.62
+    ],
+    [
+     -148.13,
+     -350.89
+    ],
+    [
+     -137.87,
+     -329.63
+    ],
+    [
+     -39.26,
+     -146.17
+    ],
+    [
+     2.71,
+     -66.58
+    ],
+    [
+     28.5,
+     -21.12
+    ],
+    [
+     44.29,
+     5.08
+    ],
+    [
+     53.29,
+     18.13
+    ],
+    [
+     56.42,
+     22.42
+    ],
+    [
+     63.41,
+     29.4
+    ],
+    [
+     69.47,
+     32.67
+    ],
+    [
+     73.87,
+     33.51
+    ],
+    [
+     78.8,
+     33.51
+    ],
+    [
+     85.26,
+     32.42
+    ],
+    [
+     112.25,
+     21.72
+    ],
+    [
+     151.89,
+     2.57
+    ],
+    [
+     167.82,
+     -5.75
+    ],
+    [
+     215.79,
+     -30.66
+    ],
+    [
+     232.58,
+     -39.5
+    ],
+    [
+     372.77,
+     -110.06
+    ],
+    [
+     512.0,
+     -180.27
+    ]
+   ]
+  },
+  {
+   "id": "way/415604030",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     484.45,
+     -28.45
+    ],
+    [
+     512.0,
+     -41.72
+    ]
+   ]
+  },
+  {
+   "id": "way/415605537",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     81.48,
+     -490.28
+    ],
+    [
+     69.65,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/415605909",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     324.1,
+     55.23
+    ],
+    [
+     391.52,
+     21.04
+    ],
+    [
+     484.45,
+     -28.45
+    ]
+   ]
+  },
+  {
+   "id": "way/415606416",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     484.45,
+     -28.45
+    ],
+    [
+     501.39,
+     -2.48
+    ],
+    [
+     512.0,
+     19.86
+    ]
+   ]
+  },
+  {
+   "id": "way/415606434",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     124.89,
+     -512.0
+    ],
+    [
+     81.48,
+     -490.28
+    ]
+   ]
+  },
+  {
+   "id": "way/672311644",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     504.55,
+     -250.21
+    ],
+    [
+     512.0,
+     -253.99
+    ]
+   ]
+  },
+  {
+   "id": "way/693534909",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -235.35
+    ],
+    [
+     504.55,
+     -250.21
+    ],
+    [
+     443.98,
+     -359.58
+    ],
+    [
+     441.65,
+     -366.95
+    ],
+    [
+     442.32,
+     -374.9
+    ],
+    [
+     446.72,
+     -389.78
+    ],
+    [
+     453.65,
+     -402.17
+    ],
+    [
+     462.04,
+     -408.96
+    ],
+    [
+     472.0,
+     -414.22
+    ],
+    [
+     512.0,
+     -433.5
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

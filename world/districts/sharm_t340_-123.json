@@ -1,0 +1,159 @@
+{
+ "id": "sharm_t340_-123",
+ "builder": "osm",
+ "name": "Sharm tile 340,-123",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.30910109,
+  "lat": 27.92684669
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 340,-123",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   340,
+   -123
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "service": 1,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/174394205",
+   "class": "secondary",
+   "name": "شارع السفارى",
+   "centreline": [
+    [
+     -11.58,
+     -512.0
+    ],
+    [
+     49.03,
+     -478.53
+    ],
+    [
+     237.65,
+     -373.18
+    ],
+    [
+     299.69,
+     -338.27
+    ],
+    [
+     363.87,
+     -304.14
+    ],
+    [
+     493.82,
+     -230.58
+    ],
+    [
+     512.0,
+     -220.89
+    ]
+   ]
+  },
+  {
+   "id": "way/276514647",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -501.16
+    ],
+    [
+     -470.01,
+     -478.54
+    ]
+   ]
+  },
+  {
+   "id": "way/702949267",
+   "class": "secondary",
+   "name": "شارع السفارى",
+   "centreline": [
+    [
+     512.0,
+     -230.06
+    ],
+    [
+     499.5,
+     -236.77
+    ],
+    [
+     369.6,
+     -310.82
+    ],
+    [
+     305.82,
+     -344.6
+    ],
+    [
+     243.35,
+     -379.98
+    ],
+    [
+     54.0,
+     -483.94
+    ],
+    [
+     5.02,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1167577217",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     -444.96,
+     -512.0
+    ],
+    [
+     -470.01,
+     -478.54
+    ],
+    [
+     -512.0,
+     -418.81
+    ]
+   ]
+  },
+  {
+   "id": "way/1167577218",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     -512.0,
+     -340.22
+    ],
+    [
+     -388.67,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

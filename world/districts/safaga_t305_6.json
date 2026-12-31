@@ -1,0 +1,193 @@
+{
+ "id": "safaga_t305_6",
+ "builder": "osm",
+ "name": "Safaga tile 305,6",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.94840054,
+  "lat": 26.74020813
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 305,6",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   305,
+   6
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/681903353",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -68.38
+    ],
+    [
+     -501.69,
+     -60.99
+    ],
+    [
+     -498.59,
+     -58.09
+    ],
+    [
+     -496.82,
+     -55.21
+    ]
+   ]
+  },
+  {
+   "id": "way/681903355",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -11.37
+    ],
+    [
+     -496.76,
+     -47.91
+    ],
+    [
+     -496.27,
+     -51.63
+    ],
+    [
+     -496.82,
+     -55.21
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/114807211",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -405.06,
+     -512.0
+    ],
+    [
+     -415.58,
+     -499.95
+    ],
+    [
+     -435.22,
+     -493.24
+    ],
+    [
+     -455.6,
+     -497.25
+    ],
+    [
+     -471.24,
+     -510.91
+    ],
+    [
+     -471.61,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/114807285",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -512.0,
+     -512.0
+    ],
+    [
+     -501.46,
+     -512.0
+    ],
+    [
+     -453.35,
+     -451.63
+    ],
+    [
+     -462.12,
+     -444.65
+    ],
+    [
+     -475.06,
+     -434.32
+    ],
+    [
+     -479.5,
+     -439.89
+    ],
+    [
+     -499.04,
+     -424.3
+    ],
+    [
+     -512.0,
+     -440.57
+    ]
+   ]
+  },
+  {
+   "id": "way/114807331",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -358.92,
+     -512.0
+    ],
+    [
+     -359.82,
+     -507.41
+    ],
+    [
+     -365.95,
+     -500.4
+    ],
+    [
+     -374.76,
+     -497.38
+    ],
+    [
+     -383.9,
+     -499.17
+    ],
+    [
+     -390.91,
+     -505.31
+    ],
+    [
+     -393.2,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

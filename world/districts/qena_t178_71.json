@@ -1,0 +1,140 @@
+{
+ "id": "qena_t178_71",
+ "builder": "osm",
+ "name": "Qena tile 178,71",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.63957282,
+  "lat": 26.14228948
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Qena tile 178,71",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, qena",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   178,
+   71
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/770657767",
+   "class": "residential",
+   "name": "طريق الترامسة, دندرة",
+   "centreline": [
+    [
+     512.0,
+     -485.73
+    ],
+    [
+     505.9,
+     -486.22
+    ],
+    [
+     492.84,
+     -487.02
+    ],
+    [
+     483.92,
+     -487.96
+    ],
+    [
+     471.39,
+     -490.24
+    ],
+    [
+     463.93,
+     -491.71
+    ],
+    [
+     454.87,
+     -492.79
+    ],
+    [
+     445.27,
+     -492.92
+    ],
+    [
+     434.08,
+     -492.39
+    ],
+    [
+     423.15,
+     -493.46
+    ],
+    [
+     411.07,
+     -495.08
+    ],
+    [
+     393.97,
+     -498.28
+    ],
+    [
+     378.65,
+     -501.76
+    ],
+    [
+     363.58,
+     -504.05
+    ],
+    [
+     346.29,
+     -505.72
+    ],
+    [
+     337.07,
+     -505.25
+    ],
+    [
+     328.47,
+     -505.93
+    ],
+    [
+     299.5,
+     -510.35
+    ],
+    [
+     286.74,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/770657767",
+   "class": "residential",
+   "name": "طريق الترامسة, دندرة",
+   "centreline": [
+    [
+     -253.42,
+     -512.0
+    ],
+    [
+     -332.81,
+     -477.51
+    ],
+    [
+     -512.0,
+     -399.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

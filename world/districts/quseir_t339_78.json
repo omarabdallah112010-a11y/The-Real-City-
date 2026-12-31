@@ -1,0 +1,133 @@
+{
+ "id": "quseir_t339_78",
+ "builder": "osm",
+ "name": "Quseir tile 339,78",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.29879536,
+  "lat": 26.07789824
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Quseir tile 339,78",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, quseir",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   339,
+   78
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1,
+  "primary": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/131079224",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     325.22,
+     327.16
+    ],
+    [
+     256.62,
+     369.02
+    ]
+   ]
+  },
+  {
+   "id": "way/321566894",
+   "class": "primary",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     348.22,
+     512.0
+    ],
+    [
+     337.47,
+     494.8
+    ],
+    [
+     256.62,
+     369.02
+    ],
+    [
+     41.11,
+     33.78
+    ],
+    [
+     -54.83,
+     -109.53
+    ],
+    [
+     -100.94,
+     -172.48
+    ],
+    [
+     -158.23,
+     -232.17
+    ],
+    [
+     -202.22,
+     -273.86
+    ],
+    [
+     -249.04,
+     -312.3
+    ],
+    [
+     -298.45,
+     -347.29
+    ],
+    [
+     -335.2,
+     -376.57
+    ],
+    [
+     -424.75,
+     -442.8
+    ],
+    [
+     -512.0,
+     -510.28
+    ]
+   ]
+  },
+  {
+   "id": "way/1331306252",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     -281.89,
+     512.0
+    ],
+    [
+     -364.71,
+     340.3
+    ],
+    [
+     -512.0,
+     44.87
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

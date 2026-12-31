@@ -1,0 +1,72 @@
+{
+ "id": "sadat_t-21_-384",
+ "builder": "osm",
+ "name": "Sadat tile -21,-384",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.58873253,
+  "lat": 30.32772005
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sadat tile -21,-384",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sadat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -21,
+   -384
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/267598511",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -396.79,
+     -509.87
+    ],
+    [
+     -401.56,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/670170979",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -455.15,
+     -512.0
+    ],
+    [
+     -430.9,
+     -500.98
+    ],
+    [
+     -407.78,
+     -489.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

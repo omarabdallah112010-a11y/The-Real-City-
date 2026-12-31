@@ -1,0 +1,111 @@
+{
+ "id": "matruh_t-347_-490",
+ "builder": "osm",
+ "name": "Matruh tile -347,-490",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.22906453,
+  "lat": 31.3027874
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -347,-490",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -347,
+   -490
+  ]
+ ],
+ "road_class_counts": {
+  "service": 3
+ },
+ "roads": [
+  {
+   "id": "way/101499093",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     10.73,
+     -512.0
+    ],
+    [
+     -39.46,
+     -471.93
+    ],
+    [
+     -120.74,
+     -411.98
+    ]
+   ]
+  },
+  {
+   "id": "way/591246211",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     418.22,
+     208.75
+    ],
+    [
+     441.32,
+     211.14
+    ],
+    [
+     460.25,
+     212.8
+    ],
+    [
+     482.91,
+     215.86
+    ],
+    [
+     512.0,
+     221.09
+    ]
+   ]
+  },
+  {
+   "id": "way/769552101",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     253.94
+    ],
+    [
+     496.76,
+     248.26
+    ],
+    [
+     485.84,
+     242.9
+    ],
+    [
+     474.11,
+     235.51
+    ],
+    [
+     441.32,
+     211.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,53 @@
+{
+ "id": "newcairo_t58_-352",
+ "builder": "osm",
+ "name": "Newcairo tile 58,-352",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.40288521,
+  "lat": 30.0333601
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Newcairo tile 58,-352",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, newcairo",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   58,
+   -352
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/1008152376",
+   "class": "tertiary",
+   "name": "طريق الفطيم",
+   "centreline": [
+    [
+     454.41,
+     -443.12
+    ],
+    [
+     512.0,
+     -445.04
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,308 @@
+{
+ "id": "banha_t35_-404",
+ "builder": "osm",
+ "name": "Banha tile 35,-404",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.16585342,
+  "lat": 30.51169502
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 35,-404",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   35,
+   -404
+  ]
+ ],
+ "road_class_counts": {
+  "path": 2,
+  "track": 2,
+  "residential": 1,
+  "unclassified": 2,
+  "trunk": 2,
+  "trunk_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/740137500",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     506.46,
+     243.26
+    ],
+    [
+     509.75,
+     246.76
+    ]
+   ]
+  },
+  {
+   "id": "way/740152132",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     278.85,
+     484.48
+    ],
+    [
+     286.25,
+     490.15
+    ],
+    [
+     294.14,
+     495.17
+    ],
+    [
+     302.46,
+     499.52
+    ],
+    [
+     311.13,
+     503.13
+    ],
+    [
+     320.1,
+     506.01
+    ],
+    [
+     329.3,
+     508.1
+    ],
+    [
+     338.47,
+     509.73
+    ],
+    [
+     353.48,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/740152136",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     287.44,
+     512.0
+    ],
+    [
+     280.52,
+     507.96
+    ],
+    [
+     271.99,
+     501.74
+    ],
+    [
+     264.17,
+     494.71
+    ]
+   ]
+  },
+  {
+   "id": "way/768583292",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     509.75,
+     246.76
+    ],
+    [
+     512.0,
+     249.14
+    ]
+   ]
+  },
+  {
+   "id": "way/768583293",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     213.5,
+     512.0
+    ],
+    [
+     214.59,
+     510.7
+    ],
+    [
+     219.25,
+     489.23
+    ]
+   ]
+  },
+  {
+   "id": "way/768588139",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     237.91,
+     499.77
+    ],
+    [
+     236.66,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/970342636",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     271.95
+    ],
+    [
+     285.77,
+     478.21
+    ],
+    [
+     278.85,
+     484.48
+    ],
+    [
+     271.68,
+     490.15
+    ],
+    [
+     264.17,
+     494.71
+    ],
+    [
+     257.62,
+     499.38
+    ],
+    [
+     252.3,
+     500.93
+    ],
+    [
+     246.97,
+     502.21
+    ],
+    [
+     242.7,
+     502.47
+    ],
+    [
+     239.97,
+     501.44
+    ],
+    [
+     237.91,
+     499.77
+    ],
+    [
+     229.5,
+     483.96
+    ]
+   ]
+  },
+  {
+   "id": "way/1307031723",
+   "class": "trunk",
+   "name": "طريق القاهرة, الاسكندرية الزراعى",
+   "centreline": [
+    [
+     -451.23,
+     512.0
+    ],
+    [
+     -464.88,
+     482.28
+    ],
+    [
+     -493.13,
+     417.45
+    ],
+    [
+     -512.0,
+     374.45
+    ]
+   ]
+  },
+  {
+   "id": "way/1307031725",
+   "class": "trunk",
+   "name": "طريق القاهرة, الاسكندرية الزراعى",
+   "centreline": [
+    [
+     -512.0,
+     407.35
+    ],
+    [
+     -506.19,
+     420.8
+    ],
+    [
+     -464.85,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1307031727",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     431.99
+    ],
+    [
+     -479.94,
+     502.09
+    ],
+    [
+     -475.37,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1307031728",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -437.75,
+     512.0
+    ],
+    [
+     -482.73,
+     413.08
+    ],
+    [
+     -512.0,
+     345.26
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

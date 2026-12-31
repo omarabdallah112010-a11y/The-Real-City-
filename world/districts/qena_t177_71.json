@@ -1,0 +1,156 @@
+{
+ "id": "qena_t177_71",
+ "builder": "osm",
+ "name": "Qena tile 177,71",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.62926709,
+  "lat": 26.14228948
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Qena tile 177,71",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, qena",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   177,
+   71
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/770657767",
+   "class": "residential",
+   "name": "طريق الترامسة, دندرة",
+   "centreline": [
+    [
+     512.0,
+     -399.92
+    ],
+    [
+     496.51,
+     -393.22
+    ],
+    [
+     401.13,
+     -354.15
+    ],
+    [
+     387.97,
+     -348.24
+    ],
+    [
+     374.07,
+     -342.16
+    ],
+    [
+     360.36,
+     -335.65
+    ],
+    [
+     344.59,
+     -327.45
+    ],
+    [
+     330.22,
+     -320.81
+    ],
+    [
+     315.78,
+     -314.33
+    ],
+    [
+     301.28,
+     -308.03
+    ],
+    [
+     81.82,
+     -215.92
+    ],
+    [
+     65.23,
+     -209.69
+    ],
+    [
+     49.17,
+     -202.21
+    ],
+    [
+     33.71,
+     -193.55
+    ],
+    [
+     15.26,
+     -185.74
+    ],
+    [
+     -3.37,
+     -178.39
+    ],
+    [
+     -22.17,
+     -171.5
+    ],
+    [
+     -40.87,
+     -165.08
+    ],
+    [
+     -47.49,
+     -163.11
+    ],
+    [
+     -54.04,
+     -161.91
+    ],
+    [
+     -60.69,
+     -161.5
+    ],
+    [
+     -231.72,
+     -158.42
+    ],
+    [
+     -360.8,
+     -155.6
+    ],
+    [
+     -512.0,
+     -151.25
+    ]
+   ]
+  },
+  {
+   "id": "way/770657767",
+   "class": "residential",
+   "name": "طريق الترامسة, دندرة",
+   "centreline": [
+    [
+     -512.0,
+     162.17
+    ],
+    [
+     -502.29,
+     179.06
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

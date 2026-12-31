@@ -1,0 +1,236 @@
+{
+ "id": "qena_t189_75",
+ "builder": "osm",
+ "name": "Qena tile 189,75",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.75293585,
+  "lat": 26.10549449
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Qena tile 189,75",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, qena",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   189,
+   75
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/419050320",
+   "class": "residential",
+   "name": "شارع الترعه",
+   "centreline": [
+    [
+     -361.71,
+     -512.0
+    ],
+    [
+     -327.72,
+     -460.3
+    ],
+    [
+     -309.77,
+     -432.98
+    ],
+    [
+     -273.32,
+     -377.52
+    ],
+    [
+     -210.29,
+     -280.69
+    ],
+    [
+     -187.37,
+     -245.47
+    ],
+    [
+     -165.11,
+     -211.79
+    ],
+    [
+     -159.37,
+     -203.13
+    ],
+    [
+     -141.99,
+     -176.84
+    ],
+    [
+     -122.75,
+     -147.74
+    ],
+    [
+     -80.89,
+     -84.43
+    ],
+    [
+     -66.34,
+     -62.43
+    ],
+    [
+     -47.98,
+     -32.72
+    ],
+    [
+     -36.39,
+     -13.42
+    ],
+    [
+     -26.79,
+     4.94
+    ],
+    [
+     -24.43,
+     9.89
+    ],
+    [
+     23.18,
+     109.65
+    ],
+    [
+     38.23,
+     142.23
+    ],
+    [
+     71.13,
+     215.02
+    ],
+    [
+     97.35,
+     273.03
+    ],
+    [
+     145.92,
+     380.47
+    ],
+    [
+     187.34,
+     466.53
+    ],
+    [
+     193.2,
+     480.74
+    ],
+    [
+     198.67,
+     495.89
+    ],
+    [
+     202.42,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/773843209",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -443.79,
+     512.0
+    ],
+    [
+     -449.35,
+     487.04
+    ],
+    [
+     -462.8,
+     436.91
+    ],
+    [
+     -466.47,
+     422.98
+    ],
+    [
+     -468.14,
+     416.66
+    ],
+    [
+     -475.33,
+     400.3
+    ],
+    [
+     -486.12,
+     379.12
+    ],
+    [
+     -497.45,
+     358.47
+    ],
+    [
+     -512.0,
+     333.96
+    ]
+   ]
+  },
+  {
+   "id": "way/838155006",
+   "class": "primary",
+   "name": "شارع الترعه",
+   "centreline": [
+    [
+     -512.0,
+     244.16
+    ],
+    [
+     -488.55,
+     273.86
+    ],
+    [
+     -459.99,
+     314.99
+    ],
+    [
+     -442.02,
+     345.07
+    ],
+    [
+     -429.35,
+     371.87
+    ],
+    [
+     -416.3,
+     400.97
+    ],
+    [
+     -412.67,
+     411.81
+    ],
+    [
+     -409.11,
+     422.42
+    ],
+    [
+     -404.49,
+     441.54
+    ],
+    [
+     -390.36,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

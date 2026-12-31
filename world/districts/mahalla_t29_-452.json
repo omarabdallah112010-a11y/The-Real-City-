@@ -1,0 +1,154 @@
+{
+ "id": "mahalla_t29_-452",
+ "builder": "osm",
+ "name": "Mahalla tile 29,-452",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.10401904,
+  "lat": 30.95323495
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mahalla tile 29,-452",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mahalla",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   29,
+   -452
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 4,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/739853374",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     421.98,
+     -512.0
+    ],
+    [
+     452.36,
+     -402.22
+    ],
+    [
+     459.46,
+     -371.21
+    ]
+   ]
+  },
+  {
+   "id": "way/739869242",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     431.54,
+     -245.89
+    ],
+    [
+     458.31,
+     -237.18
+    ],
+    [
+     512.0,
+     -225.79
+    ]
+   ]
+  },
+  {
+   "id": "way/744374103",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -289.49
+    ],
+    [
+     489.56,
+     -292.92
+    ]
+   ]
+  },
+  {
+   "id": "way/744374104",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     459.46,
+     -371.21
+    ],
+    [
+     480.91,
+     -311.11
+    ],
+    [
+     483.57,
+     -305.73
+    ],
+    [
+     486.57,
+     -298.69
+    ],
+    [
+     489.56,
+     -292.92
+    ]
+   ]
+  },
+  {
+   "id": "way/1597282349",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     452.36,
+     -402.22
+    ],
+    [
+     441.93,
+     -401.69
+    ],
+    [
+     431.27,
+     -400.15
+    ],
+    [
+     426.74,
+     -395.8
+    ],
+    [
+     425.67,
+     -387.86
+    ],
+    [
+     427.8,
+     -336.9
+    ],
+    [
+     425.7,
+     -329.97
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

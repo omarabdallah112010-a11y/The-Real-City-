@@ -1,0 +1,203 @@
+{
+ "id": "6thoctober_t17_-340",
+ "builder": "osm",
+ "name": "6thoctober tile 17,-340",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.98035028,
+  "lat": 29.92297512
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 6thoctober tile 17,-340",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 6thoctober",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   17,
+   -340
+  ]
+ ],
+ "road_class_counts": {
+  "service": 3,
+  "residential": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/98776366",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -473.8,
+     397.45
+    ],
+    [
+     -374.37,
+     236.22
+    ],
+    [
+     -369.32,
+     219.39
+    ],
+    [
+     -368.24,
+     202.84
+    ],
+    [
+     -369.05,
+     183.17
+    ],
+    [
+     -366.91,
+     169.96
+    ],
+    [
+     -361.85,
+     155.47
+    ],
+    [
+     -242.19,
+     -39.77
+    ],
+    [
+     -241.26,
+     -42.88
+    ],
+    [
+     -241.46,
+     -46.18
+    ],
+    [
+     -243.12,
+     -48.96
+    ],
+    [
+     -245.99,
+     -51.42
+    ],
+    [
+     -266.13,
+     -65.83
+    ],
+    [
+     -316.14,
+     -101.62
+    ],
+    [
+     -325.6,
+     -107.57
+    ],
+    [
+     -336.26,
+     -110.03
+    ],
+    [
+     -488.98,
+     -117.8
+    ],
+    [
+     -498.71,
+     -117.8
+    ],
+    [
+     -510.43,
+     -116.64
+    ],
+    [
+     -512.0,
+     -116.31
+    ]
+   ]
+  },
+  {
+   "id": "way/1014540544",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     75.23,
+     -282.64
+    ],
+    [
+     -352.55,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1014540544",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -383.73,
+     -512.0
+    ],
+    [
+     -385.57,
+     -511.13
+    ],
+    [
+     -391.97,
+     -504.14
+    ],
+    [
+     -512.0,
+     -301.85
+    ]
+   ]
+  },
+  {
+   "id": "way/1175756192",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -504.47
+    ],
+    [
+     -503.37,
+     -508.54
+    ],
+    [
+     -492.75,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1267881565",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -109.05,
+     -512.0
+    ],
+    [
+     -35.24,
+     -469.25
+    ],
+    [
+     131.69,
+     -376.51
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

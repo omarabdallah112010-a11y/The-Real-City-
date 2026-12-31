@@ -1,0 +1,168 @@
+{
+ "id": "hurghada_t286_-53",
+ "builder": "osm",
+ "name": "Hurghada tile 286,-53",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.75259167,
+  "lat": 27.2829343
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Hurghada tile 286,-53",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, hurghada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   286,
+   -53
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/681937450",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     495.8
+    ],
+    [
+     511.05,
+     495.16
+    ],
+    [
+     454.08,
+     457.81
+    ],
+    [
+     388.03,
+     387.95
+    ],
+    [
+     384.83,
+     384.55
+    ],
+    [
+     341.69,
+     324.01
+    ],
+    [
+     302.96,
+     272.63
+    ],
+    [
+     293.23,
+     256.0
+    ]
+   ]
+  },
+  {
+   "id": "way/681937452",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     498.83,
+     512.0
+    ],
+    [
+     511.05,
+     495.16
+    ]
+   ]
+  },
+  {
+   "id": "way/681937457",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     322.12,
+     439.87
+    ],
+    [
+     370.76,
+     495.93
+    ],
+    [
+     391.51,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1213322061",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     403.35,
+     451.13
+    ],
+    [
+     414.46,
+     462.61
+    ],
+    [
+     432.51,
+     445.29
+    ],
+    [
+     421.4,
+     433.81
+    ]
+   ]
+  },
+  {
+   "id": "way/1213322062",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     329.57,
+     488.31
+    ],
+    [
+     348.79,
+     508.36
+    ],
+    [
+     344.97,
+     512.0
+    ],
+    [
+     369.34,
+     512.0
+    ],
+    [
+     369.7,
+     503.15
+    ],
+    [
+     343.11,
+     475.43
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

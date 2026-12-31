@@ -1,0 +1,228 @@
+{
+ "id": "safaga_t302_1",
+ "builder": "osm",
+ "name": "Safaga tile 302,1",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.91748335,
+  "lat": 26.78620188
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 302,1",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   302,
+   1
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "path": 1,
+  "unclassified": 1,
+  "service": 1,
+  "residential": 1,
+  "trunk_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/4424571",
+   "class": "trunk",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     41.53,
+     -512.0
+    ],
+    [
+     42.29,
+     -506.11
+    ],
+    [
+     60.15,
+     -375.63
+    ],
+    [
+     81.6,
+     -189.59
+    ],
+    [
+     85.6,
+     -153.48
+    ],
+    [
+     107.58,
+     20.71
+    ],
+    [
+     115.71,
+     83.09
+    ],
+    [
+     129.43,
+     190.1
+    ],
+    [
+     140.5,
+     277.53
+    ],
+    [
+     148.63,
+     337.9
+    ],
+    [
+     155.16,
+     384.82
+    ],
+    [
+     164.08,
+     464.24
+    ],
+    [
+     170.13,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/28683698",
+   "class": "trunk",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     181.45,
+     512.0
+    ],
+    [
+     175.28,
+     462.91
+    ],
+    [
+     166.22,
+     385.08
+    ],
+    [
+     154.89,
+     305.38
+    ],
+    [
+     94.26,
+     -170.0
+    ],
+    [
+     86.93,
+     -229.04
+    ],
+    [
+     72.94,
+     -364.84
+    ],
+    [
+     54.68,
+     -506.63
+    ],
+    [
+     54.03,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/416264239",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     54.83,
+     -152.98
+    ],
+    [
+     85.6,
+     -153.48
+    ]
+   ]
+  },
+  {
+   "id": "way/588579885",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     223.97,
+     -512.0
+    ],
+    [
+     74.54,
+     -507.26
+    ],
+    [
+     54.68,
+     -506.63
+    ]
+   ]
+  },
+  {
+   "id": "way/588579886",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     374.44,
+     423.74
+    ],
+    [
+     343.73,
+     -333.64
+    ],
+    [
+     336.66,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/588579887",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     473.91,
+     -512.0
+    ],
+    [
+     495.79,
+     83.31
+    ]
+   ]
+  },
+  {
+   "id": "way/754269654",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     164.08,
+     464.24
+    ],
+    [
+     175.28,
+     462.91
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,219 @@
+{
+ "id": "arish_t287_-469",
+ "builder": "osm",
+ "name": "Arish tile 287,-469",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.7628974,
+  "lat": 31.10961368
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Arish tile 287,-469",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, arish",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   287,
+   -469
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/413467969",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -129.39,
+     -456.05
+    ],
+    [
+     -126.39,
+     -485.12
+    ],
+    [
+     -124.12,
+     -498.86
+    ],
+    [
+     -122.2,
+     -510.24
+    ],
+    [
+     -122.01,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/415168781",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -31.3,
+     412.06
+    ],
+    [
+     -47.97,
+     358.94
+    ],
+    [
+     -57.16,
+     327.23
+    ],
+    [
+     -61.43,
+     316.49
+    ],
+    [
+     -67.3,
+     305.63
+    ],
+    [
+     -78.62,
+     283.26
+    ],
+    [
+     -83.28,
+     273.8
+    ],
+    [
+     -86.22,
+     265.62
+    ],
+    [
+     -100.34,
+     229.83
+    ],
+    [
+     -115.53,
+     187.65
+    ],
+    [
+     -126.99,
+     164.13
+    ],
+    [
+     -145.11,
+     137.54
+    ],
+    [
+     -169.63,
+     104.82
+    ],
+    [
+     -197.35,
+     70.82
+    ],
+    [
+     -230.93,
+     16.88
+    ],
+    [
+     -265.32,
+     -51.12
+    ],
+    [
+     -277.31,
+     -64.92
+    ],
+    [
+     -291.43,
+     -77.2
+    ],
+    [
+     -347.13,
+     -113.49
+    ]
+   ]
+  },
+  {
+   "id": "way/415169635",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -325.27
+    ],
+    [
+     -497.97,
+     -311.62
+    ],
+    [
+     -484.39,
+     -294.49
+    ],
+    [
+     -467.59,
+     -259.47
+    ],
+    [
+     -456.4,
+     -233.65
+    ],
+    [
+     -444.41,
+     -211.41
+    ],
+    [
+     -428.69,
+     -191.98
+    ],
+    [
+     -411.53,
+     -172.81
+    ],
+    [
+     -347.13,
+     -113.49
+    ]
+   ]
+  },
+  {
+   "id": "way/415169664",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -126.32
+    ],
+    [
+     -451.23,
+     -122.53
+    ],
+    [
+     -376.75,
+     -114.61
+    ],
+    [
+     -358.0,
+     -113.01
+    ],
+    [
+     -347.13,
+     -113.49
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

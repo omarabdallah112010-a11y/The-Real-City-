@@ -1,0 +1,170 @@
+{
+ "id": "mahalla_t36_-450",
+ "builder": "osm",
+ "name": "Mahalla tile 36,-450",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.17615915,
+  "lat": 30.93483745
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mahalla tile 36,-450",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mahalla",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   36,
+   -450
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 4
+ },
+ "roads": [
+  {
+   "id": "way/602329024",
+   "class": "secondary",
+   "name": "طريق المحله, شبرا بابل",
+   "centreline": [
+    [
+     -332.6,
+     512.0
+    ],
+    [
+     -332.68,
+     511.8
+    ],
+    [
+     -512.0,
+     45.63
+    ]
+   ]
+  },
+  {
+   "id": "way/742176091",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     142.85,
+     -512.0
+    ],
+    [
+     126.18,
+     -463.32
+    ]
+   ]
+  },
+  {
+   "id": "way/742176094",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     124.53,
+     -512.0
+    ],
+    [
+     124.04,
+     -510.44
+    ]
+   ]
+  },
+  {
+   "id": "way/761491418",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     103.97,
+     -390.9
+    ],
+    [
+     91.86,
+     -394.89
+    ],
+    [
+     90.26,
+     -395.97
+    ],
+    [
+     89.58,
+     -397.08
+    ],
+    [
+     89.39,
+     -398.14
+    ],
+    [
+     89.51,
+     -399.52
+    ],
+    [
+     124.04,
+     -510.44
+    ]
+   ]
+  },
+  {
+   "id": "way/761491419",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -142.01,
+     512.0
+    ],
+    [
+     -131.81,
+     465.59
+    ],
+    [
+     -92.63,
+     297.32
+    ],
+    [
+     -56.12,
+     156.45
+    ],
+    [
+     -37.2,
+     86.02
+    ],
+    [
+     -18.81,
+     19.95
+    ],
+    [
+     28.22,
+     -139.48
+    ],
+    [
+     85.67,
+     -331.17
+    ],
+    [
+     103.97,
+     -390.9
+    ],
+    [
+     126.18,
+     -463.32
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

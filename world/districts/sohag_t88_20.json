@@ -1,0 +1,168 @@
+{
+ "id": "sohag_t88_20",
+ "builder": "osm",
+ "name": "Sohag tile 88,20",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.71205711,
+  "lat": 26.61142566
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sohag tile 88,20",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sohag",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   88,
+   20
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/166765476",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     367.36,
+     512.0
+    ],
+    [
+     348.64,
+     434.94
+    ],
+    [
+     317.93,
+     310.14
+    ],
+    [
+     308.15,
+     267.36
+    ],
+    [
+     307.53,
+     264.99
+    ],
+    [
+     306.6,
+     263.58
+    ],
+    [
+     305.44,
+     262.84
+    ],
+    [
+     303.92,
+     262.52
+    ],
+    [
+     302.05,
+     262.58
+    ],
+    [
+     271.68,
+     269.23
+    ],
+    [
+     267.82,
+     269.27
+    ],
+    [
+     264.76,
+     268.16
+    ],
+    [
+     262.52,
+     265.99
+    ],
+    [
+     259.89,
+     261.35
+    ],
+    [
+     257.5,
+     254.82
+    ],
+    [
+     246.04,
+     215.78
+    ],
+    [
+     243.51,
+     202.42
+    ],
+    [
+     239.51,
+     177.06
+    ],
+    [
+     235.9,
+     144.23
+    ],
+    [
+     232.18,
+     115.8
+    ],
+    [
+     227.25,
+     88.97
+    ],
+    [
+     220.72,
+     54.93
+    ]
+   ]
+  },
+  {
+   "id": "way/764153429",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     485.42,
+     512.0
+    ],
+    [
+     495.29,
+     485.6
+    ],
+    [
+     495.76,
+     482.23
+    ],
+    [
+     495.29,
+     480.06
+    ],
+    [
+     494.09,
+     478.06
+    ],
+    [
+     491.49,
+     476.59
+    ],
+    [
+     464.71,
+     469.12
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

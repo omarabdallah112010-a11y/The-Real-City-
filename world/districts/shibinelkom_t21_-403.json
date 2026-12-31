@@ -1,0 +1,247 @@
+{
+ "id": "shibinelkom_t21_-403",
+ "builder": "osm",
+ "name": "Shibinelkom tile 21,-403",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.0215732,
+  "lat": 30.50249628
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Shibinelkom tile 21,-403",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, shibinelkom",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   21,
+   -403
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/738247760",
+   "class": "unclassified",
+   "name": "شارع الشهيد العقيد عاصم فرج",
+   "centreline": [
+    [
+     31.18,
+     -430.07
+    ],
+    [
+     25.05,
+     -444.03
+    ],
+    [
+     22.52,
+     -450.54
+    ],
+    [
+     20.02,
+     -456.74
+    ],
+    [
+     17.66,
+     -462.88
+    ],
+    [
+     14.98,
+     -476.13
+    ],
+    [
+     8.64,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/752326579",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -359.59,
+     -512.0
+    ],
+    [
+     -475.66,
+     -499.28
+    ],
+    [
+     -512.0,
+     -495.4
+    ]
+   ]
+  },
+  {
+   "id": "way/752326581",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -286.48,
+     -512.0
+    ],
+    [
+     -285.64,
+     -481.66
+    ],
+    [
+     -280.71,
+     -393.42
+    ],
+    [
+     -277.78,
+     -344.67
+    ],
+    [
+     -270.84,
+     -291.29
+    ],
+    [
+     -265.12,
+     -249.87
+    ],
+    [
+     -261.65,
+     -235.09
+    ],
+    [
+     -255.79,
+     -209.62
+    ],
+    [
+     -251.39,
+     -182.73
+    ],
+    [
+     -247.93,
+     -159.58
+    ],
+    [
+     -237.13,
+     -102.21
+    ],
+    [
+     -220.87,
+     -4.07
+    ],
+    [
+     -211.28,
+     44.05
+    ],
+    [
+     -204.75,
+     81.47
+    ],
+    [
+     -190.09,
+     157.88
+    ],
+    [
+     -175.97,
+     244.2
+    ],
+    [
+     -161.71,
+     317.77
+    ],
+    [
+     -153.05,
+     362.54
+    ],
+    [
+     -142.26,
+     414.37
+    ],
+    [
+     -127.86,
+     472.14
+    ],
+    [
+     -122.26,
+     496.84
+    ],
+    [
+     -120.08,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/754293960",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     31.18,
+     -430.07
+    ],
+    [
+     45.64,
+     -431.5
+    ],
+    [
+     133.06,
+     -442.81
+    ],
+    [
+     179.96,
+     -446.54
+    ],
+    [
+     244.05,
+     -451.05
+    ],
+    [
+     260.45,
+     -452.46
+    ],
+    [
+     276.97,
+     -452.46
+    ],
+    [
+     296.69,
+     -451.95
+    ],
+    [
+     319.61,
+     -450.91
+    ],
+    [
+     359.18,
+     -451.3
+    ],
+    [
+     385.31,
+     -452.58
+    ],
+    [
+     425.41,
+     -455.8
+    ],
+    [
+     512.0,
+     -460.84
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

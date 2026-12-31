@@ -1,0 +1,148 @@
+{
+ "id": "aswan_t201_295",
+ "builder": "osm",
+ "name": "Aswan tile 201,295",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.87660461,
+  "lat": 24.08176982
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Aswan tile 201,295",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, aswan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   201,
+   295
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [
+  {
+   "id": "way/103964582",
+   "kind": "hotel",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     308.66,
+     260.43
+    ],
+    [
+     288.29,
+     260.43
+    ],
+    [
+     287.17,
+     302.1
+    ],
+    [
+     296.77,
+     315.98
+    ],
+    [
+     278.11,
+     320.61
+    ],
+    [
+     260.01,
+     342.6
+    ],
+    [
+     262.83,
+     353.02
+    ],
+    [
+     253.78,
+     352.44
+    ],
+    [
+     254.35,
+     370.37
+    ],
+    [
+     269.06,
+     371.53
+    ],
+    [
+     275.85,
+     379.06
+    ],
+    [
+     254.91,
+     397.58
+    ],
+    [
+     258.31,
+     406.25
+    ],
+    [
+     275.28,
+     417.25
+    ],
+    [
+     297.34,
+     398.16
+    ],
+    [
+     314.88,
+     418.41
+    ],
+    [
+     316.01,
+     429.98
+    ],
+    [
+     334.68,
+     430.56
+    ],
+    [
+     333.55,
+     420.14
+    ],
+    [
+     357.32,
+     393.53
+    ],
+    [
+     336.95,
+     369.23
+    ],
+    [
+     337.51,
+     327.56
+    ],
+    [
+     360.14,
+     303.83
+    ],
+    [
+     346.56,
+     287.05
+    ],
+    [
+     323.36,
+     306.72
+    ],
+    [
+     309.22,
+     290.52
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

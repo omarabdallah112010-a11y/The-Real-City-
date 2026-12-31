@@ -1,0 +1,124 @@
+{
+ "id": "10thramadan_t87_-378",
+ "builder": "osm",
+ "name": "10thramadan tile 87,-378",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.70175138,
+  "lat": 30.27252756
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 10thramadan tile 87,-378",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 10thramadan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   87,
+   -378
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "construction": 2
+ },
+ "roads": [
+  {
+   "id": "way/1175042214",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     386.95,
+     262.45
+    ],
+    [
+     371.31,
+     253.37
+    ],
+    [
+     356.6,
+     244.91
+    ],
+    [
+     346.58,
+     243.26
+    ],
+    [
+     335.92,
+     246.16
+    ],
+    [
+     307.78,
+     261.42
+    ],
+    [
+     284.33,
+     279.78
+    ],
+    [
+     247.22,
+     310.52
+    ],
+    [
+     221.0,
+     332.38
+    ],
+    [
+     160.66,
+     375.12
+    ]
+   ]
+  },
+  {
+   "id": "way/1349879730",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     36.54,
+     512.0
+    ],
+    [
+     55.46,
+     497.25
+    ],
+    [
+     100.34,
+     463.26
+    ],
+    [
+     368.87,
+     260.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1349879731",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     136.59,
+     512.0
+    ],
+    [
+     100.34,
+     463.26
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

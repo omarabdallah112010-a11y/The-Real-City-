@@ -1,0 +1,100 @@
+{
+ "id": "matruh_t-352_-492",
+ "builder": "osm",
+ "name": "Matruh tile -352,-492",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.17753588,
+  "lat": 31.32118489
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -352,-492",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -352,
+   -492
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/639659190",
+   "class": "primary",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     328.69,
+     28.98
+    ],
+    [
+     358.92,
+     8.68
+    ],
+    [
+     400.62,
+     -19.64
+    ],
+    [
+     428.61,
+     -38.88
+    ],
+    [
+     512.0,
+     -97.05
+    ]
+   ]
+  },
+  {
+   "id": "way/639659193",
+   "class": "primary",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     512.0,
+     -125.5
+    ],
+    [
+     500.77,
+     -117.94
+    ],
+    [
+     415.73,
+     -60.73
+    ],
+    [
+     384.1,
+     -39.14
+    ],
+    [
+     370.37,
+     -29.96
+    ],
+    [
+     344.79,
+     -12.23
+    ],
+    [
+     313.93,
+     9.16
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

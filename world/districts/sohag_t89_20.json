@@ -1,0 +1,279 @@
+{
+ "id": "sohag_t89_20",
+ "builder": "osm",
+ "name": "Sohag tile 89,20",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.72236284,
+  "lat": 26.61142566
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sohag tile 89,20",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sohag",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   89,
+   20
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 7
+ },
+ "roads": [
+  {
+   "id": "way/87629905",
+   "class": "secondary",
+   "name": "طريق اخميم, الصوامعه",
+   "centreline": [
+    [
+     145.29,
+     512.0
+    ],
+    [
+     160.68,
+     497.82
+    ],
+    [
+     194.65,
+     466.38
+    ],
+    [
+     216.68,
+     445.97
+    ],
+    [
+     216.92,
+     445.75
+    ],
+    [
+     237.61,
+     426.58
+    ],
+    [
+     281.15,
+     386.23
+    ],
+    [
+     337.74,
+     339.13
+    ],
+    [
+     347.31,
+     331.17
+    ],
+    [
+     365.78,
+     315.8
+    ],
+    [
+     388.99,
+     296.48
+    ],
+    [
+     396.09,
+     290.57
+    ],
+    [
+     414.93,
+     276.91
+    ],
+    [
+     438.41,
+     258.21
+    ],
+    [
+     449.15,
+     250.0
+    ],
+    [
+     467.04,
+     236.33
+    ]
+   ]
+  },
+  {
+   "id": "way/771373240",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -150.94,
+     512.0
+    ],
+    [
+     -169.26,
+     494.74
+    ]
+   ]
+  },
+  {
+   "id": "way/771373241",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -49.14,
+     492.15
+    ],
+    [
+     -93.04,
+     451.1
+    ]
+   ]
+  },
+  {
+   "id": "way/771373242",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -178.05,
+     431.2
+    ],
+    [
+     -160.46,
+     448.09
+    ],
+    [
+     -138.28,
+     470.05
+    ],
+    [
+     -117.02,
+     490.34
+    ],
+    [
+     -103.9,
+     502.02
+    ],
+    [
+     -92.65,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/771373243",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -64.78,
+     508.36
+    ],
+    [
+     -61.38,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/771373245",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -14.95,
+     456.57
+    ],
+    [
+     35.16,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/771373246",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     0.77,
+     439.6
+    ],
+    [
+     54.74,
+     499.29
+    ]
+   ]
+  },
+  {
+   "id": "way/771375244",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     169.86,
+     512.0
+    ],
+    [
+     205.73,
+     478.19
+    ],
+    [
+     290.07,
+     400.11
+    ],
+    [
+     302.95,
+     389.69
+    ],
+    [
+     330.84,
+     367.13
+    ],
+    [
+     348.46,
+     352.88
+    ],
+    [
+     373.23,
+     332.83
+    ],
+    [
+     445.66,
+     273.3
+    ],
+    [
+     453.45,
+     267.7
+    ],
+    [
+     468.04,
+     259.48
+    ],
+    [
+     483.36,
+     252.81
+    ],
+    [
+     503.22,
+     243.34
+    ],
+    [
+     510.48,
+     240.27
+    ],
+    [
+     512.0,
+     239.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

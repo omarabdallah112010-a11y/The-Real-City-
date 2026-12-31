@@ -1,0 +1,108 @@
+{
+ "id": "6thoctober_t5_-343",
+ "builder": "osm",
+ "name": "6thoctober tile 5,-343",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.85668152,
+  "lat": 29.95057136
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 6thoctober tile 5,-343",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 6thoctober",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   5,
+   -343
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/100386768",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     48.66,
+     -221.71
+    ],
+    [
+     58.37,
+     -209.63
+    ],
+    [
+     327.82,
+     139.05
+    ],
+    [
+     337.35,
+     151.48
+    ],
+    [
+     348.15,
+     166.29
+    ],
+    [
+     389.38,
+     220.32
+    ],
+    [
+     434.14,
+     279.8
+    ],
+    [
+     512.0,
+     379.06
+    ]
+   ]
+  },
+  {
+   "id": "way/100386877",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     355.63
+    ],
+    [
+     350.41,
+     142.04
+    ],
+    [
+     340.98,
+     130.03
+    ],
+    [
+     75.1,
+     -222.34
+    ],
+    [
+     70.87,
+     -228.1
+    ],
+    [
+     66.31,
+     -234.05
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

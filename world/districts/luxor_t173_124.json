@@ -1,0 +1,188 @@
+{
+ "id": "luxor_t173_124",
+ "builder": "osm",
+ "name": "Luxor tile 173,124",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.58804417,
+  "lat": 25.65475581
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Luxor tile 173,124",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, luxor",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   173,
+   124
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "unclassified": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/98241209",
+   "class": "tertiary",
+   "name": "شارع الضبعه",
+   "centreline": [
+    [
+     410.48,
+     512.0
+    ],
+    [
+     411.1,
+     511.63
+    ],
+    [
+     426.43,
+     507.05
+    ],
+    [
+     446.16,
+     506.78
+    ],
+    [
+     467.0,
+     509.97
+    ],
+    [
+     480.94,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/477383510",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     412.22,
+     481.61
+    ],
+    [
+     408.24,
+     457.74
+    ],
+    [
+     405.88,
+     437.44
+    ],
+    [
+     407.31,
+     424.35
+    ],
+    [
+     409.37,
+     416.08
+    ],
+    [
+     413.92,
+     406.03
+    ],
+    [
+     427.25,
+     378.84
+    ],
+    [
+     464.8,
+     315.81
+    ],
+    [
+     512.0,
+     230.96
+    ]
+   ]
+  },
+  {
+   "id": "way/765780235",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     298.66
+    ],
+    [
+     488.85,
+     339.11
+    ],
+    [
+     487.45,
+     341.05
+    ],
+    [
+     485.92,
+     341.95
+    ],
+    [
+     483.86,
+     342.73
+    ],
+    [
+     471.33,
+     337.86
+    ]
+   ]
+  },
+  {
+   "id": "way/765780237",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     427.53,
+     479.57
+    ],
+    [
+     425.49,
+     468.02
+    ],
+    [
+     423.7,
+     457.87
+    ],
+    [
+     422.56,
+     445.28
+    ],
+    [
+     422.77,
+     433.43
+    ],
+    [
+     426.02,
+     421.19
+    ],
+    [
+     431.51,
+     407.91
+    ],
+    [
+     471.33,
+     337.86
+    ],
+    [
+     512.0,
+     264.67
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

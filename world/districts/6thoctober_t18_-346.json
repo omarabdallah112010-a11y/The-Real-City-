@@ -1,0 +1,181 @@
+{
+ "id": "6thoctober_t18_-346",
+ "builder": "osm",
+ "name": "6thoctober tile 18,-346",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.99065601,
+  "lat": 29.97816761
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 6thoctober tile 18,-346",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 6thoctober",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   18,
+   -346
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/753869090",
+   "class": "tertiary",
+   "name": "طريق الواحات الجانبي",
+   "centreline": [
+    [
+     -334.96,
+     512.0
+    ],
+    [
+     -263.54,
+     461.22
+    ],
+    [
+     -222.1,
+     433.77
+    ],
+    [
+     -209.24,
+     425.62
+    ],
+    [
+     -193.1,
+     415.84
+    ],
+    [
+     -178.31,
+     408.33
+    ],
+    [
+     -165.27,
+     401.92
+    ],
+    [
+     -151.3,
+     395.43
+    ],
+    [
+     -136.86,
+     389.9
+    ],
+    [
+     -89.68,
+     375.56
+    ],
+    [
+     -77.75,
+     371.85
+    ],
+    [
+     -65.43,
+     367.41
+    ],
+    [
+     -39.5,
+     358.22
+    ],
+    [
+     -31.18,
+     355.66
+    ],
+    [
+     14.24,
+     341.67
+    ],
+    [
+     38.38,
+     334.3
+    ],
+    [
+     59.02,
+     328.78
+    ],
+    [
+     79.85,
+     323.92
+    ],
+    [
+     100.82,
+     319.72
+    ],
+    [
+     121.93,
+     316.2
+    ],
+    [
+     148.5,
+     311.87
+    ],
+    [
+     175.15,
+     308.12
+    ],
+    [
+     201.88,
+     304.95
+    ],
+    [
+     219.08,
+     303.08
+    ],
+    [
+     252.39,
+     300.71
+    ],
+    [
+     258.36,
+     300.16
+    ],
+    [
+     286.68,
+     298.74
+    ],
+    [
+     315.02,
+     297.97
+    ],
+    [
+     340.27,
+     298.85
+    ],
+    [
+     369.94,
+     300.34
+    ],
+    [
+     420.34,
+     302.82
+    ],
+    [
+     454.86,
+     305.75
+    ],
+    [
+     489.32,
+     309.35
+    ],
+    [
+     512.0,
+     313.12
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

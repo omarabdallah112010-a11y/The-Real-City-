@@ -1,0 +1,295 @@
+{
+ "id": "10thramadan_t94_-375",
+ "builder": "osm",
+ "name": "10thramadan tile 94,-375",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.77389149,
+  "lat": 30.24493132
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 10thramadan tile 94,-375",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 10thramadan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   94,
+   -375
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 3,
+  "service": 6
+ },
+ "roads": [
+  {
+   "id": "way/583559611",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -102.55,
+     -512.0
+    ],
+    [
+     -55.69,
+     -456.4
+    ],
+    [
+     -36.95,
+     -433.93
+    ]
+   ]
+  },
+  {
+   "id": "way/583559620",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -10.95,
+     -453.5
+    ],
+    [
+     -29.81,
+     -476.51
+    ],
+    [
+     -59.09,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/699427102",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -33.84,
+     -512.0
+    ],
+    [
+     -14.5,
+     -488.42
+    ]
+   ]
+  },
+  {
+   "id": "way/699427110",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -390.0,
+     -263.38
+    ],
+    [
+     -410.54,
+     -247.71
+    ],
+    [
+     -414.09,
+     -245.0
+    ],
+    [
+     -431.57,
+     -231.65
+    ]
+   ]
+  },
+  {
+   "id": "way/699427113",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -285.6,
+     -383.12
+    ],
+    [
+     -233.55,
+     -318.15
+    ]
+   ]
+  },
+  {
+   "id": "way/699427114",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -212.86,
+     -442.43
+    ],
+    [
+     -159.42,
+     -375.77
+    ]
+   ]
+  },
+  {
+   "id": "way/1158439233",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     15.84,
+     -512.0
+    ],
+    [
+     -14.5,
+     -488.42
+    ],
+    [
+     -29.81,
+     -476.51
+    ]
+   ]
+  },
+  {
+   "id": "way/1346343512",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     7.05,
+     -467.44
+    ],
+    [
+     20.29,
+     -451.67
+    ],
+    [
+     27.77,
+     -442.08
+    ]
+   ]
+  },
+  {
+   "id": "way/1346343514",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     34.05,
+     -446.83
+    ],
+    [
+     27.36,
+     -455.54
+    ],
+    [
+     14.04,
+     -472.84
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1098885217",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -280.23,
+     -353.75
+    ],
+    [
+     -355.44,
+     -452.38
+    ],
+    [
+     -426.7,
+     -401.48
+    ],
+    [
+     -431.21,
+     -407.39
+    ],
+    [
+     -474.34,
+     -376.59
+    ],
+    [
+     -437.55,
+     -328.32
+    ],
+    [
+     -440.65,
+     -326.11
+    ],
+    [
+     -397.75,
+     -269.83
+    ]
+   ]
+  },
+  {
+   "id": "way/1098885218",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -318.91,
+     -444.52
+    ],
+    [
+     -243.9,
+     -347.34
+    ],
+    [
+     -177.02,
+     -395.68
+    ],
+    [
+     -252.02,
+     -492.87
+    ]
+   ]
+  },
+  {
+   "id": "way/1098885224",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -512.0,
+     -148.77
+    ],
+    [
+     -500.66,
+     -156.5
+    ],
+    [
+     -508.44,
+     -167.19
+    ],
+    [
+     -509.86,
+     -166.22
+    ],
+    [
+     -512.0,
+     -169.17
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

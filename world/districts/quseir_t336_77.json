@@ -1,0 +1,216 @@
+{
+ "id": "quseir_t336_77",
+ "builder": "osm",
+ "name": "Quseir tile 336,77",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.26787817,
+  "lat": 26.08709699
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Quseir tile 336,77",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, quseir",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   336,
+   77
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "residential": 1,
+  "trunk_link": 2,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/609828544",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -331.84
+    ],
+    [
+     295.68,
+     -459.38
+    ],
+    [
+     247.46,
+     -486.65
+    ],
+    [
+     202.94,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/609828553",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -427.95
+    ],
+    [
+     507.05,
+     -428.22
+    ],
+    [
+     430.33,
+     -439.26
+    ],
+    [
+     319.95,
+     -462.98
+    ],
+    [
+     314.89,
+     -462.91
+    ],
+    [
+     310.89,
+     -462.85
+    ],
+    [
+     306.62,
+     -462.31
+    ],
+    [
+     295.68,
+     -459.38
+    ]
+   ]
+  },
+  {
+   "id": "way/704428802",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     25.93,
+     -63.2
+    ],
+    [
+     12.04,
+     -62.07
+    ],
+    [
+     7.14,
+     -60.26
+    ],
+    [
+     3.79,
+     -56.89
+    ],
+    [
+     0.44,
+     -50.15
+    ],
+    [
+     0.44,
+     -43.67
+    ],
+    [
+     3.79,
+     -37.97
+    ],
+    [
+     15.92,
+     -29.81
+    ]
+   ]
+  },
+  {
+   "id": "way/704428803",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -45.4,
+     -48.96
+    ],
+    [
+     -30.98,
+     -46.78
+    ],
+    [
+     -22.73,
+     -48.85
+    ],
+    [
+     -18.62,
+     -53.26
+    ],
+    [
+     -16.29,
+     -58.96
+    ],
+    [
+     -16.81,
+     -65.69
+    ],
+    [
+     -20.32,
+     -71.13
+    ],
+    [
+     -30.46,
+     -79.23
+    ]
+   ]
+  },
+  {
+   "id": "way/1331306252",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     512.0,
+     83.31
+    ],
+    [
+     25.93,
+     -63.2
+    ],
+    [
+     -30.46,
+     -79.23
+    ],
+    [
+     -184.26,
+     -124.81
+    ],
+    [
+     -341.26,
+     -181.14
+    ],
+    [
+     -462.96,
+     -248.49
+    ],
+    [
+     -512.0,
+     -281.58
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

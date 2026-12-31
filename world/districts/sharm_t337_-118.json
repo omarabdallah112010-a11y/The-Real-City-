@@ -1,0 +1,307 @@
+{
+ "id": "sharm_t337_-118",
+ "builder": "osm",
+ "name": "Sharm tile 337,-118",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.2781839,
+  "lat": 27.88085295
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 337,-118",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   337,
+   -118
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3,
+  "living_street": 1,
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/92876264",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -314.73
+    ],
+    [
+     507.95,
+     -316.46
+    ],
+    [
+     502.27,
+     -319.86
+    ],
+    [
+     497.1,
+     -323.99
+    ],
+    [
+     492.53,
+     -328.75
+    ],
+    [
+     488.65,
+     -334.1
+    ],
+    [
+     483.13,
+     -342.54
+    ]
+   ]
+  },
+  {
+   "id": "way/413696913",
+   "class": "living_street",
+   "name": "",
+   "centreline": [
+    [
+     500.88,
+     -434.14
+    ],
+    [
+     512.0,
+     -431.77
+    ]
+   ]
+  },
+  {
+   "id": "way/702948190",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -28.1
+    ],
+    [
+     500.74,
+     -47.1
+    ],
+    [
+     490.53,
+     -69.46
+    ],
+    [
+     481.16,
+     -94.25
+    ],
+    [
+     476.57,
+     -110.26
+    ],
+    [
+     470.53,
+     -135.78
+    ],
+    [
+     466.67,
+     -162.5
+    ],
+    [
+     464.78,
+     -188.66
+    ],
+    [
+     464.18,
+     -215.41
+    ],
+    [
+     466.48,
+     -241.54
+    ],
+    [
+     470.85,
+     -267.39
+    ],
+    [
+     473.12,
+     -281.98
+    ],
+    [
+     483.13,
+     -342.54
+    ],
+    [
+     500.88,
+     -434.14
+    ],
+    [
+     512.0,
+     -503.14
+    ]
+   ]
+  },
+  {
+   "id": "way/1113571062",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     494.25,
+     -512.0
+    ],
+    [
+     454.62,
+     -282.82
+    ],
+    [
+     449.58,
+     -242.8
+    ],
+    [
+     447.16,
+     -215.14
+    ],
+    [
+     446.95,
+     -187.37
+    ],
+    [
+     448.96,
+     -159.67
+    ],
+    [
+     453.17,
+     -132.22
+    ],
+    [
+     459.57,
+     -105.19
+    ],
+    [
+     468.11,
+     -78.74
+    ],
+    [
+     478.73,
+     -53.04
+    ],
+    [
+     491.38,
+     -28.26
+    ],
+    [
+     505.93,
+     -4.58
+    ],
+    [
+     512.0,
+     3.81
+    ]
+   ]
+  },
+  {
+   "id": "way/1172711530",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     502.27,
+     -319.86
+    ],
+    [
+     500.42,
+     -316.1
+    ],
+    [
+     499.13,
+     -312.11
+    ],
+    [
+     498.42,
+     -307.98
+    ],
+    [
+     498.31,
+     -303.8
+    ],
+    [
+     498.81,
+     -299.63
+    ]
+   ]
+  },
+  {
+   "id": "way/1172711531",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     473.12,
+     -281.98
+    ],
+    [
+     476.78,
+     -286.53
+    ],
+    [
+     481.0,
+     -290.57
+    ],
+    [
+     486.12,
+     -294.17
+    ],
+    [
+     492.19,
+     -297.4
+    ],
+    [
+     498.81,
+     -299.63
+    ],
+    [
+     506.22,
+     -300.96
+    ],
+    [
+     512.0,
+     -301.04
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1351047060",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     512.0,
+     -124.79
+    ],
+    [
+     504.06,
+     -166.45
+    ],
+    [
+     512.0,
+     -167.93
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,128 @@
+{
+ "id": "mahalla_t31_-459",
+ "builder": "osm",
+ "name": "Mahalla tile 31,-459",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.1246305,
+  "lat": 31.01762619
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mahalla tile 31,-459",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mahalla",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   31,
+   -459
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/563436420",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     479.4,
+     512.0
+    ],
+    [
+     475.11,
+     506.69
+    ],
+    [
+     465.24,
+     493.26
+    ],
+    [
+     460.18,
+     486.09
+    ],
+    [
+     456.86,
+     478.93
+    ],
+    [
+     453.65,
+     467.42
+    ],
+    [
+     433.8,
+     368.77
+    ],
+    [
+     429.54,
+     348.8
+    ],
+    [
+     424.97,
+     327.31
+    ],
+    [
+     419.14,
+     299.93
+    ],
+    [
+     412.21,
+     274.21
+    ],
+    [
+     405.15,
+     250.03
+    ],
+    [
+     397.51,
+     221.47
+    ]
+   ]
+  },
+  {
+   "id": "way/731024002",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     355.5
+    ],
+    [
+     429.54,
+     348.8
+    ]
+   ]
+  },
+  {
+   "id": "way/731069840",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     456.86,
+     478.93
+    ],
+    [
+     512.0,
+     484.39
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,233 @@
+{
+ "id": "kafrelsheikh_t13_-476",
+ "builder": "osm",
+ "name": "Kafrelsheikh tile 13,-476",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.93912736,
+  "lat": 31.17400492
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafrelsheikh tile 13,-476",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafrelsheikh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   13,
+   -476
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/101310865",
+   "class": "tertiary",
+   "name": "طريق كفر الشيخ, الرياض",
+   "centreline": [
+    [
+     -180.71,
+     -512.0
+    ],
+    [
+     -22.18,
+     -455.75
+    ],
+    [
+     52.58,
+     -429.45
+    ],
+    [
+     163.54,
+     -390.47
+    ],
+    [
+     231.67,
+     -364.81
+    ],
+    [
+     255.92,
+     -354.97
+    ],
+    [
+     280.18,
+     -343.49
+    ],
+    [
+     300.3,
+     -331.1
+    ],
+    [
+     315.09,
+     -320.23
+    ],
+    [
+     333.74,
+     -304.15
+    ],
+    [
+     349.2,
+     -288.17
+    ],
+    [
+     362.4,
+     -271.32
+    ],
+    [
+     372.52,
+     -256.76
+    ],
+    [
+     382.38,
+     -239.64
+    ],
+    [
+     389.98,
+     -224.44
+    ],
+    [
+     397.84,
+     -205.78
+    ],
+    [
+     411.56,
+     -167.34
+    ],
+    [
+     417.03,
+     -139.11
+    ],
+    [
+     425.96,
+     -87.13
+    ],
+    [
+     440.75,
+     -8.57
+    ],
+    [
+     453.15,
+     52.87
+    ],
+    [
+     471.8,
+     142.28
+    ],
+    [
+     495.91,
+     273.98
+    ],
+    [
+     503.0,
+     309.67
+    ],
+    [
+     512.0,
+     355.04
+    ]
+   ]
+  },
+  {
+   "id": "way/434177009",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     24.85,
+     -6.27
+    ],
+    [
+     30.59,
+     12.5
+    ],
+    [
+     38.59,
+     37.16
+    ],
+    [
+     49.11,
+     63.48
+    ],
+    [
+     57.9,
+     90.17
+    ],
+    [
+     63.24,
+     112.65
+    ],
+    [
+     67.5,
+     142.67
+    ],
+    [
+     69.37,
+     165.28
+    ],
+    [
+     73.9,
+     209.35
+    ],
+    [
+     78.96,
+     255.08
+    ],
+    [
+     84.56,
+     290.46
+    ],
+    [
+     91.49,
+     332.61
+    ],
+    [
+     92.19,
+     338.89
+    ],
+    [
+     95.21,
+     365.7
+    ],
+    [
+     98.02,
+     404.4
+    ],
+    [
+     103.48,
+     447.06
+    ],
+    [
+     107.08,
+     484.5
+    ],
+    [
+     108.41,
+     494.84
+    ],
+    [
+     110.81,
+     508.12
+    ],
+    [
+     111.32,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

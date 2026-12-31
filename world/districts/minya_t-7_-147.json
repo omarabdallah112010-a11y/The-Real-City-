@@ -1,0 +1,119 @@
+{
+ "id": "minya_t-7_-147",
+ "builder": "osm",
+ "name": "Minya tile -7,-147",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.73301275,
+  "lat": 28.14761666
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile -7,-147",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -7,
+   -147
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/753025202",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     346.79,
+     -512.0
+    ],
+    [
+     346.7,
+     -496.83
+    ]
+   ]
+  },
+  {
+   "id": "way/753025203",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     427.79,
+     -512.0
+    ],
+    [
+     430.78,
+     -491.44
+    ]
+   ]
+  },
+  {
+   "id": "way/827808970",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسيوط الزراعى",
+   "centreline": [
+    [
+     -254.17,
+     -512.0
+    ],
+    [
+     51.53,
+     384.19
+    ],
+    [
+     94.97,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/827808973",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسيوط الزراعى",
+   "centreline": [
+    [
+     111.31,
+     512.0
+    ],
+    [
+     -54.93,
+     22.85
+    ],
+    [
+     -71.46,
+     -26.38
+    ],
+    [
+     -92.65,
+     -88.77
+    ],
+    [
+     -124.5,
+     -182.5
+    ],
+    [
+     -237.73,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,155 @@
+{
+ "id": "asyut_t35_-48",
+ "builder": "osm",
+ "name": "Asyut tile 35,-48",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.16585342,
+  "lat": 27.23694055
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Asyut tile 35,-48",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, asyut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   35,
+   -48
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/671761039",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     407.06,
+     512.0
+    ],
+    [
+     406.74,
+     511.06
+    ],
+    [
+     396.81,
+     485.18
+    ],
+    [
+     395.21,
+     478.94
+    ],
+    [
+     395.21,
+     475.42
+    ],
+    [
+     396.48,
+     471.57
+    ],
+    [
+     399.34,
+     468.65
+    ]
+   ]
+  },
+  {
+   "id": "way/671761041",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     399.34,
+     468.65
+    ],
+    [
+     403.14,
+     466.79
+    ],
+    [
+     409.47,
+     464.87
+    ],
+    [
+     420.6,
+     461.08
+    ],
+    [
+     432.86,
+     457.3
+    ],
+    [
+     451.11,
+     451.26
+    ],
+    [
+     468.84,
+     446.49
+    ],
+    [
+     486.1,
+     441.63
+    ],
+    [
+     493.09,
+     439.38
+    ],
+    [
+     502.75,
+     435.0
+    ],
+    [
+     510.14,
+     432.08
+    ],
+    [
+     512.0,
+     431.56
+    ]
+   ]
+  },
+  {
+   "id": "way/671765339",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     492.96,
+     512.0
+    ],
+    [
+     492.7,
+     511.26
+    ],
+    [
+     484.97,
+     489.36
+    ],
+    [
+     471.84,
+     454.91
+    ],
+    [
+     468.84,
+     446.49
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

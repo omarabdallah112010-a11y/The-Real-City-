@@ -1,0 +1,220 @@
+{
+ "id": "matruh_t-337_-496",
+ "builder": "osm",
+ "name": "Matruh tile -337,-496",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.33212183,
+  "lat": 31.35797989
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -337,-496",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -337,
+   -496
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/840982792",
+   "class": "tertiary",
+   "name": "شارع علم الروم",
+   "centreline": [
+    [
+     512.0,
+     400.14
+    ],
+    [
+     500.4,
+     393.49
+    ],
+    [
+     481.37,
+     383.48
+    ],
+    [
+     430.76,
+     358.8
+    ],
+    [
+     414.0,
+     350.64
+    ],
+    [
+     395.61,
+     343.06
+    ],
+    [
+     376.97,
+     336.09
+    ],
+    [
+     358.08,
+     329.73
+    ],
+    [
+     339.19,
+     323.17
+    ],
+    [
+     325.07,
+     318.83
+    ],
+    [
+     290.74,
+     311.0
+    ],
+    [
+     241.85,
+     300.84
+    ],
+    [
+     114.73,
+     284.06
+    ],
+    [
+     48.22,
+     277.4
+    ],
+    [
+     -31.34,
+     268.92
+    ],
+    [
+     -76.65,
+     263.79
+    ],
+    [
+     -187.12,
+     250.14
+    ],
+    [
+     -269.2,
+     238.8
+    ],
+    [
+     -409.52,
+     222.23
+    ],
+    [
+     -512.0,
+     210.67
+    ]
+   ]
+  },
+  {
+   "id": "way/840982793",
+   "class": "tertiary",
+   "name": "شارع علم الروم",
+   "centreline": [
+    [
+     -512.0,
+     224.21
+    ],
+    [
+     -412.11,
+     235.6
+    ],
+    [
+     -307.88,
+     248.12
+    ],
+    [
+     -271.37,
+     252.81
+    ],
+    [
+     -188.57,
+     263.54
+    ],
+    [
+     -78.65,
+     276.93
+    ],
+    [
+     2.6,
+     286.9
+    ],
+    [
+     117.37,
+     299.61
+    ],
+    [
+     239.84,
+     317.59
+    ],
+    [
+     286.6,
+     325.43
+    ],
+    [
+     303.78,
+     328.85
+    ],
+    [
+     320.83,
+     332.8
+    ],
+    [
+     337.73,
+     337.29
+    ],
+    [
+     354.47,
+     342.31
+    ],
+    [
+     371.04,
+     347.86
+    ],
+    [
+     388.04,
+     354.18
+    ],
+    [
+     404.8,
+     361.06
+    ],
+    [
+     424.98,
+     370.78
+    ],
+    [
+     460.31,
+     387.81
+    ],
+    [
+     474.78,
+     394.94
+    ],
+    [
+     489.65,
+     402.63
+    ],
+    [
+     512.0,
+     415.39
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

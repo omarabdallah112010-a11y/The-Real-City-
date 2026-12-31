@@ -1,0 +1,88 @@
+{
+ "id": "quseir_t336_71",
+ "builder": "osm",
+ "name": "Quseir tile 336,71",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.26787817,
+  "lat": 26.14228948
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Quseir tile 336,71",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, quseir",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   336,
+   71
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/321523501",
+   "class": "primary",
+   "name": "طريق العاشر من رمضان",
+   "centreline": [
+    [
+     -512.0,
+     475.75
+    ],
+    [
+     -502.49,
+     506.46
+    ],
+    [
+     -500.69,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/324267869",
+   "class": "primary",
+   "name": "طريق العاشر من رمضان",
+   "centreline": [
+    [
+     -488.66,
+     512.0
+    ],
+    [
+     -512.0,
+     440.59
+    ]
+   ]
+  },
+  {
+   "id": "way/754786674",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -502.49,
+     506.46
+    ],
+    [
+     -512.0,
+     510.51
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,248 @@
+{
+ "id": "banha_t43_-397",
+ "builder": "osm",
+ "name": "Banha tile 43,-397",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.24829926,
+  "lat": 30.44730378
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 43,-397",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   43,
+   -397
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/433703871",
+   "class": "tertiary",
+   "name": "طريق نقباس",
+   "centreline": [
+    [
+     -512.0,
+     198.53
+    ],
+    [
+     -470.73,
+     205.3
+    ],
+    [
+     -451.57,
+     208.46
+    ],
+    [
+     -432.96,
+     211.37
+    ],
+    [
+     -348.58,
+     224.56
+    ],
+    [
+     -321.5,
+     228.79
+    ],
+    [
+     -277.8,
+     235.81
+    ],
+    [
+     -250.08,
+     239.79
+    ],
+    [
+     -115.89,
+     254.85
+    ],
+    [
+     -25.89,
+     263.44
+    ],
+    [
+     106.78,
+     276.09
+    ],
+    [
+     112.62,
+     276.49
+    ],
+    [
+     138.53,
+     278.29
+    ],
+    [
+     152.61,
+     278.53
+    ],
+    [
+     159.81,
+     278.53
+    ],
+    [
+     168.3,
+     278.21
+    ],
+    [
+     197.92,
+     275.32
+    ],
+    [
+     274.44,
+     265.05
+    ],
+    [
+     279.07,
+     264.76
+    ],
+    [
+     286.17,
+     264.95
+    ],
+    [
+     289.96,
+     265.37
+    ],
+    [
+     296.13,
+     266.63
+    ],
+    [
+     311.99,
+     270.68
+    ],
+    [
+     413.26,
+     295.65
+    ],
+    [
+     430.58,
+     299.84
+    ],
+    [
+     439.37,
+     301.83
+    ],
+    [
+     447.51,
+     303.7
+    ],
+    [
+     458.43,
+     306.07
+    ],
+    [
+     473.49,
+     308.4
+    ],
+    [
+     493.68,
+     310.97
+    ],
+    [
+     512.0,
+     312.56
+    ]
+   ]
+  },
+  {
+   "id": "way/739100161",
+   "class": "residential",
+   "name": "طريق الترعه",
+   "centreline": [
+    [
+     -77.39,
+     -127.03
+    ],
+    [
+     -163.73,
+     -136.79
+    ],
+    [
+     -226.63,
+     -142.46
+    ],
+    [
+     -306.3,
+     -148.11
+    ],
+    [
+     -328.46,
+     -151.54
+    ],
+    [
+     -350.45,
+     -155.84
+    ],
+    [
+     -372.25,
+     -160.98
+    ],
+    [
+     -427.58,
+     -176.43
+    ],
+    [
+     -512.0,
+     -197.12
+    ]
+   ]
+  },
+  {
+   "id": "way/739100162",
+   "class": "residential",
+   "name": "طريق الترعه",
+   "centreline": [
+    [
+     -79.25,
+     -107.39
+    ],
+    [
+     -228.23,
+     -125.73
+    ],
+    [
+     -309.25,
+     -133.31
+    ],
+    [
+     -332.46,
+     -135.76
+    ],
+    [
+     -355.38,
+     -140.02
+    ],
+    [
+     -377.87,
+     -146.09
+    ],
+    [
+     -512.0,
+     -180.26
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

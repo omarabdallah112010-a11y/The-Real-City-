@@ -1,0 +1,89 @@
+{
+ "id": "kharga_t-29_151",
+ "builder": "osm",
+ "name": "Kharga tile -29,151",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.50628669,
+  "lat": 25.4063896
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -29,151",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -29,
+   151
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/766887016",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     289.82,
+     73.11
+    ],
+    [
+     316.07,
+     73.65
+    ],
+    [
+     333.8,
+     71.49
+    ],
+    [
+     353.52,
+     67.45
+    ],
+    [
+     373.91,
+     60.84
+    ],
+    [
+     398.29,
+     50.32
+    ],
+    [
+     420.54,
+     39.66
+    ],
+    [
+     440.14,
+     32.66
+    ],
+    [
+     462.65,
+     27.4
+    ],
+    [
+     504.36,
+     21.2
+    ],
+    [
+     512.0,
+     20.23
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

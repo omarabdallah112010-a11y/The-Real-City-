@@ -1,0 +1,261 @@
+{
+ "id": "fayoum_t7_-268",
+ "builder": "osm",
+ "name": "Fayoum tile 7,-268",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.87729298,
+  "lat": 29.26066523
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fayoum tile 7,-268",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fayoum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   7,
+   -268
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "residential": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/96825416",
+   "class": "tertiary",
+   "name": "شارع وسط البلد",
+   "centreline": [
+    [
+     333.04,
+     -512.0
+    ],
+    [
+     390.91,
+     -457.11
+    ],
+    [
+     462.34,
+     -391.99
+    ],
+    [
+     512.0,
+     -348.47
+    ]
+   ]
+  },
+  {
+   "id": "way/669883136",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -46.18,
+     -512.0
+    ],
+    [
+     -46.22,
+     -511.86
+    ],
+    [
+     -46.16,
+     -507.69
+    ],
+    [
+     -45.23,
+     -505.02
+    ],
+    [
+     -43.36,
+     -502.28
+    ],
+    [
+     -36.83,
+     -494.79
+    ],
+    [
+     -35.63,
+     -490.83
+    ],
+    [
+     -35.43,
+     -487.57
+    ],
+    [
+     -36.63,
+     -484.96
+    ],
+    [
+     -45.89,
+     -473.44
+    ],
+    [
+     -51.09,
+     -466.01
+    ],
+    [
+     -57.49,
+     -456.05
+    ],
+    [
+     -59.55,
+     -452.21
+    ],
+    [
+     -62.62,
+     -448.88
+    ],
+    [
+     -67.41,
+     -446.87
+    ],
+    [
+     -72.34,
+     -446.48
+    ],
+    [
+     -88.06,
+     -450.18
+    ],
+    [
+     -122.24,
+     -457.61
+    ],
+    [
+     -141.57,
+     -463.14
+    ],
+    [
+     -145.04,
+     -462.75
+    ],
+    [
+     -148.1,
+     -460.94
+    ],
+    [
+     -149.43,
+     -458.84
+    ],
+    [
+     -151.63,
+     -450.38
+    ],
+    [
+     -158.36,
+     -426.09
+    ],
+    [
+     -166.09,
+     -391.59
+    ],
+    [
+     -174.62,
+     -358.76
+    ],
+    [
+     -179.42,
+     -339.49
+    ],
+    [
+     -183.14,
+     -324.64
+    ],
+    [
+     -185.68,
+     -312.92
+    ],
+    [
+     -187.67,
+     -303.15
+    ],
+    [
+     -190.34,
+     -291.94
+    ],
+    [
+     -193.27,
+     -282.05
+    ],
+    [
+     -198.47,
+     -268.11
+    ]
+   ]
+  },
+  {
+   "id": "way/671752970",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     224.15
+    ],
+    [
+     -509.62,
+     224.33
+    ],
+    [
+     -434.33,
+     219.9
+    ],
+    [
+     -390.49,
+     218.86
+    ],
+    [
+     -352.38,
+     222.64
+    ],
+    [
+     -319.2,
+     226.81
+    ],
+    [
+     -255.9,
+     233.06
+    ],
+    [
+     -237.64,
+     235.14
+    ],
+    [
+     -219.66,
+     241.78
+    ],
+    [
+     -200.6,
+     249.86
+    ],
+    [
+     -159.42,
+     273.17
+    ],
+    [
+     -126.52,
+     285.28
+    ],
+    [
+     -86.87,
+     293.69
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

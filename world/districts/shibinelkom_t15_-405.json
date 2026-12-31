@@ -1,0 +1,255 @@
+{
+ "id": "shibinelkom_t15_-405",
+ "builder": "osm",
+ "name": "Shibinelkom tile 15,-405",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.95973882,
+  "lat": 30.52089377
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Shibinelkom tile 15,-405",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, shibinelkom",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   15,
+   -405
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/751967999",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     440.64,
+     512.0
+    ],
+    [
+     437.01,
+     477.85
+    ],
+    [
+     435.68,
+     441.84
+    ],
+    [
+     432.75,
+     386.53
+    ],
+    [
+     427.95,
+     355.93
+    ],
+    [
+     409.56,
+     256.12
+    ],
+    [
+     408.64,
+     250.72
+    ],
+    [
+     406.9,
+     246.99
+    ],
+    [
+     405.17,
+     246.22
+    ],
+    [
+     400.51,
+     245.32
+    ],
+    [
+     371.99,
+     250.21
+    ],
+    [
+     368.25,
+     248.8
+    ],
+    [
+     364.53,
+     245.97
+    ],
+    [
+     360.79,
+     239.66
+    ],
+    [
+     357.73,
+     231.31
+    ],
+    [
+     357.32,
+     217.79
+    ],
+    [
+     360.26,
+     184.11
+    ],
+    [
+     366.39,
+     154.52
+    ],
+    [
+     378.65,
+     125.45
+    ],
+    [
+     390.1,
+     110.79
+    ],
+    [
+     416.23,
+     82.51
+    ],
+    [
+     454.07,
+     57.81
+    ],
+    [
+     490.05,
+     36.72
+    ],
+    [
+     512.0,
+     27.19
+    ]
+   ]
+  },
+  {
+   "id": "way/754056914",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -79.42,
+     -68.05
+    ],
+    [
+     -34.71,
+     -72.73
+    ],
+    [
+     45.25,
+     -81.72
+    ],
+    [
+     142.26,
+     -94.46
+    ],
+    [
+     186.49,
+     -99.22
+    ],
+    [
+     235.4,
+     -105.39
+    ],
+    [
+     288.71,
+     -112.2
+    ],
+    [
+     332.15,
+     -116.97
+    ],
+    [
+     344.14,
+     -117.09
+    ],
+    [
+     428.89,
+     -116.45
+    ],
+    [
+     500.05,
+     -118.12
+    ],
+    [
+     512.0,
+     -117.8
+    ]
+   ]
+  },
+  {
+   "id": "way/754056917",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -93.95,
+     -218.63
+    ],
+    [
+     -79.82,
+     -230.2
+    ],
+    [
+     -44.97,
+     -267.17
+    ],
+    [
+     -12.72,
+     -297.91
+    ],
+    [
+     34.85,
+     -344.08
+    ],
+    [
+     69.63,
+     -375.97
+    ],
+    [
+     105.47,
+     -403.49
+    ],
+    [
+     116.4,
+     -412.24
+    ],
+    [
+     159.98,
+     -453.01
+    ],
+    [
+     171.17,
+     -460.08
+    ],
+    [
+     184.89,
+     -471.26
+    ],
+    [
+     189.03,
+     -475.64
+    ],
+    [
+     225.47,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

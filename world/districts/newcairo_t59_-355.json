@@ -1,0 +1,107 @@
+{
+ "id": "newcairo_t59_-355",
+ "builder": "osm",
+ "name": "Newcairo tile 59,-355",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.41319094,
+  "lat": 30.06095635
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Newcairo tile 59,-355",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, newcairo",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   59,
+   -355
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/391671625",
+   "class": "tertiary",
+   "name": "شارع 9",
+   "centreline": [
+    [
+     443.4,
+     512.0
+    ],
+    [
+     470.29,
+     467.46
+    ],
+    [
+     507.04,
+     409.86
+    ],
+    [
+     512.0,
+     401.62
+    ]
+   ]
+  },
+  {
+   "id": "way/683720012",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     412.89
+    ],
+    [
+     507.04,
+     409.86
+    ]
+   ]
+  },
+  {
+   "id": "way/683720013",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     491.83
+    ],
+    [
+     470.29,
+     467.46
+    ]
+   ]
+  },
+  {
+   "id": "way/1240916206",
+   "class": "tertiary",
+   "name": "شارع 9",
+   "centreline": [
+    [
+     512.0,
+     372.8
+    ],
+    [
+     424.63,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

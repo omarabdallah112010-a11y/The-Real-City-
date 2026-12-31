@@ -1,0 +1,175 @@
+{
+ "id": "asyut_t42_-40",
+ "builder": "osm",
+ "name": "Asyut tile 42,-40",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.23799353,
+  "lat": 27.16335057
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Asyut tile 42,-40",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, asyut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   42,
+   -40
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "footway": 3
+ },
+ "roads": [
+  {
+   "id": "way/672193468",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     275.14,
+     512.0
+    ],
+    [
+     270.34,
+     480.15
+    ],
+    [
+     263.81,
+     435.52
+    ],
+    [
+     261.55,
+     422.38
+    ],
+    [
+     259.42,
+     412.55
+    ],
+    [
+     241.96,
+     410.29
+    ],
+    [
+     226.11,
+     409.22
+    ],
+    [
+     208.11,
+     409.08
+    ],
+    [
+     179.07,
+     412.41
+    ],
+    [
+     163.18,
+     414.55
+    ],
+    [
+     102.18,
+     422.77
+    ],
+    [
+     41.41,
+     429.41
+    ],
+    [
+     -17.48,
+     437.65
+    ],
+    [
+     -84.38,
+     444.42
+    ],
+    [
+     -146.21,
+     451.86
+    ],
+    [
+     -212.17,
+     456.51
+    ],
+    [
+     -247.24,
+     460.26
+    ],
+    [
+     -349.42,
+     470.99
+    ],
+    [
+     -412.19,
+     476.97
+    ],
+    [
+     -473.22,
+     485.59
+    ],
+    [
+     -512.0,
+     488.08
+    ]
+   ]
+  },
+  {
+   "id": "way/876642102",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -246.0,
+     470.05
+    ],
+    [
+     -245.59,
+     473.3
+    ]
+   ]
+  },
+  {
+   "id": "way/876642103",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -246.94,
+     462.63
+    ],
+    [
+     -246.0,
+     470.05
+    ]
+   ]
+  },
+  {
+   "id": "way/876642104",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -247.24,
+     460.26
+    ],
+    [
+     -246.94,
+     462.63
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,131 @@
+{
+ "id": "mahalla_t30_-455",
+ "builder": "osm",
+ "name": "Mahalla tile 30,-455",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.11432477,
+  "lat": 30.9808312
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mahalla tile 30,-455",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mahalla",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   30,
+   -455
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 3
+ },
+ "roads": [
+  {
+   "id": "way/95830913",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -247.69,
+     197.06
+    ],
+    [
+     -243.54,
+     194.34
+    ],
+    [
+     -240.21,
+     192.86
+    ],
+    [
+     -237.07,
+     192.48
+    ],
+    [
+     -232.15,
+     193.57
+    ],
+    [
+     -166.59,
+     213.28
+    ],
+    [
+     169.49,
+     329.49
+    ],
+    [
+     219.33,
+     345.5
+    ],
+    [
+     252.11,
+     354.59
+    ],
+    [
+     276.09,
+     363.16
+    ],
+    [
+     315.0,
+     377.63
+    ],
+    [
+     428.14,
+     417.3
+    ],
+    [
+     493.17,
+     440.21
+    ],
+    [
+     512.0,
+     448.04
+    ]
+   ]
+  },
+  {
+   "id": "way/747983102",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -261.33,
+     207.49
+    ],
+    [
+     -247.69,
+     197.06
+    ]
+   ]
+  },
+  {
+   "id": "way/747983103",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -274.5,
+     219.34
+    ],
+    [
+     -261.33,
+     207.49
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

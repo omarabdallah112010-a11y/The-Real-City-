@@ -1,0 +1,53 @@
+{
+ "id": "luxor_t178_127",
+ "builder": "osm",
+ "name": "Luxor tile 178,127",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.63957282,
+  "lat": 25.62715957
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Luxor tile 178,127",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, luxor",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   178,
+   127
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/137583746",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -511.04,
+     -512.0
+    ],
+    [
+     -512.0,
+     -511.5
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

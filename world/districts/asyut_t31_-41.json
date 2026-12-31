@@ -1,0 +1,112 @@
+{
+ "id": "asyut_t31_-41",
+ "builder": "osm",
+ "name": "Asyut tile 31,-41",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.1246305,
+  "lat": 27.17254931
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Asyut tile 31,-41",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, asyut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   31,
+   -41
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/674353428",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     316.33,
+     -376.39
+    ],
+    [
+     323.73,
+     -379.44
+    ],
+    [
+     328.66,
+     -381.37
+    ],
+    [
+     335.92,
+     -383.56
+    ],
+    [
+     341.52,
+     -384.36
+    ],
+    [
+     349.32,
+     -384.48
+    ],
+    [
+     364.57,
+     -383.49
+    ],
+    [
+     371.7,
+     -382.17
+    ],
+    [
+     384.49,
+     -377.92
+    ],
+    [
+     397.02,
+     -373.13
+    ],
+    [
+     416.74,
+     -363.04
+    ],
+    [
+     484.84,
+     -330.64
+    ],
+    [
+     512.0,
+     -319.17
+    ]
+   ]
+  },
+  {
+   "id": "way/698724991",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -18.96,
+     -512.0
+    ],
+    [
+     -21.53,
+     -508.47
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

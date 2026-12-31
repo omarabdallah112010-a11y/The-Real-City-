@@ -1,0 +1,128 @@
+{
+ "id": "sohag_t80_25",
+ "builder": "osm",
+ "name": "Sohag tile 80,25",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.62961127,
+  "lat": 26.56543191
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sohag tile 80,25",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sohag",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   80,
+   25
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/100534000",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -432.28
+    ],
+    [
+     509.49,
+     -435.93
+    ],
+    [
+     501.76,
+     -452.09
+    ],
+    [
+     495.47,
+     -469.97
+    ],
+    [
+     488.91,
+     -491.56
+    ],
+    [
+     481.02,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/112322486",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -159.61
+    ],
+    [
+     506.21,
+     -174.68
+    ],
+    [
+     502.61,
+     -184.2
+    ],
+    [
+     492.84,
+     -212.54
+    ],
+    [
+     489.9,
+     -227.36
+    ],
+    [
+     487.51,
+     -241.5
+    ],
+    [
+     472.45,
+     -303.61
+    ],
+    [
+     463.52,
+     -338.59
+    ],
+    [
+     458.37,
+     -358.91
+    ]
+   ]
+  },
+  {
+   "id": "way/763159601",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     343.09
+    ],
+    [
+     487.24,
+     351.63
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

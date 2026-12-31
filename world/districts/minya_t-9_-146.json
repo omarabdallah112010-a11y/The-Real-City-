@@ -1,0 +1,373 @@
+{
+ "id": "minya_t-9_-146",
+ "builder": "osm",
+ "name": "Minya tile -9,-146",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.71240129,
+  "lat": 28.13841791
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile -9,-146",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -9,
+   -146
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 6,
+  "unclassified": 2,
+  "residential": 1,
+  "secondary_link": 3
+ },
+ "roads": [
+  {
+   "id": "way/388180671",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     427.68,
+     415.83
+    ],
+    [
+     410.84,
+     384.99
+    ]
+   ]
+  },
+  {
+   "id": "way/388181387",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     363.22,
+     382.55
+    ],
+    [
+     340.97,
+     383.07
+    ],
+    [
+     182.53,
+     381.37
+    ],
+    [
+     47.94,
+     381.49
+    ],
+    [
+     -64.0,
+     379.79
+    ],
+    [
+     -254.02,
+     378.87
+    ],
+    [
+     -502.54,
+     374.05
+    ],
+    [
+     -512.0,
+     373.86
+    ]
+   ]
+  },
+  {
+   "id": "way/533476316",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     480.7,
+     512.0
+    ],
+    [
+     432.91,
+     425.73
+    ],
+    [
+     427.68,
+     415.83
+    ]
+   ]
+  },
+  {
+   "id": "way/747191636",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     410.84,
+     384.99
+    ],
+    [
+     408.26,
+     380.7
+    ],
+    [
+     392.13,
+     344.63
+    ],
+    [
+     377.08,
+     314.62
+    ],
+    [
+     367.62,
+     293.29
+    ],
+    [
+     268.37,
+     122.86
+    ],
+    [
+     119.27,
+     -127.94
+    ],
+    [
+     107.5,
+     -153.12
+    ],
+    [
+     101.38,
+     -169.41
+    ],
+    [
+     95.78,
+     -191.57
+    ],
+    [
+     85.69,
+     -244.71
+    ],
+    [
+     52.47,
+     -446.82
+    ],
+    [
+     43.18,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/749659245",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -64.0,
+     379.79
+    ],
+    [
+     -122.36,
+     289.61
+    ],
+    [
+     -233.49,
+     108.98
+    ],
+    [
+     -264.01,
+     61.73
+    ],
+    [
+     -292.0,
+     14.59
+    ],
+    [
+     -340.76,
+     -67.29
+    ],
+    [
+     -388.34,
+     -143.26
+    ],
+    [
+     -460.56,
+     -259.36
+    ],
+    [
+     -484.01,
+     -293.85
+    ],
+    [
+     -512.0,
+     -344.94
+    ]
+   ]
+  },
+  {
+   "id": "way/751942468",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     432.91,
+     425.73
+    ],
+    [
+     350.56,
+     426.92
+    ],
+    [
+     67.8,
+     423.89
+    ],
+    [
+     -236.69,
+     423.76
+    ],
+    [
+     -370.08,
+     418.5
+    ],
+    [
+     -500.01,
+     416.78
+    ],
+    [
+     -512.0,
+     416.68
+    ]
+   ]
+  },
+  {
+   "id": "way/752313884",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     392.13,
+     344.63
+    ],
+    [
+     391.88,
+     354.84
+    ],
+    [
+     391.41,
+     362.41
+    ],
+    [
+     388.94,
+     367.41
+    ],
+    [
+     384.61,
+     371.82
+    ],
+    [
+     376.95,
+     375.64
+    ],
+    [
+     363.22,
+     382.55
+    ]
+   ]
+  },
+  {
+   "id": "way/752313885",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     408.26,
+     380.7
+    ],
+    [
+     387.47,
+     381.49
+    ],
+    [
+     378.54,
+     382.42
+    ],
+    [
+     363.22,
+     382.55
+    ]
+   ]
+  },
+  {
+   "id": "way/864598712",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     -501.8,
+     386.62
+    ],
+    [
+     -502.54,
+     374.05
+    ]
+   ]
+  },
+  {
+   "id": "way/864598713",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     -500.5,
+     408.62
+    ],
+    [
+     -501.8,
+     386.62
+    ]
+   ]
+  },
+  {
+   "id": "way/864598714",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     -500.01,
+     416.78
+    ],
+    [
+     -500.5,
+     408.62
+    ]
+   ]
+  },
+  {
+   "id": "way/1011692059",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     391.29
+    ],
+    [
+     432.91,
+     425.73
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

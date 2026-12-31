@@ -1,0 +1,61 @@
+{
+ "id": "sadat_t-48_-398",
+ "builder": "osm",
+ "name": "Sadat tile -48,-398",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.31047782,
+  "lat": 30.45650253
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sadat tile -48,-398",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sadat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -48,
+   -398
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 1
+ },
+ "roads": [
+  {
+   "id": "way/603769078",
+   "class": "motorway",
+   "name": "طريق القاهرة, الاسكندرية الصحراوي",
+   "centreline": [
+    [
+     -512.0,
+     -147.84
+    ],
+    [
+     -202.69,
+     103.4
+    ],
+    [
+     298.9,
+     505.19
+    ],
+    [
+     307.34,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

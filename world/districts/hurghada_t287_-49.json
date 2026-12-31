@@ -1,0 +1,213 @@
+{
+ "id": "hurghada_t287_-49",
+ "builder": "osm",
+ "name": "Hurghada tile 287,-49",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.7628974,
+  "lat": 27.2461393
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Hurghada tile 287,-49",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, hurghada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   287,
+   -49
+  ]
+ ],
+ "road_class_counts": {
+  "service": 5
+ },
+ "roads": [
+  {
+   "id": "way/416256756",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     189.93
+    ],
+    [
+     -229.62,
+     100.92
+    ],
+    [
+     -62.8,
+     47.98
+    ],
+    [
+     314.17,
+     -69.71
+    ],
+    [
+     323.67,
+     -69.04
+    ],
+    [
+     332.48,
+     -64.65
+    ],
+    [
+     339.53,
+     -53.78
+    ],
+    [
+     370.05,
+     36.75
+    ],
+    [
+     418.82,
+     191.24
+    ],
+    [
+     512.0,
+     489.57
+    ]
+   ]
+  },
+  {
+   "id": "way/574857448",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -229.62,
+     100.92
+    ],
+    [
+     -97.63,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/574857449",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -62.8,
+     47.98
+    ],
+    [
+     81.9,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/773788791",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     387.37,
+     -88.29
+    ],
+    [
+     411.36,
+     -111.91
+    ],
+    [
+     425.22,
+     -123.32
+    ],
+    [
+     432.94,
+     -127.17
+    ],
+    [
+     460.13,
+     -135.8
+    ],
+    [
+     512.0,
+     -150.48
+    ]
+   ]
+  },
+  {
+   "id": "way/774626618",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     58.41
+    ],
+    [
+     494.91,
+     63.69
+    ],
+    [
+     487.18,
+     67.4
+    ],
+    [
+     482.38,
+     71.91
+    ],
+    [
+     480.66,
+     82.13
+    ],
+    [
+     475.72,
+     93.42
+    ],
+    [
+     471.86,
+     97.14
+    ],
+    [
+     463.59,
+     99.13
+    ],
+    [
+     454.14,
+     98.33
+    ],
+    [
+     447.34,
+     94.09
+    ],
+    [
+     429.48,
+     56.13
+    ],
+    [
+     390.7,
+     -45.67
+    ],
+    [
+     385.9,
+     -67.58
+    ],
+    [
+     385.24,
+     -80.72
+    ],
+    [
+     387.37,
+     -88.29
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

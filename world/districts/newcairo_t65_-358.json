@@ -1,0 +1,81 @@
+{
+ "id": "newcairo_t65_-358",
+ "builder": "osm",
+ "name": "Newcairo tile 65,-358",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.47502532,
+  "lat": 30.08855259
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Newcairo tile 65,-358",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, newcairo",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   65,
+   -358
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/676950765",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     127.13,
+     463.92
+    ],
+    [
+     111.06,
+     464.0
+    ],
+    [
+     87.56,
+     465.47
+    ],
+    [
+     62.35,
+     467.89
+    ],
+    [
+     43.16,
+     470.39
+    ],
+    [
+     30.78,
+     472.23
+    ],
+    [
+     25.43,
+     473.11
+    ],
+    [
+     -155.71,
+     500.27
+    ],
+    [
+     -233.97,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

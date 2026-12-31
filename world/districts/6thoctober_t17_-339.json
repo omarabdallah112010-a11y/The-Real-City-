@@ -1,0 +1,164 @@
+{
+ "id": "6thoctober_t17_-339",
+ "builder": "osm",
+ "name": "6thoctober tile 17,-339",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.98035028,
+  "lat": 29.91377637
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 6thoctober tile 17,-339",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 6thoctober",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   17,
+   -339
+  ]
+ ],
+ "road_class_counts": {
+  "service": 3
+ },
+ "roads": [
+  {
+   "id": "way/1203879228",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -499.91,
+     236.73
+    ],
+    [
+     -494.76,
+     239.39
+    ],
+    [
+     -487.79,
+     243.0
+    ],
+    [
+     -482.66,
+     245.63
+    ],
+    [
+     -480.98,
+     246.32
+    ],
+    [
+     -479.24,
+     246.49
+    ],
+    [
+     -477.57,
+     246.01
+    ],
+    [
+     -476.31,
+     245.1
+    ],
+    [
+     -471.33,
+     235.8
+    ],
+    [
+     -471.15,
+     234.3
+    ],
+    [
+     -471.55,
+     233.06
+    ],
+    [
+     -472.45,
+     232.03
+    ],
+    [
+     -491.59,
+     221.83
+    ],
+    [
+     -492.98,
+     221.48
+    ],
+    [
+     -494.58,
+     221.62
+    ],
+    [
+     -495.95,
+     222.28
+    ],
+    [
+     -496.95,
+     223.29
+    ],
+    [
+     -501.9,
+     232.12
+    ],
+    [
+     -502.03,
+     233.53
+    ],
+    [
+     -501.9,
+     234.7
+    ],
+    [
+     -501.09,
+     235.89
+    ],
+    [
+     -499.91,
+     236.73
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/1410831832",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     284.47
+    ],
+    [
+     -487.79,
+     243.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1410831833",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -494.76,
+     239.39
+    ],
+    [
+     -512.0,
+     268.87
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

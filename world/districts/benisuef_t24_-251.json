@@ -1,0 +1,128 @@
+{
+ "id": "benisuef_t24_-251",
+ "builder": "osm",
+ "name": "Benisuef tile 24,-251",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.05249039,
+  "lat": 29.1042865
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Benisuef tile 24,-251",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, benisuef",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   24,
+   -251
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/671750853",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     299.92
+    ],
+    [
+     -510.21,
+     301.19
+    ],
+    [
+     -494.58,
+     313.3
+    ],
+    [
+     -479.48,
+     326.04
+    ],
+    [
+     -464.95,
+     339.39
+    ],
+    [
+     -451.01,
+     353.34
+    ],
+    [
+     -444.23,
+     360.63
+    ],
+    [
+     -440.01,
+     365.48
+    ],
+    [
+     -395.44,
+     413.07
+    ],
+    [
+     -341.69,
+     471.43
+    ],
+    [
+     -329.37,
+     482.43
+    ],
+    [
+     -316.4,
+     492.67
+    ],
+    [
+     -302.82,
+     502.13
+    ],
+    [
+     -295.0,
+     506.93
+    ],
+    [
+     -288.7,
+     510.78
+    ],
+    [
+     -286.31,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1015731446",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     361.78,
+     -102.3
+    ],
+    [
+     399.4,
+     -87.01
+    ],
+    [
+     512.0,
+     -41.2
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

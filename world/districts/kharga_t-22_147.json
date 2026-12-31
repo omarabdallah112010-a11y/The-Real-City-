@@ -1,0 +1,304 @@
+{
+ "id": "kharga_t-22_147",
+ "builder": "osm",
+ "name": "Kharga tile -22,147",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.5784268,
+  "lat": 25.44318459
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -22,147",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -22,
+   147
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5,
+  "secondary": 1,
+  "tertiary_link": 1,
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/106103259",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -124.34,
+     -152.24
+    ],
+    [
+     -17.27,
+     -143.21
+    ],
+    [
+     150.1,
+     -131.62
+    ],
+    [
+     233.24,
+     -125.69
+    ],
+    [
+     410.41,
+     -111.73
+    ],
+    [
+     502.95,
+     -103.37
+    ],
+    [
+     512.0,
+     -102.17
+    ]
+   ]
+  },
+  {
+   "id": "way/131490630",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -38.83,
+     512.0
+    ],
+    [
+     -38.47,
+     510.72
+    ]
+   ]
+  },
+  {
+   "id": "way/131490640",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -104.76,
+     -483.14
+    ],
+    [
+     512.0,
+     -444.05
+    ]
+   ]
+  },
+  {
+   "id": "way/131678300",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -160.63,
+     512.0
+    ],
+    [
+     -150.07,
+     293.24
+    ],
+    [
+     -149.08,
+     276.33
+    ],
+    [
+     -124.34,
+     -152.24
+    ],
+    [
+     -104.76,
+     -483.14
+    ],
+    [
+     -103.08,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/772119417",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -102.41,
+     512.0
+    ],
+    [
+     -98.05,
+     511.75
+    ],
+    [
+     -38.47,
+     510.72
+    ],
+    [
+     -25.44,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/772429660",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     502.95,
+     -103.37
+    ],
+    [
+     499.62,
+     -71.09
+    ],
+    [
+     494.57,
+     -32.67
+    ],
+    [
+     491.49,
+     16.94
+    ],
+    [
+     492.97,
+     27.73
+    ],
+    [
+     494.03,
+     37.02
+    ],
+    [
+     497.09,
+     48.08
+    ],
+    [
+     501.22,
+     66.01
+    ],
+    [
+     502.03,
+     73.9
+    ],
+    [
+     501.49,
+     82.6
+    ],
+    [
+     498.83,
+     93.92
+    ],
+    [
+     494.43,
+     107.8
+    ],
+    [
+     490.7,
+     117.64
+    ],
+    [
+     487.5,
+     127.22
+    ],
+    [
+     487.3,
+     141.78
+    ],
+    [
+     488.63,
+     145.96
+    ],
+    [
+     490.9,
+     149.94
+    ],
+    [
+     495.9,
+     155.12
+    ],
+    [
+     508.36,
+     160.66
+    ],
+    [
+     512.0,
+     161.69
+    ]
+   ]
+  },
+  {
+   "id": "way/870731150",
+   "class": "tertiary_link",
+   "name": "",
+   "centreline": [
+    [
+     -405.11,
+     236.01
+    ],
+    [
+     -407.45,
+     251.35
+    ]
+   ]
+  },
+  {
+   "id": "way/870731151",
+   "class": "tertiary",
+   "name": "شارع السبط الشرقى",
+   "centreline": [
+    [
+     -512.0,
+     235.2
+    ],
+    [
+     -407.45,
+     251.35
+    ],
+    [
+     -150.07,
+     293.24
+    ]
+   ]
+  },
+  {
+   "id": "way/870731152",
+   "class": "tertiary",
+   "name": "شارع السبط الشرقى",
+   "centreline": [
+    [
+     -149.08,
+     276.33
+    ],
+    [
+     -405.11,
+     236.01
+    ],
+    [
+     -506.17,
+     221.25
+    ],
+    [
+     -512.0,
+     220.27
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

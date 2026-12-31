@@ -1,0 +1,304 @@
+{
+ "id": "asyut_t43_-42",
+ "builder": "osm",
+ "name": "Asyut tile 43,-42",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.24829926,
+  "lat": 27.18174806
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Asyut tile 43,-42",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, asyut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   43,
+   -42
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "unclassified": 6
+ },
+ "roads": [
+  {
+   "id": "way/669879976",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     498.03
+    ],
+    [
+     -508.38,
+     499.46
+    ],
+    [
+     -476.89,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/673004015",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -170.15
+    ],
+    [
+     -508.8,
+     -154.94
+    ],
+    [
+     -504.8,
+     -134.29
+    ],
+    [
+     -505.0,
+     -125.65
+    ],
+    [
+     -509.79,
+     -112.57
+    ],
+    [
+     -512.0,
+     -106.18
+    ]
+   ]
+  },
+  {
+   "id": "way/673004015",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     11.53
+    ],
+    [
+     -505.01,
+     10.14
+    ]
+   ]
+  },
+  {
+   "id": "way/674576918",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -505.0,
+     6.89
+    ],
+    [
+     -502.07,
+     -38.93
+    ],
+    [
+     -494.61,
+     -68.81
+    ],
+    [
+     -491.27,
+     -75.59
+    ],
+    [
+     -482.75,
+     -90.86
+    ],
+    [
+     -478.75,
+     -99.49
+    ],
+    [
+     -476.82,
+     -106.2
+    ],
+    [
+     -474.89,
+     -118.75
+    ],
+    [
+     -473.15,
+     -123.86
+    ],
+    [
+     -467.95,
+     -135.35
+    ],
+    [
+     -466.76,
+     -141.99
+    ],
+    [
+     -465.95,
+     -166.16
+    ],
+    [
+     -466.35,
+     -171.6
+    ],
+    [
+     -474.62,
+     -210.64
+    ],
+    [
+     -476.08,
+     -228.58
+    ],
+    [
+     -476.39,
+     -236.66
+    ],
+    [
+     -477.15,
+     -256.33
+    ],
+    [
+     -478.22,
+     -281.7
+    ],
+    [
+     -477.48,
+     -290.66
+    ],
+    [
+     -477.42,
+     -293.12
+    ],
+    [
+     -480.01,
+     -313.3
+    ],
+    [
+     -481.02,
+     -317.42
+    ],
+    [
+     -497.8,
+     -363.5
+    ],
+    [
+     -511.08,
+     -385.66
+    ],
+    [
+     -512.0,
+     -386.9
+    ]
+   ]
+  },
+  {
+   "id": "way/674587222",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -481.26,
+     128.61
+    ],
+    [
+     -480.75,
+     102.63
+    ],
+    [
+     -481.68,
+     97.32
+    ],
+    [
+     -483.02,
+     93.87
+    ],
+    [
+     -486.08,
+     88.7
+    ],
+    [
+     -494.87,
+     73.02
+    ],
+    [
+     -505.13,
+     36.23
+    ],
+    [
+     -505.01,
+     10.14
+    ],
+    [
+     -505.0,
+     6.89
+    ]
+   ]
+  },
+  {
+   "id": "way/674587223",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     121.22
+    ],
+    [
+     -511.0,
+     121.37
+    ],
+    [
+     -492.35,
+     125.09
+    ],
+    [
+     -481.26,
+     128.61
+    ]
+   ]
+  },
+  {
+   "id": "way/757684594",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     358.27
+    ],
+    [
+     -447.91,
+     412.23
+    ],
+    [
+     -482.43,
+     448.41
+    ],
+    [
+     -472.12,
+     459.13
+    ],
+    [
+     -508.38,
+     499.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,195 @@
+{
+ "id": "10thramadan_t89_-376",
+ "builder": "osm",
+ "name": "10thramadan tile 89,-376",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.72236284,
+  "lat": 30.25413007
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 10thramadan tile 89,-376",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 10thramadan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   89,
+   -376
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 5
+ },
+ "roads": [
+  {
+   "id": "way/1133560526",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     345.85
+    ],
+    [
+     331.44,
+     454.07
+    ],
+    [
+     512.0,
+     477.24
+    ]
+   ]
+  },
+  {
+   "id": "way/1133560527",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     8.94,
+     -512.0
+    ],
+    [
+     -1.8,
+     -484.42
+    ],
+    [
+     -11.08,
+     -410.78
+    ],
+    [
+     -7.38,
+     -272.48
+    ],
+    [
+     59.44,
+     -114.41
+    ],
+    [
+     178.23,
+     22.1
+    ],
+    [
+     326.72,
+     77.79
+    ],
+    [
+     383.43,
+     91.86
+    ],
+    [
+     399.11,
+     95.74
+    ],
+    [
+     512.0,
+     91.84
+    ]
+   ]
+  },
+  {
+   "id": "way/1133560531",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -249.75
+    ],
+    [
+     419.52,
+     -276.07
+    ],
+    [
+     334.15,
+     -272.48
+    ],
+    [
+     280.32,
+     -232.96
+    ],
+    [
+     285.89,
+     -207.82
+    ],
+    [
+     308.16,
+     -184.46
+    ],
+    [
+     367.56,
+     -150.34
+    ],
+    [
+     419.52,
+     -141.36
+    ],
+    [
+     484.49,
+     -139.55
+    ],
+    [
+     512.0,
+     -144.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/1133560532",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     347.94,
+     -512.0
+    ],
+    [
+     349.0,
+     -504.18
+    ],
+    [
+     451.08,
+     -461.08
+    ],
+    [
+     512.0,
+     -461.08
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/1133560533",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     419.52,
+     -141.36
+    ],
+    [
+     383.43,
+     91.86
+    ],
+    [
+     331.44,
+     454.07
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

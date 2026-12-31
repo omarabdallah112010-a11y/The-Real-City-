@@ -1,0 +1,192 @@
+{
+ "id": "borgelarab_t-128_-446",
+ "builder": "osm",
+ "name": "Borgelarab tile -128,-446",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.48601942,
+  "lat": 30.89804246
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Borgelarab tile -128,-446",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, borgelarab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -128,
+   -446
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "residential": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/100230845",
+   "class": "tertiary",
+   "name": "شارع المشير عبد الحكيم عامر",
+   "centreline": [
+    [
+     164.59,
+     512.0
+    ],
+    [
+     180.89,
+     502.49
+    ],
+    [
+     334.48,
+     411.52
+    ],
+    [
+     491.59,
+     328.6
+    ],
+    [
+     512.0,
+     318.34
+    ]
+   ]
+  },
+  {
+   "id": "way/415603720",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     495.15,
+     278.76
+    ],
+    [
+     512.0,
+     310.63
+    ]
+   ]
+  },
+  {
+   "id": "way/415604405",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     434.5,
+     -512.0
+    ],
+    [
+     403.95,
+     -500.08
+    ],
+    [
+     385.06,
+     -491.89
+    ],
+    [
+     368.5,
+     -483.05
+    ],
+    [
+     363.8,
+     -479.15
+    ],
+    [
+     360.01,
+     -474.44
+    ],
+    [
+     358.84,
+     -470.24
+    ],
+    [
+     358.87,
+     -460.09
+    ],
+    [
+     362.03,
+     -423.04
+    ],
+    [
+     361.24,
+     -412.15
+    ],
+    [
+     357.97,
+     -402.67
+    ],
+    [
+     351.37,
+     -385.06
+    ],
+    [
+     350.91,
+     -373.2
+    ],
+    [
+     355.84,
+     -327.61
+    ],
+    [
+     362.37,
+     -288.91
+    ],
+    [
+     365.3,
+     -281.87
+    ],
+    [
+     369.37,
+     -275.28
+    ],
+    [
+     390.62,
+     -252.44
+    ],
+    [
+     394.47,
+     -247.86
+    ],
+    [
+     395.95,
+     -245.51
+    ],
+    [
+     396.51,
+     -242.22
+    ],
+    [
+     401.55,
+     -197.2
+    ]
+   ]
+  },
+  {
+   "id": "way/415604804",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     350.36,
+     512.0
+    ],
+    [
+     512.0,
+     419.33
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

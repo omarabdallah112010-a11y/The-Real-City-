@@ -1,0 +1,133 @@
+{
+ "id": "kharga_t-26_140",
+ "builder": "osm",
+ "name": "Kharga tile -26,140",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.53720388,
+  "lat": 25.50757583
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -26,140",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -26,
+   140
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/774660901",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -294.57,
+     79.42
+    ],
+    [
+     -290.84,
+     145.58
+    ],
+    [
+     -288.51,
+     180.68
+    ],
+    [
+     -286.38,
+     211.73
+    ],
+    [
+     -285.64,
+     225.88
+    ],
+    [
+     -284.91,
+     242.86
+    ],
+    [
+     -284.58,
+     259.57
+    ],
+    [
+     -284.17,
+     280.99
+    ],
+    [
+     -284.05,
+     303.49
+    ],
+    [
+     -283.58,
+     330.58
+    ],
+    [
+     -283.78,
+     347.69
+    ],
+    [
+     -283.78,
+     372.08
+    ],
+    [
+     -283.98,
+     392.69
+    ],
+    [
+     -284.17,
+     418.77
+    ],
+    [
+     -284.11,
+     432.24
+    ],
+    [
+     -284.11,
+     439.85
+    ],
+    [
+     -284.31,
+     451.1
+    ],
+    [
+     -284.64,
+     466.27
+    ],
+    [
+     -285.51,
+     478.25
+    ],
+    [
+     -286.91,
+     489.23
+    ],
+    [
+     -288.71,
+     502.44
+    ],
+    [
+     -289.91,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

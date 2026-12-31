@@ -1,0 +1,53 @@
+{
+ "id": "6thoctober_t16_-350",
+ "builder": "osm",
+ "name": "6thoctober tile 16,-350",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.97004455,
+  "lat": 30.0149626
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 6thoctober tile 16,-350",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 6thoctober",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   16,
+   -350
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/693293501",
+   "class": "primary",
+   "name": "شارع جمال عبد الناصر",
+   "centreline": [
+    [
+     512.0,
+     482.26
+    ],
+    [
+     470.67,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

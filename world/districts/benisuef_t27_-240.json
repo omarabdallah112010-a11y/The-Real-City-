@@ -1,0 +1,265 @@
+{
+ "id": "benisuef_t27_-240",
+ "builder": "osm",
+ "name": "Benisuef tile 27,-240",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.08340758,
+  "lat": 29.00310027
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Benisuef tile 27,-240",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, benisuef",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   27,
+   -240
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "residential": 2,
+  "tertiary": 3
+ },
+ "roads": [
+  {
+   "id": "way/182029560",
+   "class": "primary",
+   "name": "طريق المنيا, الواسطى",
+   "centreline": [
+    [
+     261.58,
+     -512.0
+    ],
+    [
+     21.53,
+     -361.11
+    ]
+   ]
+  },
+  {
+   "id": "way/705236536",
+   "class": "residential",
+   "name": "محور الاتحاد الجانبى",
+   "centreline": [
+    [
+     170.74,
+     -512.0
+    ],
+    [
+     118.92,
+     -479.07
+    ],
+    [
+     39.14,
+     -430.02
+    ],
+    [
+     35.3,
+     -425.34
+    ],
+    [
+     33.0,
+     -419.79
+    ],
+    [
+     32.44,
+     -413.81
+    ]
+   ]
+  },
+  {
+   "id": "way/705442845",
+   "class": "residential",
+   "name": "محور الاتحاد الجانبى",
+   "centreline": [
+    [
+     36.43,
+     -407.71
+    ],
+    [
+     41.2,
+     -406.23
+    ],
+    [
+     46.19,
+     -405.93
+    ],
+    [
+     51.09,
+     -406.83
+    ],
+    [
+     55.64,
+     -408.88
+    ],
+    [
+     218.06,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/813894595",
+   "class": "tertiary",
+   "name": "محور الاتحاد",
+   "centreline": [
+    [
+     7.67,
+     -368.35
+    ],
+    [
+     14.05,
+     -389.57
+    ],
+    [
+     15.62,
+     -393.09
+    ],
+    [
+     17.98,
+     -396.18
+    ],
+    [
+     21.0,
+     -398.64
+    ],
+    [
+     36.43,
+     -407.71
+    ],
+    [
+     150.24,
+     -478.15
+    ],
+    [
+     203.79,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/813929750",
+   "class": "tertiary",
+   "name": "محور الاتحاد",
+   "centreline": [
+    [
+     185.25,
+     -512.0
+    ],
+    [
+     146.5,
+     -487.12
+    ],
+    [
+     32.44,
+     -413.81
+    ],
+    [
+     16.81,
+     -404.95
+    ],
+    [
+     13.05,
+     -402.81
+    ],
+    [
+     9.87,
+     -399.89
+    ],
+    [
+     7.45,
+     -396.33
+    ],
+    [
+     5.93,
+     -392.34
+    ],
+    [
+     -0.22,
+     -369.08
+    ]
+   ]
+  },
+  {
+   "id": "way/816091087",
+   "class": "primary",
+   "name": "طريق المنيا, الواسطى",
+   "centreline": [
+    [
+     23.2,
+     -319.71
+    ],
+    [
+     34.39,
+     -326.35
+    ],
+    [
+     44.82,
+     -334.16
+    ],
+    [
+     55.05,
+     -341.8
+    ],
+    [
+     273.1,
+     -481.81
+    ],
+    [
+     320.4,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/881852362",
+   "class": "tertiary",
+   "name": "محور الاتحاد",
+   "centreline": [
+    [
+     -115.69,
+     -512.0
+    ],
+    [
+     -104.01,
+     -493.43
+    ],
+    [
+     -41.68,
+     -390.38
+    ],
+    [
+     -37.25,
+     -382.5
+    ],
+    [
+     -31.9,
+     -372.58
+    ],
+    [
+     -27.85,
+     -362.09
+    ],
+    [
+     -25.96,
+     -353.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

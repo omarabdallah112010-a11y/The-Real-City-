@@ -1,0 +1,61 @@
+{
+ "id": "aswan_t200_291",
+ "builder": "osm",
+ "name": "Aswan tile 200,291",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.86629888,
+  "lat": 24.11856481
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Aswan tile 200,291",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, aswan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   200,
+   291
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/5056755",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     427.74
+    ],
+    [
+     474.57,
+     460.01
+    ],
+    [
+     430.05,
+     503.61
+    ],
+    [
+     420.56,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

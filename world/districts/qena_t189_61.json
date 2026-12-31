@@ -1,0 +1,128 @@
+{
+ "id": "qena_t189_61",
+ "builder": "osm",
+ "name": "Qena tile 189,61",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.75293585,
+  "lat": 26.23427697
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Qena tile 189,61",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, qena",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   189,
+   61
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/171702969",
+   "class": "trunk",
+   "name": "طريق قنا, سفاجا",
+   "centreline": [
+    [
+     171.59,
+     512.0
+    ],
+    [
+     193.25,
+     451.53
+    ],
+    [
+     228.79,
+     350.12
+    ],
+    [
+     233.51,
+     337.74
+    ],
+    [
+     265.7,
+     259.28
+    ],
+    [
+     290.21,
+     195.32
+    ],
+    [
+     347.83,
+     59.17
+    ],
+    [
+     403.12,
+     -66.15
+    ],
+    [
+     512.0,
+     -320.49
+    ]
+   ]
+  },
+  {
+   "id": "way/670357840",
+   "class": "trunk",
+   "name": "طريق قنا, سفاجا",
+   "centreline": [
+    [
+     512.0,
+     -348.23
+    ],
+    [
+     509.69,
+     -342.92
+    ],
+    [
+     393.09,
+     -70.55
+    ],
+    [
+     337.79,
+     54.79
+    ],
+    [
+     281.56,
+     190.59
+    ],
+    [
+     254.91,
+     255.0
+    ],
+    [
+     225.85,
+     328.33
+    ],
+    [
+     217.34,
+     350.71
+    ],
+    [
+     182.42,
+     448.24
+    ],
+    [
+     159.75,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

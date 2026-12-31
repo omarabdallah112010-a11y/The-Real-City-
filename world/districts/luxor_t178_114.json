@@ -1,0 +1,89 @@
+{
+ "id": "luxor_t178_114",
+ "builder": "osm",
+ "name": "Luxor tile 178,114",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.63957282,
+  "lat": 25.7467433
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Luxor tile 178,114",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, luxor",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   178,
+   114
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/25884542",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     403.11,
+     512.0
+    ],
+    [
+     423.65,
+     484.04
+    ],
+    [
+     498.45,
+     392.13
+    ]
+   ]
+  },
+  {
+   "id": "way/746546385",
+   "class": "primary",
+   "name": "طريق القاهرة, اسوان الغربى",
+   "centreline": [
+    [
+     491.05,
+     281.27
+    ],
+    [
+     452.93,
+     326.37
+    ],
+    [
+     409.55,
+     379.8
+    ],
+    [
+     346.44,
+     456.58
+    ],
+    [
+     324.73,
+     483.44
+    ],
+    [
+     302.19,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

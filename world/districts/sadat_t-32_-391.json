@@ -1,0 +1,125 @@
+{
+ "id": "sadat_t-32_-391",
+ "builder": "osm",
+ "name": "Sadat tile -32,-391",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.4753695,
+  "lat": 30.39211129
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sadat tile -32,-391",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sadat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -32,
+   -391
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 5
+ },
+ "roads": [
+  {
+   "id": "way/847105132",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     427.27,
+     -512.0
+    ],
+    [
+     424.92,
+     -509.73
+    ]
+   ]
+  },
+  {
+   "id": "way/1489445620",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     248.73,
+     384.4
+    ],
+    [
+     512.0,
+     391.58
+    ]
+   ]
+  },
+  {
+   "id": "way/1489445623",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     221.33,
+     -3.74
+    ],
+    [
+     248.73,
+     384.4
+    ],
+    [
+     257.74,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1489445624",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -260.14,
+     443.11
+    ],
+    [
+     -188.15,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1489445625",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -334.37,
+     512.0
+    ],
+    [
+     -260.14,
+     443.11
+    ],
+    [
+     221.33,
+     -3.74
+    ],
+    [
+     512.0,
+     -273.49
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

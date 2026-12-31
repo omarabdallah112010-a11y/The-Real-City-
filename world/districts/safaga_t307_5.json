@@ -1,0 +1,121 @@
+{
+ "id": "safaga_t307_5",
+ "builder": "osm",
+ "name": "Safaga tile 307,5",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.969012,
+  "lat": 26.74940688
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 307,5",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   307,
+   5
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/1341402677",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -141.82,
+     -44.04
+    ],
+    [
+     -128.28,
+     -72.33
+    ],
+    [
+     -93.89,
+     -140.85
+    ],
+    [
+     -93.27,
+     -149.99
+    ],
+    [
+     -96.93,
+     -159.75
+    ],
+    [
+     -116.1,
+     -183.8
+    ],
+    [
+     -124.94,
+     -200.86
+    ],
+    [
+     -131.94,
+     -234.06
+    ],
+    [
+     -133.15,
+     -291.32
+    ],
+    [
+     -134.98,
+     -320.87
+    ],
+    [
+     -129.2,
+     -353.75
+    ],
+    [
+     -119.45,
+     -381.17
+    ],
+    [
+     -99.67,
+     -407.98
+    ],
+    [
+     -83.84,
+     -425.63
+    ],
+    [
+     -62.22,
+     -440.26
+    ],
+    [
+     5.82,
+     -465.17
+    ],
+    [
+     53.05,
+     -489.01
+    ],
+    [
+     87.97,
+     -511.19
+    ],
+    [
+     89.9,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

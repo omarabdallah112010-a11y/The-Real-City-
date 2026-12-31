@@ -1,0 +1,124 @@
+{
+ "id": "matruh_t-352_-494",
+ "builder": "osm",
+ "name": "Matruh tile -352,-494",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.17753588,
+  "lat": 31.33958239
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -352,-494",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -352,
+   -494
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/101482847",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     420.79,
+     -512.0
+    ],
+    [
+     423.27,
+     -499.18
+    ],
+    [
+     440.34,
+     -410.95
+    ],
+    [
+     476.31,
+     -232.06
+    ],
+    [
+     512.0,
+     -59.56
+    ]
+   ]
+  },
+  {
+   "id": "way/771279684",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -101.07
+    ],
+    [
+     506.03,
+     -130.95
+    ],
+    [
+     488.18,
+     -220.84
+    ],
+    [
+     479.25,
+     -263.55
+    ],
+    [
+     467.65,
+     -320.55
+    ],
+    [
+     449.0,
+     -412.86
+    ],
+    [
+     436.74,
+     -474.32
+    ],
+    [
+     431.4,
+     -501.09
+    ],
+    [
+     429.25,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/774614428",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     125.02
+    ],
+    [
+     467.13,
+     133.18
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

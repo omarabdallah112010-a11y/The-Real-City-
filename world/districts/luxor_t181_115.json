@@ -1,0 +1,384 @@
+{
+ "id": "luxor_t181_115",
+ "builder": "osm",
+ "name": "Luxor tile 181,115",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.67049001,
+  "lat": 25.73754455
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Luxor tile 181,115",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, luxor",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   181,
+   115
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 8,
+  "path": 1,
+  "secondary": 1,
+  "footway": 3
+ },
+ "roads": [
+  {
+   "id": "way/379716931",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -280.87,
+     316.83
+    ],
+    [
+     -276.31,
+     320.19
+    ]
+   ]
+  },
+  {
+   "id": "way/752892206",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -266.14,
+     327.71
+    ],
+    [
+     -259.45,
+     332.65
+    ]
+   ]
+  },
+  {
+   "id": "way/752892207",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -276.31,
+     320.19
+    ],
+    [
+     -266.14,
+     327.71
+    ]
+   ]
+  },
+  {
+   "id": "way/761250047",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -467.66,
+     209.99
+    ],
+    [
+     -441.81,
+     218.25
+    ],
+    [
+     -418.82,
+     227.13
+    ],
+    [
+     -395.04,
+     240.72
+    ],
+    [
+     -352.73,
+     263.18
+    ],
+    [
+     -331.87,
+     280.05
+    ],
+    [
+     -320.68,
+     290.54
+    ],
+    [
+     -310.09,
+     302.45
+    ],
+    [
+     -303.55,
+     313.74
+    ],
+    [
+     -293.36,
+     333.08
+    ]
+   ]
+  },
+  {
+   "id": "way/761250048",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -268.65,
+     405.84
+    ],
+    [
+     -254.39,
+     420.18
+    ],
+    [
+     -222.27,
+     443.98
+    ],
+    [
+     -177.5,
+     478.68
+    ],
+    [
+     -159.64,
+     490.92
+    ]
+   ]
+  },
+  {
+   "id": "way/761250049",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -310.78,
+     393.7
+    ],
+    [
+     -289.96,
+     413.52
+    ],
+    [
+     -284.24,
+     418.1
+    ],
+    [
+     -281.04,
+     418.5
+    ],
+    [
+     -277.97,
+     416.62
+    ],
+    [
+     -268.65,
+     405.84
+    ]
+   ]
+  },
+  {
+   "id": "way/761250050",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -266.99,
+     340.45
+    ],
+    [
+     -240.0,
+     361.68
+    ],
+    [
+     -234.73,
+     365.86
+    ],
+    [
+     -233.01,
+     369.29
+    ],
+    [
+     -232.2,
+     372.05
+    ],
+    [
+     -232.74,
+     375.13
+    ],
+    [
+     -241.19,
+     381.37
+    ],
+    [
+     -219.47,
+     399.73
+    ],
+    [
+     -201.69,
+     419.58
+    ]
+   ]
+  },
+  {
+   "id": "way/761250052",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     218.6
+    ],
+    [
+     -494.97,
+     231.04
+    ],
+    [
+     -492.48,
+     232.48
+    ],
+    [
+     -489.95,
+     233.15
+    ],
+    [
+     -488.22,
+     232.52
+    ],
+    [
+     -486.18,
+     230.77
+    ],
+    [
+     -467.66,
+     209.99
+    ],
+    [
+     -467.53,
+     203.66
+    ],
+    [
+     -468.72,
+     196.4
+    ],
+    [
+     -470.86,
+     186.19
+    ],
+    [
+     -473.59,
+     181.2
+    ],
+    [
+     -476.85,
+     178.12
+    ]
+   ]
+  },
+  {
+   "id": "way/761295294",
+   "class": "secondary",
+   "name": "شارع هيلتون",
+   "centreline": [
+    [
+     -512.0,
+     -161.76
+    ],
+    [
+     -507.39,
+     -172.58
+    ],
+    [
+     -504.82,
+     -182.9
+    ],
+    [
+     -502.77,
+     -202.72
+    ],
+    [
+     -501.56,
+     -216.23
+    ]
+   ]
+  },
+  {
+   "id": "way/764238244",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -268.65,
+     405.84
+    ],
+    [
+     -265.97,
+     402.77
+    ],
+    [
+     -250.59,
+     385.01
+    ],
+    [
+     -241.19,
+     381.37
+    ]
+   ]
+  },
+  {
+   "id": "way/853321898",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -258.11,
+     319.85
+    ],
+    [
+     -253.2,
+     324.6
+    ]
+   ]
+  },
+  {
+   "id": "way/853321899",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -268.05,
+     310.23
+    ],
+    [
+     -258.11,
+     319.85
+    ]
+   ]
+  },
+  {
+   "id": "way/853321900",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -272.16,
+     306.26
+    ],
+    [
+     -268.05,
+     310.23
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

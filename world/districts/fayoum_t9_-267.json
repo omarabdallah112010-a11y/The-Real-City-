@@ -1,0 +1,65 @@
+{
+ "id": "fayoum_t9_-267",
+ "builder": "osm",
+ "name": "Fayoum tile 9,-267",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.89790444,
+  "lat": 29.25146648
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fayoum tile 9,-267",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fayoum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   9,
+   -267
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/96825416",
+   "class": "tertiary",
+   "name": "شارع وسط البلد",
+   "centreline": [
+    [
+     175.6,
+     -512.0
+    ],
+    [
+     185.04,
+     -510.02
+    ],
+    [
+     204.62,
+     -508.83
+    ],
+    [
+     226.88,
+     -509.87
+    ],
+    [
+     236.72,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

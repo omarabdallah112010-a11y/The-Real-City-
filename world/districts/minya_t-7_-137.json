@@ -1,0 +1,162 @@
+{
+ "id": "minya_t-7_-137",
+ "builder": "osm",
+ "name": "Minya tile -7,-137",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.73301275,
+  "lat": 28.05562917
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile -7,-137",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -7,
+   -137
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "residential": 1,
+  "secondary": 4
+ },
+ "roads": [
+  {
+   "id": "way/149658703",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     213.33,
+     -328.27
+    ],
+    [
+     238.27,
+     -316.9
+    ]
+   ]
+  },
+  {
+   "id": "way/418716535",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     177.59,
+     -344.76
+    ],
+    [
+     163.88,
+     -329.53
+    ],
+    [
+     155.84,
+     -319.47
+    ]
+   ]
+  },
+  {
+   "id": "way/511345780",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     215.57,
+     -349.37
+    ],
+    [
+     235.83,
+     -349.76
+    ]
+   ]
+  },
+  {
+   "id": "way/511345783",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     9.63,
+     -512.0
+    ],
+    [
+     54.53,
+     -447.13
+    ],
+    [
+     78.19,
+     -412.04
+    ],
+    [
+     89.51,
+     -384.55
+    ]
+   ]
+  },
+  {
+   "id": "way/703848930",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     235.83,
+     -349.76
+    ],
+    [
+     297.92,
+     -350.3
+    ],
+    [
+     512.0,
+     -349.21
+    ]
+   ]
+  },
+  {
+   "id": "way/761205081",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     78.19,
+     -412.04
+    ],
+    [
+     120.29,
+     -385.99
+    ],
+    [
+     155.61,
+     -368.2
+    ],
+    [
+     172.67,
+     -362.67
+    ],
+    [
+     190.38,
+     -356.87
+    ],
+    [
+     215.57,
+     -349.37
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

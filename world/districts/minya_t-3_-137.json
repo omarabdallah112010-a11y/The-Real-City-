@@ -1,0 +1,151 @@
+{
+ "id": "minya_t-3_-137",
+ "builder": "osm",
+ "name": "Minya tile -3,-137",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.77423567,
+  "lat": 28.05562917
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile -3,-137",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -3,
+   -137
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 3,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/176091567",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     -347.54,
+     -512.0
+    ],
+    [
+     -468.16,
+     -440.66
+    ],
+    [
+     -512.0,
+     -415.64
+    ]
+   ]
+  },
+  {
+   "id": "way/176092007",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     -512.0,
+     -406.84
+    ],
+    [
+     -399.8,
+     -471.75
+    ],
+    [
+     -333.69,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/827808973",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسيوط الزراعى",
+   "centreline": [
+    [
+     418.05,
+     -259.64
+    ],
+    [
+     409.72,
+     -276.38
+    ],
+    [
+     395.12,
+     -295.18
+    ],
+    [
+     332.54,
+     -371.05
+    ],
+    [
+     298.88,
+     -408.92
+    ],
+    [
+     295.06,
+     -413.79
+    ],
+    [
+     258.05,
+     -457.37
+    ],
+    [
+     253.81,
+     -462.03
+    ],
+    [
+     230.7,
+     -488.34
+    ],
+    [
+     209.88,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1175606359",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -250.05,
+     -512.0
+    ],
+    [
+     -241.77,
+     -497.76
+    ],
+    [
+     -235.51,
+     -500.26
+    ],
+    [
+     -221.64,
+     -510.15
+    ],
+    [
+     -219.25,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

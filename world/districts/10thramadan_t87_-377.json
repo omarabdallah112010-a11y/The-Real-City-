@@ -1,0 +1,121 @@
+{
+ "id": "10thramadan_t87_-377",
+ "builder": "osm",
+ "name": "10thramadan tile 87,-377",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.70175138,
+  "lat": 30.26332881
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 10thramadan tile 87,-377",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 10thramadan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   87,
+   -377
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 5
+ },
+ "roads": [
+  {
+   "id": "way/1133560556",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -281.44,
+     512.0
+    ],
+    [
+     81.12,
+     232.85
+    ],
+    [
+     468.67,
+     -65.54
+    ],
+    [
+     512.0,
+     -98.9
+    ]
+   ]
+  },
+  {
+   "id": "way/1133560557",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     81.12,
+     232.85
+    ],
+    [
+     298.97,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1133560558",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     459.96,
+     512.0
+    ],
+    [
+     512.0,
+     472.33
+    ]
+   ]
+  },
+  {
+   "id": "way/1349879730",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -84.22
+    ],
+    [
+     36.54,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1349879731",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     468.67,
+     -65.54
+    ],
+    [
+     136.59,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

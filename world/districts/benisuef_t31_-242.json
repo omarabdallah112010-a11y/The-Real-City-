@@ -1,0 +1,140 @@
+{
+ "id": "benisuef_t31_-242",
+ "builder": "osm",
+ "name": "Benisuef tile 31,-242",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.1246305,
+  "lat": 29.02149777
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Benisuef tile 31,-242",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, benisuef",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   31,
+   -242
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 6
+ },
+ "roads": [
+  {
+   "id": "way/1349877683",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -69.04
+    ],
+    [
+     -403.68,
+     -140.8
+    ]
+   ]
+  },
+  {
+   "id": "way/1350320132",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -316.19,
+     -12.72
+    ],
+    [
+     -298.26,
+     -24.18
+    ],
+    [
+     28.55,
+     -233.14
+    ]
+   ]
+  },
+  {
+   "id": "way/1351047051",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -368.75
+    ],
+    [
+     372.83,
+     -287.35
+    ],
+    [
+     235.05,
+     -482.15
+    ],
+    [
+     213.93,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1389461157",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -491.03,
+     512.0
+    ],
+    [
+     -111.31,
+     287.24
+    ]
+   ]
+  },
+  {
+   "id": "way/1389461163",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     235.05,
+     -482.15
+    ],
+    [
+     282.46,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1389732703",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     21.95,
+     440.58
+    ],
+    [
+     512.0,
+     240.1
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

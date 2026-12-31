@@ -1,0 +1,77 @@
+{
+ "id": "10thramadan_t85_-380",
+ "builder": "osm",
+ "name": "10thramadan tile 85,-380",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.68113992,
+  "lat": 30.29092506
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 10thramadan tile 85,-380",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 10thramadan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   85,
+   -380
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/148243066",
+   "class": "secondary",
+   "name": "طريق مصر النور",
+   "centreline": [
+    [
+     41.06,
+     -389.09
+    ],
+    [
+     3.05,
+     -447.64
+    ],
+    [
+     -0.82,
+     -460.67
+    ],
+    [
+     -1.09,
+     -472.52
+    ],
+    [
+     0.85,
+     -485.02
+    ],
+    [
+     6.38,
+     -496.76
+    ],
+    [
+     12.58,
+     -505.77
+    ],
+    [
+     20.62,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

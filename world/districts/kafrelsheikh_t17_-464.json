@@ -1,0 +1,205 @@
+{
+ "id": "kafrelsheikh_t17_-464",
+ "builder": "osm",
+ "name": "Kafrelsheikh tile 17,-464",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.98035028,
+  "lat": 31.06361993
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafrelsheikh tile 17,-464",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafrelsheikh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   17,
+   -464
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "unclassified": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/94534275",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     319.15,
+     -512.0
+    ],
+    [
+     387.31,
+     -468.36
+    ],
+    [
+     441.28,
+     -433.33
+    ],
+    [
+     483.52,
+     -406.21
+    ],
+    [
+     490.98,
+     -402.25
+    ],
+    [
+     500.31,
+     -397.77
+    ],
+    [
+     508.97,
+     -394.32
+    ],
+    [
+     512.0,
+     -393.23
+    ]
+   ]
+  },
+  {
+   "id": "way/434259996",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -351.32,
+     511.22
+    ],
+    [
+     -468.72,
+     149.55
+    ],
+    [
+     -512.0,
+     9.43
+    ]
+   ]
+  },
+  {
+   "id": "way/736493724",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -133.52,
+     -255.71
+    ],
+    [
+     -141.58,
+     -216.96
+    ],
+    [
+     -146.11,
+     -199.63
+    ],
+    [
+     -147.51,
+     -195.47
+    ],
+    [
+     -149.71,
+     -191.03
+    ],
+    [
+     -151.14,
+     -189.08
+    ],
+    [
+     -152.44,
+     -188.54
+    ],
+    [
+     -154.64,
+     -188.32
+    ],
+    [
+     -158.1,
+     -189.6
+    ],
+    [
+     -167.7,
+     -194.71
+    ],
+    [
+     -178.09,
+     -200.72
+    ],
+    [
+     -201.94,
+     -214.02
+    ],
+    [
+     -217.27,
+     -220.66
+    ],
+    [
+     -230.06,
+     -225.53
+    ],
+    [
+     -251.78,
+     -232.43
+    ],
+    [
+     -284.29,
+     -241.38
+    ],
+    [
+     -322.14,
+     -251.99
+    ],
+    [
+     -355.46,
+     -261.59
+    ],
+    [
+     -393.43,
+     -271.56
+    ],
+    [
+     -400.1,
+     -272.84
+    ],
+    [
+     -408.89,
+     -275.14
+    ],
+    [
+     -418.22,
+     -278.08
+    ],
+    [
+     -439.54,
+     -287.03
+    ],
+    [
+     -476.99,
+     -305.7
+    ],
+    [
+     -512.0,
+     -322.91
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

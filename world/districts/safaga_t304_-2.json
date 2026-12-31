@@ -1,0 +1,148 @@
+{
+ "id": "safaga_t304_-2",
+ "builder": "osm",
+ "name": "Safaga tile 304,-2",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.93809481,
+  "lat": 26.81379812
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 304,-2",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   304,
+   -2
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/26924698",
+   "class": "primary",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     -504.79,
+     -512.0
+    ],
+    [
+     -501.66,
+     -499.19
+    ],
+    [
+     -495.13,
+     -469.53
+    ],
+    [
+     -484.47,
+     -422.1
+    ],
+    [
+     -475.27,
+     -385.46
+    ],
+    [
+     -428.37,
+     -192.4
+    ],
+    [
+     -392.66,
+     -40.12
+    ],
+    [
+     -368.41,
+     71.8
+    ],
+    [
+     -348.02,
+     158.28
+    ],
+    [
+     -305.39,
+     336.99
+    ],
+    [
+     -298.33,
+     364.0
+    ],
+    [
+     -267.13,
+     496.71
+    ],
+    [
+     -263.25,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/200298779",
+   "class": "primary",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     -243.98,
+     512.0
+    ],
+    [
+     -247.6,
+     496.94
+    ],
+    [
+     -261.03,
+     444.26
+    ],
+    [
+     -280.35,
+     358.99
+    ],
+    [
+     -287.66,
+     331.42
+    ],
+    [
+     -349.35,
+     71.67
+    ],
+    [
+     -472.65,
+     -441.03
+    ],
+    [
+     -473.54,
+     -444.75
+    ],
+    [
+     -476.67,
+     -457.4
+    ],
+    [
+     -481.81,
+     -478.19
+    ],
+    [
+     -489.9,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

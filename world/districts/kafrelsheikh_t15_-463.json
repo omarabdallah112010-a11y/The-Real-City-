@@ -1,0 +1,155 @@
+{
+ "id": "kafrelsheikh_t15_-463",
+ "builder": "osm",
+ "name": "Kafrelsheikh tile 15,-463",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.95973882,
+  "lat": 31.05442119
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafrelsheikh tile 15,-463",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafrelsheikh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   15,
+   -463
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "primary": 1,
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/394497743",
+   "class": "trunk",
+   "name": "طريق كفر الشيخ, طنطا الجديد",
+   "centreline": [
+    [
+     -401.87,
+     -512.0
+    ],
+    [
+     -406.22,
+     -501.27
+    ],
+    [
+     -412.09,
+     -485.68
+    ],
+    [
+     -414.22,
+     -474.68
+    ],
+    [
+     -415.55,
+     -461.63
+    ]
+   ]
+  },
+  {
+   "id": "way/394497751",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -438.78,
+     -512.0
+    ],
+    [
+     -432.08,
+     -472.89
+    ],
+    [
+     -425.14,
+     -425.31
+    ],
+    [
+     -417.41,
+     -377.47
+    ],
+    [
+     -410.75,
+     -355.48
+    ],
+    [
+     -399.3,
+     -337.07
+    ]
+   ]
+  },
+  {
+   "id": "way/731740092",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -388.9,
+     -407.79
+    ],
+    [
+     -366.52,
+     -409.45
+    ]
+   ]
+  },
+  {
+   "id": "way/731740093",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -396.89,
+     -406.38
+    ],
+    [
+     -388.9,
+     -407.79
+    ]
+   ]
+  },
+  {
+   "id": "way/803766858",
+   "class": "trunk",
+   "name": "طريق كفر الشيخ, طنطا الجديد",
+   "centreline": [
+    [
+     -401.17,
+     -461.75
+    ],
+    [
+     -400.36,
+     -471.47
+    ],
+    [
+     -398.1,
+     -482.98
+    ],
+    [
+     -393.17,
+     -497.19
+    ],
+    [
+     -387.01,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

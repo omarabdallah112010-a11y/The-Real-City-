@@ -1,0 +1,283 @@
+{
+ "id": "matruh_t-347_-491",
+ "builder": "osm",
+ "name": "Matruh tile -347,-491",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.22906453,
+  "lat": 31.31198614
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -347,-491",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -347,
+   -491
+  ]
+ ],
+ "road_class_counts": {
+  "service": 4
+ },
+ "roads": [
+  {
+   "id": "way/101499093",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     121.46
+    ],
+    [
+     480.23,
+     146.2
+    ],
+    [
+     453.32,
+     166.86
+    ],
+    [
+     374.7,
+     228.86
+    ],
+    [
+     270.49,
+     310.49
+    ],
+    [
+     195.6,
+     367.88
+    ],
+    [
+     109.52,
+     435.23
+    ],
+    [
+     26.37,
+     499.52
+    ],
+    [
+     10.73,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/591246169",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -107.41,
+     -272.41
+    ],
+    [
+     -123.73,
+     -283.7
+    ],
+    [
+     -262.99,
+     -385.59
+    ],
+    [
+     -323.46,
+     -464.54
+    ],
+    [
+     -357.41,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/591246176",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     480.23,
+     146.2
+    ],
+    [
+     491.7,
+     124.0
+    ],
+    [
+     500.23,
+     101.82
+    ],
+    [
+     506.62,
+     81.66
+    ],
+    [
+     510.35,
+     59.98
+    ],
+    [
+     509.29,
+     44.17
+    ],
+    [
+     499.43,
+     4.62
+    ],
+    [
+     490.63,
+     -17.32
+    ],
+    [
+     414.94,
+     -188.74
+    ],
+    [
+     364.58,
+     -302.51
+    ],
+    [
+     333.39,
+     -371.12
+    ],
+    [
+     329.26,
+     -377.18
+    ],
+    [
+     324.53,
+     -382.34
+    ],
+    [
+     318.33,
+     -386.62
+    ],
+    [
+     305.67,
+     -395.48
+    ],
+    [
+     302.35,
+     -398.93
+    ],
+    [
+     299.94,
+     -402.63
+    ],
+    [
+     298.48,
+     -409.64
+    ],
+    [
+     293.89,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/769552100",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -23.41,
+     113.47
+    ],
+    [
+     -61.35,
+     -207.44
+    ],
+    [
+     -120.72,
+     -253.74
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/591246173",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -440.73,
+     -512.0
+    ],
+    [
+     -433.74,
+     -499.05
+    ],
+    [
+     -408.73,
+     -511.42
+    ],
+    [
+     -409.04,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/591246174",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -410.34,
+     -410.73
+    ],
+    [
+     -383.52,
+     -382.99
+    ],
+    [
+     -355.15,
+     -408.1
+    ],
+    [
+     -381.97,
+     -435.84
+    ]
+   ]
+  },
+  {
+   "id": "way/591246175",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -324.96,
+     -334.48
+    ],
+    [
+     -303.69,
+     -359.91
+    ],
+    [
+     -273.74,
+     -336.98
+    ],
+    [
+     -295.0,
+     -311.53
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

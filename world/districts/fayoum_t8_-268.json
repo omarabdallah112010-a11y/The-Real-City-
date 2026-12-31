@@ -1,0 +1,149 @@
+{
+ "id": "fayoum_t8_-268",
+ "builder": "osm",
+ "name": "Fayoum tile 8,-268",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.88759871,
+  "lat": 29.26066523
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fayoum tile 8,-268",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fayoum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   8,
+   -268
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/96825416",
+   "class": "tertiary",
+   "name": "شارع وسط البلد",
+   "centreline": [
+    [
+     -512.0,
+     -348.47
+    ],
+    [
+     -499.83,
+     -337.81
+    ],
+    [
+     -479.97,
+     -320.09
+    ],
+    [
+     -470.38,
+     -313.05
+    ],
+    [
+     -459.99,
+     -306.4
+    ],
+    [
+     -411.35,
+     -282.07
+    ],
+    [
+     -362.3,
+     -253.42
+    ],
+    [
+     -331.39,
+     -234.66
+    ],
+    [
+     -303.27,
+     -215.5
+    ],
+    [
+     -289.28,
+     -209.24
+    ],
+    [
+     -276.89,
+     -206.12
+    ],
+    [
+     -267.69,
+     -204.95
+    ],
+    [
+     -218.39,
+     -199.74
+    ],
+    [
+     -148.17,
+     -190.36
+    ],
+    [
+     -109.79,
+     -182.81
+    ],
+    [
+     -76.48,
+     -174.21
+    ],
+    [
+     -53.16,
+     -165.9
+    ],
+    [
+     -25.44,
+     -154.43
+    ],
+    [
+     19.34,
+     -135.92
+    ],
+    [
+     67.58,
+     -115.6
+    ],
+    [
+     103.16,
+     -99.58
+    ],
+    [
+     236.54,
+     -46.96
+    ],
+    [
+     364.73,
+     7.58
+    ],
+    [
+     456.95,
+     48.23
+    ],
+    [
+     493.72,
+     69.47
+    ],
+    [
+     512.0,
+     82.67
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,200 @@
+{
+ "id": "kharga_t-24_142",
+ "builder": "osm",
+ "name": "Kharga tile -24,142",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.55781534,
+  "lat": 25.48917834
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -24,142",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -24,
+   142
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "service": 3
+ },
+ "roads": [
+  {
+   "id": "way/98894305",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     4.8,
+     512.0
+    ],
+    [
+     43.76,
+     490.79
+    ],
+    [
+     108.39,
+     456.69
+    ],
+    [
+     129.98,
+     447.39
+    ],
+    [
+     147.7,
+     441.6
+    ],
+    [
+     164.76,
+     437.29
+    ],
+    [
+     194.07,
+     429.46
+    ],
+    [
+     239.25,
+     416.13
+    ],
+    [
+     336.12,
+     386.2
+    ],
+    [
+     360.77,
+     381.5
+    ],
+    [
+     371.84,
+     381.36
+    ],
+    [
+     379.7,
+     382.43
+    ],
+    [
+     389.03,
+     385.8
+    ],
+    [
+     403.29,
+     392.67
+    ],
+    [
+     427.27,
+     411.95
+    ],
+    [
+     481.37,
+     463.03
+    ],
+    [
+     467.51,
+     506.29
+    ],
+    [
+     465.5,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/416700893",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     481.37,
+     463.03
+    ],
+    [
+     501.77,
+     415.1
+    ]
+   ]
+  },
+  {
+   "id": "way/416707455",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -296.12,
+     512.0
+    ],
+    [
+     -282.16,
+     450.57
+    ]
+   ]
+  },
+  {
+   "id": "way/416707552",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     388.67
+    ],
+    [
+     501.77,
+     415.1
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1425631411",
+   "kind": "ruins",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -410.73,
+     -512.0
+    ],
+    [
+     -418.64,
+     -509.14
+    ],
+    [
+     -407.88,
+     -475.35
+    ],
+    [
+     -390.26,
+     -484.04
+    ],
+    [
+     -383.16,
+     -463.46
+    ],
+    [
+     -351.83,
+     -472.47
+    ],
+    [
+     -365.4,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

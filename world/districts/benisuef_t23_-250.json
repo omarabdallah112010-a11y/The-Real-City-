@@ -1,0 +1,169 @@
+{
+ "id": "benisuef_t23_-250",
+ "builder": "osm",
+ "name": "Benisuef tile 23,-250",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.04218466,
+  "lat": 29.09508775
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Benisuef tile 23,-250",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, benisuef",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   23,
+   -250
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/985178043",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     245.62,
+     -70.99
+    ],
+    [
+     282.23,
+     -59.45
+    ],
+    [
+     285.42,
+     -58.58
+    ],
+    [
+     288.81,
+     -57.9
+    ],
+    [
+     292.26,
+     -57.68
+    ],
+    [
+     296.1,
+     -57.02
+    ],
+    [
+     299.77,
+     -55.74
+    ],
+    [
+     303.17,
+     -53.87
+    ],
+    [
+     388.7,
+     -16.55
+    ],
+    [
+     393.31,
+     -14.67
+    ],
+    [
+     397.51,
+     -13.32
+    ],
+    [
+     401.2,
+     -12.27
+    ],
+    [
+     405.23,
+     -11.42
+    ],
+    [
+     409.2,
+     -10.28
+    ],
+    [
+     512.0,
+     33.95
+    ]
+   ]
+  },
+  {
+   "id": "way/985178064",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     213.94,
+     440.14
+    ],
+    [
+     230.84,
+     442.28
+    ],
+    [
+     238.64,
+     443.04
+    ],
+    [
+     246.46,
+     443.54
+    ],
+    [
+     254.3,
+     443.8
+    ],
+    [
+     262.14,
+     443.81
+    ],
+    [
+     269.97,
+     443.59
+    ],
+    [
+     278.59,
+     443.61
+    ],
+    [
+     287.15,
+     444.47
+    ],
+    [
+     295.6,
+     446.15
+    ],
+    [
+     303.82,
+     448.63
+    ],
+    [
+     311.76,
+     451.78
+    ],
+    [
+     349.78,
+     466.84
+    ],
+    [
+     463.87,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

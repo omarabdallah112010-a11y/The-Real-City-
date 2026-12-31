@@ -1,0 +1,107 @@
+{
+ "id": "borgelarab_t-116_-455",
+ "builder": "osm",
+ "name": "Borgelarab tile -116,-455",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.60968818,
+  "lat": 30.9808312
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Borgelarab tile -116,-455",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, borgelarab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -116,
+   -455
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "motorway": 2
+ },
+ "roads": [
+  {
+   "id": "way/1188644392",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -171.5,
+     -512.0
+    ],
+    [
+     -233.89,
+     -467.94
+    ],
+    [
+     -512.0,
+     -274.91
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644393",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى الجديد",
+   "centreline": [
+    [
+     -138.01,
+     -512.0
+    ],
+    [
+     -512.0,
+     -240.82
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644394",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى الجديد",
+   "centreline": [
+    [
+     -512.0,
+     -208.99
+    ],
+    [
+     -95.34,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644395",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -173.27
+    ],
+    [
+     -483.44,
+     -195.18
+    ],
+    [
+     -61.12,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

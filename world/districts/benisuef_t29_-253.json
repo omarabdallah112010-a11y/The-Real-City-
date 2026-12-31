@@ -1,0 +1,152 @@
+{
+ "id": "benisuef_t29_-253",
+ "builder": "osm",
+ "name": "Benisuef tile 29,-253",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.10401904,
+  "lat": 29.122684
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Benisuef tile 29,-253",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, benisuef",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   29,
+   -253
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "trunk": 6
+ },
+ "roads": [
+  {
+   "id": "way/705450426",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -423.19,
+     417.29
+    ],
+    [
+     -478.0,
+     406.42
+    ],
+    [
+     -512.0,
+     399.97
+    ]
+   ]
+  },
+  {
+   "id": "way/874025929",
+   "class": "trunk",
+   "name": "طريق الفيوم, بنى سويف",
+   "centreline": [
+    [
+     -384.86,
+     512.0
+    ],
+    [
+     -406.35,
+     434.16
+    ]
+   ]
+  },
+  {
+   "id": "way/874025932",
+   "class": "trunk",
+   "name": "طريق الفيوم, بنى سويف",
+   "centreline": [
+    [
+     -418.67,
+     434.5
+    ],
+    [
+     -396.31,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/874025934",
+   "class": "trunk",
+   "name": "طريق الفيوم, بنى سويف",
+   "centreline": [
+    [
+     -406.35,
+     434.16
+    ],
+    [
+     -412.9,
+     408.63
+    ]
+   ]
+  },
+  {
+   "id": "way/874025935",
+   "class": "trunk",
+   "name": "طريق الفيوم, بنى سويف",
+   "centreline": [
+    [
+     -425.8,
+     407.35
+    ],
+    [
+     -423.19,
+     417.29
+    ],
+    [
+     -418.67,
+     434.5
+    ]
+   ]
+  },
+  {
+   "id": "way/874143876",
+   "class": "trunk",
+   "name": "طريق الفيوم, بنى سويف",
+   "centreline": [
+    [
+     -412.9,
+     408.63
+    ],
+    [
+     -457.07,
+     240.93
+    ]
+   ]
+  },
+  {
+   "id": "way/874143877",
+   "class": "trunk",
+   "name": "طريق الفيوم, بنى سويف",
+   "centreline": [
+    [
+     -461.83,
+     267.42
+    ],
+    [
+     -425.8,
+     407.35
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

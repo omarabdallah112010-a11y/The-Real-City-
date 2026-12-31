@@ -1,0 +1,160 @@
+{
+ "id": "qena_t189_62",
+ "builder": "osm",
+ "name": "Qena tile 189,62",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.75293585,
+  "lat": 26.22507822
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Qena tile 189,62",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, qena",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   189,
+   62
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/171702969",
+   "class": "trunk",
+   "name": "طريق قنا, سفاجا",
+   "centreline": [
+    [
+     -273.56,
+     512.0
+    ],
+    [
+     -258.66,
+     482.54
+    ],
+    [
+     -194.39,
+     358.62
+    ],
+    [
+     -156.54,
+     281.06
+    ],
+    [
+     -126.13,
+     213.09
+    ],
+    [
+     -68.31,
+     90.17
+    ],
+    [
+     -36.32,
+     19.59
+    ],
+    [
+     -15.77,
+     -24.0
+    ],
+    [
+     21.46,
+     -109.32
+    ],
+    [
+     55.14,
+     -199.19
+    ],
+    [
+     106.56,
+     -336.96
+    ],
+    [
+     141.67,
+     -428.44
+    ],
+    [
+     171.59,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/670357840",
+   "class": "trunk",
+   "name": "طريق قنا, سفاجا",
+   "centreline": [
+    [
+     159.75,
+     -512.0
+    ],
+    [
+     131.38,
+     -432.21
+    ],
+    [
+     96.34,
+     -340.87
+    ],
+    [
+     44.9,
+     -203.07
+    ],
+    [
+     11.31,
+     -113.47
+    ],
+    [
+     -25.73,
+     -28.56
+    ],
+    [
+     -46.25,
+     14.96
+    ],
+    [
+     -78.23,
+     85.54
+    ],
+    [
+     -136.06,
+     208.48
+    ],
+    [
+     -166.45,
+     276.39
+    ],
+    [
+     -204.15,
+     353.66
+    ],
+    [
+     -267.88,
+     477.25
+    ],
+    [
+     -280.12,
+     500.98
+    ],
+    [
+     -286.33,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

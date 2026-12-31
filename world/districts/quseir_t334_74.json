@@ -1,0 +1,277 @@
+{
+ "id": "quseir_t334_74",
+ "builder": "osm",
+ "name": "Quseir tile 334,74",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.24726671,
+  "lat": 26.11469324
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Quseir tile 334,74",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, quseir",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   334,
+   74
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 3,
+  "trunk_link": 2,
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/704428792",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     -20.77,
+     512.0
+    ],
+    [
+     -175.05,
+     124.43
+    ],
+    [
+     -187.33,
+     93.43
+    ],
+    [
+     -270.63,
+     -105.29
+    ],
+    [
+     -306.61,
+     -203.15
+    ],
+    [
+     -330.87,
+     -289.48
+    ],
+    [
+     -339.93,
+     -348.19
+    ],
+    [
+     -342.99,
+     -383.58
+    ],
+    [
+     -346.06,
+     -436.92
+    ],
+    [
+     -346.59,
+     -488.67
+    ],
+    [
+     -343.5,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/704428818",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     -376.35,
+     -512.0
+    ],
+    [
+     -378.84,
+     -493.23
+    ],
+    [
+     -379.9,
+     -435.32
+    ],
+    [
+     -377.51,
+     -383.31
+    ],
+    [
+     -372.71,
+     -333.18
+    ],
+    [
+     -366.04,
+     -288.4
+    ],
+    [
+     -358.85,
+     -258.38
+    ],
+    [
+     -347.73,
+     -220.4
+    ],
+    [
+     -299.11,
+     -94.75
+    ],
+    [
+     -219.55,
+     102.82
+    ],
+    [
+     -205.58,
+     136.3
+    ],
+    [
+     -58.33,
+     482.74
+    ],
+    [
+     -46.16,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/704429859",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -175.05,
+     124.43
+    ],
+    [
+     -180.85,
+     122.09
+    ],
+    [
+     -187.07,
+     121.58
+    ],
+    [
+     -193.17,
+     122.95
+    ],
+    [
+     -198.6,
+     126.06
+    ],
+    [
+     -202.86,
+     130.65
+    ],
+    [
+     -205.58,
+     136.3
+    ]
+   ]
+  },
+  {
+   "id": "way/704429860",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -219.55,
+     102.82
+    ],
+    [
+     -213.86,
+     105.9
+    ],
+    [
+     -207.51,
+     107.09
+    ],
+    [
+     -201.09,
+     106.27
+    ],
+    [
+     -195.24,
+     103.52
+    ],
+    [
+     -190.5,
+     99.1
+    ],
+    [
+     -187.33,
+     93.43
+    ]
+   ]
+  },
+  {
+   "id": "way/755668863",
+   "class": "trunk",
+   "name": "طريق القصير, قنا",
+   "centreline": [
+    [
+     -58.33,
+     482.74
+    ],
+    [
+     -54.34,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/761143465",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     204.97,
+     512.0
+    ],
+    [
+     381.65,
+     445.66
+    ],
+    [
+     512.0,
+     394.59
+    ]
+   ]
+  },
+  {
+   "id": "way/761143466",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     385.45
+    ],
+    [
+     505.18,
+     388.15
+    ],
+    [
+     345.94,
+     449.55
+    ],
+    [
+     177.79,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

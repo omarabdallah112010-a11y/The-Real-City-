@@ -1,0 +1,73 @@
+{
+ "id": "shibinelkom_t15_-414",
+ "builder": "osm",
+ "name": "Shibinelkom tile 15,-414",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.95973882,
+  "lat": 30.60368251
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Shibinelkom tile 15,-414",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, shibinelkom",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   15,
+   -414
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/470153253",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     450.79
+    ],
+    [
+     -496.04,
+     453.97
+    ],
+    [
+     -473.92,
+     459.49
+    ],
+    [
+     -452.99,
+     465.8
+    ],
+    [
+     -421.42,
+     476.97
+    ],
+    [
+     -359.32,
+     498.81
+    ],
+    [
+     -319.85,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

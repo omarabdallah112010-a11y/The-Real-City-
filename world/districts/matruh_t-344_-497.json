@@ -1,0 +1,207 @@
+{
+ "id": "matruh_t-344_-497",
+ "builder": "osm",
+ "name": "Matruh tile -344,-497",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.25998172,
+  "lat": 31.36717863
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -344,-497",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -344,
+   -497
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/608556395",
+   "class": "residential",
+   "name": "شارع الكورنيش",
+   "centreline": [
+    [
+     -344.28,
+     422.18
+    ],
+    [
+     -349.21,
+     420.4
+    ],
+    [
+     -354.89,
+     419.17
+    ],
+    [
+     -360.71,
+     418.74
+    ],
+    [
+     -422.28,
+     429.47
+    ],
+    [
+     -438.5,
+     431.46
+    ],
+    [
+     -454.79,
+     432.71
+    ],
+    [
+     -471.13,
+     433.25
+    ],
+    [
+     -487.47,
+     433.05
+    ],
+    [
+     -503.8,
+     432.12
+    ],
+    [
+     -512.0,
+     430.51
+    ]
+   ]
+  },
+  {
+   "id": "way/640343848",
+   "class": "residential",
+   "name": "شارع الكورنيش",
+   "centreline": [
+    [
+     -512.0,
+     446.98
+    ],
+    [
+     -501.84,
+     448.44
+    ],
+    [
+     -489.26,
+     449.14
+    ],
+    [
+     -473.4,
+     448.83
+    ],
+    [
+     -459.15,
+     448.05
+    ],
+    [
+     -439.21,
+     446.19
+    ],
+    [
+     -419.38,
+     443.43
+    ],
+    [
+     -354.56,
+     430.74
+    ],
+    [
+     -351.63,
+     429.2
+    ],
+    [
+     -348.94,
+     427.28
+    ],
+    [
+     -346.42,
+     424.9
+    ],
+    [
+     -344.28,
+     422.18
+    ]
+   ]
+  },
+  {
+   "id": "way/771629828",
+   "class": "tertiary",
+   "name": "شارع روميل",
+   "centreline": [
+    [
+     -512.0,
+     460.79
+    ],
+    [
+     -459.15,
+     448.05
+    ]
+   ]
+  },
+  {
+   "id": "way/975346375",
+   "class": "residential",
+   "name": "شارع الكورنيش",
+   "centreline": [
+    [
+     512.0,
+     349.51
+    ],
+    [
+     -67.11,
+     364.94
+    ],
+    [
+     -86.97,
+     365.55
+    ],
+    [
+     -106.8,
+     366.91
+    ],
+    [
+     -126.54,
+     369.03
+    ],
+    [
+     -148.29,
+     372.25
+    ],
+    [
+     -169.87,
+     376.39
+    ],
+    [
+     -191.24,
+     381.44
+    ],
+    [
+     -212.36,
+     387.38
+    ],
+    [
+     -344.28,
+     422.18
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

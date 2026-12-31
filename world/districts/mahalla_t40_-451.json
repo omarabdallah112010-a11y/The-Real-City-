@@ -1,0 +1,188 @@
+{
+ "id": "mahalla_t40_-451",
+ "builder": "osm",
+ "name": "Mahalla tile 40,-451",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.21738207,
+  "lat": 30.9440362
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mahalla tile 40,-451",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mahalla",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   40,
+   -451
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/744420774",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -287.76,
+     512.0
+    ],
+    [
+     -329.3,
+     490.51
+    ],
+    [
+     -368.21,
+     465.16
+    ],
+    [
+     -407.39,
+     440.31
+    ],
+    [
+     -440.43,
+     418.16
+    ],
+    [
+     -492.21,
+     384.74
+    ],
+    [
+     -512.0,
+     370.39
+    ]
+   ]
+  },
+  {
+   "id": "way/762411187",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -225.39,
+     -512.0
+    ],
+    [
+     -229.62,
+     -504.51
+    ],
+    [
+     -265.33,
+     -446.89
+    ],
+    [
+     -276.39,
+     -428.46
+    ],
+    [
+     -288.13,
+     -408.61
+    ],
+    [
+     -320.64,
+     -356.37
+    ],
+    [
+     -325.44,
+     -347.15
+    ],
+    [
+     -347.56,
+     -301.05
+    ],
+    [
+     -351.69,
+     -292.48
+    ],
+    [
+     -356.49,
+     -282.87
+    ],
+    [
+     -362.61,
+     -272.24
+    ],
+    [
+     -372.34,
+     -256.49
+    ],
+    [
+     -379.2,
+     -246.83
+    ],
+    [
+     -385.93,
+     -236.78
+    ],
+    [
+     -391.66,
+     -229.61
+    ],
+    [
+     -399.79,
+     -220.13
+    ],
+    [
+     -403.53,
+     -216.29
+    ],
+    [
+     -407.85,
+     -210.98
+    ],
+    [
+     -411.78,
+     -204.77
+    ],
+    [
+     -415.11,
+     -198.63
+    ],
+    [
+     -421.24,
+     -185.69
+    ],
+    [
+     -439.63,
+     -150.6
+    ],
+    [
+     -450.83,
+     -128.45
+    ],
+    [
+     -462.42,
+     -107.46
+    ],
+    [
+     -474.28,
+     -89.14
+    ],
+    [
+     -490.54,
+     -63.41
+    ],
+    [
+     -512.0,
+     -29.81
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

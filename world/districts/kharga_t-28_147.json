@@ -1,0 +1,168 @@
+{
+ "id": "kharga_t-28_147",
+ "builder": "osm",
+ "name": "Kharga tile -28,147",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.51659242,
+  "lat": 25.44318459
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -28,147",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -28,
+   147
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/416707428",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     498.5,
+     512.0
+    ],
+    [
+     491.9,
+     507.26
+    ],
+    [
+     479.64,
+     495.94
+    ],
+    [
+     473.18,
+     488.18
+    ],
+    [
+     470.12,
+     481.71
+    ],
+    [
+     468.78,
+     476.19
+    ],
+    [
+     469.65,
+     468.37
+    ],
+    [
+     471.51,
+     460.07
+    ]
+   ]
+  },
+  {
+   "id": "way/772160905",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -403.47
+    ],
+    [
+     504.83,
+     -404.4
+    ],
+    [
+     491.77,
+     -404.88
+    ],
+    [
+     441.66,
+     -405.01
+    ],
+    [
+     400.09,
+     -405.28
+    ],
+    [
+     352.39,
+     -403.53
+    ],
+    [
+     304.27,
+     -401.51
+    ],
+    [
+     232.46,
+     -402.45
+    ],
+    [
+     218.59,
+     -402.52
+    ],
+    [
+     215.34,
+     -403.26
+    ],
+    [
+     212.73,
+     -405.01
+    ],
+    [
+     211.27,
+     -407.44
+    ],
+    [
+     210.14,
+     -410.34
+    ],
+    [
+     209.07,
+     -415.39
+    ],
+    [
+     198.34,
+     -490.89
+    ],
+    [
+     195.34,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/772176923",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     401.76
+    ],
+    [
+     490.03,
+     432.58
+    ],
+    [
+     471.51,
+     460.07
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

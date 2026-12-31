@@ -1,0 +1,53 @@
+{
+ "id": "benisuef_t31_-241",
+ "builder": "osm",
+ "name": "Benisuef tile 31,-241",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.1246305,
+  "lat": 29.01229902
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Benisuef tile 31,-241",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, benisuef",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   31,
+   -241
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/1389461157",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -499.59
+    ],
+    [
+     -491.03,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

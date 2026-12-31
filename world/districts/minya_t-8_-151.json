@@ -1,0 +1,108 @@
+{
+ "id": "minya_t-8_-151",
+ "builder": "osm",
+ "name": "Minya tile -8,-151",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.72270702,
+  "lat": 28.18441165
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile -8,-151",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -8,
+   -151
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/827808970",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسيوط الزراعى",
+   "centreline": [
+    [
+     327.63,
+     -512.0
+    ],
+    [
+     323.77,
+     -363.26
+    ],
+    [
+     316.95,
+     -150.91
+    ],
+    [
+     316.5,
+     -130.79
+    ],
+    [
+     296.92,
+     485.35
+    ],
+    [
+     296.02,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/827808973",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسيوط الزراعى",
+   "centreline": [
+    [
+     311.94,
+     512.0
+    ],
+    [
+     321.84,
+     212.29
+    ],
+    [
+     335.45,
+     -100.79
+    ],
+    [
+     336.71,
+     -129.68
+    ],
+    [
+     337.17,
+     -140.5
+    ],
+    [
+     337.27,
+     -149.72
+    ],
+    [
+     339.3,
+     -336.05
+    ],
+    [
+     345.75,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,97 @@
+{
+ "id": "10thramadan_t88_-375",
+ "builder": "osm",
+ "name": "10thramadan tile 88,-375",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.71205711,
+  "lat": 30.24493132
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 10thramadan tile 88,-375",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 10thramadan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   88,
+   -375
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/583450781",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     437.02,
+     -275.57
+    ],
+    [
+     483.7,
+     -283.53
+    ],
+    [
+     512.0,
+     -292.94
+    ]
+   ]
+  },
+  {
+   "id": "way/1019514641",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     348.24,
+     72.18
+    ],
+    [
+     312.53,
+     -17.56
+    ],
+    [
+     278.95,
+     -145.5
+    ],
+    [
+     276.02,
+     -203.79
+    ],
+    [
+     286.41,
+     -234.49
+    ],
+    [
+     288.01,
+     -361.65
+    ],
+    [
+     314.93,
+     -500.67
+    ],
+    [
+     316.73,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

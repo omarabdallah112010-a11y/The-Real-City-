@@ -1,0 +1,96 @@
+{
+ "id": "banha_t44_-399",
+ "builder": "osm",
+ "name": "Banha tile 44,-399",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.25860499,
+  "lat": 30.46570128
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 44,-399",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   44,
+   -399
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/102361873",
+   "class": "trunk",
+   "name": "طريق بنها, الزقازيق",
+   "centreline": [
+    [
+     -448.41,
+     -512.0
+    ],
+    [
+     -479.77,
+     -491.72
+    ],
+    [
+     -512.0,
+     -471.56
+    ]
+   ]
+  },
+  {
+   "id": "way/740143932",
+   "class": "unclassified",
+   "name": "طريق البحر",
+   "centreline": [
+    [
+     -512.0,
+     -503.93
+    ],
+    [
+     -501.74,
+     -510.69
+    ],
+    [
+     -499.62,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/755092696",
+   "class": "trunk",
+   "name": "طريق بنها, الزقازيق",
+   "centreline": [
+    [
+     -512.0,
+     -460.71
+    ],
+    [
+     -474.86,
+     -484.53
+    ],
+    [
+     -428.85,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

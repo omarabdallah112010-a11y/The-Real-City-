@@ -1,0 +1,322 @@
+{
+ "id": "newcairo_t60_-347",
+ "builder": "osm",
+ "name": "Newcairo tile 60,-347",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.42349667,
+  "lat": 29.98736636
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Newcairo tile 60,-347",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, newcairo",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   60,
+   -347
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5,
+  "footway": 1
+ },
+ "roads": [
+  {
+   "id": "way/338687676",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     435.03,
+     -474.82
+    ],
+    [
+     431.32,
+     -483.15
+    ],
+    [
+     426.81,
+     -491.1
+    ],
+    [
+     421.55,
+     -498.6
+    ],
+    [
+     415.58,
+     -505.58
+    ],
+    [
+     409.16,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/338687676",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     282.59,
+     -512.0
+    ],
+    [
+     277.83,
+     -507.25
+    ],
+    [
+     249.81,
+     -481.97
+    ]
+   ]
+  },
+  {
+   "id": "way/674568825",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     503.49,
+     -512.0
+    ],
+    [
+     504.31,
+     -494.44
+    ],
+    [
+     501.94,
+     -423.44
+    ]
+   ]
+  },
+  {
+   "id": "way/685069474",
+   "class": "residential",
+   "name": "شارع 20",
+   "centreline": [
+    [
+     487.4,
+     -512.0
+    ],
+    [
+     487.32,
+     -510.42
+    ]
+   ]
+  },
+  {
+   "id": "way/685095790",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     504.31,
+     -494.44
+    ],
+    [
+     512.0,
+     -490.9
+    ]
+   ]
+  },
+  {
+   "id": "way/730268798",
+   "class": "residential",
+   "name": "شارع الامل",
+   "centreline": [
+    [
+     487.32,
+     -510.42
+    ],
+    [
+     493.79,
+     -511.99
+    ],
+    [
+     494.18,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1421043618",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     407.06,
+     -505.13
+    ],
+    [
+     399.54,
+     -505.21
+    ],
+    [
+     399.46,
+     -498.05
+    ],
+    [
+     395.18,
+     -498.09
+    ],
+    [
+     395.28,
+     -506.92
+    ],
+    [
+     383.48,
+     -507.04
+    ],
+    [
+     383.39,
+     -499.43
+    ],
+    [
+     390.58,
+     -499.35
+    ],
+    [
+     390.54,
+     -496.42
+    ],
+    [
+     381.51,
+     -496.51
+    ],
+    [
+     381.38,
+     -485.16
+    ],
+    [
+     389.74,
+     -485.07
+    ],
+    [
+     389.81,
+     -490.93
+    ],
+    [
+     392.07,
+     -490.91
+    ],
+    [
+     391.98,
+     -482.67
+    ],
+    [
+     406.08,
+     -482.52
+    ],
+    [
+     406.16,
+     -489.91
+    ],
+    [
+     397.99,
+     -490.0
+    ],
+    [
+     398.03,
+     -493.58
+    ],
+    [
+     406.93,
+     -493.48
+    ]
+   ]
+  },
+  {
+   "id": "way/1421043623",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     368.57,
+     -512.0
+    ],
+    [
+     368.56,
+     -511.09
+    ],
+    [
+     354.46,
+     -511.25
+    ],
+    [
+     354.47,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1421043626",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     465.05,
+     -512.0
+    ],
+    [
+     463.03,
+     -509.99
+    ],
+    [
+     460.92,
+     -512.0
+    ],
+    [
+     456.58,
+     -512.0
+    ],
+    [
+     462.24,
+     -506.63
+    ],
+    [
+     454.04,
+     -498.53
+    ],
+    [
+     448.07,
+     -504.2
+    ],
+    [
+     452.3,
+     -508.39
+    ],
+    [
+     450.68,
+     -509.93
+    ],
+    [
+     444.75,
+     -504.05
+    ],
+    [
+     436.37,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

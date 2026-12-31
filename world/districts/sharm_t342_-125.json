@@ -1,0 +1,258 @@
+{
+ "id": "sharm_t342_-125",
+ "builder": "osm",
+ "name": "Sharm tile 342,-125",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.32971255,
+  "lat": 27.94524419
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 342,-125",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   342,
+   -125
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "primary": 2,
+  "primary_link": 2,
+  "cycleway": 1
+ },
+ "roads": [
+  {
+   "id": "way/88129783",
+   "class": "secondary",
+   "name": "طريق ابن سينا",
+   "centreline": [
+    [
+     292.35,
+     512.0
+    ],
+    [
+     366.26,
+     417.36
+    ],
+    [
+     402.59,
+     369.66
+    ],
+    [
+     432.14,
+     332.76
+    ],
+    [
+     460.13,
+     294.51
+    ],
+    [
+     497.7,
+     241.63
+    ],
+    [
+     512.0,
+     221.34
+    ]
+   ]
+  },
+  {
+   "id": "way/92932790",
+   "class": "primary",
+   "name": "طريق ابن سينا",
+   "centreline": [
+    [
+     274.14,
+     512.0
+    ],
+    [
+     418.18,
+     319.61
+    ],
+    [
+     451.63,
+     278.59
+    ],
+    [
+     512.0,
+     195.81
+    ]
+   ]
+  },
+  {
+   "id": "way/702948169",
+   "class": "primary",
+   "name": "طريق ابن سينا",
+   "centreline": [
+    [
+     512.0,
+     82.58
+    ],
+    [
+     332.83,
+     322.91
+    ],
+    [
+     189.86,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/702948175",
+   "class": "secondary",
+   "name": "طريق ابن سينا",
+   "centreline": [
+    [
+     512.0,
+     60.34
+    ],
+    [
+     377.95,
+     239.37
+    ],
+    [
+     313.15,
+     318.51
+    ],
+    [
+     282.9,
+     359.26
+    ],
+    [
+     254.53,
+     398.72
+    ],
+    [
+     246.2,
+     413.83
+    ],
+    [
+     236.78,
+     428.28
+    ],
+    [
+     226.43,
+     442.1
+    ],
+    [
+     192.42,
+     487.59
+    ],
+    [
+     173.97,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/702948176",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     332.83,
+     322.91
+    ],
+    [
+     314.72,
+     336.28
+    ],
+    [
+     299.77,
+     351.71
+    ],
+    [
+     285.6,
+     367.87
+    ],
+    [
+     279.15,
+     376.75
+    ],
+    [
+     271.78,
+     384.91
+    ],
+    [
+     263.57,
+     392.23
+    ],
+    [
+     254.53,
+     398.72
+    ]
+   ]
+  },
+  {
+   "id": "way/702957309",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     402.59,
+     369.66
+    ],
+    [
+     414.37,
+     345.85
+    ],
+    [
+     421.03,
+     335.79
+    ],
+    [
+     430.09,
+     321.27
+    ],
+    [
+     440.32,
+     304.4
+    ],
+    [
+     445.73,
+     292.79
+    ],
+    [
+     451.63,
+     278.59
+    ]
+   ]
+  },
+  {
+   "id": "way/1000190171",
+   "class": "cycleway",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     245.3
+    ],
+    [
+     476.39,
+     293.95
+    ],
+    [
+     310.66,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

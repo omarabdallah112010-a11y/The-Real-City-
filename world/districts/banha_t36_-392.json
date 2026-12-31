@@ -1,0 +1,157 @@
+{
+ "id": "banha_t36_-392",
+ "builder": "osm",
+ "name": "Banha tile 36,-392",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.17615915,
+  "lat": 30.40131004
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 36,-392",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   36,
+   -392
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/729682952",
+   "class": "unclassified",
+   "name": "طريق مجول, كفر سندنهور",
+   "centreline": [
+    [
+     -283.59,
+     129.81
+    ],
+    [
+     -277.11,
+     100.05
+    ],
+    [
+     -274.66,
+     88.94
+    ],
+    [
+     -268.35,
+     63.95
+    ],
+    [
+     -265.83,
+     53.94
+    ],
+    [
+     -262.76,
+     49.11
+    ],
+    [
+     -257.66,
+     21.59
+    ],
+    [
+     -254.87,
+     9.27
+    ],
+    [
+     -251.49,
+     -10.49
+    ],
+    [
+     -250.22,
+     -24.39
+    ],
+    [
+     -248.32,
+     -38.19
+    ],
+    [
+     -238.45,
+     -91.51
+    ],
+    [
+     -226.73,
+     -160.95
+    ],
+    [
+     -217.38,
+     -202.13
+    ],
+    [
+     -197.36,
+     -301.4
+    ],
+    [
+     -179.3,
+     -379.71
+    ],
+    [
+     -175.53,
+     -395.76
+    ],
+    [
+     -172.24,
+     -411.9
+    ],
+    [
+     -169.43,
+     -428.13
+    ],
+    [
+     -167.12,
+     -444.44
+    ],
+    [
+     -165.29,
+     -460.8
+    ],
+    [
+     -163.97,
+     -475.79
+    ],
+    [
+     -163.28,
+     -486.96
+    ],
+    [
+     -163.61,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/762425122",
+   "class": "residential",
+   "name": "طريق ترعه الجبانه",
+   "centreline": [
+    [
+     -86.88,
+     -474.75
+    ],
+    [
+     -80.79,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,258 @@
+{
+ "id": "luxor_t182_125",
+ "builder": "osm",
+ "name": "Luxor tile 182,125",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.68079574,
+  "lat": 25.64555706
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Luxor tile 182,125",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, luxor",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   182,
+   125
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "residential": 4
+ },
+ "roads": [
+  {
+   "id": "way/137581753",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -419.55
+    ],
+    [
+     -493.77,
+     -430.68
+    ],
+    [
+     -441.28,
+     -463.65
+    ],
+    [
+     -369.72,
+     -509.0
+    ],
+    [
+     -365.31,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/137583746",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -333.69,
+     -512.0
+    ],
+    [
+     -347.07,
+     -504.29
+    ],
+    [
+     -372.92,
+     -488.55
+    ],
+    [
+     -433.55,
+     -450.19
+    ],
+    [
+     -476.33,
+     -422.47
+    ],
+    [
+     -512.0,
+     -399.37
+    ]
+   ]
+  },
+  {
+   "id": "way/137592143",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -329.55,
+     -512.0
+    ],
+    [
+     -259.79,
+     -394.88
+    ],
+    [
+     -175.3,
+     -261.38
+    ],
+    [
+     -124.93,
+     -184.13
+    ],
+    [
+     -112.4,
+     -166.09
+    ]
+   ]
+  },
+  {
+   "id": "way/749874244",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -112.4,
+     -166.09
+    ],
+    [
+     -98.01,
+     -141.19
+    ]
+   ]
+  },
+  {
+   "id": "way/749874245",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -98.01,
+     -141.19
+    ],
+    [
+     -141.98,
+     -111.18
+    ],
+    [
+     -321.28,
+     1.33
+    ],
+    [
+     -373.52,
+     28.98
+    ],
+    [
+     -430.88,
+     63.5
+    ],
+    [
+     -512.0,
+     114.59
+    ]
+   ]
+  },
+  {
+   "id": "way/749874245",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     287.69
+    ],
+    [
+     -501.91,
+     301.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/488439135",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -416.9,
+     -0.34
+    ],
+    [
+     -400.63,
+     33.04
+    ],
+    [
+     -357.46,
+     6.93
+    ],
+    [
+     -382.25,
+     -23.23
+    ]
+   ]
+  },
+  {
+   "id": "way/488439136",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -348.23,
+     -381.5
+    ],
+    [
+     -357.75,
+     -374.94
+    ],
+    [
+     -345.22,
+     -354.55
+    ],
+    [
+     -334.08,
+     -361.11
+    ]
+   ]
+  },
+  {
+   "id": "way/488439137",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -361.69,
+     -354.55
+    ],
+    [
+     -368.42,
+     -349.39
+    ],
+    [
+     -363.31,
+     -342.13
+    ],
+    [
+     -355.89,
+     -347.29
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

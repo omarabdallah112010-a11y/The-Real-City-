@@ -1,0 +1,124 @@
+{
+ "id": "quseir_t333_72",
+ "builder": "osm",
+ "name": "Quseir tile 333,72",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.23696098,
+  "lat": 26.13309073
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Quseir tile 333,72",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, quseir",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   333,
+   72
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/609829220",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -481.32
+    ],
+    [
+     378.36,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/704428792",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     512.0,
+     -230.82
+    ],
+    [
+     438.49,
+     -298.68
+    ],
+    [
+     409.17,
+     -329.9
+    ],
+    [
+     380.52,
+     -364.76
+    ],
+    [
+     332.01,
+     -433.51
+    ],
+    [
+     302.03,
+     -480.82
+    ],
+    [
+     283.58,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/704428818",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     256.28,
+     -512.0
+    ],
+    [
+     285.64,
+     -464.15
+    ],
+    [
+     335.88,
+     -393.57
+    ],
+    [
+     360.94,
+     -360.46
+    ],
+    [
+     386.38,
+     -331.25
+    ],
+    [
+     428.62,
+     -288.89
+    ],
+    [
+     512.0,
+     -212.01
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

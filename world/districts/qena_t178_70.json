@@ -1,0 +1,109 @@
+{
+ "id": "qena_t178_70",
+ "builder": "osm",
+ "name": "Qena tile 178,70",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.63957282,
+  "lat": 26.15148823
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Qena tile 178,70",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, qena",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   178,
+   70
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/770657767",
+   "class": "residential",
+   "name": "طريق الترامسة, دندرة",
+   "centreline": [
+    [
+     286.74,
+     512.0
+    ],
+    [
+     265.39,
+     509.23
+    ],
+    [
+     230.47,
+     505.22
+    ],
+    [
+     72.17,
+     485.11
+    ],
+    [
+     -2.86,
+     477.61
+    ],
+    [
+     -9.95,
+     476.84
+    ],
+    [
+     -17.01,
+     475.91
+    ],
+    [
+     -24.05,
+     474.78
+    ],
+    [
+     -94.52,
+     463.3
+    ],
+    [
+     -111.13,
+     462.62
+    ],
+    [
+     -127.69,
+     464.03
+    ],
+    [
+     -143.96,
+     467.51
+    ],
+    [
+     -157.77,
+     471.27
+    ],
+    [
+     -172.63,
+     476.82
+    ],
+    [
+     -187.16,
+     483.21
+    ],
+    [
+     -253.42,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

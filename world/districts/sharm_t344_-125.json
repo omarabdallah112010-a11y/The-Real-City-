@@ -1,0 +1,255 @@
+{
+ "id": "sharm_t344_-125",
+ "builder": "osm",
+ "name": "Sharm tile 344,-125",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.35032401,
+  "lat": 27.94524419
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 344,-125",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   344,
+   -125
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 3,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/1088812066",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     168.92,
+     -512.0
+    ],
+    [
+     -366.48,
+     65.23
+    ],
+    [
+     -378.15,
+     79.64
+    ],
+    [
+     -389.42,
+     93.12
+    ],
+    [
+     -401.36,
+     107.0
+    ],
+    [
+     -490.21,
+     220.2
+    ],
+    [
+     -503.84,
+     239.56
+    ],
+    [
+     -512.0,
+     252.4
+    ]
+   ]
+  },
+  {
+   "id": "way/1088812067",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     303.7
+    ],
+    [
+     -505.9,
+     291.74
+    ],
+    [
+     -494.79,
+     272.29
+    ],
+    [
+     -482.77,
+     253.36
+    ],
+    [
+     -469.86,
+     235.03
+    ],
+    [
+     -381.76,
+     122.77
+    ],
+    [
+     -370.07,
+     109.18
+    ],
+    [
+     -358.57,
+     95.42
+    ],
+    [
+     -347.28,
+     81.51
+    ],
+    [
+     199.96,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1088812076",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     503.75,
+     -512.0
+    ],
+    [
+     512.0,
+     -505.85
+    ]
+   ]
+  },
+  {
+   "id": "way/1198300552",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -126.68
+    ],
+    [
+     506.1,
+     -118.42
+    ],
+    [
+     501.97,
+     -113.41
+    ],
+    [
+     498.1,
+     -109.06
+    ],
+    [
+     493.62,
+     -104.14
+    ],
+    [
+     489.95,
+     -98.6
+    ],
+    [
+     487.18,
+     -92.57
+    ],
+    [
+     485.51,
+     -86.92
+    ],
+    [
+     484.64,
+     -81.1
+    ],
+    [
+     484.57,
+     -75.21
+    ],
+    [
+     485.31,
+     -69.36
+    ],
+    [
+     485.84,
+     -64.61
+    ],
+    [
+     485.98,
+     -58.68
+    ],
+    [
+     485.58,
+     -30.85
+    ],
+    [
+     484.65,
+     -23.07
+    ],
+    [
+     483.18,
+     -13.44
+    ],
+    [
+     482.12,
+     -6.61
+    ],
+    [
+     482.0,
+     0.3
+    ],
+    [
+     482.79,
+     7.16
+    ],
+    [
+     484.51,
+     13.86
+    ],
+    [
+     486.59,
+     19.15
+    ],
+    [
+     489.23,
+     24.18
+    ],
+    [
+     492.42,
+     28.9
+    ],
+    [
+     496.1,
+     33.24
+    ],
+    [
+     499.97,
+     38.39
+    ],
+    [
+     503.83,
+     43.54
+    ],
+    [
+     512.0,
+     57.83
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

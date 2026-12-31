@@ -1,0 +1,112 @@
+{
+ "id": "safaga_t302_-4",
+ "builder": "osm",
+ "name": "Safaga tile 302,-4",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.91748335,
+  "lat": 26.83219562
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 302,-4",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   302,
+   -4
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/4424571",
+   "class": "trunk",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     512.0,
+     47.36
+    ],
+    [
+     484.31,
+     123.05
+    ],
+    [
+     458.58,
+     202.24
+    ],
+    [
+     422.46,
+     299.22
+    ],
+    [
+     397.81,
+     355.57
+    ],
+    [
+     366.77,
+     421.51
+    ],
+    [
+     339.05,
+     487.19
+    ],
+    [
+     328.03,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/28683698",
+   "class": "trunk",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     349.35,
+     512.0
+    ],
+    [
+     357.71,
+     493.73
+    ],
+    [
+     410.61,
+     379.28
+    ],
+    [
+     442.58,
+     307.88
+    ],
+    [
+     482.17,
+     210.23
+    ],
+    [
+     509.75,
+     128.57
+    ],
+    [
+     512.0,
+     122.29
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

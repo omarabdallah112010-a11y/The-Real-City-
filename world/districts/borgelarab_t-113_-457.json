@@ -1,0 +1,115 @@
+{
+ "id": "borgelarab_t-113_-457",
+ "builder": "osm",
+ "name": "Borgelarab tile -113,-457",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.64060537,
+  "lat": 30.99922869
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Borgelarab tile -113,-457",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, borgelarab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -113,
+   -457
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "motorway": 2
+ },
+ "roads": [
+  {
+   "id": "way/1188644392",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -321.19,
+     -388.44
+    ],
+    [
+     -508.45,
+     -286.3
+    ],
+    [
+     -512.0,
+     -284.35
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644393",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى الجديد",
+   "centreline": [
+    [
+     -310.86,
+     -371.48
+    ],
+    [
+     -367.15,
+     -342.34
+    ],
+    [
+     -420.43,
+     -311.77
+    ],
+    [
+     -512.0,
+     -261.41
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644394",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى الجديد",
+   "centreline": [
+    [
+     -512.0,
+     -232.08
+    ],
+    [
+     -297.4,
+     -349.42
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644395",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -208.29
+    ],
+    [
+     -389.21,
+     -276.97
+    ],
+    [
+     -286.54,
+     -331.61
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

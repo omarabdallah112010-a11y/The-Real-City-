@@ -1,0 +1,168 @@
+{
+ "id": "quseir_t333_70",
+ "builder": "osm",
+ "name": "Quseir tile 333,70",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.23696098,
+  "lat": 26.15148823
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Quseir tile 333,70",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, quseir",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   333,
+   70
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/704428792",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     44.19,
+     512.0
+    ],
+    [
+     43.73,
+     506.08
+    ],
+    [
+     35.92,
+     442.9
+    ],
+    [
+     24.2,
+     377.5
+    ],
+    [
+     13.23,
+     333.84
+    ],
+    [
+     6.07,
+     310.23
+    ],
+    [
+     -10.72,
+     267.07
+    ],
+    [
+     -32.57,
+     219.9
+    ],
+    [
+     -70.15,
+     157.45
+    ],
+    [
+     -113.05,
+     96.07
+    ],
+    [
+     -145.84,
+     52.39
+    ],
+    [
+     -213.14,
+     -22.87
+    ],
+    [
+     -258.24,
+     -68.63
+    ],
+    [
+     -294.66,
+     -109.86
+    ]
+   ]
+  },
+  {
+   "id": "way/704428818",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     -364.94,
+     -159.19
+    ],
+    [
+     -308.69,
+     -98.05
+    ],
+    [
+     -224.85,
+     -8.68
+    ],
+    [
+     -186.61,
+     30.14
+    ],
+    [
+     -157.83,
+     62.31
+    ],
+    [
+     -127.99,
+     101.97
+    ],
+    [
+     -85.07,
+     163.62
+    ],
+    [
+     -47.22,
+     226.06
+    ],
+    [
+     -26.71,
+     272.17
+    ],
+    [
+     -8.85,
+     319.6
+    ],
+    [
+     -4.99,
+     333.61
+    ],
+    [
+     7.67,
+     378.57
+    ],
+    [
+     20.46,
+     443.7
+    ],
+    [
+     29.25,
+     507.46
+    ],
+    [
+     29.54,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

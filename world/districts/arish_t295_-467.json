@@ -1,0 +1,171 @@
+{
+ "id": "arish_t295_-467",
+ "builder": "osm",
+ "name": "Arish tile 295,-467",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.84534324,
+  "lat": 31.09121618
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Arish tile 295,-467",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, arish",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   295,
+   -467
+  ]
+ ],
+ "road_class_counts": {
+  "track": 7
+ },
+ "roads": [
+  {
+   "id": "way/313255475",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -316.55,
+     -345.08
+    ],
+    [
+     -428.02,
+     -332.45
+    ],
+    [
+     -512.0,
+     -326.53
+    ]
+   ]
+  },
+  {
+   "id": "way/415170462",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -160.86
+    ],
+    [
+     -502.17,
+     -162.6
+    ]
+   ]
+  },
+  {
+   "id": "way/415170588",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -312.93,
+     -292.17
+    ],
+    [
+     -404.87,
+     -286.98
+    ],
+    [
+     -512.0,
+     -280.03
+    ]
+   ]
+  },
+  {
+   "id": "way/415170619",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -314.55,
+     -388.89
+    ],
+    [
+     -512.0,
+     -375.56
+    ]
+   ]
+  },
+  {
+   "id": "way/415170780",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -480.17
+    ],
+    [
+     -481.97,
+     -483.05
+    ],
+    [
+     -435.37,
+     -488.27
+    ]
+   ]
+  },
+  {
+   "id": "way/415170813",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -231.14
+    ],
+    [
+     -511.17,
+     -231.19
+    ],
+    [
+     -507.11,
+     -231.58
+    ],
+    [
+     -504.25,
+     -230.81
+    ],
+    [
+     -502.38,
+     -228.9
+    ],
+    [
+     -500.6,
+     -205.63
+    ]
+   ]
+  },
+  {
+   "id": "way/415170829",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -203.82
+    ],
+    [
+     -500.6,
+     -205.63
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

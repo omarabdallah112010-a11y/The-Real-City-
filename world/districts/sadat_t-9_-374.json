@@ -1,0 +1,152 @@
+{
+ "id": "sadat_t-9_-374",
+ "builder": "osm",
+ "name": "Sadat tile -9,-374",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.71240129,
+  "lat": 30.23573257
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sadat tile -9,-374",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sadat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -9,
+   -374
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2
+ },
+ "roads": [
+  {
+   "id": "way/292852084",
+   "class": "motorway",
+   "name": "طريق القاهرة, الاسكندرية الصحراوي",
+   "centreline": [
+    [
+     512.0,
+     409.65
+    ],
+    [
+     203.32,
+     367.38
+    ],
+    [
+     122.83,
+     352.68
+    ],
+    [
+     49.85,
+     340.58
+    ],
+    [
+     0.69,
+     330.25
+    ],
+    [
+     -42.6,
+     319.28
+    ],
+    [
+     -88.9,
+     305.55
+    ],
+    [
+     -141.87,
+     287.19
+    ],
+    [
+     -194.05,
+     266.18
+    ],
+    [
+     -226.78,
+     251.46
+    ],
+    [
+     -252.82,
+     238.91
+    ],
+    [
+     -344.77,
+     186.68
+    ],
+    [
+     -512.0,
+     94.44
+    ]
+   ]
+  },
+  {
+   "id": "way/603769078",
+   "class": "motorway",
+   "name": "طريق القاهرة, الاسكندرية الصحراوي",
+   "centreline": [
+    [
+     -512.0,
+     131.99
+    ],
+    [
+     -367.94,
+     211.29
+    ],
+    [
+     -235.49,
+     282.51
+    ],
+    [
+     -188.99,
+     306.5
+    ],
+    [
+     -144.88,
+     323.27
+    ],
+    [
+     -99.17,
+     339.78
+    ],
+    [
+     -51.47,
+     353.2
+    ],
+    [
+     -6.43,
+     365.84
+    ],
+    [
+     56.99,
+     377.45
+    ],
+    [
+     171.6,
+     394.74
+    ],
+    [
+     431.05,
+     430.98
+    ],
+    [
+     512.0,
+     443.91
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

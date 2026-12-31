@@ -1,0 +1,149 @@
+{
+ "id": "borgelarab_t-116_-448",
+ "builder": "osm",
+ "name": "Borgelarab tile -116,-448",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.60968818,
+  "lat": 30.91643996
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Borgelarab tile -116,-448",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, borgelarab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -116,
+   -448
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "primary": 2,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/52011397",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -385.52
+    ],
+    [
+     -369.75,
+     -382.54
+    ]
+   ]
+  },
+  {
+   "id": "way/100178587",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     57.58
+    ],
+    [
+     -423.22,
+     -72.26
+    ],
+    [
+     -411.84,
+     -87.51
+    ]
+   ]
+  },
+  {
+   "id": "way/613104652",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -411.2,
+     -112.05
+    ],
+    [
+     -423.95,
+     -92.98
+    ],
+    [
+     -438.51,
+     -71.95
+    ],
+    [
+     -512.0,
+     31.4
+    ]
+   ]
+  },
+  {
+   "id": "way/1465653490",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -357.83
+    ],
+    [
+     -499.94,
+     -340.92
+    ],
+    [
+     -499.4,
+     -333.48
+    ],
+    [
+     -511.4,
+     -293.28
+    ],
+    [
+     -512.0,
+     -292.03
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/650270918",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -450.51,
+     -316.01
+    ],
+    [
+     -442.9,
+     -322.66
+    ],
+    [
+     -436.11,
+     -315.51
+    ],
+    [
+     -443.71,
+     -308.84
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

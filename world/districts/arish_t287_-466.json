@@ -1,0 +1,154 @@
+{
+ "id": "arish_t287_-466",
+ "builder": "osm",
+ "name": "Arish tile 287,-466",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.7628974,
+  "lat": 31.08201743
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Arish tile 287,-466",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, arish",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   287,
+   -466
+  ]
+ ],
+ "road_class_counts": {
+  "track": 3,
+  "path": 2
+ },
+ "roads": [
+  {
+   "id": "way/415168773",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     413.23,
+     -377.46
+    ],
+    [
+     447.07,
+     -385.13
+    ],
+    [
+     478.79,
+     -391.26
+    ],
+    [
+     510.1,
+     -399.19
+    ],
+    [
+     512.0,
+     -399.59
+    ]
+   ]
+  },
+  {
+   "id": "way/415168977",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     283.78,
+     -512.0
+    ],
+    [
+     294.09,
+     -461.58
+    ],
+    [
+     299.69,
+     -401.49
+    ],
+    [
+     301.82,
+     -376.95
+    ],
+    [
+     302.62,
+     -352.4
+    ]
+   ]
+  },
+  {
+   "id": "way/415169244",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     405.87,
+     -405.8
+    ],
+    [
+     378.22,
+     -406.3
+    ]
+   ]
+  },
+  {
+   "id": "way/415169245",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     405.87,
+     -405.8
+    ],
+    [
+     406.76,
+     -464.76
+    ]
+   ]
+  },
+  {
+   "id": "way/415169622",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     320.64,
+     -208.0
+    ],
+    [
+     358.05,
+     -232.22
+    ],
+    [
+     401.49,
+     -248.58
+    ],
+    [
+     483.05,
+     -273.64
+    ],
+    [
+     501.97,
+     -278.75
+    ],
+    [
+     512.0,
+     -281.58
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,116 @@
+{
+ "id": "safaga_t309_5",
+ "builder": "osm",
+ "name": "Safaga tile 309,5",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.98962346,
+  "lat": 26.74940688
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 309,5",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   309,
+   5
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [
+  {
+   "id": "way/1341402691",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -200.62,
+     -395.55
+    ],
+    [
+     -198.95,
+     -374.01
+    ],
+    [
+     -173.29,
+     -376.01
+    ],
+    [
+     -173.96,
+     -384.69
+    ],
+    [
+     -174.96,
+     -397.55
+    ]
+   ]
+  },
+  {
+   "id": "way/1341402692",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -297.5,
+     -316.38
+    ],
+    [
+     -299.77,
+     -306.85
+    ],
+    [
+     -302.1,
+     -297.16
+    ],
+    [
+     -282.52,
+     -292.48
+    ],
+    [
+     -277.92,
+     -311.7
+    ]
+   ]
+  },
+  {
+   "id": "way/1341402693",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -298.1,
+     -512.0
+    ],
+    [
+     -298.07,
+     -510.58
+    ],
+    [
+     -277.38,
+     -510.99
+    ],
+    [
+     -277.4,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

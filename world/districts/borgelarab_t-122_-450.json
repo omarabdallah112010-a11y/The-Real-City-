@@ -1,0 +1,204 @@
+{
+ "id": "borgelarab_t-122_-450",
+ "builder": "osm",
+ "name": "Borgelarab tile -122,-450",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.5478538,
+  "lat": 30.93483745
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Borgelarab tile -122,-450",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, borgelarab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -122,
+   -450
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 6
+ },
+ "roads": [
+  {
+   "id": "way/692268223",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     103.32,
+     305.78
+    ],
+    [
+     109.85,
+     320.76
+    ],
+    [
+     130.23,
+     371.59
+    ],
+    [
+     159.69,
+     438.18
+    ],
+    [
+     181.0,
+     490.69
+    ],
+    [
+     190.44,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/692268224",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     202.44,
+     512.0
+    ],
+    [
+     194.06,
+     492.11
+    ],
+    [
+     168.61,
+     430.89
+    ],
+    [
+     136.62,
+     357.76
+    ],
+    [
+     120.1,
+     318.7
+    ],
+    [
+     111.57,
+     299.5
+    ],
+    [
+     107.98,
+     298.48
+    ],
+    [
+     105.05,
+     299.5
+    ],
+    [
+     103.05,
+     301.55
+    ],
+    [
+     103.32,
+     305.78
+    ]
+   ]
+  },
+  {
+   "id": "way/692268225",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     289.17,
+     512.0
+    ],
+    [
+     254.43,
+     416.93
+    ],
+    [
+     212.85,
+     314.23
+    ],
+    [
+     190.2,
+     265.3
+    ]
+   ]
+  },
+  {
+   "id": "way/692980687",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -75.31,
+     512.0
+    ],
+    [
+     -114.96,
+     457.91
+    ],
+    [
+     -118.42,
+     453.42
+    ]
+   ]
+  },
+  {
+   "id": "way/692992986",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -298.71,
+     512.0
+    ],
+    [
+     -301.11,
+     506.92
+    ],
+    [
+     -325.5,
+     445.11
+    ],
+    [
+     -333.23,
+     443.06
+    ],
+    [
+     -339.63,
+     443.31
+    ],
+    [
+     -492.61,
+     485.31
+    ]
+   ]
+  },
+  {
+   "id": "way/1014592020",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -322.54,
+     512.0
+    ],
+    [
+     -301.11,
+     506.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

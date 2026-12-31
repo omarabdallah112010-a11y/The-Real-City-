@@ -1,0 +1,108 @@
+{
+ "id": "matruh_t-350_-497",
+ "builder": "osm",
+ "name": "Matruh tile -350,-497",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.19814734,
+  "lat": 31.36717863
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -350,-497",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -350,
+   -497
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/101482910",
+   "class": "residential",
+   "name": "طريق شاطئ الغرام",
+   "centreline": [
+    [
+     511.18,
+     -512.0
+    ],
+    [
+     512.0,
+     -511.83
+    ]
+   ]
+  },
+  {
+   "id": "way/766252407",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     459.05,
+     -512.0
+    ],
+    [
+     512.0,
+     -493.59
+    ]
+   ]
+  },
+  {
+   "id": "way/766252408",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -442.25
+    ],
+    [
+     385.83,
+     -480.32
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1121668537",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -118.62,
+     -509.43
+    ],
+    [
+     -101.03,
+     -509.98
+    ],
+    [
+     -101.18,
+     -512.0
+    ],
+    [
+     -118.69,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

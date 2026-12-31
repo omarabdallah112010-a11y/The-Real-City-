@@ -1,0 +1,224 @@
+{
+ "id": "banha_t42_-395",
+ "builder": "osm",
+ "name": "Banha tile 42,-395",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.23799353,
+  "lat": 30.42890629
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 42,-395",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   42,
+   -395
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "residential": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/739550097",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -294.01
+    ],
+    [
+     -511.03,
+     -293.68
+    ],
+    [
+     -460.02,
+     -276.75
+    ],
+    [
+     -446.0,
+     -271.61
+    ],
+    [
+     -432.52,
+     -265.26
+    ],
+    [
+     -419.66,
+     -257.8
+    ],
+    [
+     -407.55,
+     -249.25
+    ],
+    [
+     -396.27,
+     -239.68
+    ],
+    [
+     -385.15,
+     -229.94
+    ],
+    [
+     -329.71,
+     -188.97
+    ],
+    [
+     -298.66,
+     -162.06
+    ],
+    [
+     -281.78,
+     -148.27
+    ],
+    [
+     -264.33,
+     -134.88
+    ],
+    [
+     -246.38,
+     -121.96
+    ],
+    [
+     -227.11,
+     -111.14
+    ],
+    [
+     -207.09,
+     -101.68
+    ],
+    [
+     -186.44,
+     -93.57
+    ],
+    [
+     -184.23,
+     -92.57
+    ],
+    [
+     -182.45,
+     -90.97
+    ],
+    [
+     -181.25,
+     -88.92
+    ],
+    [
+     -180.74,
+     -86.63
+    ],
+    [
+     -180.99,
+     -84.29
+    ],
+    [
+     -188.1,
+     -47.5
+    ],
+    [
+     -190.12,
+     -41.77
+    ],
+    [
+     -192.65,
+     -36.77
+    ],
+    [
+     -196.05,
+     -32.3
+    ],
+    [
+     -200.25,
+     -28.49
+    ],
+    [
+     -204.95,
+     -24.77
+    ],
+    [
+     -211.04,
+     -19.24
+    ],
+    [
+     -303.85,
+     79.67
+    ]
+   ]
+  },
+  {
+   "id": "way/739565547",
+   "class": "residential",
+   "name": "طريق مشروع كفر الشموت",
+   "centreline": [
+    [
+     -512.0,
+     -355.84
+    ],
+    [
+     -496.14,
+     -352.83
+    ],
+    [
+     -462.41,
+     -345.55
+    ],
+    [
+     -447.9,
+     -342.79
+    ]
+   ]
+  },
+  {
+   "id": "way/766524407",
+   "class": "unclassified",
+   "name": "طريق مصرف القليوبيه",
+   "centreline": [
+    [
+     -512.0,
+     305.2
+    ],
+    [
+     -283.85,
+     86.33
+    ],
+    [
+     -272.61,
+     75.23
+    ]
+   ]
+  },
+  {
+   "id": "way/766524409",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -303.85,
+     79.67
+    ],
+    [
+     -512.0,
+     11.29
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,280 @@
+{
+ "id": "minya_t-6_-137",
+ "builder": "osm",
+ "name": "Minya tile -6,-137",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.74331848,
+  "lat": 28.05562917
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile -6,-137",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -6,
+   -137
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5,
+  "secondary": 2
+ },
+ "roads": [
+  {
+   "id": "way/87936726",
+   "class": "residential",
+   "name": "طريق مساكن السوق",
+   "centreline": [
+    [
+     498.84,
+     -19.4
+    ],
+    [
+     512.0,
+     -25.39
+    ]
+   ]
+  },
+  {
+   "id": "way/418716331",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -414.93,
+     -348.71
+    ],
+    [
+     -415.99,
+     -389.34
+    ],
+    [
+     -434.65,
+     -397.77
+    ],
+    [
+     -438.37,
+     -429.4
+    ],
+    [
+     -444.24,
+     -462.59
+    ],
+    [
+     -451.61,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/418716539",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -186.26,
+     -348.71
+    ],
+    [
+     -184.17,
+     -316.43
+    ]
+   ]
+  },
+  {
+   "id": "way/418716951",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     320.98,
+     -512.0
+    ],
+    [
+     339.97,
+     -488.23
+    ],
+    [
+     349.56,
+     -476.5
+    ],
+    [
+     365.02,
+     -460.55
+    ],
+    [
+     380.07,
+     -442.78
+    ],
+    [
+     388.07,
+     -430.65
+    ],
+    [
+     395.26,
+     -410.49
+    ],
+    [
+     399.26,
+     -392.05
+    ],
+    [
+     400.06,
+     -377.3
+    ],
+    [
+     398.86,
+     -362.8
+    ],
+    [
+     393.27,
+     -343.43
+    ],
+    [
+     382.21,
+     -318.14
+    ],
+    [
+     371.94,
+     -302.86
+    ],
+    [
+     361.69,
+     -287.44
+    ],
+    [
+     347.29,
+     -271.24
+    ],
+    [
+     341.97,
+     -263.34
+    ],
+    [
+     341.03,
+     -256.09
+    ],
+    [
+     340.89,
+     -250.82
+    ],
+    [
+     344.05,
+     -241.67
+    ],
+    [
+     466.44,
+     -68.63
+    ],
+    [
+     494.97,
+     -43.65
+    ]
+   ]
+  },
+  {
+   "id": "way/418717270",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -55.85
+    ],
+    [
+     494.97,
+     -43.65
+    ]
+   ]
+  },
+  {
+   "id": "way/703848930",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -349.21
+    ],
+    [
+     -414.93,
+     -348.71
+    ],
+    [
+     -296.86,
+     -347.39
+    ],
+    [
+     -186.26,
+     -348.71
+    ],
+    [
+     2.69,
+     -350.29
+    ],
+    [
+     84.78,
+     -353.11
+    ],
+    [
+     110.63,
+     -351.87
+    ],
+    [
+     139.98,
+     -347.63
+    ],
+    [
+     162.93,
+     -338.99
+    ],
+    [
+     184.98,
+     -328.42
+    ],
+    [
+     206.83,
+     -314.88
+    ],
+    [
+     234.05,
+     -294.31
+    ],
+    [
+     279.6,
+     -254.38
+    ]
+   ]
+  },
+  {
+   "id": "way/747480561",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     279.6,
+     -254.38
+    ],
+    [
+     298.26,
+     -234.09
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

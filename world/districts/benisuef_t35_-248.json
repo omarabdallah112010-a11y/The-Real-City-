@@ -1,0 +1,278 @@
+{
+ "id": "benisuef_t35_-248",
+ "builder": "osm",
+ "name": "Benisuef tile 35,-248",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.16585342,
+  "lat": 29.07669026
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Benisuef tile 35,-248",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, benisuef",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   35,
+   -248
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 3,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/118715913",
+   "class": "primary",
+   "name": "طريق المنيا, الواسطى",
+   "centreline": [
+    [
+     -512.0,
+     -309.71
+    ],
+    [
+     -415.88,
+     -204.03
+    ],
+    [
+     -388.84,
+     -172.52
+    ],
+    [
+     -363.13,
+     -139.96
+    ],
+    [
+     -338.81,
+     -106.38
+    ],
+    [
+     -317.56,
+     -73.19
+    ],
+    [
+     -314.23,
+     -67.0
+    ],
+    [
+     -310.56,
+     -61.01
+    ],
+    [
+     -306.55,
+     -55.23
+    ],
+    [
+     -302.22,
+     -49.68
+    ]
+   ]
+  },
+  {
+   "id": "way/118715915",
+   "class": "primary",
+   "name": "طريق المنيا, الواسطى",
+   "centreline": [
+    [
+     -302.22,
+     -49.68
+    ],
+    [
+     -302.37,
+     -57.36
+    ],
+    [
+     -303.28,
+     -64.99
+    ],
+    [
+     -304.96,
+     -72.51
+    ],
+    [
+     -306.48,
+     -77.33
+    ],
+    [
+     -322.43,
+     -113.77
+    ],
+    [
+     -347.23,
+     -152.7
+    ],
+    [
+     -363.2,
+     -173.85
+    ],
+    [
+     -379.9,
+     -194.46
+    ],
+    [
+     -398.12,
+     -215.41
+    ],
+    [
+     -512.0,
+     -340.04
+    ]
+   ]
+  },
+  {
+   "id": "way/175353371",
+   "class": "primary",
+   "name": "طريق المنيا, الواسطى",
+   "centreline": [
+    [
+     -224.18,
+     512.0
+    ],
+    [
+     -216.11,
+     481.46
+    ],
+    [
+     -205.76,
+     431.94
+    ],
+    [
+     -199.38,
+     381.78
+    ],
+    [
+     -197.12,
+     331.28
+    ],
+    [
+     -198.5,
+     292.06
+    ],
+    [
+     -201.86,
+     252.96
+    ],
+    [
+     -205.21,
+     228.43
+    ],
+    [
+     -207.18,
+     214.05
+    ],
+    [
+     -217.03,
+     165.44
+    ],
+    [
+     -228.09,
+     120.82
+    ],
+    [
+     -231.66,
+     109.53
+    ],
+    [
+     -235.28,
+     98.25
+    ],
+    [
+     -242.32,
+     77.44
+    ],
+    [
+     -258.35,
+     35.83
+    ],
+    [
+     -278.72,
+     -4.17
+    ],
+    [
+     -302.22,
+     -49.68
+    ]
+   ]
+  },
+  {
+   "id": "way/601362671",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -46.2
+    ],
+    [
+     -497.62,
+     -40.97
+    ],
+    [
+     -355.74,
+     10.58
+    ],
+    [
+     -322.16,
+     22.84
+    ],
+    [
+     -311.16,
+     29.66
+    ],
+    [
+     -301.0,
+     37.63
+    ],
+    [
+     -291.81,
+     46.66
+    ]
+   ]
+  },
+  {
+   "id": "way/818057593",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -273.61,
+     40.33
+    ],
+    [
+     -286.65,
+     28.19
+    ],
+    [
+     -301.12,
+     17.73
+    ],
+    [
+     -316.8,
+     9.09
+    ],
+    [
+     -350.17,
+     -3.06
+    ],
+    [
+     -512.0,
+     -62.09
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

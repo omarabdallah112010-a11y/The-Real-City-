@@ -1,0 +1,240 @@
+{
+ "id": "matruh_t-351_-498",
+ "builder": "osm",
+ "name": "Matruh tile -351,-498",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.18784161,
+  "lat": 31.37637738
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -351,-498",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -351,
+   -498
+  ]
+ ],
+ "road_class_counts": {
+  "footway": 1,
+  "residential": 2,
+  "service": 5
+ },
+ "roads": [
+  {
+   "id": "way/46578056",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     248.79,
+     287.45
+    ],
+    [
+     301.32,
+     302.64
+    ],
+    [
+     340.04,
+     323.87
+    ],
+    [
+     362.56,
+     346.55
+    ],
+    [
+     383.98,
+     369.55
+    ],
+    [
+     394.85,
+     389.83
+    ],
+    [
+     416.6,
+     422.08
+    ],
+    [
+     433.68,
+     444.39
+    ]
+   ]
+  },
+  {
+   "id": "way/101482910",
+   "class": "residential",
+   "name": "طريق شاطئ الغرام",
+   "centreline": [
+    [
+     -264.25,
+     512.0
+    ],
+    [
+     -167.36,
+     506.09
+    ],
+    [
+     -121.48,
+     502.34
+    ],
+    [
+     -98.54,
+     500.46
+    ],
+    [
+     -90.35,
+     499.79
+    ],
+    [
+     13.7,
+     494.61
+    ],
+    [
+     111.39,
+     489.76
+    ],
+    [
+     296.06,
+     477.4
+    ],
+    [
+     389.5,
+     471.7
+    ],
+    [
+     508.58,
+     464.57
+    ],
+    [
+     512.0,
+     464.36
+    ]
+   ]
+  },
+  {
+   "id": "way/766206738",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     296.06,
+     477.4
+    ],
+    [
+     292.48,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1121668543",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -121.48,
+     502.34
+    ],
+    [
+     -120.59,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1121668544",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -100.91,
+     512.0
+    ],
+    [
+     -98.54,
+     500.46
+    ]
+   ]
+  },
+  {
+   "id": "way/1121668568",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     13.7,
+     494.61
+    ],
+    [
+     15.13,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1121668637",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     433.68,
+     444.39
+    ],
+    [
+     419.68,
+     447.57
+    ],
+    [
+     404.2,
+     457.55
+    ],
+    [
+     389.5,
+     471.7
+    ]
+   ]
+  },
+  {
+   "id": "way/1497378879",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     433.68,
+     444.39
+    ],
+    [
+     461.46,
+     439.8
+    ],
+    [
+     471.45,
+     441.84
+    ],
+    [
+     492.51,
+     454.2
+    ],
+    [
+     508.58,
+     464.57
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

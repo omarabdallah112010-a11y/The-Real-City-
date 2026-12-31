@@ -1,0 +1,87 @@
+{
+ "id": "sharm_t341_-125",
+ "builder": "osm",
+ "name": "Sharm tile 341,-125",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.31940682,
+  "lat": 27.94524419
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 341,-125",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   341,
+   -125
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 3
+ },
+ "roads": [
+  {
+   "id": "way/1167577191",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     43.64,
+     -433.51
+    ],
+    [
+     101.67,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1167577217",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     60.55,
+     -512.0
+    ],
+    [
+     53.37,
+     -502.9
+    ],
+    [
+     -512.0,
+     254.02
+    ]
+   ]
+  },
+  {
+   "id": "way/1167577218",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     -512.0,
+     321.41
+    ],
+    [
+     43.64,
+     -433.51
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

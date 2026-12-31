@@ -1,0 +1,117 @@
+{
+ "id": "quseir_t338_78",
+ "builder": "osm",
+ "name": "Quseir tile 338,78",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.28848963,
+  "lat": 26.07789824
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Quseir tile 338,78",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, quseir",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   338,
+   78
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "primary": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/131423119",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -192.08
+    ],
+    [
+     -462.54,
+     -361.55
+    ],
+    [
+     -413.45,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/321566894",
+   "class": "primary",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     512.0,
+     -510.28
+    ],
+    [
+     509.77,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1331306252",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     512.0,
+     44.87
+    ],
+    [
+     479.17,
+     -20.98
+    ],
+    [
+     406.16,
+     -132.42
+    ],
+    [
+     322.19,
+     -227.94
+    ],
+    [
+     260.12,
+     -290.39
+    ],
+    [
+     165.2,
+     -366.33
+    ],
+    [
+     60.53,
+     -432.45
+    ],
+    [
+     -59.95,
+     -488.78
+    ],
+    [
+     -120.64,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,138 @@
+{
+ "id": "kafrelsheikh_t7_-470",
+ "builder": "osm",
+ "name": "Kafrelsheikh tile 7,-470",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.87729298,
+  "lat": 31.11881243
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafrelsheikh tile 7,-470",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafrelsheikh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   7,
+   -470
+  ]
+ ],
+ "road_class_counts": {
+  "track": 4
+ },
+ "roads": [
+  {
+   "id": "way/691051468",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     297.34,
+     -262.53
+    ],
+    [
+     481.38,
+     93.98
+    ],
+    [
+     512.0,
+     148.42
+    ]
+   ]
+  },
+  {
+   "id": "way/691051470",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     497.92,
+     -255.79
+    ],
+    [
+     511.92,
+     -430.48
+    ],
+    [
+     512.0,
+     -431.46
+    ]
+   ]
+  },
+  {
+   "id": "way/691051473",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -255.71
+    ],
+    [
+     497.92,
+     -255.79
+    ],
+    [
+     397.84,
+     -259.23
+    ],
+    [
+     297.34,
+     -262.53
+    ],
+    [
+     203.03,
+     -266.14
+    ],
+    [
+     116.2,
+     -267.52
+    ]
+   ]
+  },
+  {
+   "id": "way/728028374",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     61.52,
+     405.12
+    ],
+    [
+     129.47,
+     409.2
+    ],
+    [
+     345.35,
+     417.64
+    ],
+    [
+     362.14,
+     419.94
+    ],
+    [
+     368.54,
+     432.21
+    ],
+    [
+     375.95,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

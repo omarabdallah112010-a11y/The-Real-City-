@@ -1,0 +1,91 @@
+{
+ "id": "banha_t34_-393",
+ "builder": "osm",
+ "name": "Banha tile 34,-393",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.15554769,
+  "lat": 30.41050879
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 34,-393",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   34,
+   -393
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/737824719",
+   "class": "residential",
+   "name": "طريق راس طحله الغربى",
+   "centreline": [
+    [
+     476.73,
+     -462.89
+    ],
+    [
+     206.09,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/737824720",
+   "class": "residential",
+   "name": "طريق ترعه راس طحله",
+   "centreline": [
+    [
+     264.66,
+     -512.0
+    ],
+    [
+     296.88,
+     -506.5
+    ],
+    [
+     487.03,
+     -474.06
+    ]
+   ]
+  },
+  {
+   "id": "way/767845649",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -173.25,
+     -370.81
+    ],
+    [
+     -9.35,
+     -363.85
+    ],
+    [
+     72.95,
+     -360.16
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

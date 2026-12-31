@@ -1,0 +1,117 @@
+{
+ "id": "banha_t44_-397",
+ "builder": "osm",
+ "name": "Banha tile 44,-397",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.25860499,
+  "lat": 30.44730378
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 44,-397",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   44,
+   -397
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/433703871",
+   "class": "tertiary",
+   "name": "طريق نقباس",
+   "centreline": [
+    [
+     -512.0,
+     312.56
+    ],
+    [
+     -506.67,
+     313.03
+    ],
+    [
+     -378.07,
+     326.03
+    ],
+    [
+     -342.63,
+     329.88
+    ],
+    [
+     -331.77,
+     330.02
+    ],
+    [
+     -324.11,
+     329.88
+    ],
+    [
+     -317.58,
+     329.63
+    ],
+    [
+     -289.33,
+     326.8
+    ],
+    [
+     -283.44,
+     326.08
+    ],
+    [
+     -263.18,
+     325.35
+    ],
+    [
+     -230.43,
+     323.19
+    ],
+    [
+     -197.46,
+     322.39
+    ],
+    [
+     -187.15,
+     322.19
+    ],
+    [
+     -169.88,
+     322.17
+    ],
+    [
+     -163.67,
+     323.0
+    ],
+    [
+     -155.81,
+     324.16
+    ],
+    [
+     -146.55,
+     325.9
+    ],
+    [
+     -139.22,
+     328.28
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

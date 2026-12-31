@@ -1,0 +1,174 @@
+{
+ "id": "sadat_t-32_-388",
+ "builder": "osm",
+ "name": "Sadat tile -32,-388",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.4753695,
+  "lat": 30.36451505
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sadat tile -32,-388",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sadat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -32,
+   -388
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 4,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/847583361",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     467.25,
+     348.4
+    ],
+    [
+     381.08,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/847945766",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     353.96
+    ],
+    [
+     287.37,
+     261.84
+    ],
+    [
+     284.59,
+     261.49
+    ],
+    [
+     281.86,
+     262.08
+    ],
+    [
+     279.5,
+     263.53
+    ],
+    [
+     278.02,
+     265.29
+    ],
+    [
+     277.11,
+     267.39
+    ],
+    [
+     276.87,
+     269.64
+    ],
+    [
+     277.32,
+     271.87
+    ],
+    [
+     278.39,
+     273.88
+    ],
+    [
+     280.03,
+     275.52
+    ],
+    [
+     467.25,
+     348.4
+    ],
+    [
+     480.56,
+     353.98
+    ],
+    [
+     512.0,
+     366.83
+    ]
+   ]
+  },
+  {
+   "id": "way/1011641188",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     397.19,
+     512.0
+    ],
+    [
+     410.62,
+     486.26
+    ],
+    [
+     444.97,
+     421.31
+    ],
+    [
+     449.58,
+     412.57
+    ],
+    [
+     480.56,
+     353.98
+    ]
+   ]
+  },
+  {
+   "id": "way/1011655997",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     438.18
+    ],
+    [
+     449.58,
+     412.57
+    ]
+   ]
+  },
+  {
+   "id": "way/1011655998",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     444.97,
+     421.31
+    ],
+    [
+     512.0,
+     448.71
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

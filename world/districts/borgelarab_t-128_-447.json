@@ -1,0 +1,140 @@
+{
+ "id": "borgelarab_t-128_-447",
+ "builder": "osm",
+ "name": "Borgelarab tile -128,-447",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.48601942,
+  "lat": 30.90724121
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Borgelarab tile -128,-447",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, borgelarab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -128,
+   -447
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/415603331",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     12.42
+    ],
+    [
+     -291.72,
+     -97.15
+    ],
+    [
+     -219.62,
+     -132.64
+    ],
+    [
+     -150.68,
+     -166.93
+    ],
+    [
+     -80.74,
+     -201.64
+    ],
+    [
+     47.51,
+     -264.24
+    ],
+    [
+     134.9,
+     -306.71
+    ],
+    [
+     222.48,
+     -349.72
+    ],
+    [
+     510.15,
+     -487.26
+    ],
+    [
+     512.0,
+     -488.2
+    ]
+   ]
+  },
+  {
+   "id": "way/415604405",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     478.01
+    ],
+    [
+     459.65,
+     502.2
+    ],
+    [
+     434.5,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/415606855",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     47.51,
+     -264.24
+    ],
+    [
+     38.99,
+     -280.13
+    ],
+    [
+     31.83,
+     -294.13
+    ],
+    [
+     -31.04,
+     -421.82
+    ],
+    [
+     -40.4,
+     -434.31
+    ],
+    [
+     -44.42,
+     -447.8
+    ],
+    [
+     -78.91,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,249 @@
+{
+ "id": "kafrelsheikh_t15_-472",
+ "builder": "osm",
+ "name": "Kafrelsheikh tile 15,-472",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.95973882,
+  "lat": 31.13720992
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafrelsheikh tile 15,-472",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafrelsheikh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   15,
+   -472
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "residential": 5,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/88219182",
+   "class": "primary",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     512.0,
+     498.06
+    ],
+    [
+     506.61,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/434174503",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -172.94,
+     -512.0
+    ],
+    [
+     -182.38,
+     -467.66
+    ]
+   ]
+  },
+  {
+   "id": "way/761968693",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -182.38,
+     -467.66
+    ],
+    [
+     -217.52,
+     -299.86
+    ],
+    [
+     -238.05,
+     -201.73
+    ],
+    [
+     -264.97,
+     -74.46
+    ],
+    [
+     -382.39,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/761968694",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -464.74,
+     -512.0
+    ],
+    [
+     -468.78,
+     -498.88
+    ],
+    [
+     -462.45,
+     -496.89
+    ],
+    [
+     -453.93,
+     -494.72
+    ],
+    [
+     -443.93,
+     -492.81
+    ],
+    [
+     -422.75,
+     -490.64
+    ],
+    [
+     -235.12,
+     -474.41
+    ],
+    [
+     -182.38,
+     -467.66
+    ]
+   ]
+  },
+  {
+   "id": "way/766314805",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -480.76
+    ],
+    [
+     -473.74,
+     -477.75
+    ]
+   ]
+  },
+  {
+   "id": "way/766314806",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -468.78,
+     -498.88
+    ],
+    [
+     -473.74,
+     -477.75
+    ],
+    [
+     -475.52,
+     -470.19
+    ],
+    [
+     -489.24,
+     -422.91
+    ],
+    [
+     -510.43,
+     -342.54
+    ],
+    [
+     -512.0,
+     -333.39
+    ]
+   ]
+  },
+  {
+   "id": "way/1102282329",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -324.67
+    ],
+    [
+     -367.42,
+     -314.17
+    ],
+    [
+     -217.52,
+     -299.86
+    ],
+    [
+     -87.09,
+     -291.69
+    ],
+    [
+     -52.06,
+     -286.9
+    ],
+    [
+     22.16,
+     -282.99
+    ],
+    [
+     32.82,
+     -280.44
+    ],
+    [
+     115.85,
+     -273.78
+    ],
+    [
+     246.54,
+     -264.6
+    ],
+    [
+     273.63,
+     -260.49
+    ],
+    [
+     286.96,
+     -261.0
+    ],
+    [
+     499.14,
+     -243.64
+    ],
+    [
+     503.42,
+     -242.11
+    ],
+    [
+     507.68,
+     -243.13
+    ],
+    [
+     512.0,
+     -242.98
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

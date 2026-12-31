@@ -1,0 +1,122 @@
+{
+ "id": "safaga_t303_1",
+ "builder": "osm",
+ "name": "Safaga tile 303,1",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.92778908,
+  "lat": 26.78620188
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 303,1",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   303,
+   1
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 4
+ },
+ "roads": [
+  {
+   "id": "way/200448368",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     167.01,
+     512.0
+    ],
+    [
+     165.62,
+     508.63
+    ],
+    [
+     163.62,
+     506.02
+    ],
+    [
+     160.69,
+     504.9
+    ],
+    [
+     155.82,
+     504.68
+    ],
+    [
+     134.57,
+     507.96
+    ],
+    [
+     119.52,
+     511.29
+    ],
+    [
+     116.84,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/588579883",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -165.72,
+     -512.0
+    ],
+    [
+     -143.98,
+     93.15
+    ]
+   ]
+  },
+  {
+   "id": "way/588579884",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -335.43,
+     -512.0
+    ],
+    [
+     -300.42,
+     338.68
+    ]
+   ]
+  },
+  {
+   "id": "way/772202244",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     51.12,
+     -96.02
+    ],
+    [
+     97.52,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

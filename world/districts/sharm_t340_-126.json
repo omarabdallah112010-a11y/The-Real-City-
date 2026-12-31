@@ -1,0 +1,154 @@
+{
+ "id": "sharm_t340_-126",
+ "builder": "osm",
+ "name": "Sharm tile 340,-126",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.30910109,
+  "lat": 27.95444294
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 340,-126",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   340,
+   -126
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 4,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/771861459",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -452.17
+    ],
+    [
+     -509.57,
+     -456.68
+    ],
+    [
+     -480.86,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/771861460",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -439.55,
+     512.0
+    ],
+    [
+     -452.72,
+     502.28
+    ],
+    [
+     -477.32,
+     481.58
+    ],
+    [
+     -512.0,
+     447.94
+    ]
+   ]
+  },
+  {
+   "id": "way/771861461",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     272.88
+    ],
+    [
+     509.84,
+     277.05
+    ],
+    [
+     471.72,
+     344.3
+    ],
+    [
+     452.8,
+     375.69
+    ],
+    [
+     413.09,
+     423.7
+    ],
+    [
+     365.92,
+     473.55
+    ],
+    [
+     320.72,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1010517235",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -511.58,
+     512.0
+    ],
+    [
+     -512.0,
+     511.79
+    ]
+   ]
+  },
+  {
+   "id": "way/1265745138",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -500.4
+    ],
+    [
+     -511.32,
+     -501.4
+    ],
+    [
+     -507.97,
+     -506.92
+    ],
+    [
+     -505.25,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,104 @@
+{
+ "id": "mahalla_t29_-453",
+ "builder": "osm",
+ "name": "Mahalla tile 29,-453",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.10401904,
+  "lat": 30.9624337
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mahalla tile 29,-453",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mahalla",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   29,
+   -453
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/739853374",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     343.58,
+     259.5
+    ],
+    [
+     418.21,
+     498.39
+    ],
+    [
+     421.98,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/739885846",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     343.58,
+     259.5
+    ],
+    [
+     356.21,
+     258.82
+    ],
+    [
+     369.83,
+     257.35
+    ],
+    [
+     376.73,
+     255.98
+    ],
+    [
+     385.76,
+     253.06
+    ],
+    [
+     398.89,
+     247.21
+    ],
+    [
+     416.08,
+     235.17
+    ],
+    [
+     431.54,
+     221.09
+    ],
+    [
+     447.66,
+     200.73
+    ],
+    [
+     459.52,
+     187.3
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

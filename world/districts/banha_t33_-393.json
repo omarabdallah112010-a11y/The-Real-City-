@@ -1,0 +1,145 @@
+{
+ "id": "banha_t33_-393",
+ "builder": "osm",
+ "name": "Banha tile 33,-393",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.14524196,
+  "lat": 30.41050879
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 33,-393",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   33,
+   -393
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/737887729",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     360.7,
+     -512.0
+    ],
+    [
+     358.23,
+     -505.73
+    ],
+    [
+     356.9,
+     -497.23
+    ],
+    [
+     355.57,
+     -481.27
+    ],
+    [
+     353.7,
+     -457.51
+    ],
+    [
+     352.09,
+     -449.9
+    ],
+    [
+     348.9,
+     -442.55
+    ],
+    [
+     343.42,
+     -436.62
+    ],
+    [
+     336.23,
+     -432.73
+    ],
+    [
+     328.12,
+     -431.32
+    ],
+    [
+     321.72,
+     -430.45
+    ],
+    [
+     310.32,
+     -428.92
+    ],
+    [
+     253.77,
+     -421.27
+    ],
+    [
+     191.41,
+     -416.64
+    ],
+    [
+     175.15,
+     -416.64
+    ],
+    [
+     26.17,
+     -419.99
+    ],
+    [
+     -48.19,
+     -423.85
+    ],
+    [
+     -79.9,
+     -424.11
+    ],
+    [
+     -99.89,
+     -423.07
+    ],
+    [
+     -154.26,
+     -421.53
+    ],
+    [
+     -217.16,
+     -421.27
+    ],
+    [
+     -265.39,
+     -422.3
+    ],
+    [
+     -303.51,
+     -425.4
+    ],
+    [
+     -420.24,
+     -427.71
+    ],
+    [
+     -437.43,
+     -428.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

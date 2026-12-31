@@ -1,0 +1,227 @@
+{
+ "id": "kharga_t-21_145",
+ "builder": "osm",
+ "name": "Kharga tile -21,145",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.58873253,
+  "lat": 25.46158209
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -21,145",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -21,
+   145
+  ]
+ ],
+ "road_class_counts": {
+  "service": 3
+ },
+ "roads": [
+  {
+   "id": "way/106103250",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -332.66,
+     -512.0
+    ],
+    [
+     -331.81,
+     -487.38
+    ],
+    [
+     -327.95,
+     -418.37
+    ],
+    [
+     -325.59,
+     -380.29
+    ],
+    [
+     -324.4,
+     -345.34
+    ],
+    [
+     -324.0,
+     -310.26
+    ],
+    [
+     -324.17,
+     -274.97
+    ],
+    [
+     -323.81,
+     -237.11
+    ],
+    [
+     -323.0,
+     -199.27
+    ],
+    [
+     -321.71,
+     -161.45
+    ],
+    [
+     -319.95,
+     -122.67
+    ],
+    [
+     -317.57,
+     -83.85
+    ],
+    [
+     -314.21,
+     -45.1
+    ],
+    [
+     -311.6,
+     -20.24
+    ],
+    [
+     -308.65,
+     8.65
+    ],
+    [
+     -306.95,
+     33.66
+    ],
+    [
+     -306.03,
+     70.6
+    ],
+    [
+     -305.98,
+     117.93
+    ],
+    [
+     -308.55,
+     185.96
+    ],
+    [
+     -309.1,
+     269.83
+    ],
+    [
+     -307.69,
+     307.83
+    ],
+    [
+     -303.52,
+     345.35
+    ],
+    [
+     -296.38,
+     384.41
+    ],
+    [
+     -288.03,
+     421.39
+    ],
+    [
+     -274.5,
+     471.28
+    ],
+    [
+     -264.04,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1046189302",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -331.81,
+     -487.38
+    ],
+    [
+     -355.96,
+     -485.1
+    ],
+    [
+     -380.15,
+     -483.42
+    ],
+    [
+     -404.39,
+     -482.31
+    ],
+    [
+     -428.63,
+     -481.8
+    ]
+   ]
+  },
+  {
+   "id": "way/1046189303",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -327.95,
+     -418.37
+    ],
+    [
+     -302.64,
+     -419.32
+    ],
+    [
+     -296.54,
+     -420.32
+    ],
+    [
+     -290.88,
+     -422.83
+    ],
+    [
+     -286.02,
+     -426.7
+    ],
+    [
+     -282.26,
+     -431.66
+    ],
+    [
+     -279.49,
+     -437.43
+    ],
+    [
+     -277.48,
+     -443.28
+    ],
+    [
+     -275.76,
+     -449.24
+    ],
+    [
+     -274.92,
+     -455.4
+    ],
+    [
+     -274.86,
+     -472.12
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

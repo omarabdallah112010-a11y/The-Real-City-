@@ -1,0 +1,290 @@
+{
+ "id": "borgelarab_t-119_-453",
+ "builder": "osm",
+ "name": "Borgelarab tile -119,-453",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.57877099,
+  "lat": 30.9624337
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Borgelarab tile -119,-453",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, borgelarab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -119,
+   -453
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "motorway": 2,
+  "motorway_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/1188644392",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -121.93,
+     -512.0
+    ],
+    [
+     -257.52,
+     -422.61
+    ],
+    [
+     -284.86,
+     -405.05
+    ],
+    [
+     -312.58,
+     -388.04
+    ],
+    [
+     -340.68,
+     -371.61
+    ],
+    [
+     -369.14,
+     -355.75
+    ],
+    [
+     -390.15,
+     -344.98
+    ],
+    [
+     -410.66,
+     -333.32
+    ],
+    [
+     -430.62,
+     -320.81
+    ],
+    [
+     -449.99,
+     -307.48
+    ],
+    [
+     -468.74,
+     -293.34
+    ],
+    [
+     -486.81,
+     -278.43
+    ],
+    [
+     -503.23,
+     -264.48
+    ],
+    [
+     -512.0,
+     -257.53
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644393",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى الجديد",
+   "centreline": [
+    [
+     -84.42,
+     -512.0
+    ],
+    [
+     -300.89,
+     -369.9
+    ],
+    [
+     -512.0,
+     -230.3
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644394",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى الجديد",
+   "centreline": [
+    [
+     -512.0,
+     -200.83
+    ],
+    [
+     -300.65,
+     -338.58
+    ],
+    [
+     -37.1,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1188644395",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -175.6
+    ],
+    [
+     -504.99,
+     -180.1
+    ],
+    [
+     -484.65,
+     -192.5
+    ],
+    [
+     -464.01,
+     -204.44
+    ],
+    [
+     -443.08,
+     -215.92
+    ],
+    [
+     -421.96,
+     -227.05
+    ],
+    [
+     -397.46,
+     -240.22
+    ],
+    [
+     -373.81,
+     -254.73
+    ],
+    [
+     -351.08,
+     -270.55
+    ],
+    [
+     -329.34,
+     -287.62
+    ],
+    [
+     -308.61,
+     -305.79
+    ],
+    [
+     -287.57,
+     -323.04
+    ],
+    [
+     -265.64,
+     -339.23
+    ],
+    [
+     -242.89,
+     -354.35
+    ],
+    [
+     -2.38,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1257100511",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -421.96,
+     -227.05
+    ],
+    [
+     -363.29,
+     -277.29
+    ],
+    [
+     -350.19,
+     -288.11
+    ],
+    [
+     -337.56,
+     -299.43
+    ],
+    [
+     -324.68,
+     -311.97
+    ],
+    [
+     -312.37,
+     -325.03
+    ],
+    [
+     -300.65,
+     -338.58
+    ]
+   ]
+  },
+  {
+   "id": "way/1257114851",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -300.89,
+     -369.9
+    ],
+    [
+     -318.55,
+     -363.79
+    ],
+    [
+     -335.93,
+     -356.96
+    ],
+    [
+     -352.92,
+     -349.43
+    ],
+    [
+     -369.55,
+     -341.19
+    ],
+    [
+     -413.43,
+     -317.51
+    ],
+    [
+     -427.0,
+     -310.93
+    ],
+    [
+     -440.74,
+     -304.7
+    ],
+    [
+     -454.66,
+     -298.84
+    ],
+    [
+     -468.74,
+     -293.34
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

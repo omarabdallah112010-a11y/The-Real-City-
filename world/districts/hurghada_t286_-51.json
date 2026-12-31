@@ -1,0 +1,251 @@
+{
+ "id": "hurghada_t286_-51",
+ "builder": "osm",
+ "name": "Hurghada tile 286,-51",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.75259167,
+  "lat": 27.2645368
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Hurghada tile 286,-51",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, hurghada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   286,
+   -51
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "unclassified": 3
+ },
+ "roads": [
+  {
+   "id": "way/589973981",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     467.0,
+     499.75
+    ],
+    [
+     512.0,
+     434.93
+    ]
+   ]
+  },
+  {
+   "id": "way/1234564808",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     335.69,
+     -490.27
+    ],
+    [
+     341.41,
+     -479.61
+    ]
+   ]
+  },
+  {
+   "id": "way/1234564809",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     40.46,
+     -371.74
+    ],
+    [
+     45.76,
+     -360.26
+    ]
+   ]
+  },
+  {
+   "id": "way/1234564812",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     382.05,
+     -512.0
+    ],
+    [
+     335.69,
+     -490.27
+    ],
+    [
+     240.33,
+     -445.58
+    ],
+    [
+     214.86,
+     -434.93
+    ],
+    [
+     189.16,
+     -424.87
+    ],
+    [
+     165.93,
+     -416.4
+    ],
+    [
+     142.52,
+     -408.42
+    ],
+    [
+     40.46,
+     -371.74
+    ],
+    [
+     -21.39,
+     -349.5
+    ],
+    [
+     -67.99,
+     -330.53
+    ],
+    [
+     -114.26,
+     -310.75
+    ],
+    [
+     -158.95,
+     -290.76
+    ],
+    [
+     -196.09,
+     -273.33
+    ],
+    [
+     -219.96,
+     -261.99
+    ],
+    [
+     -297.36,
+     -224.75
+    ],
+    [
+     -430.61,
+     -160.67
+    ],
+    [
+     -432.5,
+     -159.31
+    ],
+    [
+     -433.84,
+     -157.41
+    ],
+    [
+     -434.47,
+     -155.17
+    ],
+    [
+     -434.32,
+     -152.85
+    ],
+    [
+     -433.41,
+     -150.72
+    ],
+    [
+     -431.54,
+     -148.77
+    ],
+    [
+     -429.05,
+     -147.68
+    ],
+    [
+     -426.34,
+     -147.62
+    ],
+    [
+     -290.88,
+     -212.92
+    ],
+    [
+     -189.83,
+     -261.67
+    ],
+    [
+     -154.11,
+     -278.9
+    ],
+    [
+     -130.11,
+     -291.29
+    ],
+    [
+     -105.74,
+     -302.92
+    ],
+    [
+     -81.06,
+     -313.75
+    ],
+    [
+     -56.05,
+     -323.81
+    ],
+    [
+     -30.73,
+     -333.08
+    ],
+    [
+     45.76,
+     -360.26
+    ],
+    [
+     197.95,
+     -414.52
+    ],
+    [
+     213.99,
+     -420.62
+    ],
+    [
+     229.8,
+     -427.27
+    ],
+    [
+     243.42,
+     -433.5
+    ],
+    [
+     256.85,
+     -440.14
+    ],
+    [
+     341.41,
+     -479.61
+    ],
+    [
+     410.79,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

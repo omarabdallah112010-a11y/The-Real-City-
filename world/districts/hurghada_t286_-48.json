@@ -1,0 +1,126 @@
+{
+ "id": "hurghada_t286_-48",
+ "builder": "osm",
+ "name": "Hurghada tile 286,-48",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.75259167,
+  "lat": 27.23694055
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Hurghada tile 286,-48",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, hurghada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   286,
+   -48
+  ]
+ ],
+ "road_class_counts": {
+  "service": 4
+ },
+ "roads": [
+  {
+   "id": "way/99872588",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     176.83,
+     261.95
+    ],
+    [
+     281.0,
+     228.76
+    ],
+    [
+     512.0,
+     152.96
+    ]
+   ]
+  },
+  {
+   "id": "way/416256756",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     176.83,
+     261.95
+    ],
+    [
+     136.27,
+     128.66
+    ],
+    [
+     134.9,
+     120.03
+    ],
+    [
+     135.57,
+     111.69
+    ],
+    [
+     140.33,
+     105.1
+    ],
+    [
+     148.0,
+     101.42
+    ],
+    [
+     234.37,
+     73.81
+    ],
+    [
+     51.34,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/416258074",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     485.84,
+     -512.0
+    ],
+    [
+     512.0,
+     -429.57
+    ]
+   ]
+  },
+  {
+   "id": "way/773587020",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -12.0
+    ],
+    [
+     234.37,
+     73.81
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

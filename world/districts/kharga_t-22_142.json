@@ -1,0 +1,332 @@
+{
+ "id": "kharga_t-22_142",
+ "builder": "osm",
+ "name": "Kharga tile -22,142",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.5784268,
+  "lat": 25.48917834
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -22,142",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -22,
+   142
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "secondary": 2,
+  "service": 4,
+  "trunk_link": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/626040998",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -128.73,
+     512.0
+    ],
+    [
+     -137.62,
+     498.07
+    ],
+    [
+     -142.64,
+     487.52
+    ],
+    [
+     -146.27,
+     476.38
+    ],
+    [
+     -148.42,
+     464.86
+    ],
+    [
+     -150.01,
+     456.35
+    ]
+   ]
+  },
+  {
+   "id": "way/626040999",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -192.5,
+     462.47
+    ],
+    [
+     -182.78,
+     470.89
+    ],
+    [
+     -168.52,
+     483.51
+    ],
+    [
+     -158.78,
+     493.59
+    ],
+    [
+     -149.74,
+     504.3
+    ],
+    [
+     -144.06,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/758319196",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     73.56,
+     512.0
+    ],
+    [
+     76.95,
+     492.38
+    ],
+    [
+     82.46,
+     463.89
+    ],
+    [
+     88.53,
+     435.53
+    ],
+    [
+     91.25,
+     422.68
+    ],
+    [
+     94.39,
+     409.93
+    ],
+    [
+     97.37,
+     399.24
+    ],
+    [
+     100.65,
+     388.63
+    ],
+    [
+     103.44,
+     380.27
+    ],
+    [
+     106.92,
+     372.19
+    ],
+    [
+     110.82,
+     364.92
+    ],
+    [
+     115.29,
+     357.99
+    ],
+    [
+     120.31,
+     351.46
+    ]
+   ]
+  },
+  {
+   "id": "way/758319197",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     102.77,
+     352.04
+    ],
+    [
+     96.03,
+     361.5
+    ],
+    [
+     90.05,
+     371.46
+    ],
+    [
+     87.41,
+     376.74
+    ],
+    [
+     84.85,
+     381.85
+    ],
+    [
+     80.47,
+     392.64
+    ],
+    [
+     76.94,
+     403.73
+    ],
+    [
+     74.72,
+     412.82
+    ],
+    [
+     73.08,
+     422.05
+    ],
+    [
+     60.85,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/773801042",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -292.91,
+     391.46
+    ],
+    [
+     -237.89,
+     379.43
+    ]
+   ]
+  },
+  {
+   "id": "way/773801043",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -223.81,
+     435.54
+    ],
+    [
+     -226.88,
+     418.29
+    ],
+    [
+     -231.54,
+     399.82
+    ],
+    [
+     -237.89,
+     379.43
+    ],
+    [
+     -240.87,
+     370.84
+    ],
+    [
+     -252.33,
+     323.14
+    ]
+   ]
+  },
+  {
+   "id": "way/773801044",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -217.75,
+     464.04
+    ],
+    [
+     -223.81,
+     435.54
+    ]
+   ]
+  },
+  {
+   "id": "way/773801045",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -223.81,
+     435.54
+    ],
+    [
+     -238.46,
+     465.07
+    ]
+   ]
+  },
+  {
+   "id": "way/773813569",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -216.35,
+     472.77
+    ],
+    [
+     -217.75,
+     464.04
+    ]
+   ]
+  },
+  {
+   "id": "way/1046182538",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -168.52,
+     483.51
+    ],
+    [
+     -170.53,
+     489.87
+    ],
+    [
+     -171.09,
+     496.8
+    ],
+    [
+     -170.39,
+     503.67
+    ],
+    [
+     -167.95,
+     510.06
+    ],
+    [
+     -165.89,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

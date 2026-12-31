@@ -1,0 +1,132 @@
+{
+ "id": "asyut_t38_-48",
+ "builder": "osm",
+ "name": "Asyut tile 38,-48",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.19677061,
+  "lat": 27.23694055
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Asyut tile 38,-48",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, asyut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   38,
+   -48
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/673246202",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     154.42,
+     502.7
+    ],
+    [
+     161.21,
+     504.16
+    ],
+    [
+     162.74,
+     505.49
+    ],
+    [
+     165.21,
+     508.54
+    ],
+    [
+     167.1,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/673246206",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     152.41,
+     512.0
+    ],
+    [
+     154.42,
+     502.7
+    ],
+    [
+     154.42,
+     492.47
+    ],
+    [
+     150.03,
+     480.13
+    ],
+    [
+     129.77,
+     432.87
+    ],
+    [
+     112.18,
+     391.73
+    ],
+    [
+     110.04,
+     383.89
+    ],
+    [
+     111.64,
+     376.2
+    ],
+    [
+     117.11,
+     367.04
+    ],
+    [
+     157.62,
+     323.89
+    ],
+    [
+     204.92,
+     271.59
+    ],
+    [
+     253.16,
+     217.84
+    ],
+    [
+     270.09,
+     200.97
+    ],
+    [
+     273.61,
+     195.41
+    ],
+    [
+     274.15,
+     192.74
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

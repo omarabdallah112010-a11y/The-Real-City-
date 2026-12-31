@@ -1,0 +1,172 @@
+{
+ "id": "mahalla_t39_-450",
+ "builder": "osm",
+ "name": "Mahalla tile 39,-450",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.20707634,
+  "lat": 30.93483745
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mahalla tile 39,-450",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mahalla",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   39,
+   -450
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/728691500",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -141.35
+    ],
+    [
+     -510.99,
+     -141.14
+    ],
+    [
+     -464.22,
+     -131.8
+    ],
+    [
+     -457.49,
+     -130.57
+    ],
+    [
+     -451.16,
+     -128.59
+    ],
+    [
+     -445.69,
+     -126.22
+    ],
+    [
+     -434.9,
+     -119.82
+    ],
+    [
+     -384.27,
+     -86.91
+    ],
+    [
+     -372.34,
+     -79.8
+    ],
+    [
+     -353.29,
+     -68.82
+    ],
+    [
+     -285.66,
+     -30.51
+    ],
+    [
+     -193.24,
+     22.89
+    ],
+    [
+     -121.75,
+     64.0
+    ],
+    [
+     -87.84,
+     86.6
+    ],
+    [
+     -63.19,
+     102.16
+    ],
+    [
+     -56.19,
+     107.35
+    ],
+    [
+     -49.06,
+     113.31
+    ],
+    [
+     55.61,
+     207.04
+    ],
+    [
+     62.14,
+     214.34
+    ],
+    [
+     70.53,
+     221.9
+    ],
+    [
+     181.0,
+     319.09
+    ],
+    [
+     277.48,
+     409.76
+    ],
+    [
+     377.67,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/865917956",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -353.29,
+     -68.82
+    ],
+    [
+     -389.73,
+     0.48
+    ],
+    [
+     -420.38,
+     60.68
+    ],
+    [
+     -443.57,
+     117.78
+    ],
+    [
+     -454.23,
+     138.79
+    ],
+    [
+     -473.15,
+     179.0
+    ],
+    [
+     -512.0,
+     271.21
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,340 @@
+{
+ "id": "luxor_t172_121",
+ "builder": "osm",
+ "name": "Luxor tile 172,121",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.57773844,
+  "lat": 25.68235206
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Luxor tile 172,121",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, luxor",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   172,
+   121
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "tertiary": 3,
+  "primary": 2,
+  "residential": 1,
+  "track": 1,
+  "path": 3
+ },
+ "roads": [
+  {
+   "id": "way/98241229",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     113.6,
+     512.0
+    ],
+    [
+     160.27,
+     469.14
+    ],
+    [
+     260.13,
+     377.07
+    ],
+    [
+     360.79,
+     284.26
+    ],
+    [
+     433.08,
+     219.67
+    ],
+    [
+     461.59,
+     194.47
+    ],
+    [
+     475.46,
+     182.95
+    ],
+    [
+     486.1,
+     176.26
+    ],
+    [
+     499.66,
+     167.7
+    ],
+    [
+     511.52,
+     161.16
+    ],
+    [
+     512.0,
+     160.85
+    ]
+   ]
+  },
+  {
+   "id": "way/434469164",
+   "class": "tertiary",
+   "name": "طريق الاقصر, ارمنت",
+   "centreline": [
+    [
+     54.52,
+     512.0
+    ],
+    [
+     88.13,
+     481.44
+    ],
+    [
+     175.53,
+     401.45
+    ],
+    [
+     334.01,
+     260.88
+    ],
+    [
+     450.47,
+     154.19
+    ],
+    [
+     512.0,
+     95.18
+    ]
+   ]
+  },
+  {
+   "id": "way/744275276",
+   "class": "primary",
+   "name": "طريق القاهرة, اسوان الغربى",
+   "centreline": [
+    [
+     454.71,
+     85.8
+    ],
+    [
+     455.1,
+     85.42
+    ],
+    [
+     468.86,
+     71.26
+    ],
+    [
+     473.96,
+     66.35
+    ],
+    [
+     505.65,
+     35.93
+    ],
+    [
+     512.0,
+     29.68
+    ]
+   ]
+  },
+  {
+   "id": "way/746532571",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     441.52,
+     46.91
+    ],
+    [
+     455.1,
+     85.42
+    ]
+   ]
+  },
+  {
+   "id": "way/746532572",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     468.86,
+     71.26
+    ],
+    [
+     464.07,
+     67.0
+    ],
+    [
+     441.52,
+     46.91
+    ]
+   ]
+  },
+  {
+   "id": "way/771614916",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -11.34
+    ],
+    [
+     511.24,
+     -10.22
+    ],
+    [
+     508.84,
+     -5.58
+    ],
+    [
+     506.25,
+     1.22
+    ],
+    [
+     502.58,
+     12.52
+    ],
+    [
+     500.71,
+     18.17
+    ],
+    [
+     498.85,
+     21.67
+    ],
+    [
+     496.59,
+     25.43
+    ],
+    [
+     473.8,
+     52.48
+    ],
+    [
+     472.29,
+     55.37
+    ],
+    [
+     471.63,
+     57.69
+    ],
+    [
+     471.63,
+     59.67
+    ],
+    [
+     473.96,
+     66.35
+    ]
+   ]
+  },
+  {
+   "id": "way/771634762",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     395.14,
+     512.0
+    ],
+    [
+     372.92,
+     489.48
+    ],
+    [
+     355.07,
+     470.51
+    ],
+    [
+     342.01,
+     456.52
+    ],
+    [
+     331.08,
+     444.82
+    ],
+    [
+     260.13,
+     377.07
+    ]
+   ]
+  },
+  {
+   "id": "way/1236635475",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     257.78,
+     230.21
+    ],
+    [
+     262.87,
+     235.4
+    ]
+   ]
+  },
+  {
+   "id": "way/1236635476",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     268.54,
+     241.94
+    ],
+    [
+     276.87,
+     250.43
+    ]
+   ]
+  },
+  {
+   "id": "way/1236635477",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     262.87,
+     235.4
+    ],
+    [
+     268.54,
+     241.94
+    ]
+   ]
+  },
+  {
+   "id": "way/1236635492",
+   "class": "primary",
+   "name": "طريق القاهرة, اسوان الغربى",
+   "centreline": [
+    [
+     438.33,
+     101.11
+    ],
+    [
+     454.71,
+     85.8
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

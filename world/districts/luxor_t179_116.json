@@ -1,0 +1,428 @@
+{
+ "id": "luxor_t179_116",
+ "builder": "osm",
+ "name": "Luxor tile 179,116",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.64987855,
+  "lat": 25.7283458
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Luxor tile 179,116",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, luxor",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   179,
+   116
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 8,
+  "secondary": 1,
+  "track": 4
+ },
+ "roads": [
+  {
+   "id": "way/476967422",
+   "class": "residential",
+   "name": "شارع البقرين",
+   "centreline": [
+    [
+     512.0,
+     484.23
+    ],
+    [
+     510.81,
+     483.65
+    ],
+    [
+     499.11,
+     478.31
+    ],
+    [
+     487.33,
+     473.75
+    ],
+    [
+     459.69,
+     464.76
+    ],
+    [
+     459.01,
+     464.49
+    ],
+    [
+     427.99,
+     452.74
+    ]
+   ]
+  },
+  {
+   "id": "way/761295305",
+   "class": "secondary",
+   "name": "شارع هيلتون",
+   "centreline": [
+    [
+     398.55,
+     512.0
+    ],
+    [
+     427.99,
+     452.74
+    ],
+    [
+     433.91,
+     441.63
+    ],
+    [
+     441.04,
+     431.85
+    ],
+    [
+     450.13,
+     422.31
+    ],
+    [
+     489.24,
+     384.16
+    ],
+    [
+     512.0,
+     362.94
+    ]
+   ]
+  },
+  {
+   "id": "way/827853557",
+   "class": "residential",
+   "name": "طريق أوبرا عايده",
+   "centreline": [
+    [
+     -412.84,
+     229.82
+    ],
+    [
+     -432.31,
+     220.49
+    ],
+    [
+     -452.23,
+     212.21
+    ],
+    [
+     -472.55,
+     204.98
+    ],
+    [
+     -512.0,
+     192.46
+    ]
+   ]
+  },
+  {
+   "id": "way/828091932",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     459.01,
+     464.49
+    ],
+    [
+     468.46,
+     436.93
+    ]
+   ]
+  },
+  {
+   "id": "way/828091937",
+   "class": "residential",
+   "name": "شارع 14",
+   "centreline": [
+    [
+     459.69,
+     464.76
+    ],
+    [
+     478.63,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/828091940",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     490.65,
+     512.0
+    ],
+    [
+     494.78,
+     503.98
+    ]
+   ]
+  },
+  {
+   "id": "way/828196956",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     495.71,
+     447.69
+    ],
+    [
+     482.17,
+     440.3
+    ]
+   ]
+  },
+  {
+   "id": "way/828196957",
+   "class": "residential",
+   "name": "شارع 9",
+   "centreline": [
+    [
+     512.0,
+     405.94
+    ],
+    [
+     508.1,
+     402.68
+    ],
+    [
+     489.24,
+     384.16
+    ]
+   ]
+  },
+  {
+   "id": "way/828196959",
+   "class": "residential",
+   "name": "شارع 18",
+   "centreline": [
+    [
+     450.13,
+     422.31
+    ],
+    [
+     465.8,
+     435.45
+    ],
+    [
+     468.46,
+     436.93
+    ],
+    [
+     471.66,
+     437.94
+    ],
+    [
+     480.52,
+     440.09
+    ],
+    [
+     482.17,
+     440.3
+    ],
+    [
+     483.75,
+     439.8
+    ],
+    [
+     484.97,
+     438.68
+    ],
+    [
+     508.1,
+     402.68
+    ]
+   ]
+  },
+  {
+   "id": "way/1237326545",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -87.38
+    ],
+    [
+     -239.52,
+     -420.19
+    ]
+   ]
+  },
+  {
+   "id": "way/1237326546",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -258.12,
+     -431.82
+    ],
+    [
+     -389.05,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1237326547",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -30.43,
+     -303.84
+    ],
+    [
+     -239.52,
+     -420.19
+    ],
+    [
+     -239.98,
+     -420.48
+    ]
+   ]
+  },
+  {
+   "id": "way/1237326548",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -239.98,
+     -420.48
+    ],
+    [
+     -258.12,
+     -431.82
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/477192308",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     405.05,
+     511.61
+    ],
+    [
+     406.4,
+     508.66
+    ],
+    [
+     409.05,
+     510.24
+    ],
+    [
+     408.19,
+     512.0
+    ],
+    [
+     405.73,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/477445847",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     392.66,
+     459.04
+    ],
+    [
+     410.3,
+     469.03
+    ],
+    [
+     425.46,
+     438.11
+    ],
+    [
+     411.24,
+     430.29
+    ]
+   ]
+  },
+  {
+   "id": "way/477445849",
+   "kind": "house",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     467.22,
+     388.93
+    ],
+    [
+     486.45,
+     372.03
+    ],
+    [
+     488.77,
+     370.1
+    ],
+    [
+     493.4,
+     366.06
+    ],
+    [
+     486.78,
+     362.12
+    ],
+    [
+     479.06,
+     364.19
+    ],
+    [
+     473.15,
+     362.3
+    ],
+    [
+     470.12,
+     360.12
+    ],
+    [
+     455.59,
+     374.33
+    ],
+    [
+     459.52,
+     378.13
+    ],
+    [
+     456.96,
+     379.88
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,92 @@
+{
+ "id": "kharga_t-28_148",
+ "builder": "osm",
+ "name": "Kharga tile -28,148",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.51659242,
+  "lat": 25.43398585
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -28,148",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -28,
+   148
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/98888451",
+   "class": "trunk",
+   "name": "شارع عبد المنعم رياض",
+   "centreline": [
+    [
+     512.0,
+     313.34
+    ],
+    [
+     506.76,
+     320.43
+    ],
+    [
+     494.69,
+     338.96
+    ]
+   ]
+  },
+  {
+   "id": "way/416694946",
+   "class": "trunk",
+   "name": "شارع عبد المنعم رياض",
+   "centreline": [
+    [
+     494.69,
+     338.96
+    ],
+    [
+     506.16,
+     329.07
+    ],
+    [
+     512.0,
+     323.89
+    ]
+   ]
+  },
+  {
+   "id": "way/416707428",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -502.31
+    ],
+    [
+     498.5,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

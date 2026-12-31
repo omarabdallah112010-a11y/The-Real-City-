@@ -1,0 +1,113 @@
+{
+ "id": "arish_t294_-475",
+ "builder": "osm",
+ "name": "Arish tile 294,-475",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.83503751,
+  "lat": 31.16480617
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Arish tile 294,-475",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, arish",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   294,
+   -475
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/314557932",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -19.73,
+     512.0
+    ],
+    [
+     5.72,
+     476.79
+    ],
+    [
+     40.91,
+     425.17
+    ],
+    [
+     104.33,
+     333.95
+    ],
+    [
+     137.65,
+     287.46
+    ],
+    [
+     165.37,
+     251.43
+    ],
+    [
+     188.82,
+     227.42
+    ],
+    [
+     210.14,
+     208.25
+    ],
+    [
+     246.65,
+     176.06
+    ],
+    [
+     286.36,
+     148.22
+    ],
+    [
+     310.35,
+     132.38
+    ],
+    [
+     347.12,
+     111.67
+    ],
+    [
+     374.84,
+     94.31
+    ],
+    [
+     401.76,
+     83.32
+    ],
+    [
+     445.73,
+     66.71
+    ],
+    [
+     484.38,
+     55.21
+    ],
+    [
+     512.0,
+     48.03
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

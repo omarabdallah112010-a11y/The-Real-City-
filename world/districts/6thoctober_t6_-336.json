@@ -1,0 +1,88 @@
+{
+ "id": "6thoctober_t6_-336",
+ "builder": "osm",
+ "name": "6thoctober tile 6,-336",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.86698725,
+  "lat": 29.88618012
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 6thoctober tile 6,-336",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 6thoctober",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   6,
+   -336
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/852317065",
+   "class": "trunk",
+   "name": "طريق الواحات",
+   "centreline": [
+    [
+     99.02,
+     473.3
+    ],
+    [
+     158.92,
+     442.65
+    ],
+    [
+     278.97,
+     381.22
+    ],
+    [
+     327.52,
+     356.38
+    ],
+    [
+     504.19,
+     265.77
+    ],
+    [
+     512.0,
+     261.73
+    ]
+   ]
+  },
+  {
+   "id": "way/852317066",
+   "class": "trunk",
+   "name": "طريق الواحات",
+   "centreline": [
+    [
+     512.0,
+     245.96
+    ],
+    [
+     321.32,
+     345.25
+    ],
+    [
+     92.49,
+     459.96
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

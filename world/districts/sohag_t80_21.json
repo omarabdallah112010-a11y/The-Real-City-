@@ -1,0 +1,53 @@
+{
+ "id": "sohag_t80_21",
+ "builder": "osm",
+ "name": "Sohag tile 80,21",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.62961127,
+  "lat": 26.60222691
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sohag tile 80,21",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sohag",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   80,
+   21
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/98537981",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     502.98,
+     512.0
+    ],
+    [
+     445.77,
+     450.22
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

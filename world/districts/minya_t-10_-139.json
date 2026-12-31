@@ -1,0 +1,81 @@
+{
+ "id": "minya_t-10_-139",
+ "builder": "osm",
+ "name": "Minya tile -10,-139",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.70209556,
+  "lat": 28.07402667
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile -10,-139",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -10,
+   -139
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/93584033",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -453.84
+    ],
+    [
+     409.66,
+     -466.25
+    ],
+    [
+     302.79,
+     -478.63
+    ],
+    [
+     226.7,
+     -490.35
+    ],
+    [
+     115.97,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/418716396",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     9.36,
+     -463.49
+    ],
+    [
+     6.75,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

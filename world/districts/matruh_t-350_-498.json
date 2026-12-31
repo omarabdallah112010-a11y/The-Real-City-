@@ -1,0 +1,205 @@
+{
+ "id": "matruh_t-350_-498",
+ "builder": "osm",
+ "name": "Matruh tile -350,-498",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.19814734,
+  "lat": 31.37637738
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -350,-498",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -350,
+   -498
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/101482910",
+   "class": "residential",
+   "name": "طريق شاطئ الغرام",
+   "centreline": [
+    [
+     -512.0,
+     464.36
+    ],
+    [
+     -310.48,
+     451.93
+    ],
+    [
+     -113.48,
+     439.16
+    ],
+    [
+     31.16,
+     432.23
+    ],
+    [
+     52.86,
+     431.92
+    ],
+    [
+     74.56,
+     432.39
+    ],
+    [
+     96.23,
+     433.62
+    ],
+    [
+     117.84,
+     435.62
+    ],
+    [
+     139.35,
+     438.4
+    ],
+    [
+     160.75,
+     441.93
+    ],
+    [
+     434.34,
+     496.38
+    ],
+    [
+     511.18,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/766252407",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     434.34,
+     496.38
+    ],
+    [
+     437.81,
+     502.0
+    ],
+    [
+     440.87,
+     504.93
+    ],
+    [
+     445.67,
+     507.35
+    ],
+    [
+     459.05,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1121668537",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -101.18,
+     512.0
+    ],
+    [
+     -102.18,
+     499.39
+    ],
+    [
+     -85.45,
+     481.18
+    ],
+    [
+     -60.06,
+     479.26
+    ],
+    [
+     -53.19,
+     485.28
+    ],
+    [
+     -56.89,
+     489.51
+    ],
+    [
+     -31.06,
+     509.87
+    ],
+    [
+     -8.45,
+     486.54
+    ],
+    [
+     -13.0,
+     480.65
+    ],
+    [
+     -3.2,
+     476.92
+    ],
+    [
+     4.0,
+     476.76
+    ],
+    [
+     24.49,
+     493.59
+    ],
+    [
+     25.35,
+     508.77
+    ],
+    [
+     42.66,
+     507.95
+    ],
+    [
+     42.95,
+     488.62
+    ],
+    [
+     12.37,
+     459.37
+    ],
+    [
+     -93.81,
+     462.95
+    ],
+    [
+     -119.2,
+     492.21
+    ],
+    [
+     -118.69,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

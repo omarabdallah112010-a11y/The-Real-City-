@@ -1,0 +1,104 @@
+{
+ "id": "kafrelsheikh_t7_-471",
+ "builder": "osm",
+ "name": "Kafrelsheikh tile 7,-471",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.87729298,
+  "lat": 31.12801117
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafrelsheikh tile 7,-471",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafrelsheikh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   7,
+   -471
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/691051474",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -156.17,
+     342.05
+    ],
+    [
+     -29.13,
+     350.04
+    ],
+    [
+     186.69,
+     363.61
+    ],
+    [
+     200.4,
+     364.48
+    ],
+    [
+     512.0,
+     384.08
+    ]
+   ]
+  },
+  {
+   "id": "way/1015031598",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     116.68,
+     -49.7
+    ],
+    [
+     154.66,
+     -50.72
+    ],
+    [
+     187.98,
+     -48.93
+    ],
+    [
+     227.55,
+     -47.14
+    ],
+    [
+     321.49,
+     -47.14
+    ],
+    [
+     404.65,
+     -48.42
+    ],
+    [
+     448.88,
+     -49.18
+    ],
+    [
+     512.0,
+     -50.11
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,190 @@
+{
+ "id": "sharm_t341_-124",
+ "builder": "osm",
+ "name": "Sharm tile 341,-124",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.31940682,
+  "lat": 27.93604544
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 341,-124",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   341,
+   -124
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "secondary": 3,
+  "primary_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/702948169",
+   "class": "primary",
+   "name": "طريق ابن سينا",
+   "centreline": [
+    [
+     512.0,
+     432.89
+    ],
+    [
+     504.06,
+     443.38
+    ],
+    [
+     454.36,
+     509.58
+    ],
+    [
+     452.56,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/702948175",
+   "class": "secondary",
+   "name": "طريق ابن سينا",
+   "centreline": [
+    [
+     512.0,
+     402.63
+    ],
+    [
+     497.77,
+     420.09
+    ],
+    [
+     429.46,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/702948183",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -170.53
+    ],
+    [
+     463.84,
+     -177.42
+    ],
+    [
+     336.4,
+     -198.24
+    ],
+    [
+     244.5,
+     -210.91
+    ],
+    [
+     -259.88,
+     -289.36
+    ],
+    [
+     -341.03,
+     -300.47
+    ],
+    [
+     -490.05,
+     -322.74
+    ],
+    [
+     -512.0,
+     -325.66
+    ]
+   ]
+  },
+  {
+   "id": "way/702948184",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -315.95
+    ],
+    [
+     -491.34,
+     -313.2
+    ],
+    [
+     -341.73,
+     -290.44
+    ],
+    [
+     -262.4,
+     -279.4
+    ],
+    [
+     241.71,
+     -197.8
+    ],
+    [
+     332.46,
+     -183.86
+    ],
+    [
+     461.19,
+     -164.56
+    ],
+    [
+     512.0,
+     -157.08
+    ]
+   ]
+  },
+  {
+   "id": "way/702957314",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     430.12
+    ],
+    [
+     504.06,
+     443.38
+    ]
+   ]
+  },
+  {
+   "id": "way/702957315",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     454.36,
+     509.58
+    ],
+    [
+     452.1,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

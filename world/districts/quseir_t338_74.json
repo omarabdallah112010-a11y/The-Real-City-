@@ -1,0 +1,254 @@
+{
+ "id": "quseir_t338_74",
+ "builder": "osm",
+ "name": "Quseir tile 338,74",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.28848963,
+  "lat": 26.11469324
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Quseir tile 338,74",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, quseir",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   338,
+   74
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/131082505",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     412.68
+    ],
+    [
+     -510.5,
+     415.9
+    ],
+    [
+     -497.52,
+     444.56
+    ],
+    [
+     -465.55,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/412520278",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -506.38,
+     512.0
+    ],
+    [
+     -507.9,
+     507.12
+    ],
+    [
+     -508.67,
+     506.08
+    ],
+    [
+     -509.9,
+     505.32
+    ],
+    [
+     -511.63,
+     504.72
+    ],
+    [
+     -512.0,
+     504.72
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/93340009",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -503.14,
+     338.21
+    ],
+    [
+     -505.78,
+     333.31
+    ],
+    [
+     -507.83,
+     334.42
+    ],
+    [
+     -512.0,
+     326.64
+    ],
+    [
+     -512.0,
+     321.55
+    ],
+    [
+     -510.01,
+     320.47
+    ],
+    [
+     -512.0,
+     316.74
+    ],
+    [
+     -512.0,
+     315.29
+    ],
+    [
+     -494.63,
+     305.87
+    ],
+    [
+     -492.16,
+     310.45
+    ],
+    [
+     -495.76,
+     312.4
+    ],
+    [
+     -489.79,
+     323.55
+    ],
+    [
+     -493.1,
+     325.35
+    ],
+    [
+     -490.02,
+     331.09
+    ]
+   ]
+  },
+  {
+   "id": "way/917179772",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -302.7,
+     505.0
+    ],
+    [
+     -300.67,
+     512.0
+    ],
+    [
+     -270.29,
+     512.0
+    ],
+    [
+     -274.69,
+     496.8
+    ]
+   ]
+  },
+  {
+   "id": "way/917179773",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -426.87,
+     507.35
+    ],
+    [
+     -415.82,
+     501.63
+    ],
+    [
+     -410.52,
+     512.0
+    ],
+    [
+     -424.5,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/917179774",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -442.93,
+     475.82
+    ],
+    [
+     -431.13,
+     470.23
+    ],
+    [
+     -419.07,
+     496.0
+    ],
+    [
+     -430.88,
+     501.59
+    ]
+   ]
+  },
+  {
+   "id": "way/917179782",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -479.06,
+     411.21
+    ],
+    [
+     -463.0,
+     402.88
+    ],
+    [
+     -450.93,
+     426.46
+    ],
+    [
+     -466.98,
+     434.77
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

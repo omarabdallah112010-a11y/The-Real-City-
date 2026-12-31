@@ -1,0 +1,65 @@
+{
+ "id": "minya_t-4_-150",
+ "builder": "osm",
+ "name": "Minya tile -4,-150",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.76392994,
+  "lat": 28.1752129
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile -4,-150",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -4,
+   -150
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/749659250",
+   "class": "tertiary",
+   "name": "الشرفا - نزلة حسين",
+   "centreline": [
+    [
+     408.05,
+     512.0
+    ],
+    [
+     397.52,
+     321.22
+    ],
+    [
+     394.89,
+     230.7
+    ],
+    [
+     395.05,
+     228.49
+    ],
+    [
+     395.0,
+     224.75
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

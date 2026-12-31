@@ -1,0 +1,125 @@
+{
+ "id": "fayoum_t3_-280",
+ "builder": "osm",
+ "name": "Fayoum tile 3,-280",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.83607006,
+  "lat": 29.37105021
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fayoum tile 3,-280",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fayoum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   3,
+   -280
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/246422873",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     303.98
+    ],
+    [
+     -498.68,
+     304.14
+    ],
+    [
+     -478.56,
+     301.53
+    ],
+    [
+     -468.04,
+     298.8
+    ],
+    [
+     -456.98,
+     294.25
+    ],
+    [
+     -416.2,
+     277.46
+    ],
+    [
+     -400.74,
+     274.08
+    ],
+    [
+     -387.42,
+     272.39
+    ],
+    [
+     -376.9,
+     272.13
+    ],
+    [
+     -364.9,
+     272.91
+    ],
+    [
+     -350.64,
+     274.99
+    ],
+    [
+     -315.33,
+     282.41
+    ],
+    [
+     -251.5,
+     298.54
+    ],
+    [
+     -155.69,
+     320.79
+    ],
+    [
+     -142.63,
+     321.18
+    ],
+    [
+     -135.44,
+     320.13
+    ],
+    [
+     -123.3,
+     316.36
+    ],
+    [
+     -83.33,
+     293.46
+    ],
+    [
+     -46.15,
+     271.61
+    ],
+    [
+     -29.89,
+     263.35
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

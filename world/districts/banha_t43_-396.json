@@ -1,0 +1,168 @@
+{
+ "id": "banha_t43_-396",
+ "builder": "osm",
+ "name": "Banha tile 43,-396",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.24829926,
+  "lat": 30.43810504
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Banha tile 43,-396",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, banha",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   43,
+   -396
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/739100149",
+   "class": "residential",
+   "name": "طريق ترعه الديب",
+   "centreline": [
+    [
+     156.48,
+     -451.86
+    ],
+    [
+     21.09,
+     -453.95
+    ],
+    [
+     -12.49,
+     -454.07
+    ],
+    [
+     -49.13,
+     -453.81
+    ],
+    [
+     -224.76,
+     -454.07
+    ],
+    [
+     -253.42,
+     -454.71
+    ],
+    [
+     -291.66,
+     -454.2
+    ],
+    [
+     -368.41,
+     -448.93
+    ],
+    [
+     -422.38,
+     -448.02
+    ],
+    [
+     -495.55,
+     -444.17
+    ],
+    [
+     -512.0,
+     -443.86
+    ]
+   ]
+  },
+  {
+   "id": "way/739100150",
+   "class": "residential",
+   "name": "طريق ترعه الديب",
+   "centreline": [
+    [
+     156.34,
+     -440.43
+    ],
+    [
+     20.15,
+     -444.55
+    ],
+    [
+     -13.29,
+     -444.03
+    ],
+    [
+     -48.87,
+     -443.13
+    ],
+    [
+     -88.71,
+     -441.71
+    ],
+    [
+     -112.29,
+     -441.46
+    ],
+    [
+     -122.56,
+     -441.71
+    ],
+    [
+     -147.77,
+     -444.9
+    ],
+    [
+     -162.93,
+     -445.45
+    ],
+    [
+     -176.0,
+     -445.71
+    ],
+    [
+     -187.72,
+     -445.45
+    ],
+    [
+     -213.31,
+     -443.77
+    ],
+    [
+     -291.27,
+     -442.87
+    ],
+    [
+     -369.34,
+     -440.69
+    ],
+    [
+     -406.71,
+     -438.75
+    ],
+    [
+     -424.24,
+     -437.85
+    ],
+    [
+     -480.75,
+     -437.73
+    ],
+    [
+     -512.0,
+     -436.37
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

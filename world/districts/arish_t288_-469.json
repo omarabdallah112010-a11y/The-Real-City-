@@ -1,0 +1,136 @@
+{
+ "id": "arish_t288_-469",
+ "builder": "osm",
+ "name": "Arish tile 288,-469",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.77320313,
+  "lat": 31.10961368
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Arish tile 288,-469",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, arish",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   288,
+   -469
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/413467982",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     68.85,
+     -512.0
+    ],
+    [
+     78.8,
+     -492.27
+    ],
+    [
+     107.08,
+     -447.22
+    ],
+    [
+     121.78,
+     -410.17
+    ],
+    [
+     131.21,
+     -363.38
+    ],
+    [
+     139.54,
+     -301.47
+    ],
+    [
+     150.06,
+     -235.72
+    ],
+    [
+     161.67,
+     -162.33
+    ],
+    [
+     167.47,
+     -89.97
+    ],
+    [
+     180.71,
+     6.04
+    ],
+    [
+     194.67,
+     87.96
+    ],
+    [
+     199.57,
+     125.53
+    ]
+   ]
+  },
+  {
+   "id": "way/1014520028",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     147.91,
+     512.0
+    ],
+    [
+     143.17,
+     487.77
+    ],
+    [
+     136.82,
+     472.28
+    ],
+    [
+     135.19,
+     464.89
+    ],
+    [
+     134.92,
+     457.59
+    ],
+    [
+     131.21,
+     406.1
+    ],
+    [
+     131.65,
+     382.1
+    ],
+    [
+     132.66,
+     344.18
+    ],
+    [
+     134.0,
+     286.31
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

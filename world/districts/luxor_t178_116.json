@@ -1,0 +1,295 @@
+{
+ "id": "luxor_t178_116",
+ "builder": "osm",
+ "name": "Luxor tile 178,116",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.63957282,
+  "lat": 25.7283458
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Luxor tile 178,116",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, luxor",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   178,
+   116
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 7,
+  "unclassified": 1,
+  "path": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/7849797",
+   "class": "residential",
+   "name": "طريق أوبرا عايده",
+   "centreline": [
+    [
+     376.26,
+     150.69
+    ],
+    [
+     251.04,
+     111.19
+    ],
+    [
+     130.93,
+     80.6
+    ],
+    [
+     -114.51,
+     21.43
+    ],
+    [
+     -144.11,
+     14.84
+    ],
+    [
+     -173.21,
+     6.29
+    ],
+    [
+     -201.7,
+     -4.15
+    ],
+    [
+     -229.45,
+     -16.46
+    ],
+    [
+     -256.34,
+     -30.59
+    ],
+    [
+     -352.3,
+     -81.58
+    ],
+    [
+     -376.99,
+     -97.54
+    ],
+    [
+     -401.18,
+     -114.27
+    ],
+    [
+     -424.83,
+     -131.76
+    ],
+    [
+     -447.96,
+     -149.96
+    ],
+    [
+     -512.0,
+     -200.11
+    ]
+   ]
+  },
+  {
+   "id": "way/25884542",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -386.52
+    ],
+    [
+     -499.73,
+     -420.3
+    ],
+    [
+     -470.98,
+     -486.93
+    ],
+    [
+     -462.99,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/476628444",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     284.13,
+     512.0
+    ],
+    [
+     301.89,
+     437.67
+    ],
+    [
+     326.68,
+     338.41
+    ],
+    [
+     351.86,
+     240.24
+    ],
+    [
+     376.26,
+     150.69
+    ]
+   ]
+  },
+  {
+   "id": "way/476628445",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     302.27,
+     512.0
+    ],
+    [
+     323.75,
+     428.52
+    ],
+    [
+     369.98,
+     248.44
+    ],
+    [
+     385.05,
+     188.72
+    ],
+    [
+     392.24,
+     154.43
+    ]
+   ]
+  },
+  {
+   "id": "way/476628446",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -41.69,
+     -512.0
+    ],
+    [
+     54.97,
+     -440.41
+    ]
+   ]
+  },
+  {
+   "id": "way/477381091",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -362.12,
+     -488.04
+    ],
+    [
+     -392.25,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/774658310",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -498.94,
+     -512.0
+    ],
+    [
+     -503.84,
+     -501.07
+    ],
+    [
+     -512.0,
+     -483.62
+    ]
+   ]
+  },
+  {
+   "id": "way/827853556",
+   "class": "residential",
+   "name": "طريق أوبرا عايده",
+   "centreline": [
+    [
+     392.24,
+     154.43
+    ],
+    [
+     376.26,
+     150.69
+    ]
+   ]
+  },
+  {
+   "id": "way/827853557",
+   "class": "residential",
+   "name": "طريق أوبرا عايده",
+   "centreline": [
+    [
+     512.0,
+     192.46
+    ],
+    [
+     392.24,
+     154.43
+    ]
+   ]
+  },
+  {
+   "id": "way/1237326545",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     392.24,
+     154.43
+    ],
+    [
+     420.44,
+     46.93
+    ],
+    [
+     432.78,
+     16.01
+    ],
+    [
+     447.42,
+     -5.69
+    ],
+    [
+     479.89,
+     -48.16
+    ],
+    [
+     512.0,
+     -87.38
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}
