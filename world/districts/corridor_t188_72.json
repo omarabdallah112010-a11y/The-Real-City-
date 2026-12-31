@@ -1,0 +1,214 @@
+{
+ "id": "corridor_t188_72",
+ "builder": "osm",
+ "name": "Corridor block 188,72",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.68526024,
+  "lat": 25.46618147
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 188,72",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   376,
+   144
+  ],
+  [
+   377,
+   144
+  ],
+  [
+   376,
+   145
+  ],
+  [
+   377,
+   145
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/301763659",
+   "class": "secondary",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     -830.87,
+     -1024.0
+    ],
+    [
+     -824.86,
+     -996.57
+    ],
+    [
+     -819.07,
+     -956.55
+    ],
+    [
+     -817.07,
+     -932.71
+    ],
+    [
+     -816.45,
+     -908.77
+    ],
+    [
+     -817.22,
+     -884.85
+    ],
+    [
+     -846.99,
+     -484.94
+    ],
+    [
+     -868.41,
+     -216.7
+    ],
+    [
+     -877.85,
+     -91.78
+    ],
+    [
+     -890.89,
+     69.28
+    ],
+    [
+     -895.56,
+     137.48
+    ],
+    [
+     -911.81,
+     353.54
+    ],
+    [
+     -933.93,
+     637.95
+    ],
+    [
+     -938.32,
+     708.71
+    ],
+    [
+     -939.26,
+     734.0
+    ],
+    [
+     -937.88,
+     759.26
+    ],
+    [
+     -935.59,
+     781.25
+    ],
+    [
+     -931.83,
+     803.02
+    ],
+    [
+     -926.62,
+     824.48
+    ],
+    [
+     -919.97,
+     845.55
+    ],
+    [
+     -909.91,
+     870.05
+    ],
+    [
+     -898.46,
+     893.65
+    ],
+    [
+     -885.14,
+     916.78
+    ],
+    [
+     -871.42,
+     939.37
+    ],
+    [
+     -861.05,
+     954.74
+    ],
+    [
+     -849.79,
+     969.44
+    ],
+    [
+     -806.98,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/917481845",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -780.27,
+     -536.04
+    ],
+    [
+     -787.37,
+     -521.56
+    ],
+    [
+     -782.42,
+     -519.08
+    ],
+    [
+     -790.16,
+     -503.28
+    ],
+    [
+     -780.78,
+     -498.57
+    ],
+    [
+     -772.46,
+     -515.56
+    ],
+    [
+     -776.14,
+     -517.41
+    ],
+    [
+     -774.8,
+     -520.14
+    ],
+    [
+     -777.4,
+     -521.46
+    ],
+    [
+     -772.23,
+     -532.01
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

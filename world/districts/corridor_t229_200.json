@@ -1,0 +1,200 @@
+{
+ "id": "corridor_t229_200",
+ "builder": "osm",
+ "name": "Corridor block 229,200",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 35.5303301,
+  "lat": 23.11130185
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 229,200",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   458,
+   400
+  ],
+  [
+   459,
+   400
+  ],
+  [
+   458,
+   401
+  ],
+  [
+   459,
+   401
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "trunk": 1,
+  "service": 1,
+  "secondary_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/250255001",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -327.99
+    ],
+    [
+     907.38,
+     -276.32
+    ],
+    [
+     790.42,
+     -224.51
+    ],
+    [
+     777.1,
+     -222.92
+    ],
+    [
+     763.91,
+     -224.44
+    ],
+    [
+     754.73,
+     -229.96
+    ],
+    [
+     744.48,
+     -244.81
+    ]
+   ]
+  },
+  {
+   "id": "way/250255002",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     769.99,
+     -169.97
+    ],
+    [
+     768.84,
+     -184.48
+    ],
+    [
+     770.5,
+     -192.38
+    ],
+    [
+     774.27,
+     -199.2
+    ],
+    [
+     780.43,
+     -205.62
+    ],
+    [
+     786.96,
+     -209.61
+    ],
+    [
+     912.1,
+     -265.44
+    ],
+    [
+     1024.0,
+     -315.36
+    ]
+   ]
+  },
+  {
+   "id": "way/896147158",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     489.45,
+     -1024.0
+    ],
+    [
+     695.61,
+     -396.58
+    ],
+    [
+     737.77,
+     -265.66
+    ],
+    [
+     744.48,
+     -244.81
+    ],
+    [
+     769.99,
+     -169.97
+    ],
+    [
+     1024.0,
+     583.94
+    ]
+   ]
+  },
+  {
+   "id": "way/947692603",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     737.77,
+     -265.66
+    ],
+    [
+     688.28,
+     -272.25
+    ],
+    [
+     678.79,
+     -302.48
+    ],
+    [
+     661.03,
+     -354.96
+    ],
+    [
+     695.61,
+     -396.58
+    ]
+   ]
+  },
+  {
+   "id": "way/1007316072",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     907.38,
+     -276.32
+    ],
+    [
+     912.1,
+     -265.44
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

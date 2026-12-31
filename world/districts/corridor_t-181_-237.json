@@ -1,0 +1,127 @@
+{
+ "id": "corridor_t-181_-237",
+ "builder": "osm",
+ "name": "Corridor block -181,-237",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 27.07963144,
+  "lat": 31.15100804
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -181,-237",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -362,
+   -474
+  ],
+  [
+   -361,
+   -474
+  ],
+  [
+   -362,
+   -473
+  ],
+  [
+   -361,
+   -473
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 3,
+  "tertiary": 1,
+  "motorway": 1
+ },
+ "roads": [
+  {
+   "id": "way/1549067724",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -909.37
+    ],
+    [
+     656.88,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1549284406",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     383.83,
+     -1024.0
+    ],
+    [
+     1024.0,
+     -823.86
+    ]
+   ]
+  },
+  {
+   "id": "way/1549377742",
+   "class": "tertiary",
+   "name": "طريق الضبعه, السلوم",
+   "centreline": [
+    [
+     887.21,
+     -1024.0
+    ],
+    [
+     1024.0,
+     -984.43
+    ]
+   ]
+  },
+  {
+   "id": "way/1549377743",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     478.41,
+     -1024.0
+    ],
+    [
+     1024.0,
+     -853.96
+    ]
+   ]
+  },
+  {
+   "id": "way/1549377749",
+   "class": "motorway",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -883.76
+    ],
+    [
+     573.56,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,248 @@
+{
+ "id": "corridor_t20_-130",
+ "builder": "osm",
+ "name": "Corridor block 20,-130",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.22253493,
+  "lat": 29.18247586
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 20,-130",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   40,
+   -260
+  ],
+  [
+   41,
+   -260
+  ],
+  [
+   40,
+   -259
+  ],
+  [
+   41,
+   -259
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "service": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/87977862",
+   "class": "primary",
+   "name": "طريق المنيا, الواسطى",
+   "centreline": [
+    [
+     -1024.0,
+     -898.52
+    ],
+    [
+     -1020.39,
+     -902.89
+    ],
+    [
+     -989.07,
+     -949.02
+    ],
+    [
+     -969.13,
+     -980.29
+    ],
+    [
+     -941.79,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/175352486",
+   "class": "primary",
+   "name": "طريق مخرج أبو صالح من أسيوط الشرقى",
+   "centreline": [
+    [
+     -436.04,
+     1024.0
+    ],
+    [
+     -464.99,
+     973.0
+    ],
+    [
+     -484.71,
+     941.84
+    ],
+    [
+     -504.3,
+     913.03
+    ],
+    [
+     -522.82,
+     887.35
+    ],
+    [
+     -557.2,
+     844.2
+    ],
+    [
+     -587.58,
+     813.18
+    ],
+    [
+     -628.22,
+     774.86
+    ],
+    [
+     -674.33,
+     737.97
+    ],
+    [
+     -702.58,
+     717.24
+    ],
+    [
+     -738.29,
+     694.82
+    ],
+    [
+     -790.66,
+     665.75
+    ],
+    [
+     -912.85,
+     605.8
+    ],
+    [
+     -1024.0,
+     551.32
+    ]
+   ]
+  },
+  {
+   "id": "way/765988424",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -159.72
+    ],
+    [
+     -1022.26,
+     -159.2
+    ],
+    [
+     -886.34,
+     -112.54
+    ],
+    [
+     -778.41,
+     -71.09
+    ],
+    [
+     -760.01,
+     -63.27
+    ],
+    [
+     -746.55,
+     -55.44
+    ],
+    [
+     -739.23,
+     -51.8
+    ],
+    [
+     -728.7,
+     -46.19
+    ],
+    [
+     -718.57,
+     -42.93
+    ],
+    [
+     -703.78,
+     -39.16
+    ],
+    [
+     -649.94,
+     -21.56
+    ],
+    [
+     -550.0,
+     12.07
+    ],
+    [
+     -520.55,
+     28.75
+    ],
+    [
+     -478.71,
+     47.79
+    ],
+    [
+     -471.12,
+     49.74
+    ],
+    [
+     -463.79,
+     50.39
+    ],
+    [
+     -459.13,
+     48.31
+    ],
+    [
+     -456.46,
+     45.7
+    ],
+    [
+     -452.46,
+     39.57
+    ],
+    [
+     -440.34,
+     17.94
+    ]
+   ]
+  },
+  {
+   "id": "way/766060318",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -1012.46
+    ],
+    [
+     -1014.66,
+     -1005.85
+    ],
+    [
+     -969.13,
+     -980.29
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

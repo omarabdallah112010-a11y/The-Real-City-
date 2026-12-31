@@ -1,0 +1,125 @@
+{
+ "id": "corridor_t68_36",
+ "builder": "osm",
+ "name": "Corridor block 68,36",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.21188502,
+  "lat": 26.12849136
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 68,36",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   136,
+   72
+  ],
+  [
+   137,
+   72
+  ],
+  [
+   136,
+   73
+  ],
+  [
+   137,
+   73
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/31567208",
+   "class": "trunk",
+   "name": "طريق اسيوط, قنا الزراعى",
+   "centreline": [
+    [
+     -737.81,
+     1024.0
+    ],
+    [
+     -750.07,
+     1013.55
+    ],
+    [
+     -766.53,
+     999.14
+    ],
+    [
+     -783.06,
+     984.06
+    ],
+    [
+     -795.32,
+     973.67
+    ],
+    [
+     -805.64,
+     965.42
+    ],
+    [
+     -818.57,
+     955.71
+    ],
+    [
+     -831.69,
+     946.12
+    ],
+    [
+     -856.41,
+     929.64
+    ],
+    [
+     -882.86,
+     912.88
+    ],
+    [
+     -903.18,
+     899.55
+    ],
+    [
+     -924.77,
+     885.13
+    ],
+    [
+     -939.9,
+     875.35
+    ],
+    [
+     -955.69,
+     865.09
+    ],
+    [
+     -976.87,
+     851.22
+    ],
+    [
+     -995.66,
+     839.16
+    ],
+    [
+     -1024.0,
+     820.61
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

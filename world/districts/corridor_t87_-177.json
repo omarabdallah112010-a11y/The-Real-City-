@@ -1,0 +1,241 @@
+{
+ "id": "corridor_t87_-177",
+ "builder": "osm",
+ "name": "Corridor block 87,-177",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.60350276,
+  "lat": 30.04715822
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 87,-177",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   174,
+   -354
+  ],
+  [
+   175,
+   -354
+  ],
+  [
+   174,
+   -353
+  ],
+  [
+   175,
+   -353
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 5,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/23006182",
+   "class": "primary",
+   "name": "طريق نخل, صدر الحيطان",
+   "centreline": [
+    [
+     -697.94,
+     899.22
+    ],
+    [
+     -692.38,
+     916.3
+    ],
+    [
+     -686.67,
+     931.74
+    ],
+    [
+     -680.03,
+     945.92
+    ],
+    [
+     -673.3,
+     958.66
+    ],
+    [
+     -655.31,
+     988.91
+    ],
+    [
+     -631.99,
+     1019.67
+    ],
+    [
+     -627.36,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/88699433",
+   "class": "primary",
+   "name": "طريق العباره",
+   "centreline": [
+    [
+     -800.34,
+     590.76
+    ],
+    [
+     -1024.0,
+     617.75
+    ]
+   ]
+  },
+  {
+   "id": "way/174400213",
+   "class": "primary",
+   "name": "طريق نخل, صدر الحيطان",
+   "centreline": [
+    [
+     -910.97,
+     -1024.0
+    ],
+    [
+     -891.43,
+     -833.22
+    ],
+    [
+     -859.19,
+     -559.28
+    ],
+    [
+     -824.59,
+     -237.92
+    ],
+    [
+     -803.49,
+     -32.04
+    ],
+    [
+     -780.1,
+     173.37
+    ],
+    [
+     -757.42,
+     409.05
+    ],
+    [
+     -742.57,
+     547.51
+    ],
+    [
+     -733.91,
+     622.28
+    ],
+    [
+     -719.27,
+     745.3
+    ],
+    [
+     -703.28,
+     870.39
+    ],
+    [
+     -697.94,
+     899.22
+    ]
+   ]
+  },
+  {
+   "id": "way/753206597",
+   "class": "primary",
+   "name": "طريق العباره",
+   "centreline": [
+    [
+     -800.34,
+     590.76
+    ],
+    [
+     -777.37,
+     599.56
+    ],
+    [
+     -755.17,
+     610.08
+    ],
+    [
+     -733.91,
+     622.28
+    ]
+   ]
+  },
+  {
+   "id": "way/753206598",
+   "class": "primary",
+   "name": "طريق العباره",
+   "centreline": [
+    [
+     -742.57,
+     547.51
+    ],
+    [
+     -760.99,
+     562.89
+    ],
+    [
+     -780.25,
+     577.26
+    ],
+    [
+     -800.34,
+     590.76
+    ]
+   ]
+  },
+  {
+   "id": "way/771871375",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -690.48,
+     1024.0
+    ],
+    [
+     -691.52,
+     1016.51
+    ],
+    [
+     -698.78,
+     945.57
+    ],
+    [
+     -700.21,
+     934.01
+    ],
+    [
+     -700.55,
+     922.36
+    ],
+    [
+     -699.79,
+     910.73
+    ],
+    [
+     -697.94,
+     899.22
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

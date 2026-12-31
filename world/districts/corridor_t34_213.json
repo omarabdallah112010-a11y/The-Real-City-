@@ -1,0 +1,153 @@
+{
+ "id": "corridor_t34_213",
+ "builder": "osm",
+ "name": "Corridor block 34,213",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.51109537,
+  "lat": 22.87213439
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 34,213",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   68,
+   426
+  ],
+  [
+   69,
+   426
+  ],
+  [
+   68,
+   427
+  ],
+  [
+   69,
+   427
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "unclassified": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/167568698",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     1024.0,
+     372.26
+    ],
+    [
+     897.98,
+     479.6
+    ],
+    [
+     694.9,
+     652.23
+    ],
+    [
+     492.05,
+     823.25
+    ],
+    [
+     377.01,
+     921.6
+    ],
+    [
+     359.48,
+     935.74
+    ],
+    [
+     342.2,
+     950.2
+    ],
+    [
+     325.17,
+     964.98
+    ],
+    [
+     308.39,
+     980.07
+    ],
+    [
+     257.8,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1228988631",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -690.54
+    ],
+    [
+     757.41,
+     -570.04
+    ],
+    [
+     681.56,
+     -576.84
+    ],
+    [
+     -342.35,
+     -663.9
+    ],
+    [
+     -1024.0,
+     -669.5
+    ]
+   ]
+  },
+  {
+   "id": "way/1315397167",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     323.23,
+     1024.0
+    ],
+    [
+     332.11,
+     1016.52
+    ],
+    [
+     657.25,
+     744.7
+    ],
+    [
+     919.5,
+     511.4
+    ],
+    [
+     1024.0,
+     420.88
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

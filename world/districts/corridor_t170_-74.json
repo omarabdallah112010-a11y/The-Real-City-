@@ -1,0 +1,215 @@
+{
+ "id": "corridor_t170_-74",
+ "builder": "osm",
+ "name": "Corridor block 170,-74",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.31425395,
+  "lat": 28.15221603
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 170,-74",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   340,
+   -148
+  ],
+  [
+   341,
+   -148
+  ],
+  [
+   340,
+   -147
+  ],
+  [
+   341,
+   -147
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/174372710",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -848.2,
+     -644.38
+    ],
+    [
+     -846.69,
+     -698.3
+    ],
+    [
+     -854.15,
+     -733.05
+    ],
+    [
+     -886.14,
+     -802.65
+    ],
+    [
+     -927.71,
+     -879.52
+    ],
+    [
+     -963.96,
+     -941.64
+    ],
+    [
+     -990.61,
+     -983.76
+    ],
+    [
+     -1009.79,
+     -1002.72
+    ],
+    [
+     -1024.0,
+     -1013.09
+    ]
+   ]
+  },
+  {
+   "id": "way/229011885",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     330.02
+    ],
+    [
+     899.36,
+     336.46
+    ],
+    [
+     738.38,
+     355.41
+    ],
+    [
+     597.67,
+     364.89
+    ],
+    [
+     490.0,
+     354.36
+    ],
+    [
+     361.01,
+     340.66
+    ],
+    [
+     202.17,
+     306.97
+    ],
+    [
+     -23.83,
+     242.74
+    ],
+    [
+     -202.92,
+     182.71
+    ],
+    [
+     -380.96,
+     134.27
+    ],
+    [
+     -531.27,
+     90.04
+    ],
+    [
+     -692.24,
+     53.18
+    ],
+    [
+     -853.21,
+     21.59
+    ],
+    [
+     -1024.0,
+     -16.99
+    ]
+   ]
+  },
+  {
+   "id": "way/578429650",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     -1024.0,
+     -356.43
+    ],
+    [
+     -996.03,
+     -398.4
+    ],
+    [
+     -966.06,
+     -441.22
+    ],
+    [
+     -751.64,
+     -753.93
+    ],
+    [
+     -564.54,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/848007052",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     -586.52,
+     -1024.0
+    ],
+    [
+     -765.5,
+     -763.63
+    ],
+    [
+     -848.2,
+     -644.38
+    ],
+    [
+     -979.68,
+     -452.31
+    ],
+    [
+     -1012.53,
+     -405.07
+    ],
+    [
+     -1024.0,
+     -387.73
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

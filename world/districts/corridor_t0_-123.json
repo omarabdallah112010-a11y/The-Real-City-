@@ -1,0 +1,327 @@
+{
+ "id": "corridor_t0_-123",
+ "builder": "osm",
+ "name": "Corridor block 0,-123",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.81030573,
+  "lat": 29.05369338
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 0,-123",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   0,
+   -246
+  ],
+  [
+   1,
+   -246
+  ],
+  [
+   0,
+   -245
+  ],
+  [
+   1,
+   -245
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2,
+  "motorway_link": 2,
+  "service": 4
+ },
+ "roads": [
+  {
+   "id": "way/100717348",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     111.43,
+     -1024.0
+    ],
+    [
+     -169.2,
+     -258.15
+    ],
+    [
+     -545.51,
+     766.56
+    ],
+    [
+     -640.07,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/773649033",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     -595.73,
+     1024.0
+    ],
+    [
+     -511.45,
+     793.45
+    ],
+    [
+     -139.06,
+     -225.17
+    ],
+    [
+     153.35,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/917428756",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     87.76,
+     -1024.0
+    ],
+    [
+     -154.87,
+     -360.6
+    ],
+    [
+     -660.74,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/917878399",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     -574.83,
+     1024.0
+    ],
+    [
+     -492.39,
+     798.68
+    ],
+    [
+     -182.1,
+     -45.91
+    ],
+    [
+     -95.72,
+     -283.64
+    ],
+    [
+     -76.04,
+     -337.51
+    ],
+    [
+     -61.08,
+     -378.53
+    ],
+    [
+     174.7,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/974375446",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -139.06,
+     -225.17
+    ],
+    [
+     -131.66,
+     -232.45
+    ],
+    [
+     -125.14,
+     -240.51
+    ],
+    [
+     -119.61,
+     -249.23
+    ],
+    [
+     -113.63,
+     -260.51
+    ],
+    [
+     -109.68,
+     -266.95
+    ],
+    [
+     -105.52,
+     -272.9
+    ],
+    [
+     -100.86,
+     -278.48
+    ],
+    [
+     -95.72,
+     -283.64
+    ]
+   ]
+  },
+  {
+   "id": "way/974375447",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -154.87,
+     -360.6
+    ],
+    [
+     -169.2,
+     -258.15
+    ]
+   ]
+  },
+  {
+   "id": "way/975721923",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -13.74,
+     -317.79
+    ],
+    [
+     -0.19,
+     -358.13
+    ]
+   ]
+  },
+  {
+   "id": "way/975721924",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -21.32,
+     -320.19
+    ],
+    [
+     -7.81,
+     -360.68
+    ]
+   ]
+  },
+  {
+   "id": "way/975721925",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -30.34,
+     -323.04
+    ],
+    [
+     -16.97,
+     -363.75
+    ]
+   ]
+  },
+  {
+   "id": "way/975721926",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -76.04,
+     -337.51
+    ],
+    [
+     -30.34,
+     -323.04
+    ],
+    [
+     -21.32,
+     -320.19
+    ],
+    [
+     -13.74,
+     -317.79
+    ],
+    [
+     2.33,
+     -312.7
+    ],
+    [
+     7.29,
+     -312.1
+    ],
+    [
+     11.79,
+     -314.2
+    ],
+    [
+     14.42,
+     -318.34
+    ],
+    [
+     22.52,
+     -340.32
+    ],
+    [
+     23.2,
+     -344.96
+    ],
+    [
+     21.4,
+     -349.29
+    ],
+    [
+     17.62,
+     -352.16
+    ],
+    [
+     -0.19,
+     -358.13
+    ],
+    [
+     -7.81,
+     -360.68
+    ],
+    [
+     -16.97,
+     -363.75
+    ],
+    [
+     -61.08,
+     -378.53
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

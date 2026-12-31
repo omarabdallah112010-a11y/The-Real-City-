@@ -1,0 +1,156 @@
+{
+ "id": "corridor_t11_-164",
+ "builder": "osm",
+ "name": "Corridor block 11,-164",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.03703179,
+  "lat": 29.80799076
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 11,-164",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   22,
+   -328
+  ],
+  [
+   23,
+   -328
+  ],
+  [
+   22,
+   -327
+  ],
+  [
+   23,
+   -327
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/44636913",
+   "class": "trunk",
+   "name": "طريق القاهرة, الفيوم الصحراوى",
+   "centreline": [
+    [
+     -1024.0,
+     862.81
+    ],
+    [
+     -989.87,
+     812.49
+    ],
+    [
+     -904.57,
+     678.02
+    ],
+    [
+     -806.5,
+     534.36
+    ],
+    [
+     -705.49,
+     385.9
+    ],
+    [
+     -613.95,
+     253.25
+    ],
+    [
+     -533.06,
+     134.2
+    ],
+    [
+     -409.4,
+     -49.62
+    ],
+    [
+     -269.08,
+     -260.76
+    ],
+    [
+     -139.42,
+     -460.38
+    ],
+    [
+     4.09,
+     -677.61
+    ],
+    [
+     203.71,
+     -978.64
+    ],
+    [
+     233.56,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/544115786",
+   "class": "trunk",
+   "name": "طريق القاهرة, الفيوم الصحراوى",
+   "centreline": [
+    [
+     156.82,
+     -1024.0
+    ],
+    [
+     143.08,
+     -1002.46
+    ],
+    [
+     -585.29,
+     137.44
+    ],
+    [
+     -698.16,
+     309.09
+    ],
+    [
+     -747.73,
+     379.87
+    ],
+    [
+     -788.64,
+     433.57
+    ],
+    [
+     -850.2,
+     510.01
+    ],
+    [
+     -909.77,
+     579.31
+    ],
+    [
+     -967.6,
+     644.86
+    ],
+    [
+     -1024.0,
+     712.59
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

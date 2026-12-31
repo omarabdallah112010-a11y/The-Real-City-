@@ -1,0 +1,167 @@
+{
+ "id": "corridor_t168_-242",
+ "builder": "osm",
+ "name": "Corridor block 168,-242",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.27303103,
+  "lat": 31.24299553
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 168,-242",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   336,
+   -484
+  ],
+  [
+   337,
+   -484
+  ],
+  [
+   336,
+   -483
+  ],
+  [
+   337,
+   -483
+  ]
+ ],
+ "road_class_counts": {
+  "services": 1,
+  "primary": 1,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/41313250",
+   "class": "services",
+   "name": "מעבר רפיח",
+   "centreline": [
+    [
+     -1000.45,
+     -1024.0
+    ],
+    [
+     -992.89,
+     -1017.22
+    ],
+    [
+     -1024.0,
+     -997.46
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/41314982",
+   "class": "primary",
+   "name": "Philadelphi Corridor",
+   "centreline": [
+    [
+     -1005.87,
+     1024.0
+    ],
+    [
+     -1024.0,
+     967.39
+    ]
+   ]
+  },
+  {
+   "id": "way/1540061978",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -939.16
+    ],
+    [
+     -1015.79,
+     -953.58
+    ],
+    [
+     -1008.52,
+     -976.79
+    ],
+    [
+     -1004.16,
+     -999.07
+    ],
+    [
+     -1009.98,
+     -1018.56
+    ],
+    [
+     -1013.43,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1537959109",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -984.33,
+     1012.49
+    ],
+    [
+     -983.11,
+     1015.48
+    ],
+    [
+     -987.82,
+     1017.06
+    ],
+    [
+     -989.07,
+     1013.83
+    ]
+   ]
+  },
+  {
+   "id": "way/1537959110",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -976.74,
+     997.15
+    ],
+    [
+     -975.92,
+     1001.16
+    ],
+    [
+     -978.88,
+     1001.85
+    ],
+    [
+     -980.49,
+     998.25
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

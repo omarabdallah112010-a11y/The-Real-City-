@@ -1,0 +1,65 @@
+{
+ "id": "corridor_t15_-117",
+ "builder": "osm",
+ "name": "Corridor block 15,-117",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.11947763,
+  "lat": 28.9433084
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 15,-117",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   30,
+   -234
+  ],
+  [
+   31,
+   -234
+  ],
+  [
+   30,
+   -233
+  ],
+  [
+   31,
+   -233
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/760209873",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -828.89,
+     688.34
+    ],
+    [
+     -1024.0,
+     555.24
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

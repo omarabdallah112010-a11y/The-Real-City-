@@ -1,0 +1,200 @@
+{
+ "id": "corridor_t-27_16",
+ "builder": "osm",
+ "name": "Corridor block -27,16",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.25379631,
+  "lat": 26.4964413
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -27,16",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -54,
+   32
+  ],
+  [
+   -53,
+   32
+  ],
+  [
+   -54,
+   33
+  ],
+  [
+   -53,
+   33
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/985767600",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     -181.93,
+     1024.0
+    ],
+    [
+     -51.38,
+     964.46
+    ],
+    [
+     111.2,
+     885.89
+    ],
+    [
+     266.84,
+     809.06
+    ],
+    [
+     442.73,
+     717.53
+    ],
+    [
+     527.22,
+     673.17
+    ],
+    [
+     614.89,
+     626.14
+    ],
+    [
+     715.64,
+     569.76
+    ],
+    [
+     814.24,
+     513.9
+    ],
+    [
+     1023.19,
+     394.18
+    ],
+    [
+     1024.0,
+     393.69
+    ]
+   ]
+  },
+  {
+   "id": "way/1533206931",
+   "class": "unclassified",
+   "name": "Darb el-Tawil",
+   "centreline": [
+    [
+     -34.21,
+     1024.0
+    ],
+    [
+     -21.53,
+     1019.24
+    ],
+    [
+     45.89,
+     999.2
+    ],
+    [
+     80.81,
+     982.09
+    ],
+    [
+     108.25,
+     960.99
+    ],
+    [
+     150.11,
+     930.79
+    ],
+    [
+     196.48,
+     901.39
+    ],
+    [
+     291.35,
+     853.82
+    ],
+    [
+     396.89,
+     802.51
+    ],
+    [
+     683.12,
+     659.28
+    ],
+    [
+     811.04,
+     593.0
+    ],
+    [
+     899.53,
+     538.49
+    ],
+    [
+     921.91,
+     527.26
+    ],
+    [
+     935.5,
+     521.92
+    ],
+    [
+     953.36,
+     517.11
+    ],
+    [
+     993.34,
+     507.48
+    ],
+    [
+     1010.93,
+     503.21
+    ],
+    [
+     1023.19,
+     497.87
+    ],
+    [
+     1024.0,
+     497.3
+    ]
+   ]
+  },
+  {
+   "id": "way/1533206932",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     291.35,
+     853.82
+    ],
+    [
+     266.84,
+     809.06
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

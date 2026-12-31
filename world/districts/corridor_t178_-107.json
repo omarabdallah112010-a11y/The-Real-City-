@@ -1,0 +1,129 @@
+{
+ "id": "corridor_t178_-107",
+ "builder": "osm",
+ "name": "Corridor block 178,-107",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.47914564,
+  "lat": 28.75933343
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 178,-107",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   356,
+   -214
+  ],
+  [
+   357,
+   -214
+  ],
+  [
+   356,
+   -213
+  ],
+  [
+   357,
+   -213
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/302576066",
+   "class": "path",
+   "name": "Wadi Mehedre",
+   "centreline": [
+    [
+     -1024.0,
+     -577.63
+    ],
+    [
+     -941.91,
+     -565.76
+    ],
+    [
+     -731.89,
+     -506.21
+    ]
+   ]
+  },
+  {
+   "id": "way/359862801",
+   "class": "trunk",
+   "name": "طريق دهب, نويبع",
+   "centreline": [
+    [
+     -1024.0,
+     -109.89
+    ],
+    [
+     -1022.92,
+     -111.36
+    ],
+    [
+     -965.22,
+     -190.27
+    ],
+    [
+     -927.77,
+     -241.7
+    ],
+    [
+     -871.54,
+     -318.39
+    ],
+    [
+     -831.3,
+     -372.72
+    ],
+    [
+     -793.38,
+     -423.43
+    ],
+    [
+     -731.89,
+     -506.21
+    ],
+    [
+     -650.54,
+     -615.87
+    ],
+    [
+     -575.31,
+     -717.03
+    ],
+    [
+     -410.08,
+     -937.67
+    ],
+    [
+     -358.27,
+     -1009.89
+    ],
+    [
+     -348.27,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,141 @@
+{
+ "id": "corridor_t-37_27",
+ "builder": "osm",
+ "name": "Corridor block -37,27",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.0476817,
+  "lat": 26.29406883
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -37,27",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -74,
+   54
+  ],
+  [
+   -73,
+   54
+  ],
+  [
+   -74,
+   55
+  ],
+  [
+   -73,
+   55
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/1533178222",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     23.27,
+     -1024.0
+    ],
+    [
+     15.27,
+     -985.08
+    ],
+    [
+     0.62,
+     -909.06
+    ],
+    [
+     -12.18,
+     -844.56
+    ],
+    [
+     -25.78,
+     -760.51
+    ],
+    [
+     -35.1,
+     -691.18
+    ],
+    [
+     -50.02,
+     -586.25
+    ],
+    [
+     -61.49,
+     -482.93
+    ],
+    [
+     -70.01,
+     -395.67
+    ],
+    [
+     -76.41,
+     -292.08
+    ],
+    [
+     -81.21,
+     -208.29
+    ],
+    [
+     -84.4,
+     -86.76
+    ],
+    [
+     -86.0,
+     51.63
+    ],
+    [
+     -83.6,
+     173.71
+    ],
+    [
+     -77.2,
+     324.14
+    ],
+    [
+     -67.87,
+     459.33
+    ],
+    [
+     -53.49,
+     596.13
+    ],
+    [
+     -40.16,
+     704.54
+    ],
+    [
+     -16.97,
+     865.7
+    ],
+    [
+     6.21,
+     1008.12
+    ],
+    [
+     8.34,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

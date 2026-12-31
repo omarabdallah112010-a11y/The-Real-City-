@@ -1,0 +1,302 @@
+{
+ "id": "corridor_t180_59",
+ "builder": "osm",
+ "name": "Corridor block 180,59",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.52036856,
+  "lat": 25.70534893
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 180,59",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   360,
+   118
+  ],
+  [
+   361,
+   118
+  ],
+  [
+   360,
+   119
+  ],
+  [
+   361,
+   119
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 3,
+  "trunk": 6,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/998181206",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -944.83
+    ],
+    [
+     -947.7,
+     -951.8
+    ],
+    [
+     -652.48,
+     -964.41
+    ],
+    [
+     -604.51,
+     -989.16
+    ],
+    [
+     -554.15,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/998181209",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     115.62,
+     -657.07
+    ],
+    [
+     151.69,
+     -632.75
+    ],
+    [
+     172.81,
+     -623.24
+    ],
+    [
+     199.19,
+     -614.87
+    ],
+    [
+     227.83,
+     -611.83
+    ],
+    [
+     259.49,
+     -615.25
+    ],
+    [
+     291.15,
+     -628.56
+    ],
+    [
+     317.16,
+     -646.45
+    ],
+    [
+     347.31,
+     -674.23
+    ],
+    [
+     374.82,
+     -716.07
+    ],
+    [
+     394.8,
+     -769.72
+    ],
+    [
+     417.42,
+     -869.77
+    ],
+    [
+     443.04,
+     -951.95
+    ],
+    [
+     455.48,
+     -980.1
+    ],
+    [
+     475.85,
+     -999.11
+    ]
+   ]
+  },
+  {
+   "id": "way/998243616",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     75.46,
+     -707.27
+    ],
+    [
+     115.62,
+     -657.07
+    ]
+   ]
+  },
+  {
+   "id": "way/998243617",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     34.21,
+     -760.74
+    ],
+    [
+     75.46,
+     -707.27
+    ]
+   ]
+  },
+  {
+   "id": "way/998243618",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     -36.63,
+     -845.0
+    ],
+    [
+     34.21,
+     -760.74
+    ]
+   ]
+  },
+  {
+   "id": "way/998243619",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     -185.04,
+     -1024.0
+    ],
+    [
+     -61.74,
+     -876.16
+    ]
+   ]
+  },
+  {
+   "id": "way/998243620",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     -61.74,
+     -876.16
+    ],
+    [
+     -36.63,
+     -845.0
+    ]
+   ]
+  },
+  {
+   "id": "way/998243621",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     475.85,
+     -999.11
+    ],
+    [
+     636.91,
+     -1003.63
+    ],
+    [
+     769.14,
+     -1023.26
+    ],
+    [
+     771.65,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/998243622",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -97.84,
+     -984.95
+    ],
+    [
+     475.85,
+     -999.11
+    ]
+   ]
+  },
+  {
+   "id": "way/1521716233",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     115.62,
+     -657.07
+    ],
+    [
+     419.96,
+     -276.26
+    ],
+    [
+     592.66,
+     -51.88
+    ],
+    [
+     661.42,
+     55.2
+    ],
+    [
+     705.66,
+     126.22
+    ],
+    [
+     731.25,
+     175.19
+    ],
+    [
+     802.14,
+     315.08
+    ],
+    [
+     895.95,
+     489.95
+    ],
+    [
+     1024.0,
+     721.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

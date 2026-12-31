@@ -1,0 +1,241 @@
+{
+ "id": "corridor_t139_-28",
+ "builder": "osm",
+ "name": "Corridor block 139,-28",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.67529869,
+  "lat": 27.30593117
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 139,-28",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   278,
+   -56
+  ],
+  [
+   279,
+   -56
+  ],
+  [
+   278,
+   -55
+  ],
+  [
+   279,
+   -55
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/28684977",
+   "class": "trunk",
+   "name": "طريق راس غارب, الغردقة",
+   "centreline": [
+    [
+     -1024.0,
+     536.39
+    ],
+    [
+     -1014.3,
+     558.02
+    ],
+    [
+     -998.84,
+     593.9
+    ],
+    [
+     -966.19,
+     665.34
+    ],
+    [
+     -933.01,
+     747.4
+    ],
+    [
+     -925.38,
+     766.53
+    ],
+    [
+     -914.42,
+     792.82
+    ],
+    [
+     -893.83,
+     839.13
+    ],
+    [
+     -885.31,
+     859.43
+    ],
+    [
+     -879.18,
+     875.61
+    ],
+    [
+     -857.98,
+     925.23
+    ],
+    [
+     -847.59,
+     946.98
+    ],
+    [
+     -828.94,
+     985.46
+    ],
+    [
+     -819.34,
+     1009.86
+    ],
+    [
+     -812.96,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/771075463",
+   "class": "trunk",
+   "name": "طريق راس غارب, الغردقة",
+   "centreline": [
+    [
+     -772.7,
+     1024.0
+    ],
+    [
+     -791.36,
+     979.62
+    ],
+    [
+     -807.08,
+     941.85
+    ],
+    [
+     -824.21,
+     904.27
+    ],
+    [
+     -836.93,
+     873.55
+    ],
+    [
+     -859.72,
+     815.85
+    ],
+    [
+     -884.23,
+     759.8
+    ],
+    [
+     -946.73,
+     612.41
+    ],
+    [
+     -970.52,
+     559.01
+    ],
+    [
+     -1024.0,
+     430.19
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1454353742",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -385.85,
+     -234.71
+    ],
+    [
+     -393.51,
+     -236.76
+    ],
+    [
+     -385.73,
+     -265.58
+    ],
+    [
+     -378.08,
+     -263.54
+    ]
+   ]
+  },
+  {
+   "id": "way/1454353743",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -221.38,
+     -838.44
+    ],
+    [
+     -222.56,
+     -833.99
+    ],
+    [
+     -225.34,
+     -834.72
+    ],
+    [
+     -224.16,
+     -839.16
+    ]
+   ]
+  },
+  {
+   "id": "way/1454353744",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -220.92,
+     -840.15
+    ],
+    [
+     -227.36,
+     -841.8
+    ],
+    [
+     -223.66,
+     -856.08
+    ],
+    [
+     -217.22,
+     -854.44
+    ],
+    [
+     -220.28,
+     -842.64
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

@@ -1,0 +1,102 @@
+{
+ "id": "corridor_t194_-140",
+ "builder": "osm",
+ "name": "Corridor block 194,-140",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.808929,
+  "lat": 29.36645083
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 194,-140",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   388,
+   -280
+  ],
+  [
+   389,
+   -280
+  ],
+  [
+   388,
+   -279
+  ],
+  [
+   389,
+   -279
+  ]
+ ],
+ "road_class_counts": {
+  "footway": 1
+ },
+ "roads": [
+  {
+   "id": "way/227492740",
+   "class": "footway",
+   "name": "Promenade",
+   "centreline": [
+    [
+     -838.42,
+     -1024.0
+    ],
+    [
+     -850.53,
+     -1022.27
+    ],
+    [
+     -906.25,
+     -1003.52
+    ],
+    [
+     -1018.43,
+     -988.18
+    ],
+    [
+     -1024.0,
+     -987.57
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/227635638",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -771.53,
+     -1024.0
+    ],
+    [
+     -771.26,
+     -1022.97
+    ],
+    [
+     -780.78,
+     -1020.62
+    ],
+    [
+     -781.65,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

@@ -1,0 +1,127 @@
+{
+ "id": "corridor_t12_-106",
+ "builder": "osm",
+ "name": "Corridor block 12,-106",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.05764325,
+  "lat": 28.74093594
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 12,-106",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   24,
+   -212
+  ],
+  [
+   25,
+   -212
+  ],
+  [
+   24,
+   -211
+  ],
+  [
+   25,
+   -211
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/640520679",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الشرقى",
+   "centreline": [
+    [
+     1024.0,
+     521.04
+    ],
+    [
+     257.89,
+     987.53
+    ],
+    [
+     197.93,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/644962088",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الشرقى",
+   "centreline": [
+    [
+     223.9,
+     1024.0
+    ],
+    [
+     263.8,
+     999.73
+    ],
+    [
+     1024.0,
+     536.84
+    ]
+   ]
+  },
+  {
+   "id": "way/1263423729",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     246.14,
+     1024.0
+    ],
+    [
+     269.97,
+     1009.5
+    ],
+    [
+     1024.0,
+     550.37
+    ]
+   ]
+  },
+  {
+   "id": "way/1263423731",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     509.19
+    ],
+    [
+     251.2,
+     979.75
+    ],
+    [
+     178.45,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

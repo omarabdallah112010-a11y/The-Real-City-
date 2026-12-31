@@ -1,0 +1,276 @@
+{
+ "id": "corridor_t-78_67",
+ "builder": "osm",
+ "name": "Corridor block -78,67",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.20261184,
+  "lat": 25.55816895
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -78,67",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -156,
+   134
+  ],
+  [
+   -155,
+   134
+  ],
+  [
+   -156,
+   135
+  ],
+  [
+   -155,
+   135
+  ]
+ ],
+ "road_class_counts": {
+  "track": 8,
+  "residential": 3,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/415559306",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -169.48,
+     940.0
+    ],
+    [
+     -316.16,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/415559308",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -169.48,
+     940.0
+    ],
+    [
+     -120.77,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/415559310",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -169.48,
+     940.0
+    ],
+    [
+     -217.64,
+     851.08
+    ]
+   ]
+  },
+  {
+   "id": "way/415559312",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -169.48,
+     940.0
+    ],
+    [
+     -130.24,
+     910.52
+    ]
+   ]
+  },
+  {
+   "id": "way/415559803",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -247.49,
+     870.74
+    ],
+    [
+     -217.64,
+     851.08
+    ]
+   ]
+  },
+  {
+   "id": "way/415559939",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -605.43,
+     1024.0
+    ],
+    [
+     -627.32,
+     977.82
+    ]
+   ]
+  },
+  {
+   "id": "way/415559943",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -509.57,
+     1024.0
+    ],
+    [
+     -247.49,
+     870.74
+    ]
+   ]
+  },
+  {
+   "id": "way/415560889",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -217.64,
+     851.08
+    ],
+    [
+     -201.64,
+     841.18
+    ],
+    [
+     -96.35,
+     778.13
+    ]
+   ]
+  },
+  {
+   "id": "way/848062858",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     422.91,
+     349.68
+    ],
+    [
+     461.33,
+     400.95
+    ]
+   ]
+  },
+  {
+   "id": "way/848062859",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     461.33,
+     400.95
+    ],
+    [
+     457.58,
+     381.69
+    ],
+    [
+     457.28,
+     362.8
+    ],
+    [
+     458.58,
+     343.95
+    ],
+    [
+     461.47,
+     325.56
+    ]
+   ]
+  },
+  {
+   "id": "way/848366305",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     461.33,
+     400.95
+    ],
+    [
+     481.1,
+     439.39
+    ],
+    [
+     613.29,
+     666.75
+    ],
+    [
+     734.28,
+     877.4
+    ],
+    [
+     822.86,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1501650031",
+   "class": "trunk",
+   "name": "طريق الخارجه, موط",
+   "centreline": [
+    [
+     -703.99,
+     1024.0
+    ],
+    [
+     -627.32,
+     977.82
+    ],
+    [
+     422.91,
+     349.68
+    ],
+    [
+     461.47,
+     325.56
+    ],
+    [
+     1002.35,
+     1.8
+    ],
+    [
+     1024.0,
+     -11.34
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

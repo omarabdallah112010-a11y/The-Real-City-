@@ -1,0 +1,270 @@
+{
+ "id": "corridor_t25_-23",
+ "builder": "osm",
+ "name": "Corridor block 25,-23",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.32559223,
+  "lat": 27.21394368
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 25,-23",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   50,
+   -46
+  ],
+  [
+   51,
+   -46
+  ],
+  [
+   50,
+   -45
+  ],
+  [
+   51,
+   -45
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "trunk": 4,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/255788765",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     367.46,
+     48.85
+    ],
+    [
+     607.42,
+     -118.47
+    ],
+    [
+     671.35,
+     -166.95
+    ],
+    [
+     905.12,
+     -334.26
+    ],
+    [
+     1024.0,
+     -420.47
+    ]
+   ]
+  },
+  {
+   "id": "way/611879491",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     794.41,
+     973.87
+    ],
+    [
+     817.01,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/747968643",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     794.41,
+     973.87
+    ],
+    [
+     794.54,
+     968.88
+    ],
+    [
+     793.68,
+     963.96
+    ],
+    [
+     791.89,
+     959.29
+    ],
+    [
+     755.2,
+     879.05
+    ],
+    [
+     695.33,
+     751.55
+    ],
+    [
+     692.85,
+     747.21
+    ],
+    [
+     684.99,
+     736.2
+    ]
+   ]
+  },
+  {
+   "id": "way/747968644",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     684.99,
+     736.2
+    ],
+    [
+     688.79,
+     747.22
+    ],
+    [
+     691.12,
+     753.2
+    ],
+    [
+     748.89,
+     881.31
+    ],
+    [
+     786.4,
+     961.52
+    ],
+    [
+     788.59,
+     965.92
+    ],
+    [
+     791.28,
+     970.05
+    ],
+    [
+     794.41,
+     973.87
+    ]
+   ]
+  },
+  {
+   "id": "way/747968645",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     -74.77,
+     -1024.0
+    ],
+    [
+     -71.23,
+     -999.96
+    ],
+    [
+     -64.97,
+     -964.12
+    ],
+    [
+     -58.71,
+     -931.72
+    ],
+    [
+     -51.78,
+     -901.86
+    ],
+    [
+     -40.95,
+     -862.23
+    ],
+    [
+     -29.12,
+     -825.78
+    ],
+    [
+     -16.06,
+     -790.74
+    ],
+    [
+     -2.74,
+     -757.41
+    ],
+    [
+     149.19,
+     -428.29
+    ],
+    [
+     367.46,
+     48.85
+    ],
+    [
+     456.99,
+     240.56
+    ],
+    [
+     548.5,
+     432.64
+    ],
+    [
+     580.12,
+     507.83
+    ],
+    [
+     614.63,
+     584.7
+    ],
+    [
+     684.99,
+     736.2
+    ]
+   ]
+  },
+  {
+   "id": "way/1009632774",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     931.6,
+     1024.0
+    ],
+    [
+     943.1,
+     1018.08
+    ],
+    [
+     966.96,
+     1003.21
+    ],
+    [
+     1004.81,
+     979.84
+    ],
+    [
+     1024.0,
+     967.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

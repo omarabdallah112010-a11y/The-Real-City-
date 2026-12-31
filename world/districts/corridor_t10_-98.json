@@ -1,0 +1,196 @@
+{
+ "id": "corridor_t10_-98",
+ "builder": "osm",
+ "name": "Corridor block 10,-98",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.01642033,
+  "lat": 28.59375596
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 10,-98",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   20,
+   -196
+  ],
+  [
+   21,
+   -196
+  ],
+  [
+   20,
+   -195
+  ],
+  [
+   21,
+   -195
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/640520679",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الشرقى",
+   "centreline": [
+    [
+     -1024.0,
+     137.75
+    ],
+    [
+     -1015.84,
+     178.62
+    ],
+    [
+     -1001.21,
+     247.29
+    ],
+    [
+     -985.66,
+     315.76
+    ],
+    [
+     -969.2,
+     384.04
+    ],
+    [
+     -951.72,
+     452.48
+    ],
+    [
+     -933.33,
+     520.69
+    ],
+    [
+     -914.04,
+     588.66
+    ],
+    [
+     -834.74,
+     879.42
+    ],
+    [
+     -794.9,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/644962088",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الشرقى",
+   "centreline": [
+    [
+     -774.72,
+     1024.0
+    ],
+    [
+     -849.13,
+     750.82
+    ],
+    [
+     -933.89,
+     444.2
+    ],
+    [
+     -950.13,
+     380.6
+    ],
+    [
+     -965.59,
+     316.79
+    ],
+    [
+     -980.26,
+     252.81
+    ],
+    [
+     -994.31,
+     187.87
+    ],
+    [
+     -1007.55,
+     122.76
+    ],
+    [
+     -1019.97,
+     57.24
+    ],
+    [
+     -1024.0,
+     34.87
+    ]
+   ]
+  },
+  {
+   "id": "way/1263423729",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -762.59,
+     1024.0
+    ],
+    [
+     -837.84,
+     747.82
+    ],
+    [
+     -922.56,
+     441.29
+    ],
+    [
+     -938.76,
+     377.86
+    ],
+    [
+     -954.18,
+     314.19
+    ],
+    [
+     -968.82,
+     250.35
+    ],
+    [
+     -982.84,
+     185.54
+    ],
+    [
+     -996.05,
+     120.58
+    ],
+    [
+     -1008.45,
+     55.18
+    ],
+    [
+     -1018.18,
+     1.18
+    ],
+    [
+     -1024.0,
+     -32.71
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

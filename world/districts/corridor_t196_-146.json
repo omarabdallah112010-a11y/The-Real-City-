@@ -1,0 +1,290 @@
+{
+ "id": "corridor_t196_-146",
+ "builder": "osm",
+ "name": "Corridor block 196,-146",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.85015192,
+  "lat": 29.47683582
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 196,-146",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   392,
+   -292
+  ],
+  [
+   393,
+   -292
+  ],
+  [
+   392,
+   -291
+  ],
+  [
+   393,
+   -291
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/4423935",
+   "class": "trunk",
+   "name": "طريق نويبع, طابا",
+   "centreline": [
+    [
+     581.72,
+     1024.0
+    ],
+    [
+     582.71,
+     1019.91
+    ],
+    [
+     584.54,
+     1007.75
+    ],
+    [
+     585.5,
+     995.51
+    ],
+    [
+     585.57,
+     983.23
+    ],
+    [
+     584.76,
+     970.97
+    ],
+    [
+     583.08,
+     958.81
+    ],
+    [
+     580.52,
+     946.77
+    ],
+    [
+     577.11,
+     934.95
+    ],
+    [
+     574.32,
+     926.78
+    ],
+    [
+     535.56,
+     799.41
+    ],
+    [
+     532.96,
+     786.99
+    ],
+    [
+     531.47,
+     774.38
+    ],
+    [
+     531.11,
+     761.72
+    ],
+    [
+     531.88,
+     749.06
+    ],
+    [
+     533.77,
+     736.51
+    ],
+    [
+     536.78,
+     724.18
+    ],
+    [
+     540.88,
+     712.15
+    ],
+    [
+     546.02,
+     700.5
+    ],
+    [
+     552.19,
+     689.34
+    ],
+    [
+     559.33,
+     678.74
+    ],
+    [
+     567.39,
+     668.79
+    ],
+    [
+     576.3,
+     659.56
+    ],
+    [
+     586.0,
+     651.12
+    ],
+    [
+     596.41,
+     643.53
+    ],
+    [
+     632.67,
+     617.26
+    ],
+    [
+     784.73,
+     515.81
+    ],
+    [
+     810.61,
+     497.22
+    ],
+    [
+     835.93,
+     477.93
+    ],
+    [
+     860.7,
+     457.95
+    ],
+    [
+     884.88,
+     437.3
+    ],
+    [
+     908.45,
+     415.99
+    ],
+    [
+     1024.0,
+     304.74
+    ]
+   ]
+  },
+  {
+   "id": "way/1328601858",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     301.73
+    ],
+    [
+     952.59,
+     262.4
+    ],
+    [
+     888.45,
+     245.61
+    ],
+    [
+     866.6,
+     241.97
+    ],
+    [
+     851.34,
+     243.78
+    ],
+    [
+     836.48,
+     248.47
+    ],
+    [
+     770.38,
+     279.14
+    ],
+    [
+     758.39,
+     288.5
+    ],
+    [
+     751.25,
+     297.77
+    ],
+    [
+     747.2,
+     310.33
+    ],
+    [
+     736.58,
+     372.73
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/100730267",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     676.28,
+     973.28
+    ],
+    [
+     695.92,
+     975.06
+    ],
+    [
+     694.78,
+     987.04
+    ],
+    [
+     675.13,
+     985.25
+    ]
+   ]
+  },
+  {
+   "id": "way/100730315",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     674.45,
+     997.79
+    ],
+    [
+     693.64,
+     999.13
+    ],
+    [
+     693.05,
+     1007.23
+    ],
+    [
+     673.85,
+     1005.9
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

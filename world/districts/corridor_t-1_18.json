@@ -1,0 +1,133 @@
+{
+ "id": "corridor_t-1_18",
+ "builder": "osm",
+ "name": "Corridor block -1,18",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.78969427,
+  "lat": 26.45964631
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -1,18",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -2,
+   36
+  ],
+  [
+   -1,
+   36
+  ],
+  [
+   -2,
+   37
+  ],
+  [
+   -1,
+   37
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/248164771",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     -134.11,
+     1024.0
+    ],
+    [
+     -94.79,
+     827.49
+    ],
+    [
+     -66.37,
+     668.05
+    ],
+    [
+     -61.87,
+     638.2
+    ],
+    [
+     -57.34,
+     603.95
+    ],
+    [
+     -54.08,
+     564.59
+    ],
+    [
+     -52.88,
+     526.16
+    ],
+    [
+     -53.82,
+     483.68
+    ],
+    [
+     -57.89,
+     434.51
+    ],
+    [
+     -72.23,
+     279.42
+    ],
+    [
+     -76.22,
+     239.6
+    ],
+    [
+     -81.3,
+     200.04
+    ],
+    [
+     -95.95,
+     96.06
+    ],
+    [
+     -110.93,
+     7.16
+    ],
+    [
+     -118.21,
+     -34.33
+    ],
+    [
+     -122.45,
+     -64.55
+    ],
+    [
+     -125.85,
+     -95.3
+    ],
+    [
+     -128.92,
+     -135.45
+    ],
+    [
+     -178.99,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

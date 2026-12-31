@@ -1,0 +1,73 @@
+{
+ "id": "corridor_t9_101",
+ "builder": "osm",
+ "name": "Corridor block 9,101",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.99580887,
+  "lat": 24.93265405
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 9,101",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   18,
+   202
+  ],
+  [
+   19,
+   202
+  ],
+  [
+   18,
+   203
+  ],
+  [
+   19,
+   203
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/26265706",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     522.4,
+     1024.0
+    ],
+    [
+     610.01,
+     980.16
+    ],
+    [
+     900.61,
+     835.4
+    ],
+    [
+     1024.0,
+     773.86
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,122 @@
+{
+ "id": "corridor_t92_120",
+ "builder": "osm",
+ "name": "Corridor block 92,120",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.70656006,
+  "lat": 24.58310161
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 92,120",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   184,
+   240
+  ],
+  [
+   185,
+   240
+  ],
+  [
+   184,
+   241
+  ],
+  [
+   185,
+   241
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/1565312648",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     7.3
+    ],
+    [
+     394.42,
+     226.98
+    ],
+    [
+     363.72,
+     222.09
+    ],
+    [
+     343.58,
+     198.64
+    ],
+    [
+     320.56,
+     111.67
+    ],
+    [
+     300.41,
+     88.21
+    ],
+    [
+     185.29,
+     55.95
+    ],
+    [
+     150.24,
+     66.12
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1565312649",
+   "kind": "construction",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     955.03,
+     955.78
+    ],
+    [
+     968.53,
+     1024.0
+    ],
+    [
+     1003.98,
+     1024.0
+    ],
+    [
+     993.63,
+     971.64
+    ],
+    [
+     984.11,
+     973.6
+    ],
+    [
+     979.59,
+     950.75
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

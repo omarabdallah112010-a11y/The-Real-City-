@@ -1,0 +1,204 @@
+{
+ "id": "corridor_t59_-249",
+ "builder": "osm",
+ "name": "Corridor block 59,-249",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.02638188,
+  "lat": 31.37177801
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 59,-249",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   118,
+   -498
+  ],
+  [
+   119,
+   -498
+  ],
+  [
+   118,
+   -497
+  ],
+  [
+   119,
+   -497
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "unclassified": 3,
+  "trunk_link": 3
+ },
+ "roads": [
+  {
+   "id": "way/99297294",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     116.02,
+     1024.0
+    ],
+    [
+     102.39,
+     1019.14
+    ],
+    [
+     -834.45,
+     673.9
+    ],
+    [
+     -976.38,
+     621.23
+    ],
+    [
+     -1024.0,
+     602.99
+    ]
+   ]
+  },
+  {
+   "id": "way/725939095",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     812.3,
+     -905.92
+    ],
+    [
+     844.14,
+     -890.74
+    ],
+    [
+     872.93,
+     -871.12
+    ],
+    [
+     1024.0,
+     -757.37
+    ]
+   ]
+  },
+  {
+   "id": "way/725939097",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     663.07,
+     -1024.0
+    ],
+    [
+     772.19,
+     -938.41
+    ],
+    [
+     801.11,
+     -914.83
+    ]
+   ]
+  },
+  {
+   "id": "way/725939098",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     801.11,
+     -914.83
+    ],
+    [
+     812.3,
+     -905.92
+    ]
+   ]
+  },
+  {
+   "id": "way/730159987",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     -1024.0,
+     634.72
+    ],
+    [
+     -987.64,
+     646.85
+    ],
+    [
+     -847.15,
+     699.12
+    ],
+    [
+     34.4,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/825453272",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -976.38,
+     621.23
+    ],
+    [
+     -987.64,
+     646.85
+    ]
+   ]
+  },
+  {
+   "id": "way/825453273",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -847.15,
+     699.12
+    ],
+    [
+     -834.45,
+     673.9
+    ]
+   ]
+  },
+  {
+   "id": "way/825453274",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     99.61,
+     1024.0
+    ],
+    [
+     102.39,
+     1019.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

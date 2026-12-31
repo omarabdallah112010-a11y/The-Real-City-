@@ -1,0 +1,326 @@
+{
+ "id": "corridor_t12_-44",
+ "builder": "osm",
+ "name": "Corridor block 12,-44",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.05764325,
+  "lat": 27.60029112
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 12,-44",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   24,
+   -88
+  ],
+  [
+   25,
+   -88
+  ],
+  [
+   24,
+   -87
+  ],
+  [
+   25,
+   -87
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 3,
+  "trunk_link": 6
+ },
+ "roads": [
+  {
+   "id": "way/845346087",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     255.8,
+     -1024.0
+    ],
+    [
+     256.61,
+     -1022.73
+    ],
+    [
+     308.84,
+     -935.29
+    ],
+    [
+     696.45,
+     -272.44
+    ],
+    [
+     804.42,
+     -96.13
+    ],
+    [
+     914.6,
+     83.55
+    ],
+    [
+     1024.0,
+     264.32
+    ]
+   ]
+  },
+  {
+   "id": "way/1195230460",
+   "class": "trunk",
+   "name": "محور ديروط الجديد",
+   "centreline": [
+    [
+     -81.55,
+     1024.0
+    ],
+    [
+     116.29,
+     987.19
+    ],
+    [
+     292.46,
+     953.59
+    ],
+    [
+     463.03,
+     922.22
+    ],
+    [
+     542.42,
+     905.5
+    ]
+   ]
+  },
+  {
+   "id": "way/1349877680",
+   "class": "trunk",
+   "name": "محور ديروط الجديد",
+   "centreline": [
+    [
+     413.95,
+     918.87
+    ],
+    [
+     286.06,
+     941.15
+    ],
+    [
+     113.89,
+     976.61
+    ],
+    [
+     -137.35,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1349877681",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     773.7
+    ],
+    [
+     1014.7,
+     775.5
+    ],
+    [
+     912.09,
+     794.81
+    ],
+    [
+     712.2,
+     833.18
+    ],
+    [
+     661.84,
+     845.89
+    ],
+    [
+     615.09,
+     858.73
+    ],
+    [
+     535.38,
+     880.68
+    ],
+    [
+     445.44,
+     906.35
+    ],
+    [
+     437.71,
+     908.34
+    ],
+    [
+     430.77,
+     910.99
+    ],
+    [
+     423.18,
+     914.29
+    ],
+    [
+     413.95,
+     918.87
+    ]
+   ]
+  },
+  {
+   "id": "way/1349877682",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     542.42,
+     905.5
+    ],
+    [
+     559.76,
+     906.49
+    ],
+    [
+     580.82,
+     905.43
+    ],
+    [
+     601.08,
+     903.57
+    ],
+    [
+     617.06,
+     901.99
+    ],
+    [
+     706.88,
+     890.87
+    ],
+    [
+     786.83,
+     879.76
+    ],
+    [
+     870.24,
+     866.52
+    ],
+    [
+     1024.0,
+     838.66
+    ]
+   ]
+  },
+  {
+   "id": "way/1560002973",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     799.89
+    ],
+    [
+     1017.63,
+     801.17
+    ],
+    [
+     720.2,
+     858.85
+    ],
+    [
+     588.55,
+     883.99
+    ]
+   ]
+  },
+  {
+   "id": "way/1560002974",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     591.75,
+     895.63
+    ],
+    [
+     720.97,
+     868.87
+    ],
+    [
+     1020.23,
+     811.23
+    ],
+    [
+     1024.0,
+     810.48
+    ]
+   ]
+  },
+  {
+   "id": "way/1560002975",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     542.42,
+     905.5
+    ],
+    [
+     591.75,
+     895.63
+    ]
+   ]
+  },
+  {
+   "id": "way/1560002976",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     588.55,
+     883.99
+    ],
+    [
+     538.18,
+     895.1
+    ],
+    [
+     441.3,
+     914.56
+    ],
+    [
+     432.78,
+     916.14
+    ],
+    [
+     424.24,
+     917.46
+    ],
+    [
+     413.95,
+     918.87
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

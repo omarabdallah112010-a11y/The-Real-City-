@@ -1,0 +1,185 @@
+{
+ "id": "corridor_t63_-239",
+ "builder": "osm",
+ "name": "Corridor block 63,-239",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.10882772,
+  "lat": 31.18780304
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 63,-239",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   126,
+   -478
+  ],
+  [
+   127,
+   -478
+  ],
+  [
+   126,
+   -477
+  ],
+  [
+   127,
+   -477
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 5
+ },
+ "roads": [
+  {
+   "id": "way/1173614326",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     842.0
+    ],
+    [
+     902.82,
+     847.59
+    ]
+   ]
+  },
+  {
+   "id": "way/1173614328",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     771.56,
+     852.95
+    ],
+    [
+     534.29,
+     863.6
+    ],
+    [
+     428.34,
+     869.49
+    ],
+    [
+     265.95,
+     876.11
+    ],
+    [
+     165.13,
+     881.58
+    ],
+    [
+     135.9,
+     883.46
+    ],
+    [
+     106.62,
+     884.82
+    ],
+    [
+     77.34,
+     885.65
+    ],
+    [
+     -124.54,
+     892.95
+    ]
+   ]
+  },
+  {
+   "id": "way/1173614329",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     902.82,
+     847.59
+    ],
+    [
+     771.56,
+     852.95
+    ]
+   ]
+  },
+  {
+   "id": "way/1173614330",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -235.22,
+     898.19
+    ],
+    [
+     -373.46,
+     904.8
+    ],
+    [
+     -594.74,
+     914.58
+    ],
+    [
+     -904.73,
+     929.54
+    ],
+    [
+     -928.31,
+     931.19
+    ],
+    [
+     -951.84,
+     933.37
+    ],
+    [
+     -974.48,
+     936.01
+    ],
+    [
+     -997.03,
+     939.15
+    ],
+    [
+     -1019.51,
+     942.79
+    ],
+    [
+     -1024.0,
+     943.62
+    ]
+   ]
+  },
+  {
+   "id": "way/1173614331",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -124.54,
+     892.95
+    ],
+    [
+     -235.22,
+     898.19
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

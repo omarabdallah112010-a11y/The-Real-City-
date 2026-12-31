@@ -1,0 +1,210 @@
+{
+ "id": "corridor_t-3_-115",
+ "builder": "osm",
+ "name": "Corridor block -3,-115",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.74847135,
+  "lat": 28.90651341
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -3,-115",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -6,
+   -230
+  ],
+  [
+   -5,
+   -230
+  ],
+  [
+   -6,
+   -229
+  ],
+  [
+   -5,
+   -229
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2,
+  "motorway_link": 1,
+  "construction": 2
+ },
+ "roads": [
+  {
+   "id": "way/100717348",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     268.95,
+     -1024.0
+    ],
+    [
+     -164.17,
+     158.14
+    ],
+    [
+     -479.63,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/773649033",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     -437.32,
+     1024.0
+    ],
+    [
+     -125.53,
+     173.04
+    ],
+    [
+     312.57,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/917428756",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     245.42,
+     -1024.0
+    ],
+    [
+     -229.24,
+     269.64
+    ],
+    [
+     -502.8,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/917878399",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     -414.16,
+     1024.0
+    ],
+    [
+     62.9,
+     -282.35
+    ],
+    [
+     73.62,
+     -311.7
+    ],
+    [
+     333.78,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1138010053",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -164.17,
+     158.14
+    ],
+    [
+     -171.63,
+     165.07
+    ],
+    [
+     -176.83,
+     171.47
+    ],
+    [
+     -180.57,
+     178.0
+    ],
+    [
+     -184.02,
+     185.58
+    ],
+    [
+     -214.37,
+     251.91
+    ],
+    [
+     -216.77,
+     257.27
+    ],
+    [
+     -220.13,
+     262.12
+    ],
+    [
+     -224.33,
+     266.29
+    ],
+    [
+     -229.24,
+     269.64
+    ]
+   ]
+  },
+  {
+   "id": "way/1215982476",
+   "class": "construction",
+   "name": "محور الفشن",
+   "centreline": [
+    [
+     62.9,
+     -282.35
+    ],
+    [
+     1024.0,
+     62.87
+    ]
+   ]
+  },
+  {
+   "id": "way/1215982477",
+   "class": "construction",
+   "name": "محور الفشن",
+   "centreline": [
+    [
+     1024.0,
+     38.7
+    ],
+    [
+     73.62,
+     -311.7
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

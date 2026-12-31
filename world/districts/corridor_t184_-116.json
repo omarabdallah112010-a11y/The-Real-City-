@@ -1,0 +1,188 @@
+{
+ "id": "corridor_t184_-116",
+ "builder": "osm",
+ "name": "Corridor block 184,-116",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.6028144,
+  "lat": 28.92491091
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 184,-116",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   368,
+   -232
+  ],
+  [
+   369,
+   -232
+  ],
+  [
+   368,
+   -231
+  ],
+  [
+   369,
+   -231
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/174339126",
+   "class": "trunk",
+   "name": "طريق دهب, نويبع",
+   "centreline": [
+    [
+     -1024.0,
+     234.47
+    ],
+    [
+     -1005.35,
+     208.55
+    ],
+    [
+     -874.49,
+     35.01
+    ],
+    [
+     -791.07,
+     -71.87
+    ],
+    [
+     -773.51,
+     -96.99
+    ],
+    [
+     -756.72,
+     -122.62
+    ],
+    [
+     -740.7,
+     -148.7
+    ],
+    [
+     -726.2,
+     -173.94
+    ],
+    [
+     -712.43,
+     -199.55
+    ],
+    [
+     -699.39,
+     -225.53
+    ],
+    [
+     -604.24,
+     -423.36
+    ],
+    [
+     -555.21,
+     -521.35
+    ],
+    [
+     -464.06,
+     -713.17
+    ],
+    [
+     -413.43,
+     -814.3
+    ],
+    [
+     -328.94,
+     -978.14
+    ],
+    [
+     -304.37,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/174339635",
+   "class": "trunk",
+   "name": "طريق دهب, نويبع",
+   "centreline": [
+    [
+     -319.35,
+     -1024.0
+    ],
+    [
+     -341.74,
+     -981.54
+    ],
+    [
+     -428.35,
+     -822.14
+    ],
+    [
+     -574.66,
+     -527.36
+    ],
+    [
+     -719.64,
+     -229.72
+    ],
+    [
+     -752.43,
+     -163.86
+    ],
+    [
+     -772.01,
+     -125.38
+    ],
+    [
+     -777.94,
+     -112.25
+    ],
+    [
+     -784.56,
+     -99.46
+    ],
+    [
+     -791.87,
+     -87.03
+    ],
+    [
+     -798.92,
+     -76.32
+    ],
+    [
+     -806.47,
+     -65.95
+    ],
+    [
+     -814.52,
+     -55.93
+    ],
+    [
+     -1012.27,
+     199.92
+    ],
+    [
+     -1024.0,
+     216.31
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

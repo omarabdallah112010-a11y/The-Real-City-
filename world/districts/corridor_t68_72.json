@@ -1,0 +1,154 @@
+{
+ "id": "corridor_t68_72",
+ "builder": "osm",
+ "name": "Corridor block 68,72",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.21188502,
+  "lat": 25.46618147
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 68,72",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   136,
+   144
+  ],
+  [
+   137,
+   144
+  ],
+  [
+   136,
+   145
+  ],
+  [
+   137,
+   145
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/872255580",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -909.75,
+     1024.0
+    ],
+    [
+     -899.6,
+     990.07
+    ],
+    [
+     -882.47,
+     923.44
+    ],
+    [
+     -871.67,
+     872.76
+    ],
+    [
+     -859.65,
+     814.8
+    ],
+    [
+     -856.01,
+     780.58
+    ],
+    [
+     -853.54,
+     715.05
+    ],
+    [
+     -852.42,
+     649.76
+    ],
+    [
+     -854.48,
+     600.95
+    ],
+    [
+     -859.44,
+     552.36
+    ],
+    [
+     -869.98,
+     490.38
+    ],
+    [
+     -880.59,
+     427.41
+    ],
+    [
+     -894.57,
+     317.1
+    ],
+    [
+     -925.43,
+     130.31
+    ],
+    [
+     -945.73,
+     -20.23
+    ],
+    [
+     -973.74,
+     -193.42
+    ],
+    [
+     -999.13,
+     -363.26
+    ],
+    [
+     -1023.31,
+     -536.57
+    ],
+    [
+     -1024.0,
+     -540.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1420192749",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -706.7,
+     728.24
+    ],
+    [
+     -701.11,
+     724.02
+    ],
+    [
+     -699.44,
+     731.7
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

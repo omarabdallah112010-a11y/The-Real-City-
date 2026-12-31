@@ -1,0 +1,137 @@
+{
+ "id": "corridor_t-3_-118",
+ "builder": "osm",
+ "name": "Corridor block -3,-118",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.74847135,
+  "lat": 28.9617059
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -3,-118",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -6,
+   -236
+  ],
+  [
+   -5,
+   -236
+  ],
+  [
+   -6,
+   -235
+  ],
+  [
+   -5,
+   -235
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/1009623873",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     822.48
+    ],
+    [
+     884.82,
+     772.81
+    ],
+    [
+     650.15,
+     687.64
+    ],
+    [
+     598.83,
+     669.87
+    ],
+    [
+     547.86,
+     651.76
+    ],
+    [
+     497.25,
+     632.71
+    ],
+    [
+     447.0,
+     612.79
+    ],
+    [
+     404.6,
+     598.32
+    ],
+    [
+     362.0,
+     584.39
+    ],
+    [
+     319.23,
+     571.02
+    ],
+    [
+     207.08,
+     532.72
+    ],
+    [
+     129.79,
+     504.24
+    ],
+    [
+     92.34,
+     488.56
+    ],
+    [
+     66.49,
+     478.9
+    ],
+    [
+     3.88,
+     456.47
+    ],
+    [
+     -32.5,
+     443.36
+    ],
+    [
+     -69.01,
+     430.58
+    ],
+    [
+     -105.64,
+     418.15
+    ],
+    [
+     -142.38,
+     406.06
+    ],
+    [
+     -263.31,
+     370.08
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

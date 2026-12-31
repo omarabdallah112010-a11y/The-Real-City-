@@ -1,0 +1,124 @@
+{
+ "id": "corridor_t96_135",
+ "builder": "osm",
+ "name": "Corridor block 96,135",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.7890059,
+  "lat": 24.30713915
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 96,135",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   192,
+   270
+  ],
+  [
+   193,
+   270
+  ],
+  [
+   192,
+   271
+  ],
+  [
+   193,
+   271
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/34421840",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     -871.94,
+     1024.0
+    ],
+    [
+     -943.91,
+     634.89
+    ],
+    [
+     -1024.0,
+     213.14
+    ]
+   ]
+  },
+  {
+   "id": "way/1088730117",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     -1024.0,
+     413.06
+    ],
+    [
+     -910.24,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1240170505",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -943.91,
+     634.89
+    ],
+    [
+     -919.12,
+     566.61
+    ],
+    [
+     -917.41,
+     561.82
+    ],
+    [
+     -914.84,
+     557.47
+    ],
+    [
+     -911.49,
+     553.7
+    ],
+    [
+     -907.5,
+     550.66
+    ],
+    [
+     -903.0,
+     548.47
+    ],
+    [
+     -891.39,
+     544.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

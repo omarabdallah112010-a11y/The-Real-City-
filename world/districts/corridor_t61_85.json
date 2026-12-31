@@ -1,0 +1,193 @@
+{
+ "id": "corridor_t61_85",
+ "builder": "osm",
+ "name": "Corridor block 61,85",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.0676048,
+  "lat": 25.227014
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 61,85",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   122,
+   170
+  ],
+  [
+   123,
+   170
+  ],
+  [
+   122,
+   171
+  ],
+  [
+   123,
+   171
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/247610085",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     204.16,
+     -1024.0
+    ],
+    [
+     157.88,
+     -781.28
+    ],
+    [
+     68.09,
+     -411.28
+    ],
+    [
+     -46.27,
+     5.95
+    ],
+    [
+     -85.23,
+     85.79
+    ],
+    [
+     -323.26,
+     414.61
+    ],
+    [
+     -396.9,
+     475.51
+    ],
+    [
+     -406.52,
+     483.17
+    ],
+    [
+     -539.42,
+     572.94
+    ],
+    [
+     -777.64,
+     795.89
+    ],
+    [
+     -787.29,
+     806.41
+    ],
+    [
+     -986.87,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/872255580",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -1024.0,
+     987.65
+    ],
+    [
+     -787.29,
+     806.41
+    ],
+    [
+     -668.37,
+     716.72
+    ],
+    [
+     -628.37,
+     686.59
+    ],
+    [
+     -489.24,
+     576.59
+    ],
+    [
+     -472.04,
+     561.54
+    ],
+    [
+     -455.54,
+     545.72
+    ],
+    [
+     -439.73,
+     529.18
+    ],
+    [
+     -424.67,
+     511.95
+    ],
+    [
+     -410.39,
+     494.04
+    ],
+    [
+     -396.9,
+     475.51
+    ],
+    [
+     -381.64,
+     452.22
+    ],
+    [
+     -367.64,
+     428.14
+    ],
+    [
+     -354.95,
+     403.32
+    ],
+    [
+     -337.43,
+     360.56
+    ],
+    [
+     -322.77,
+     320.39
+    ],
+    [
+     -286.09,
+     219.37
+    ],
+    [
+     -94.46,
+     -309.06
+    ],
+    [
+     73.06,
+     -770.54
+    ],
+    [
+     165.12,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

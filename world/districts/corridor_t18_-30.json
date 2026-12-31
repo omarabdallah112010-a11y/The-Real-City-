@@ -1,0 +1,260 @@
+{
+ "id": "corridor_t18_-30",
+ "builder": "osm",
+ "name": "Corridor block 18,-30",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.18131201,
+  "lat": 27.34272616
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 18,-30",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   36,
+   -60
+  ],
+  [
+   37,
+   -60
+  ],
+  [
+   36,
+   -59
+  ],
+  [
+   37,
+   -59
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1,
+  "residential": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/25519966",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     -537.35,
+     -1024.0
+    ],
+    [
+     -506.16,
+     -936.94
+    ],
+    [
+     -289.62,
+     -313.69
+    ],
+    [
+     -10.32,
+     511.55
+    ],
+    [
+     28.0,
+     630.83
+    ],
+    [
+     127.53,
+     936.46
+    ],
+    [
+     156.05,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/758703278",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     887.16
+    ],
+    [
+     1002.03,
+     911.01
+    ],
+    [
+     920.74,
+     1001.19
+    ],
+    [
+     899.92,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/758703282",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -176.08,
+     1002.38
+    ],
+    [
+     -159.83,
+     976.52
+    ],
+    [
+     -128.25,
+     916.71
+    ],
+    [
+     -76.14,
+     809.82
+    ],
+    [
+     -9.92,
+     682.64
+    ],
+    [
+     -0.59,
+     665.26
+    ],
+    [
+     7.41,
+     652.01
+    ],
+    [
+     12.61,
+     644.45
+    ],
+    [
+     17.67,
+     638.6
+    ],
+    [
+     23.73,
+     634.29
+    ],
+    [
+     28.0,
+     630.83
+    ]
+   ]
+  },
+  {
+   "id": "way/758703283",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -169.12,
+     1024.0
+    ],
+    [
+     -176.08,
+     1002.38
+    ],
+    [
+     -216.06,
+     888.07
+    ],
+    [
+     -234.32,
+     823.87
+    ],
+    [
+     -236.71,
+     819.23
+    ],
+    [
+     -239.12,
+     817.25
+    ],
+    [
+     -241.91,
+     816.58
+    ],
+    [
+     -246.04,
+     816.98
+    ],
+    [
+     -249.24,
+     819.76
+    ],
+    [
+     -257.91,
+     837.66
+    ],
+    [
+     -346.28,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/758703284",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     69.74,
+     1024.0
+    ],
+    [
+     70.7,
+     1022.01
+    ],
+    [
+     75.56,
+     1011.53
+    ],
+    [
+     81.1,
+     999.47
+    ],
+    [
+     98.02,
+     959.01
+    ],
+    [
+     103.09,
+     950.8
+    ],
+    [
+     106.42,
+     946.75
+    ],
+    [
+     109.48,
+     944.5
+    ],
+    [
+     113.61,
+     942.44
+    ],
+    [
+     127.53,
+     936.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

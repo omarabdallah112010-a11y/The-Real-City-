@@ -1,0 +1,242 @@
+{
+ "id": "corridor_t11_-153",
+ "builder": "osm",
+ "name": "Corridor block 11,-153",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.03703179,
+  "lat": 29.6056183
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 11,-153",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   22,
+   -306
+  ],
+  [
+   23,
+   -306
+  ],
+  [
+   22,
+   -305
+  ],
+  [
+   23,
+   -305
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2,
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/243652572",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     -613.6,
+     -1024.0
+    ],
+    [
+     289.99,
+     746.72
+    ],
+    [
+     431.78,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/243652575",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     496.31,
+     1024.0
+    ],
+    [
+     339.66,
+     720.85
+    ],
+    [
+     -560.34,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/973595166",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     -635.66,
+     -1024.0
+    ],
+    [
+     247.07,
+     705.03
+    ],
+    [
+     409.12,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/973595167",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     520.68,
+     1024.0
+    ],
+    [
+     -365.55,
+     -690.95
+    ],
+    [
+     -534.65,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1151501717",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -301.73,
+     208.42
+    ],
+    [
+     -170.6,
+     491.4
+    ],
+    [
+     -74.66,
+     679.36
+    ],
+    [
+     -25.62,
+     790.47
+    ],
+    [
+     5.82,
+     860.05
+    ],
+    [
+     14.89,
+     879.78
+    ],
+    [
+     23.41,
+     900.81
+    ],
+    [
+     34.07,
+     931.19
+    ],
+    [
+     62.55,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1151501718",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     247.07,
+     705.03
+    ],
+    [
+     218.5,
+     719.33
+    ],
+    [
+     209.58,
+     723.23
+    ],
+    [
+     199.85,
+     726.6
+    ],
+    [
+     124.69,
+     749.46
+    ],
+    [
+     48.2,
+     771.27
+    ],
+    [
+     -25.62,
+     790.47
+    ],
+    [
+     -33.61,
+     792.55
+    ],
+    [
+     -88.8,
+     807.32
+    ],
+    [
+     -118.52,
+     816.46
+    ],
+    [
+     -147.93,
+     826.51
+    ],
+    [
+     -177.0,
+     837.47
+    ],
+    [
+     -205.71,
+     849.31
+    ],
+    [
+     -304.4,
+     889.64
+    ],
+    [
+     -415.53,
+     934.83
+    ],
+    [
+     -563.44,
+     992.98
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

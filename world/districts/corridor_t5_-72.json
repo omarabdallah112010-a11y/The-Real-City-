@@ -1,0 +1,92 @@
+{
+ "id": "corridor_t5_-72",
+ "builder": "osm",
+ "name": "Corridor block 5,-72",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.91336303,
+  "lat": 28.11542104
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 5,-72",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   10,
+   -144
+  ],
+  [
+   11,
+   -144
+  ],
+  [
+   10,
+   -143
+  ],
+  [
+   11,
+   -143
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/170329227",
+   "class": "trunk",
+   "name": "طريق مخرج المنيا من أسيوط الشرقى",
+   "centreline": [
+    [
+     903.23,
+     -1024.0
+    ],
+    [
+     521.91,
+     -830.11
+    ],
+    [
+     -1024.0,
+     -38.62
+    ]
+   ]
+  },
+  {
+   "id": "way/384001894",
+   "class": "trunk",
+   "name": "طريق مخرج المنيا من أسيوط الشرقى",
+   "centreline": [
+    [
+     -1024.0,
+     -20.96
+    ],
+    [
+     -878.7,
+     -94.82
+    ],
+    [
+     530.1,
+     -816.7
+    ],
+    [
+     934.96,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

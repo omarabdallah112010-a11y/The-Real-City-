@@ -1,0 +1,181 @@
+{
+ "id": "corridor_t-1_19",
+ "builder": "osm",
+ "name": "Corridor block -1,19",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.78969427,
+  "lat": 26.44124881
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -1,19",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -2,
+   38
+  ],
+  [
+   -1,
+   38
+  ],
+  [
+   -2,
+   39
+  ],
+  [
+   -1,
+   39
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/248164771",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     -285.41,
+     1024.0
+    ],
+    [
+     -255.33,
+     940.24
+    ],
+    [
+     -236.24,
+     877.67
+    ],
+    [
+     -225.01,
+     837.62
+    ],
+    [
+     -217.2,
+     801.88
+    ],
+    [
+     -211.91,
+     769.75
+    ],
+    [
+     -207.54,
+     729.92
+    ],
+    [
+     -205.76,
+     697.08
+    ],
+    [
+     -203.09,
+     579.17
+    ],
+    [
+     -203.35,
+     478.91
+    ],
+    [
+     -203.85,
+     238.16
+    ],
+    [
+     -201.77,
+     121.33
+    ],
+    [
+     -203.35,
+     -137.33
+    ],
+    [
+     -203.5,
+     -546.39
+    ],
+    [
+     -203.11,
+     -597.7
+    ],
+    [
+     -201.38,
+     -632.17
+    ],
+    [
+     -198.57,
+     -665.6
+    ],
+    [
+     -194.4,
+     -700.72
+    ],
+    [
+     -188.75,
+     -737.15
+    ],
+    [
+     -170.05,
+     -844.45
+    ],
+    [
+     -134.11,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/686977177",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -201.77,
+     121.33
+    ],
+    [
+     -215.87,
+     134.53
+    ],
+    [
+     -226.0,
+     150.99
+    ],
+    [
+     -231.42,
+     169.55
+    ],
+    [
+     -231.77,
+     188.9
+    ],
+    [
+     -227.0,
+     207.65
+    ],
+    [
+     -217.47,
+     224.47
+    ],
+    [
+     -203.85,
+     238.16
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,239 @@
+{
+ "id": "corridor_t139_-26",
+ "builder": "osm",
+ "name": "Corridor block 139,-26",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.67529869,
+  "lat": 27.26913617
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 139,-26",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   278,
+   -52
+  ],
+  [
+   279,
+   -52
+  ],
+  [
+   278,
+   -51
+  ],
+  [
+   279,
+   -51
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "trunk_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/28684977",
+   "class": "trunk",
+   "name": "طريق راس غارب, الغردقة",
+   "centreline": [
+    [
+     57.98,
+     -1024.0
+    ],
+    [
+     95.86,
+     -936.75
+    ],
+    [
+     141.66,
+     -823.08
+    ],
+    [
+     169.27,
+     -760.27
+    ],
+    [
+     478.09,
+     -46.28
+    ],
+    [
+     487.9,
+     -23.3
+    ],
+    [
+     801.7,
+     710.08
+    ],
+    [
+     935.68,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/747466985",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     206.39,
+     -776.46
+    ],
+    [
+     199.56,
+     -778.62
+    ],
+    [
+     192.34,
+     -780.17
+    ],
+    [
+     187.0,
+     -780.51
+    ],
+    [
+     181.48,
+     -779.71
+    ],
+    [
+     176.07,
+     -776.59
+    ],
+    [
+     172.41,
+     -771.35
+    ],
+    [
+     171.31,
+     -768.23
+    ],
+    [
+     169.27,
+     -760.27
+    ]
+   ]
+  },
+  {
+   "id": "way/747466986",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     141.66,
+     -823.08
+    ],
+    [
+     150.09,
+     -815.61
+    ],
+    [
+     155.55,
+     -812.55
+    ],
+    [
+     160.88,
+     -810.56
+    ],
+    [
+     166.61,
+     -810.3
+    ],
+    [
+     171.54,
+     -813.08
+    ],
+    [
+     173.75,
+     -815.44
+    ],
+    [
+     175.01,
+     -818.12
+    ],
+    [
+     176.48,
+     -827.41
+    ],
+    [
+     176.21,
+     -839.89
+    ],
+    [
+     175.5,
+     -846.62
+    ]
+   ]
+  },
+  {
+   "id": "way/771075463",
+   "class": "trunk",
+   "name": "طريق راس غارب, الغردقة",
+   "centreline": [
+    [
+     980.01,
+     1024.0
+    ],
+    [
+     847.31,
+     709.6
+    ],
+    [
+     839.69,
+     690.6
+    ],
+    [
+     312.13,
+     -527.66
+    ],
+    [
+     299.24,
+     -557.12
+    ],
+    [
+     271.08,
+     -621.21
+    ],
+    [
+     238.71,
+     -698.5
+    ],
+    [
+     206.39,
+     -776.46
+    ],
+    [
+     192.2,
+     -809.23
+    ],
+    [
+     175.5,
+     -846.62
+    ],
+    [
+     115.98,
+     -989.96
+    ],
+    [
+     101.0,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

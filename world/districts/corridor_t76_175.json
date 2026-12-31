@@ -1,0 +1,125 @@
+{
+ "id": "corridor_t76_175",
+ "builder": "osm",
+ "name": "Corridor block 76,175",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.3767767,
+  "lat": 23.57123927
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 76,175",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   152,
+   350
+  ],
+  [
+   153,
+   350
+  ],
+  [
+   152,
+   351
+  ],
+  [
+   153,
+   351
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/167568698",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     -898.17,
+     -1024.0
+    ],
+    [
+     -909.33,
+     -998.43
+    ],
+    [
+     -1024.0,
+     -734.35
+    ]
+   ]
+  },
+  {
+   "id": "way/417061162",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -783.27,
+     -922.62
+    ],
+    [
+     -808.52,
+     -937.6
+    ],
+    [
+     -832.58,
+     -952.31
+    ],
+    [
+     -861.56,
+     -969.35
+    ],
+    [
+     -877.69,
+     -980.02
+    ],
+    [
+     -886.88,
+     -986.38
+    ],
+    [
+     -909.33,
+     -998.43
+    ]
+   ]
+  },
+  {
+   "id": "way/1317109362",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -854.32,
+     -1024.0
+    ],
+    [
+     -973.3,
+     -751.25
+    ],
+    [
+     -1024.0,
+     -631.35
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

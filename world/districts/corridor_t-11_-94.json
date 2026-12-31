@@ -1,0 +1,162 @@
+{
+ "id": "corridor_t-11_-94",
+ "builder": "osm",
+ "name": "Corridor block -11,-94",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.58357967,
+  "lat": 28.52016597
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -11,-94",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -22,
+   -188
+  ],
+  [
+   -21,
+   -188
+  ],
+  [
+   -22,
+   -187
+  ],
+  [
+   -21,
+   -187
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2,
+  "primary_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/100717348",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     1024.0,
+     -16.23
+    ],
+    [
+     201.21,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/773649033",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     246.55,
+     1024.0
+    ],
+    [
+     1024.0,
+     40.9
+    ]
+   ]
+  },
+  {
+   "id": "way/917428756",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     1024.0,
+     -53.94
+    ],
+    [
+     854.7,
+     159.12
+    ],
+    [
+     459.09,
+     658.47
+    ],
+    [
+     171.12,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/917721325",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -134.23
+    ],
+    [
+     854.7,
+     159.12
+    ]
+   ]
+  },
+  {
+   "id": "way/917721327",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     925.82,
+     206.78
+    ],
+    [
+     1024.0,
+     98.85
+    ]
+   ]
+  },
+  {
+   "id": "way/917878399",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     265.65,
+     1024.0
+    ],
+    [
+     324.09,
+     950.48
+    ],
+    [
+     517.04,
+     719.2
+    ],
+    [
+     925.82,
+     206.78
+    ],
+    [
+     1024.0,
+     80.67
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

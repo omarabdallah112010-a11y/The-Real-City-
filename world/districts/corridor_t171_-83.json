@@ -1,0 +1,124 @@
+{
+ "id": "corridor_t171_-83",
+ "builder": "osm",
+ "name": "Corridor block 171,-83",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.33486541,
+  "lat": 28.3177935
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 171,-83",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   342,
+   -166
+  ],
+  [
+   343,
+   -166
+  ],
+  [
+   342,
+   -165
+  ],
+  [
+   343,
+   -165
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/232017348",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     -954.09,
+     -1024.0
+    ],
+    [
+     -958.94,
+     -977.74
+    ],
+    [
+     -969.6,
+     -849.48
+    ],
+    [
+     -978.93,
+     -741.72
+    ],
+    [
+     -989.19,
+     -637.76
+    ],
+    [
+     -1004.25,
+     -527.77
+    ],
+    [
+     -1024.0,
+     -427.6
+    ]
+   ]
+  },
+  {
+   "id": "way/578429684",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     -1024.0,
+     -319.52
+    ],
+    [
+     -1000.12,
+     -407.25
+    ],
+    [
+     -976.26,
+     -520.93
+    ],
+    [
+     -960.27,
+     -638.83
+    ],
+    [
+     -949.87,
+     -741.45
+    ],
+    [
+     -941.22,
+     -848.03
+    ],
+    [
+     -930.56,
+     -975.38
+    ],
+    [
+     -925.84,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

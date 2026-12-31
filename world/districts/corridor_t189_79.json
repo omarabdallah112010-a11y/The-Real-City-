@@ -1,0 +1,237 @@
+{
+ "id": "corridor_t189_79",
+ "builder": "osm",
+ "name": "Corridor block 189,79",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.7058717,
+  "lat": 25.33739899
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 189,79",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   378,
+   158
+  ],
+  [
+   379,
+   158
+  ],
+  [
+   378,
+   159
+  ],
+  [
+   379,
+   159
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/131056457",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     32.47
+    ],
+    [
+     -985.77,
+     30.01
+    ],
+    [
+     -926.87,
+     23.0
+    ],
+    [
+     -887.42,
+     19.76
+    ],
+    [
+     -831.19,
+     24.61
+    ],
+    [
+     -749.91,
+     33.65
+    ],
+    [
+     -682.75,
+     34.33
+    ],
+    [
+     -648.89,
+     32.98
+    ],
+    [
+     -632.64,
+     30.56
+    ],
+    [
+     -620.91,
+     26.77
+    ],
+    [
+     -608.92,
+     19.76
+    ],
+    [
+     -587.6,
+     5.19
+    ],
+    [
+     -564.42,
+     -7.5
+    ],
+    [
+     -550.02,
+     -12.09
+    ],
+    [
+     -524.7,
+     -10.47
+    ],
+    [
+     -499.92,
+     -8.04
+    ],
+    [
+     -463.41,
+     -0.21
+    ],
+    [
+     -425.03,
+     11.12
+    ],
+    [
+     -397.31,
+     24.08
+    ],
+    [
+     -363.47,
+     40.81
+    ],
+    [
+     -318.96,
+     54.57
+    ],
+    [
+     -213.15,
+     79.12
+    ],
+    [
+     -44.45,
+     93.7
+    ],
+    [
+     115.99,
+     95.32
+    ],
+    [
+     342.52,
+     90.19
+    ],
+    [
+     433.53,
+     87.63
+    ],
+    [
+     453.92,
+     86.82
+    ],
+    [
+     468.98,
+     84.52
+    ],
+    [
+     483.64,
+     80.6
+    ],
+    [
+     555.2,
+     58.21
+    ],
+    [
+     655.4,
+     29.2
+    ],
+    [
+     894.73,
+     -23.69
+    ],
+    [
+     968.28,
+     -39.34
+    ],
+    [
+     984.81,
+     -41.84
+    ],
+    [
+     1004.8,
+     -44.2
+    ],
+    [
+     1024.0,
+     -46.05
+    ]
+   ]
+  },
+  {
+   "id": "way/754537545",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     890.32,
+     -1024.0
+    ],
+    [
+     902.19,
+     -964.38
+    ],
+    [
+     918.72,
+     -887.63
+    ],
+    [
+     939.18,
+     -819.7
+    ],
+    [
+     971.11,
+     -741.86
+    ],
+    [
+     1007.92,
+     -663.31
+    ],
+    [
+     1024.0,
+     -637.16
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

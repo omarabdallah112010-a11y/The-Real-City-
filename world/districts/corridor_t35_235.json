@@ -1,0 +1,205 @@
+{
+ "id": "corridor_t35_235",
+ "builder": "osm",
+ "name": "Corridor block 35,235",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.53170683,
+  "lat": 22.46738945
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 35,235",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   70,
+   470
+  ],
+  [
+   71,
+   470
+  ],
+  [
+   70,
+   471
+  ],
+  [
+   71,
+   471
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/7856619",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     1024.0,
+     -516.27
+    ],
+    [
+     964.95,
+     -655.1
+    ],
+    [
+     906.84,
+     -791.68
+    ],
+    [
+     882.04,
+     -853.61
+    ],
+    [
+     812.73,
+     -1017.84
+    ],
+    [
+     810.12,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/750724755",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     719.85,
+     -538.91
+    ],
+    [
+     717.42,
+     -538.54
+    ],
+    [
+     714.12,
+     -538.68
+    ],
+    [
+     710.89,
+     -539.34
+    ],
+    [
+     698.14,
+     -542.54
+    ],
+    [
+     692.69,
+     -541.57
+    ],
+    [
+     687.94,
+     -538.69
+    ],
+    [
+     684.48,
+     -534.24
+    ],
+    [
+     683.64,
+     -530.8
+    ],
+    [
+     684.07,
+     -527.28
+    ],
+    [
+     686.05,
+     -523.82
+    ],
+    [
+     689.12,
+     -521.35
+    ],
+    [
+     692.86,
+     -520.21
+    ],
+    [
+     696.73,
+     -520.58
+    ],
+    [
+     711.28,
+     -528.81
+    ],
+    [
+     714.44,
+     -531.31
+    ],
+    [
+     717.58,
+     -534.12
+    ],
+    [
+     720.81,
+     -537.04
+    ],
+    [
+     721.12,
+     -537.67
+    ],
+    [
+     721.01,
+     -538.36
+    ],
+    [
+     720.51,
+     -538.84
+    ],
+    [
+     719.85,
+     -538.91
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/750724756",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     964.95,
+     -655.1
+    ],
+    [
+     765.12,
+     -562.68
+    ],
+    [
+     758.36,
+     -559.25
+    ],
+    [
+     752.13,
+     -555.78
+    ],
+    [
+     721.01,
+     -538.36
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

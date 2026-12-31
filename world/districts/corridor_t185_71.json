@@ -1,0 +1,173 @@
+{
+ "id": "corridor_t185_71",
+ "builder": "osm",
+ "name": "Corridor block 185,71",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.62342586,
+  "lat": 25.48457896
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 185,71",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   370,
+   142
+  ],
+  [
+   371,
+   142
+  ],
+  [
+   370,
+   143
+  ],
+  [
+   371,
+   143
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/754537545",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     -1024.0,
+     137.62
+    ],
+    [
+     -446.88,
+     642.65
+    ],
+    [
+     -30.22,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/916895769",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -44.88
+    ],
+    [
+     -1014.04,
+     -48.08
+    ],
+    [
+     -937.92,
+     -56.16
+    ],
+    [
+     -824.54,
+     -54.55
+    ],
+    [
+     -707.97,
+     -44.32
+    ],
+    [
+     -648.35,
+     -42.71
+    ],
+    [
+     -555.2,
+     -84.7
+    ],
+    [
+     -490.8,
+     -104.61
+    ],
+    [
+     -371.57,
+     -128.83
+    ],
+    [
+     -289.6,
+     -160.06
+    ],
+    [
+     -224.65,
+     -187.51
+    ],
+    [
+     -153.87,
+     -188.04
+    ],
+    [
+     -78.28,
+     -194.51
+    ],
+    [
+     -13.34,
+     -203.12
+    ],
+    [
+     75.01,
+     -252.64
+    ],
+    [
+     156.46,
+     -294.63
+    ],
+    [
+     257.05,
+     -335.01
+    ],
+    [
+     377.89,
+     -382.91
+    ],
+    [
+     446.55,
+     -421.14
+    ],
+    [
+     525.86,
+     -469.58
+    ],
+    [
+     652.01,
+     -510.49
+    ],
+    [
+     792.27,
+     -570.08
+    ],
+    [
+     879.5,
+     -692.22
+    ],
+    [
+     1024.0,
+     -841.57
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

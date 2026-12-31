@@ -1,0 +1,120 @@
+{
+ "id": "corridor_t-214_-254",
+ "builder": "osm",
+ "name": "Corridor block -214,-254",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.39945326,
+  "lat": 31.46376549
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -214,-254",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -428,
+   -508
+  ],
+  [
+   -427,
+   -508
+  ],
+  [
+   -428,
+   -507
+  ],
+  [
+   -427,
+   -507
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/638155176",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     1024.0,
+     205.19
+    ],
+    [
+     857.08,
+     141.12
+    ],
+    [
+     826.97,
+     129.15
+    ],
+    [
+     798.86,
+     118.45
+    ],
+    [
+     513.42,
+     13.28
+    ],
+    [
+     39.29,
+     -161.95
+    ],
+    [
+     -1024.0,
+     -554.93
+    ]
+   ]
+  },
+  {
+   "id": "way/639719515",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     -1024.0,
+     -528.45
+    ],
+    [
+     31.84,
+     -137.76
+    ],
+    [
+     503.82,
+     35.93
+    ],
+    [
+     789.04,
+     141.27
+    ],
+    [
+     818.57,
+     152.33
+    ],
+    [
+     847.75,
+     163.54
+    ],
+    [
+     1024.0,
+     228.32
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

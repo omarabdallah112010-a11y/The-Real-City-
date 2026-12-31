@@ -1,0 +1,97 @@
+{
+ "id": "corridor_t-213_-198",
+ "builder": "osm",
+ "name": "Corridor block -213,-198",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.42006472,
+  "lat": 30.43350566
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -213,-198",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -426,
+   -396
+  ],
+  [
+   -425,
+   -396
+  ],
+  [
+   -426,
+   -395
+  ],
+  [
+   -425,
+   -395
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     1024.0,
+     35.59
+    ],
+    [
+     938.63,
+     98.79
+    ],
+    [
+     802.21,
+     198.72
+    ],
+    [
+     612.99,
+     337.69
+    ],
+    [
+     480.9,
+     436.96
+    ],
+    [
+     348.54,
+     536.54
+    ],
+    [
+     194.35,
+     651.79
+    ],
+    [
+     61.92,
+     751.38
+    ],
+    [
+     -150.35,
+     910.86
+    ],
+    [
+     -300.84,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

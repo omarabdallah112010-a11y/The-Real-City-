@@ -1,0 +1,167 @@
+{
+ "id": "corridor_t105_119",
+ "builder": "osm",
+ "name": "Corridor block 105,119",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.97450904,
+  "lat": 24.60149911
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 105,119",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   210,
+   238
+  ],
+  [
+   211,
+   238
+  ],
+  [
+   210,
+   239
+  ],
+  [
+   211,
+   239
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 3,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/1014521312",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -721.13
+    ],
+    [
+     983.54,
+     -783.63
+    ],
+    [
+     944.19,
+     -845.6
+    ],
+    [
+     897.41,
+     -919.21
+    ],
+    [
+     833.57,
+     -1012.67
+    ],
+    [
+     826.31,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1014521314",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     798.64,
+     -1024.0
+    ],
+    [
+     835.75,
+     -968.16
+    ],
+    [
+     914.46,
+     -850.68
+    ],
+    [
+     976.66,
+     -752.61
+    ],
+    [
+     1010.56,
+     -695.35
+    ],
+    [
+     1016.0,
+     -683.52
+    ],
+    [
+     1019.26,
+     -662.84
+    ],
+    [
+     1019.26,
+     -648.61
+    ],
+    [
+     1022.53,
+     -622.56
+    ],
+    [
+     1022.89,
+     -478.5
+    ],
+    [
+     1024.0,
+     -420.25
+    ]
+   ]
+  },
+  {
+   "id": "way/1014521314",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -343.98
+    ],
+    [
+     1022.89,
+     -153.4
+    ],
+    [
+     1024.0,
+     -126.47
+    ]
+   ]
+  },
+  {
+   "id": "way/1015845086",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     455.26
+    ],
+    [
+     -835.51,
+     455.26
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

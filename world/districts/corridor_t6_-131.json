@@ -1,0 +1,359 @@
+{
+ "id": "corridor_t6_-131",
+ "builder": "osm",
+ "name": "Corridor block 6,-131",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.93397449,
+  "lat": 29.20087336
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 6,-131",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   12,
+   -262
+  ],
+  [
+   13,
+   -262
+  ],
+  [
+   12,
+   -261
+  ],
+  [
+   13,
+   -261
+  ]
+ ],
+ "road_class_counts": {
+  "service": 4
+ },
+ "roads": [
+  {
+   "id": "way/1150455338",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -807.4,
+     492.72
+    ],
+    [
+     -807.33,
+     511.84
+    ],
+    [
+     -817.31,
+     528.3
+    ],
+    [
+     -840.44,
+     564.8
+    ],
+    [
+     -860.42,
+     584.33
+    ],
+    [
+     -884.6,
+     583.82
+    ],
+    [
+     -924.03,
+     567.37
+    ],
+    [
+     -953.99,
+     570.96
+    ],
+    [
+     -1020.75,
+     565.83
+    ],
+    [
+     -1024.0,
+     567.33
+    ]
+   ]
+  },
+  {
+   "id": "way/1150455338",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     450.79
+    ],
+    [
+     -881.97,
+     466.09
+    ],
+    [
+     -854.11,
+     457.86
+    ],
+    [
+     -827.37,
+     503.86
+    ]
+   ]
+  },
+  {
+   "id": "way/1150455339",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     538.02
+    ],
+    [
+     -901.22,
+     539.52
+    ],
+    [
+     -877.95,
+     531.92
+    ],
+    [
+     -827.37,
+     503.86
+    ],
+    [
+     -807.4,
+     492.72
+    ],
+    [
+     -753.36,
+     463.64
+    ]
+   ]
+  },
+  {
+   "id": "way/1150455348",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     692.61
+    ],
+    [
+     -1019.05,
+     695.11
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1150455336",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     815.99,
+     -83.2
+    ],
+    [
+     812.76,
+     -46.61
+    ],
+    [
+     838.78,
+     -44.42
+    ],
+    [
+     842.01,
+     -81.01
+    ]
+   ]
+  },
+  {
+   "id": "way/1150455340",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -723.82,
+     537.69
+    ],
+    [
+     -716.62,
+     552.25
+    ],
+    [
+     -682.91,
+     536.3
+    ],
+    [
+     -690.1,
+     521.75
+    ]
+   ]
+  },
+  {
+   "id": "way/1150455341",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -891.52,
+     313.94
+    ],
+    [
+     -884.49,
+     328.81
+    ],
+    [
+     -854.76,
+     315.39
+    ],
+    [
+     -861.79,
+     300.5
+    ]
+   ]
+  },
+  {
+   "id": "way/1150455342",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -813.09,
+     321.23
+    ],
+    [
+     -826.61,
+     296.91
+    ],
+    [
+     -804.49,
+     285.14
+    ],
+    [
+     -790.96,
+     309.46
+    ]
+   ]
+  },
+  {
+   "id": "way/1150455343",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -685.86,
+     312.18
+    ],
+    [
+     -680.28,
+     323.72
+    ],
+    [
+     -667.9,
+     318.01
+    ],
+    [
+     -673.48,
+     306.47
+    ]
+   ]
+  },
+  {
+   "id": "way/1150455344",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -669.24,
+     350.49
+    ],
+    [
+     -663.67,
+     362.03
+    ],
+    [
+     -651.29,
+     356.32
+    ],
+    [
+     -656.86,
+     344.77
+    ]
+   ]
+  },
+  {
+   "id": "way/1150455345",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -642.77,
+     391.54
+    ],
+    [
+     -637.21,
+     403.08
+    ],
+    [
+     -624.83,
+     397.37
+    ],
+    [
+     -630.39,
+     385.83
+    ]
+   ]
+  },
+  {
+   "id": "way/1150455346",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -640.03,
+     546.42
+    ],
+    [
+     -634.47,
+     557.96
+    ],
+    [
+     -622.09,
+     552.25
+    ],
+    [
+     -627.65,
+     540.71
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

@@ -1,0 +1,203 @@
+{
+ "id": "corridor_t88_-171",
+ "builder": "osm",
+ "name": "Corridor block 88,-171",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.62411422,
+  "lat": 29.93677324
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 88,-171",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   176,
+   -342
+  ],
+  [
+   177,
+   -342
+  ],
+  [
+   176,
+   -341
+  ],
+  [
+   177,
+   -341
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/648586137",
+   "class": "trunk",
+   "name": "طريق نفق الشهيد احمد حمدى, رأس سدر",
+   "centreline": [
+    [
+     -920.65,
+     1024.0
+    ],
+    [
+     -919.69,
+     860.94
+    ],
+    [
+     -911.43,
+     585.23
+    ],
+    [
+     -907.82,
+     427.39
+    ],
+    [
+     -904.16,
+     252.15
+    ],
+    [
+     -899.84,
+     86.74
+    ],
+    [
+     -895.84,
+     39.79
+    ],
+    [
+     -891.58,
+     -2.26
+    ],
+    [
+     -889.7,
+     -30.34
+    ],
+    [
+     -884.9,
+     -67.98
+    ],
+    [
+     -881.98,
+     -152.2
+    ],
+    [
+     -882.51,
+     -189.46
+    ],
+    [
+     -884.64,
+     -229.18
+    ],
+    [
+     -889.17,
+     -317.53
+    ],
+    [
+     -891.04,
+     -402.93
+    ],
+    [
+     -888.71,
+     -627.96
+    ],
+    [
+     -884.38,
+     -961.52
+    ],
+    [
+     -883.64,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/769974858",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -932.69,
+     253.47
+    ],
+    [
+     -1024.0,
+     245.26
+    ]
+   ]
+  },
+  {
+   "id": "way/769975063",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     424.05
+    ],
+    [
+     -936.27,
+     426.86
+    ]
+   ]
+  },
+  {
+   "id": "way/1188417615",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ الدولي",
+   "centreline": [
+    [
+     -908.77,
+     -1024.0
+    ],
+    [
+     -910.76,
+     -934.6
+    ],
+    [
+     -915.57,
+     -627.25
+    ],
+    [
+     -919.82,
+     -407.06
+    ],
+    [
+     -924.62,
+     -186.1
+    ],
+    [
+     -932.69,
+     253.47
+    ],
+    [
+     -936.27,
+     426.86
+    ],
+    [
+     -942.47,
+     753.68
+    ],
+    [
+     -948.05,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

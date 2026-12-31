@@ -1,0 +1,283 @@
+{
+ "id": "corridor_t-252_-149",
+ "builder": "osm",
+ "name": "Corridor block -252,-149",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 25.61621777,
+  "lat": 29.53202831
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -252,-149",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -504,
+   -298
+  ],
+  [
+   -503,
+   -298
+  ],
+  [
+   -504,
+   -297
+  ],
+  [
+   -503,
+   -297
+  ]
+ ],
+ "road_class_counts": {
+  "track": 3,
+  "trunk": 1,
+  "unclassified": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/204592884",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -817.02
+    ],
+    [
+     -915.23,
+     -761.59
+    ],
+    [
+     -748.93,
+     -720.96
+    ],
+    [
+     -355.62,
+     -563.31
+    ],
+    [
+     -313.05,
+     -546.24
+    ],
+    [
+     -246.3,
+     -519.48
+    ],
+    [
+     -86.87,
+     -452.36
+    ],
+    [
+     80.5,
+     -382.21
+    ],
+    [
+     255.81,
+     -330.89
+    ],
+    [
+     419.98,
+     -191.64
+    ],
+    [
+     423.71,
+     -170.34
+    ],
+    [
+     407.73,
+     -144.88
+    ],
+    [
+     416.79,
+     -102.79
+    ],
+    [
+     464.22,
+     66.07
+    ],
+    [
+     486.61,
+     253.64
+    ],
+    [
+     492.47,
+     328.98
+    ],
+    [
+     480.75,
+     408.49
+    ],
+    [
+     479.15,
+     617.37
+    ],
+    [
+     444.5,
+     742.07
+    ]
+   ]
+  },
+  {
+   "id": "way/204592885",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     17.0,
+     -784.99
+    ],
+    [
+     167.38,
+     -789.02
+    ],
+    [
+     275.0,
+     -782.37
+    ],
+    [
+     342.22,
+     -771.37
+    ],
+    [
+     441.84,
+     -776.14
+    ],
+    [
+     551.69,
+     -749.54
+    ],
+    [
+     652.91,
+     -739.25
+    ],
+    [
+     781.43,
+     -735.0
+    ],
+    [
+     850.66,
+     -745.48
+    ],
+    [
+     1005.77,
+     -746.01
+    ],
+    [
+     1024.0,
+     -748.06
+    ]
+   ]
+  },
+  {
+   "id": "way/1149389526",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -1024.0,
+     271.28
+    ],
+    [
+     -981.85,
+     217.19
+    ],
+    [
+     -930.9,
+     151.8
+    ],
+    [
+     -355.62,
+     -563.31
+    ],
+    [
+     13.0,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1176025288",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -981.85,
+     217.19
+    ],
+    [
+     -1024.0,
+     228.21
+    ]
+   ]
+  },
+  {
+   "id": "way/1188171812",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -1005.88,
+     -1024.0
+    ],
+    [
+     -1024.0,
+     -999.53
+    ]
+   ]
+  },
+  {
+   "id": "way/1222198195",
+   "class": "construction",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -1024.0,
+     346.77
+    ],
+    [
+     -987.21,
+     302.47
+    ],
+    [
+     -867.81,
+     143.47
+    ],
+    [
+     -726.03,
+     -34.75
+    ],
+    [
+     -527.74,
+     -277.91
+    ],
+    [
+     -313.05,
+     -546.24
+    ],
+    [
+     -130.65,
+     -774.03
+    ],
+    [
+     69.21,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

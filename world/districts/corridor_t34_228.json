@@ -1,0 +1,137 @@
+{
+ "id": "corridor_t34_228",
+ "builder": "osm",
+ "name": "Corridor block 34,228",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.51109537,
+  "lat": 22.59617193
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 34,228",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   68,
+   456
+  ],
+  [
+   69,
+   456
+  ],
+  [
+   68,
+   457
+  ],
+  [
+   69,
+   457
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/7856619",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     -282.55,
+     1024.0
+    ],
+    [
+     -289.26,
+     994.95
+    ],
+    [
+     -300.29,
+     946.4
+    ],
+    [
+     -305.74,
+     922.14
+    ],
+    [
+     -310.98,
+     898.46
+    ],
+    [
+     -344.75,
+     750.07
+    ],
+    [
+     -378.08,
+     602.11
+    ],
+    [
+     -393.41,
+     539.26
+    ],
+    [
+     -407.33,
+     476.06
+    ],
+    [
+     -444.83,
+     309.3
+    ],
+    [
+     -486.74,
+     126.37
+    ],
+    [
+     -509.26,
+     29.69
+    ],
+    [
+     -544.57,
+     -124.13
+    ],
+    [
+     -561.17,
+     -194.63
+    ],
+    [
+     -576.95,
+     -264.93
+    ],
+    [
+     -617.0,
+     -445.0
+    ],
+    [
+     -676.1,
+     -704.53
+    ],
+    [
+     -713.98,
+     -868.32
+    ],
+    [
+     -739.83,
+     -981.41
+    ],
+    [
+     -749.33,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

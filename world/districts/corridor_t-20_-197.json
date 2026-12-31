@@ -1,0 +1,211 @@
+{
+ "id": "corridor_t-20_-197",
+ "builder": "osm",
+ "name": "Corridor block -20,-197",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.39807653,
+  "lat": 30.41510816
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -20,-197",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -40,
+   -394
+  ],
+  [
+   -39,
+   -394
+  ],
+  [
+   -40,
+   -393
+  ],
+  [
+   -39,
+   -393
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "unclassified": 2,
+  "secondary_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/211818378",
+   "class": "secondary",
+   "name": "طريق الرست",
+   "centreline": [
+    [
+     1024.0,
+     -458.4
+    ],
+    [
+     806.36,
+     -331.56
+    ],
+    [
+     650.99,
+     -242.47
+    ],
+    [
+     589.45,
+     -208.49
+    ],
+    [
+     539.06,
+     -182.98
+    ],
+    [
+     435.92,
+     -134.58
+    ],
+    [
+     229.11,
+     -31.59
+    ],
+    [
+     48.41,
+     55.71
+    ],
+    [
+     -199.17,
+     176.73
+    ],
+    [
+     -308.71,
+     230.55
+    ],
+    [
+     -812.27,
+     478.79
+    ],
+    [
+     -1024.0,
+     583.18
+    ]
+   ]
+  },
+  {
+   "id": "way/211818594",
+   "class": "secondary",
+   "name": "طريق الرست",
+   "centreline": [
+    [
+     -1024.0,
+     598.48
+    ],
+    [
+     -804.56,
+     492.93
+    ],
+    [
+     -337.23,
+     268.14
+    ],
+    [
+     -266.33,
+     232.22
+    ],
+    [
+     -227.83,
+     213.04
+    ],
+    [
+     -14.75,
+     108.76
+    ],
+    [
+     249.36,
+     -20.25
+    ],
+    [
+     541.45,
+     -161.87
+    ],
+    [
+     603.55,
+     -194.06
+    ],
+    [
+     664.58,
+     -227.79
+    ],
+    [
+     1024.0,
+     -436.93
+    ]
+   ]
+  },
+  {
+   "id": "way/741980530",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -611.02
+    ],
+    [
+     907.37,
+     -734.77
+    ],
+    [
+     799.44,
+     -848.57
+    ],
+    [
+     635.79,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/748816236",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     -804.56,
+     492.93
+    ],
+    [
+     -812.27,
+     478.79
+    ]
+   ]
+  },
+  {
+   "id": "way/1464596153",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     719.04,
+     -1024.0
+    ],
+    [
+     1024.0,
+     -691.47
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

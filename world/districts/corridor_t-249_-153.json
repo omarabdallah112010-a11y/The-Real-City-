@@ -1,0 +1,125 @@
+{
+ "id": "corridor_t-249_-153",
+ "builder": "osm",
+ "name": "Corridor block -249,-153",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 25.67805216,
+  "lat": 29.6056183
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -249,-153",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -498,
+   -306
+  ],
+  [
+   -497,
+   -306
+  ],
+  [
+   -498,
+   -305
+  ],
+  [
+   -497,
+   -305
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -274.57,
+     -1024.0
+    ],
+    [
+     -404.97,
+     -869.88
+    ],
+    [
+     -876.18,
+     -311.83
+    ],
+    [
+     -949.9,
+     -225.24
+    ],
+    [
+     -1015.33,
+     -148.92
+    ],
+    [
+     -1024.0,
+     -138.66
+    ]
+   ]
+  },
+  {
+   "id": "way/1222198195",
+   "class": "construction",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -1024.0,
+     -60.87
+    ],
+    [
+     -981.33,
+     -109.62
+    ],
+    [
+     -871.13,
+     -238.7
+    ],
+    [
+     -784.65,
+     -348.3
+    ],
+    [
+     -707.0,
+     -441.15
+    ],
+    [
+     -611.68,
+     -550.74
+    ],
+    [
+     -443.82,
+     -751.83
+    ],
+    [
+     -313.17,
+     -905.81
+    ],
+    [
+     -212.94,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

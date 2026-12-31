@@ -1,0 +1,156 @@
+{
+ "id": "corridor_t-30_81",
+ "builder": "osm",
+ "name": "Corridor block -30,81",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.19196193,
+  "lat": 25.30060399
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -30,81",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -60,
+   162
+  ],
+  [
+   -59,
+   162
+  ],
+  [
+   -60,
+   163
+  ],
+  [
+   -59,
+   163
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "service": 2,
+  "unclassified": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/415629310",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -212.73
+    ],
+    [
+     -926.93,
+     -290.12
+    ],
+    [
+     -923.85,
+     -293.74
+    ],
+    [
+     -921.57,
+     -297.55
+    ],
+    [
+     -919.77,
+     -301.61
+    ],
+    [
+     -918.5,
+     -305.88
+    ]
+   ]
+  },
+  {
+   "id": "way/415629337",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -398.91
+    ],
+    [
+     -1002.84,
+     -398.64
+    ]
+   ]
+  },
+  {
+   "id": "way/696752697",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -812.97,
+     -196.23
+    ],
+    [
+     -918.5,
+     -305.88
+    ],
+    [
+     -1002.84,
+     -398.64
+    ],
+    [
+     -1024.0,
+     -420.27
+    ]
+   ]
+  },
+  {
+   "id": "way/873450130",
+   "class": "trunk",
+   "name": "طريق الخارجه, موط",
+   "centreline": [
+    [
+     -1024.0,
+     -34.36
+    ],
+    [
+     -812.97,
+     -196.23
+    ],
+    [
+     264.77,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/885851164",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -684.62
+    ],
+    [
+     -990.68,
+     -627.26
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

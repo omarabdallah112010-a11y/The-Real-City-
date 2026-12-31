@@ -1,0 +1,121 @@
+{
+ "id": "corridor_t-232_-175",
+ "builder": "osm",
+ "name": "Corridor block -232,-175",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.02844698,
+  "lat": 30.01036323
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -232,-175",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -464,
+   -350
+  ],
+  [
+   -463,
+   -350
+  ],
+  [
+   -464,
+   -349
+  ],
+  [
+   -463,
+   -349
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "unclassified": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -831.14,
+     -1024.0
+    ],
+    [
+     -833.35,
+     -1020.7
+    ],
+    [
+     -908.73,
+     -905.35
+    ],
+    [
+     -1024.0,
+     -725.34
+    ]
+   ]
+  },
+  {
+   "id": "way/415112969",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -908.73,
+     -905.35
+    ],
+    [
+     -988.84,
+     -952.87
+    ],
+    [
+     -1024.0,
+     -976.13
+    ]
+   ]
+  },
+  {
+   "id": "way/1222198195",
+   "class": "construction",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -1024.0,
+     -634.78
+    ],
+    [
+     -885.71,
+     -847.74
+    ],
+    [
+     -832.68,
+     -933.58
+    ],
+    [
+     -787.64,
+     -1004.15
+    ],
+    [
+     -773.65,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

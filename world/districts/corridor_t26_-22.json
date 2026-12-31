@@ -1,0 +1,213 @@
+{
+ "id": "corridor_t26_-22",
+ "builder": "osm",
+ "name": "Corridor block 26,-22",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.34620369,
+  "lat": 27.19554619
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 26,-22",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   52,
+   -44
+  ],
+  [
+   53,
+   -44
+  ],
+  [
+   52,
+   -43
+  ],
+  [
+   53,
+   -43
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "unclassified": 1,
+  "service": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/611879491",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     -1024.0,
+     -574.03
+    ],
+    [
+     -974.05,
+     -464.45
+    ],
+    [
+     -820.2,
+     -128.95
+    ],
+    [
+     -697.04,
+     138.58
+    ],
+    [
+     -684.12,
+     166.39
+    ],
+    [
+     -671.94,
+     194.53
+    ],
+    [
+     -660.5,
+     222.97
+    ],
+    [
+     -649.91,
+     251.73
+    ],
+    [
+     -641.44,
+     282.96
+    ],
+    [
+     -634.5,
+     314.57
+    ],
+    [
+     -629.07,
+     346.46
+    ],
+    [
+     -625.19,
+     378.57
+    ],
+    [
+     -622.85,
+     410.85
+    ],
+    [
+     -622.07,
+     443.18
+    ],
+    [
+     -627.42,
+     521.76
+    ],
+    [
+     -659.11,
+     734.47
+    ],
+    [
+     -698.22,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/758101429",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -627.42,
+     521.76
+    ],
+    [
+     -642.23,
+     523.39
+    ],
+    [
+     -656.49,
+     525.52
+    ],
+    [
+     -669.95,
+     528.83
+    ],
+    [
+     -686.08,
+     532.95
+    ],
+    [
+     -738.98,
+     548.63
+    ],
+    [
+     -970.84,
+     621.39
+    ],
+    [
+     -1024.0,
+     637.2
+    ]
+   ]
+  },
+  {
+   "id": "way/770268173",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -109.48,
+     -930.08
+    ],
+    [
+     -167.84,
+     -938.04
+    ]
+   ]
+  },
+  {
+   "id": "way/770268174",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -974.05,
+     -464.45
+    ],
+    [
+     -936.99,
+     -472.25
+    ],
+    [
+     -896.48,
+     -478.62
+    ],
+    [
+     -880.49,
+     -485.0
+    ],
+    [
+     -131.07,
+     -526.95
+    ],
+    [
+     -167.84,
+     -938.04
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

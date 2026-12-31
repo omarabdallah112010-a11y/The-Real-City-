@@ -1,0 +1,175 @@
+{
+ "id": "corridor_t-3_-116",
+ "builder": "osm",
+ "name": "Corridor block -3,-116",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.74847135,
+  "lat": 28.92491091
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -3,-116",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -6,
+   -232
+  ],
+  [
+   -5,
+   -232
+  ],
+  [
+   -6,
+   -231
+  ],
+  [
+   -5,
+   -231
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2,
+  "motorway_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/100717348",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     1013.21,
+     -1024.0
+    ],
+    [
+     287.03,
+     974.65
+    ],
+    [
+     268.95,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/773649033",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     312.57,
+     1024.0
+    ],
+    [
+     326.05,
+     987.15
+    ],
+    [
+     435.5,
+     682.57
+    ],
+    [
+     1024.0,
+     -936.73
+    ]
+   ]
+  },
+  {
+   "id": "way/917428756",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     990.38,
+     -1024.0
+    ],
+    [
+     266.78,
+     965.79
+    ],
+    [
+     245.42,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/917878399",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     333.78,
+     1024.0
+    ],
+    [
+     344.81,
+     993.78
+    ],
+    [
+     415.85,
+     795.37
+    ],
+    [
+     1024.0,
+     -876.71
+    ]
+   ]
+  },
+  {
+   "id": "way/1138010054",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     415.85,
+     795.37
+    ],
+    [
+     416.95,
+     783.63
+    ],
+    [
+     418.02,
+     775.8
+    ],
+    [
+     420.29,
+     763.91
+    ],
+    [
+     432.95,
+     709.93
+    ],
+    [
+     434.41,
+     702.09
+    ],
+    [
+     435.61,
+     692.82
+    ],
+    [
+     435.5,
+     682.57
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

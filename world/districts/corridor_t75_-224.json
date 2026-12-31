@@ -1,0 +1,204 @@
+{
+ "id": "corridor_t75_-224",
+ "builder": "osm",
+ "name": "Corridor block 75,-224",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.35616524,
+  "lat": 30.91184058
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 75,-224",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   150,
+   -448
+  ],
+  [
+   151,
+   -448
+  ],
+  [
+   150,
+   -447
+  ],
+  [
+   151,
+   -447
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "primary_link": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/382970992",
+   "class": "primary",
+   "name": "طريق بورسعيد, القنطره شرق",
+   "centreline": [
+    [
+     -800.92,
+     1024.0
+    ],
+    [
+     -803.46,
+     959.51
+    ],
+    [
+     -808.21,
+     809.87
+    ],
+    [
+     -814.25,
+     652.65
+    ],
+    [
+     -814.71,
+     623.58
+    ],
+    [
+     -816.12,
+     579.38
+    ],
+    [
+     -826.38,
+     321.6
+    ],
+    [
+     -834.99,
+     77.6
+    ],
+    [
+     -846.1,
+     -224.82
+    ],
+    [
+     -851.16,
+     -374.16
+    ],
+    [
+     -855.4,
+     -509.12
+    ],
+    [
+     -859.79,
+     -613.11
+    ],
+    [
+     -872.22,
+     -958.45
+    ],
+    [
+     -874.36,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/703231777",
+   "class": "primary",
+   "name": "طريق بورسعيد, القنطره شرق",
+   "centreline": [
+    [
+     -891.45,
+     -1024.0
+    ],
+    [
+     -889.57,
+     -970.96
+    ],
+    [
+     -884.74,
+     -827.82
+    ],
+    [
+     -879.19,
+     -671.78
+    ],
+    [
+     -873.02,
+     -508.85
+    ],
+    [
+     -857.87,
+     -108.23
+    ],
+    [
+     -846.37,
+     181.73
+    ],
+    [
+     -835.48,
+     497.89
+    ],
+    [
+     -832.11,
+     589.69
+    ],
+    [
+     -830.11,
+     654.19
+    ],
+    [
+     -828.25,
+     696.33
+    ],
+    [
+     -816.55,
+     1018.59
+    ],
+    [
+     -816.38,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/703231779",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     -855.4,
+     -509.12
+    ],
+    [
+     -873.02,
+     -508.85
+    ]
+   ]
+  },
+  {
+   "id": "way/855260994",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -873.02,
+     -508.85
+    ],
+    [
+     -885.34,
+     -508.85
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

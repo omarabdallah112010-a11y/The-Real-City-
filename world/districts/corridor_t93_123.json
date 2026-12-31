@@ -1,0 +1,289 @@
+{
+ "id": "corridor_t93_123",
+ "builder": "osm",
+ "name": "Corridor block 93,123",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.72717152,
+  "lat": 24.52790912
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 93,123",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   186,
+   246
+  ],
+  [
+   187,
+   246
+  ],
+  [
+   186,
+   247
+  ],
+  [
+   187,
+   247
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "service": 4
+ },
+ "roads": [
+  {
+   "id": "way/34421840",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     704.35,
+     1024.0
+    ],
+    [
+     636.07,
+     654.65
+    ],
+    [
+     615.13,
+     541.34
+    ],
+    [
+     582.22,
+     373.59
+    ],
+    [
+     518.25,
+     22.9
+    ],
+    [
+     445.38,
+     -378.38
+    ],
+    [
+     415.54,
+     -530.45
+    ],
+    [
+     359.28,
+     -842.44
+    ],
+    [
+     325.6,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/113033635",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     292.97,
+     -1024.0
+    ],
+    [
+     315.75,
+     -902.0
+    ],
+    [
+     352.02,
+     -711.7
+    ],
+    [
+     360.2,
+     -668.78
+    ],
+    [
+     381.88,
+     -555.04
+    ],
+    [
+     506.31,
+     126.42
+    ],
+    [
+     595.99,
+     605.45
+    ],
+    [
+     669.65,
+     996.4
+    ],
+    [
+     674.53,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1230530633",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     185.26,
+     -616.43
+    ],
+    [
+     190.61,
+     -652.43
+    ],
+    [
+     192.68,
+     -657.48
+    ],
+    [
+     196.0,
+     -661.79
+    ],
+    [
+     200.3,
+     -665.07
+    ],
+    [
+     205.31,
+     -667.06
+    ],
+    [
+     327.85,
+     -685.84
+    ]
+   ]
+  },
+  {
+   "id": "way/1230530634",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     327.85,
+     -685.84
+    ],
+    [
+     334.17,
+     -685.38
+    ],
+    [
+     340.33,
+     -683.88
+    ],
+    [
+     346.18,
+     -681.38
+    ],
+    [
+     351.5,
+     -677.98
+    ],
+    [
+     356.22,
+     -673.74
+    ],
+    [
+     360.2,
+     -668.78
+    ]
+   ]
+  },
+  {
+   "id": "way/1230530635",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     352.02,
+     -711.7
+    ],
+    [
+     351.19,
+     -707.28
+    ],
+    [
+     349.71,
+     -703.05
+    ],
+    [
+     347.63,
+     -699.08
+    ],
+    [
+     344.96,
+     -695.49
+    ],
+    [
+     341.8,
+     -692.35
+    ],
+    [
+     337.56,
+     -689.34
+    ],
+    [
+     332.86,
+     -687.15
+    ],
+    [
+     327.85,
+     -685.84
+    ]
+   ]
+  },
+  {
+   "id": "way/1230530666",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     723.33,
+     650.0
+    ],
+    [
+     714.93,
+     652.42
+    ],
+    [
+     706.38,
+     654.34
+    ],
+    [
+     697.75,
+     655.7
+    ],
+    [
+     687.82,
+     656.59
+    ],
+    [
+     677.86,
+     656.78
+    ],
+    [
+     667.9,
+     656.24
+    ],
+    [
+     636.07,
+     654.65
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

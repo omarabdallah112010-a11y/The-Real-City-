@@ -1,0 +1,136 @@
+{
+ "id": "corridor_t93_43",
+ "builder": "osm",
+ "name": "Corridor block 93,43",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.72717152,
+  "lat": 25.99970888
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 93,43",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   186,
+   86
+  ],
+  [
+   187,
+   86
+  ],
+  [
+   186,
+   87
+  ],
+  [
+   187,
+   87
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/888823439",
+   "class": "primary",
+   "name": "طريق قنا, الاقصر الصحراوى الغربى",
+   "centreline": [
+    [
+     1024.0,
+     800.46
+    ],
+    [
+     1011.25,
+     811.64
+    ],
+    [
+     981.04,
+     836.92
+    ],
+    [
+     950.27,
+     861.5
+    ],
+    [
+     918.95,
+     885.38
+    ],
+    [
+     891.66,
+     905.28
+    ],
+    [
+     863.99,
+     924.65
+    ],
+    [
+     835.95,
+     943.46
+    ],
+    [
+     807.55,
+     961.73
+    ],
+    [
+     761.71,
+     990.06
+    ],
+    [
+     715.6,
+     1017.96
+    ],
+    [
+     705.4,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/888823441",
+   "class": "primary",
+   "name": "طريق قنا, الاقصر الصحراوى الغربى",
+   "centreline": [
+    [
+     790.44,
+     1024.0
+    ],
+    [
+     913.89,
+     951.53
+    ],
+    [
+     948.59,
+     930.9
+    ],
+    [
+     982.78,
+     909.4
+    ],
+    [
+     1010.01,
+     891.41
+    ],
+    [
+     1024.0,
+     881.77
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

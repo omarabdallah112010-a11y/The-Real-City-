@@ -1,0 +1,189 @@
+{
+ "id": "corridor_t69_69",
+ "builder": "osm",
+ "name": "Corridor block 69,69",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.23249648,
+  "lat": 25.52137396
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 69,69",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   138,
+   138
+  ],
+  [
+   139,
+   138
+  ],
+  [
+   138,
+   139
+  ],
+  [
+   139,
+   139
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/247610104",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -272.92,
+     -357.64
+    ],
+    [
+     -211.39,
+     -409.85
+    ],
+    [
+     -164.35,
+     -450.26
+    ],
+    [
+     -124.38,
+     -479.49
+    ],
+    [
+     -89.07,
+     -501.86
+    ],
+    [
+     7.02,
+     -554.26
+    ],
+    [
+     42.73,
+     -574.1
+    ],
+    [
+     165.4,
+     -641.86
+    ],
+    [
+     278.33,
+     -705.1
+    ],
+    [
+     352.01,
+     -744.89
+    ],
+    [
+     393.29,
+     -766.71
+    ],
+    [
+     498.72,
+     -823.02
+    ],
+    [
+     527.34,
+     -838.57
+    ],
+    [
+     625.59,
+     -888.22
+    ],
+    [
+     660.98,
+     -905.51
+    ],
+    [
+     808.27,
+     -975.52
+    ],
+    [
+     889.29,
+     -1014.46
+    ],
+    [
+     908.14,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/872255580",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -1024.0,
+     997.09
+    ],
+    [
+     -776.28,
+     551.35
+    ],
+    [
+     -575.32,
+     187.05
+    ],
+    [
+     -395.68,
+     -136.76
+    ],
+    [
+     -272.92,
+     -357.64
+    ],
+    [
+     -68.44,
+     -727.99
+    ],
+    [
+     -41.32,
+     -773.2
+    ],
+    [
+     -12.49,
+     -817.29
+    ],
+    [
+     18.03,
+     -860.23
+    ],
+    [
+     50.16,
+     -901.94
+    ],
+    [
+     83.88,
+     -942.35
+    ],
+    [
+     132.82,
+     -998.46
+    ],
+    [
+     157.57,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

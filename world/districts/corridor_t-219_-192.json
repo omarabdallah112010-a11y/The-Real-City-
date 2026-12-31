@@ -1,0 +1,157 @@
+{
+ "id": "corridor_t-219_-192",
+ "builder": "osm",
+ "name": "Corridor block -219,-192",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.29639596,
+  "lat": 30.32312068
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -219,-192",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -438,
+   -384
+  ],
+  [
+   -437,
+   -384
+  ],
+  [
+   -438,
+   -383
+  ],
+  [
+   -437,
+   -383
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     1024.0,
+     -303.86
+    ],
+    [
+     153.36,
+     283.32
+    ],
+    [
+     -290.11,
+     582.11
+    ],
+    [
+     -464.79,
+     700.73
+    ],
+    [
+     -636.58,
+     817.38
+    ],
+    [
+     -717.71,
+     878.58
+    ],
+    [
+     -790.6,
+     943.64
+    ],
+    [
+     -844.04,
+     1002.04
+    ],
+    [
+     -861.01,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/581339061",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -290.11,
+     582.11
+    ],
+    [
+     -265.07,
+     630.02
+    ],
+    [
+     -195.79,
+     756.18
+    ],
+    [
+     -33.01,
+     966.17
+    ],
+    [
+     20.36,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1222198195",
+   "class": "construction",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -773.3,
+     1024.0
+    ],
+    [
+     -731.24,
+     976.43
+    ],
+    [
+     -682.9,
+     931.52
+    ],
+    [
+     -613.98,
+     872.27
+    ],
+    [
+     -513.12,
+     798.67
+    ],
+    [
+     -265.07,
+     630.02
+    ],
+    [
+     227.65,
+     294.88
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

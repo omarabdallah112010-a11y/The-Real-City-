@@ -1,0 +1,137 @@
+{
+ "id": "corridor_t75_-221",
+ "builder": "osm",
+ "name": "Corridor block 75,-221",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.35616524,
+  "lat": 30.85664809
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 75,-221",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   150,
+   -442
+  ],
+  [
+   151,
+   -442
+  ],
+  [
+   150,
+   -441
+  ],
+  [
+   151,
+   -441
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/97552649",
+   "class": "secondary",
+   "name": "شارع العريش",
+   "centreline": [
+    [
+     -1024.0,
+     -429.29
+    ],
+    [
+     -948.21,
+     -483.19
+    ],
+    [
+     -927.92,
+     -498.5
+    ],
+    [
+     -908.02,
+     -514.3
+    ],
+    [
+     -890.4,
+     -529.02
+    ],
+    [
+     -869.47,
+     -548.3
+    ],
+    [
+     -850.85,
+     -565.47
+    ],
+    [
+     -832.68,
+     -583.08
+    ],
+    [
+     -814.96,
+     -601.11
+    ],
+    [
+     -797.71,
+     -619.56
+    ],
+    [
+     -780.94,
+     -638.42
+    ],
+    [
+     -764.67,
+     -657.67
+    ],
+    [
+     -748.89,
+     -677.29
+    ],
+    [
+     -733.62,
+     -697.28
+    ],
+    [
+     -718.87,
+     -716.62
+    ],
+    [
+     -704.64,
+     -737.31
+    ],
+    [
+     -690.96,
+     -758.34
+    ],
+    [
+     -677.82,
+     -779.69
+    ],
+    [
+     -547.34,
+     -996.18
+    ],
+    [
+     -531.12,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

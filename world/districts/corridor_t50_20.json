@@ -1,0 +1,267 @@
+{
+ "id": "corridor_t50_20",
+ "builder": "osm",
+ "name": "Corridor block 50,20",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.84087874,
+  "lat": 26.42285131
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 50,20",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   100,
+   40
+  ],
+  [
+   101,
+   40
+  ],
+  [
+   100,
+   41
+  ],
+  [
+   101,
+   41
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1,
+  "residential": 3,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/434065085",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -779.93,
+     -50.38
+    ],
+    [
+     -750.33,
+     -67.31
+    ],
+    [
+     -725.58,
+     -86.1
+    ]
+   ]
+  },
+  {
+   "id": "way/434065337",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     350.66,
+     984.22
+    ],
+    [
+     337.94,
+     994.4
+    ],
+    [
+     327.21,
+     1003.01
+    ],
+    [
+     314.48,
+     1012.71
+    ],
+    [
+     300.71,
+     1022.64
+    ],
+    [
+     298.58,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/697961138",
+   "class": "trunk",
+   "name": "طريق اسيوط, قنا الزراعي",
+   "centreline": [
+    [
+     -1024.0,
+     -559.72
+    ],
+    [
+     -1002.21,
+     -529.56
+    ],
+    [
+     -927.99,
+     -428.22
+    ],
+    [
+     -908.26,
+     -399.75
+    ],
+    [
+     -868.29,
+     -337.32
+    ],
+    [
+     -850.7,
+     -306.16
+    ],
+    [
+     -836.84,
+     -278.22
+    ],
+    [
+     -799.53,
+     -198.94
+    ],
+    [
+     -784.48,
+     -171.53
+    ],
+    [
+     -768.62,
+     -144.93
+    ],
+    [
+     -751.56,
+     -120.34
+    ],
+    [
+     -725.58,
+     -86.1
+    ],
+    [
+     -632.56,
+     20.85
+    ],
+    [
+     -567.13,
+     93.18
+    ],
+    [
+     -513.7,
+     146.39
+    ],
+    [
+     -424.42,
+     233.16
+    ],
+    [
+     -330.87,
+     320.07
+    ],
+    [
+     -252.99,
+     392.39
+    ],
+    [
+     48.9,
+     674.37
+    ],
+    [
+     174.03,
+     790.63
+    ],
+    [
+     210.41,
+     826.13
+    ],
+    [
+     243.06,
+     858.75
+    ],
+    [
+     278.1,
+     892.71
+    ],
+    [
+     301.15,
+     918.38
+    ],
+    [
+     324.61,
+     948.06
+    ],
+    [
+     350.66,
+     984.22
+    ],
+    [
+     378.86,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/765130451",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     243.06,
+     858.75
+    ],
+    [
+     228.53,
+     870.24
+    ],
+    [
+     207.87,
+     885.49
+    ],
+    [
+     182.89,
+     903.67
+    ],
+    [
+     152.38,
+     924.6
+    ]
+   ]
+  },
+  {
+   "id": "way/773575039",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -799.53,
+     -198.94
+    ],
+    [
+     -803.4,
+     -132.9
+    ],
+    [
+     -807.39,
+     -96.4
+    ],
+    [
+     -811.52,
+     -35.16
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,161 @@
+{
+ "id": "corridor_t-62_81",
+ "builder": "osm",
+ "name": "Corridor block -62,81",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.5323952,
+  "lat": 25.30060399
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -62,81",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -124,
+   162
+  ],
+  [
+   -123,
+   162
+  ],
+  [
+   -124,
+   163
+  ],
+  [
+   -123,
+   163
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/868710193",
+   "class": "trunk",
+   "name": "طريق الخارجه, موط",
+   "centreline": [
+    [
+     215.43,
+     -1024.0
+    ],
+    [
+     411.64,
+     -952.73
+    ],
+    [
+     431.11,
+     -944.74
+    ],
+    [
+     450.28,
+     -936.03
+    ],
+    [
+     469.13,
+     -926.64
+    ],
+    [
+     487.63,
+     -916.56
+    ],
+    [
+     505.76,
+     -905.82
+    ],
+    [
+     536.97,
+     -885.12
+    ],
+    [
+     556.86,
+     -870.46
+    ],
+    [
+     575.73,
+     -854.5
+    ],
+    [
+     593.51,
+     -837.28
+    ],
+    [
+     610.1,
+     -818.9
+    ],
+    [
+     623.84,
+     -801.75
+    ],
+    [
+     641.09,
+     -777.76
+    ],
+    [
+     657.13,
+     -752.9
+    ],
+    [
+     671.88,
+     -727.24
+    ],
+    [
+     685.31,
+     -700.85
+    ],
+    [
+     878.14,
+     -293.97
+    ],
+    [
+     891.36,
+     -268.01
+    ],
+    [
+     906.16,
+     -242.96
+    ],
+    [
+     922.5,
+     -218.9
+    ],
+    [
+     940.29,
+     -195.92
+    ],
+    [
+     959.49,
+     -174.14
+    ],
+    [
+     980.0,
+     -153.62
+    ],
+    [
+     1013.36,
+     -124.19
+    ],
+    [
+     1024.0,
+     -116.06
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

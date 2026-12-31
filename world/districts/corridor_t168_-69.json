@@ -1,0 +1,184 @@
+{
+ "id": "corridor_t168_-69",
+ "builder": "osm",
+ "name": "Corridor block 168,-69",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.27303103,
+  "lat": 28.06022855
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 168,-69",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   336,
+   -138
+  ],
+  [
+   337,
+   -138
+  ],
+  [
+   336,
+   -137
+  ],
+  [
+   337,
+   -137
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/848007046",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     798.51,
+     -1024.0
+    ],
+    [
+     794.8,
+     -1006.35
+    ],
+    [
+     771.78,
+     -878.76
+    ],
+    [
+     761.93,
+     -819.47
+    ],
+    [
+     755.53,
+     -764.94
+    ],
+    [
+     751.18,
+     -733.2
+    ],
+    [
+     747.21,
+     -701.42
+    ],
+    [
+     743.61,
+     -669.58
+    ],
+    [
+     740.38,
+     -637.72
+    ],
+    [
+     577.05,
+     838.36
+    ],
+    [
+     571.4,
+     878.68
+    ],
+    [
+     564.18,
+     918.76
+    ],
+    [
+     555.39,
+     958.52
+    ],
+    [
+     545.06,
+     997.93
+    ],
+    [
+     537.13,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/848007048",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     566.29,
+     1024.0
+    ],
+    [
+     571.59,
+     1007.44
+    ],
+    [
+     582.73,
+     966.56
+    ],
+    [
+     592.11,
+     925.26
+    ],
+    [
+     599.71,
+     883.59
+    ],
+    [
+     605.52,
+     841.65
+    ],
+    [
+     767.48,
+     -635.67
+    ],
+    [
+     770.82,
+     -667.52
+    ],
+    [
+     774.47,
+     -699.33
+    ],
+    [
+     778.43,
+     -731.1
+    ],
+    [
+     782.71,
+     -762.83
+    ],
+    [
+     789.65,
+     -814.21
+    ],
+    [
+     799.1,
+     -869.8
+    ],
+    [
+     823.22,
+     -1002.98
+    ],
+    [
+     827.65,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

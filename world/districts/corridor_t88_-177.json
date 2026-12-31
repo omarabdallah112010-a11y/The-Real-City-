@@ -1,0 +1,259 @@
+{
+ "id": "corridor_t88_-177",
+ "builder": "osm",
+ "name": "Corridor block 88,-177",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.62411422,
+  "lat": 30.04715822
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 88,-177",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   176,
+   -354
+  ],
+  [
+   177,
+   -354
+  ],
+  [
+   176,
+   -353
+  ],
+  [
+   177,
+   -353
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "track": 1,
+  "trunk_link": 2,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/53457885",
+   "class": "trunk",
+   "name": "طريق رأس سدر, القنطرة شرق",
+   "centreline": [
+    [
+     441.54,
+     -1024.0
+    ],
+    [
+     439.65,
+     -920.83
+    ],
+    [
+     436.98,
+     -789.54
+    ],
+    [
+     429.93,
+     -443.14
+    ],
+    [
+     430.74,
+     -345.04
+    ],
+    [
+     419.94,
+     138.85
+    ],
+    [
+     414.04,
+     452.84
+    ],
+    [
+     412.73,
+     535.55
+    ],
+    [
+     408.44,
+     621.63
+    ],
+    [
+     392.74,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/578934611",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -158.9
+    ],
+    [
+     1021.44,
+     -170.57
+    ]
+   ]
+  },
+  {
+   "id": "way/648586129",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     463.63,
+     450.71
+    ],
+    [
+     457.28,
+     442.81
+    ],
+    [
+     448.36,
+     437.77
+    ],
+    [
+     438.14,
+     436.31
+    ],
+    [
+     428.08,
+     438.63
+    ],
+    [
+     419.64,
+     444.42
+    ],
+    [
+     414.04,
+     452.84
+    ]
+   ]
+  },
+  {
+   "id": "way/648586140",
+   "class": "trunk",
+   "name": "طريق رأس سدر, القنطرة شرق",
+   "centreline": [
+    [
+     418.71,
+     1024.0
+    ],
+    [
+     426.64,
+     879.45
+    ],
+    [
+     435.15,
+     823.3
+    ],
+    [
+     449.32,
+     748.06
+    ],
+    [
+     461.48,
+     648.82
+    ],
+    [
+     467.38,
+     582.86
+    ],
+    [
+     463.63,
+     450.71
+    ],
+    [
+     460.16,
+     320.5
+    ],
+    [
+     473.8,
+     -441.96
+    ],
+    [
+     484.42,
+     -891.11
+    ],
+    [
+     484.16,
+     -978.99
+    ],
+    [
+     485.14,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/750681428",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     473.8,
+     -441.96
+    ],
+    [
+     466.72,
+     -449.22
+    ],
+    [
+     457.31,
+     -453.29
+    ],
+    [
+     447.02,
+     -453.57
+    ],
+    [
+     437.4,
+     -450.01
+    ],
+    [
+     429.93,
+     -443.14
+    ]
+   ]
+  },
+  {
+   "id": "way/754170891",
+   "class": "tertiary",
+   "name": "طريق رأس سدر, البحيرات المرة",
+   "centreline": [
+    [
+     1024.0,
+     -495.44
+    ],
+    [
+     1007.85,
+     -575.3
+    ],
+    [
+     944.82,
+     -889.95
+    ],
+    [
+     917.59,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

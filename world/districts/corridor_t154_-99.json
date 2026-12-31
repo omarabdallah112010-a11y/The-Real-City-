@@ -1,0 +1,324 @@
+{
+ "id": "corridor_t154_-99",
+ "builder": "osm",
+ "name": "Corridor block 154,-99",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.98447059,
+  "lat": 28.61215346
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 154,-99",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   308,
+   -198
+  ],
+  [
+   309,
+   -198
+  ],
+  [
+   308,
+   -197
+  ],
+  [
+   309,
+   -197
+  ]
+ ],
+ "road_class_counts": {
+  "service": 3,
+  "path": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/268133364",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     840.59,
+     -876.92
+    ],
+    [
+     824.06,
+     -875.02
+    ]
+   ]
+  },
+  {
+   "id": "way/268133365",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     829.59,
+     -939.95
+    ],
+    [
+     828.99,
+     -928.82
+    ],
+    [
+     824.06,
+     -875.02
+    ],
+    [
+     823.52,
+     -863.23
+    ],
+    [
+     823.19,
+     -855.43
+    ],
+    [
+     822.86,
+     -853.01
+    ],
+    [
+     822.52,
+     -849.41
+    ],
+    [
+     820.39,
+     -847.25
+    ],
+    [
+     816.66,
+     -846.52
+    ],
+    [
+     811.6,
+     -846.85
+    ],
+    [
+     784.94,
+     -849.21
+    ],
+    [
+     764.1,
+     -850.84
+    ],
+    [
+     754.96,
+     -852.42
+    ],
+    [
+     751.17,
+     -853.93
+    ],
+    [
+     749.9,
+     -856.61
+    ],
+    [
+     749.63,
+     -859.1
+    ],
+    [
+     749.37,
+     -862.24
+    ],
+    [
+     750.5,
+     -881.44
+    ],
+    [
+     756.14,
+     -953.82
+    ]
+   ]
+  },
+  {
+   "id": "way/415322525",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     824.06,
+     -875.02
+    ],
+    [
+     750.5,
+     -881.44
+    ]
+   ]
+  },
+  {
+   "id": "way/415322534",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     828.99,
+     -928.82
+    ],
+    [
+     781.17,
+     -932.76
+    ]
+   ]
+  },
+  {
+   "id": "way/1597087163",
+   "class": "trunk",
+   "name": "طريق الطور, سانت كاترين",
+   "centreline": [
+    [
+     1023.16,
+     1024.0
+    ],
+    [
+     1012.35,
+     959.49
+    ],
+    [
+     997.65,
+     858.21
+    ],
+    [
+     976.5,
+     720.15
+    ],
+    [
+     944.8,
+     510.06
+    ],
+    [
+     908.27,
+     266.28
+    ],
+    [
+     868.69,
+     5.59
+    ],
+    [
+     814.85,
+     -343.54
+    ],
+    [
+     812.27,
+     -367.3
+    ],
+    [
+     810.73,
+     -391.16
+    ],
+    [
+     810.24,
+     -415.06
+    ],
+    [
+     812.73,
+     -503.42
+    ],
+    [
+     820.13,
+     -613.71
+    ],
+    [
+     828.19,
+     -723.6
+    ],
+    [
+     840.59,
+     -876.92
+    ],
+    [
+     853.4,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1221799766",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     803.98,
+     -905.32
+    ],
+    [
+     783.77,
+     -907.13
+    ],
+    [
+     785.45,
+     -925.29
+    ],
+    [
+     805.65,
+     -923.49
+    ]
+   ]
+  },
+  {
+   "id": "way/1221799767",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     797.1,
+     -893.56
+    ],
+    [
+     782.82,
+     -894.65
+    ],
+    [
+     783.46,
+     -902.83
+    ],
+    [
+     797.75,
+     -901.74
+    ]
+   ]
+  },
+  {
+   "id": "way/1221799768",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     792.02,
+     -865.11
+    ],
+    [
+     777.73,
+     -866.2
+    ],
+    [
+     778.37,
+     -874.39
+    ],
+    [
+     792.66,
+     -873.3
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

@@ -1,0 +1,133 @@
+{
+ "id": "corridor_t-37_30",
+ "builder": "osm",
+ "name": "Corridor block -37,30",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.0476817,
+  "lat": 26.23887634
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -37,30",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -74,
+   60
+  ],
+  [
+   -73,
+   60
+  ],
+  [
+   -74,
+   61
+  ],
+  [
+   -73,
+   61
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/1533178222",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     -179.11,
+     -1024.0
+    ],
+    [
+     -178.74,
+     -942.06
+    ],
+    [
+     -178.48,
+     -874.04
+    ],
+    [
+     -176.89,
+     -735.58
+    ],
+    [
+     -178.74,
+     -595.53
+    ],
+    [
+     -177.14,
+     -495.63
+    ],
+    [
+     -177.41,
+     -358.25
+    ],
+    [
+     -178.48,
+     -228.63
+    ],
+    [
+     -179.55,
+     -134.09
+    ],
+    [
+     -179.01,
+     -38.76
+    ],
+    [
+     -179.01,
+     130.77
+    ],
+    [
+     -178.48,
+     270.04
+    ],
+    [
+     -178.22,
+     391.9
+    ],
+    [
+     -177.41,
+     525.01
+    ],
+    [
+     -179.82,
+     653.31
+    ],
+    [
+     -176.35,
+     767.93
+    ],
+    [
+     -175.02,
+     830.34
+    ],
+    [
+     -177.68,
+     980.6
+    ],
+    [
+     -177.14,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

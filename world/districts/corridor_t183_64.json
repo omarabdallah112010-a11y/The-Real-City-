@@ -1,0 +1,276 @@
+{
+ "id": "corridor_t183_64",
+ "builder": "osm",
+ "name": "Corridor block 183,64",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.58220294,
+  "lat": 25.61336144
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 183,64",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   366,
+   128
+  ],
+  [
+   367,
+   128
+  ],
+  [
+   366,
+   129
+  ],
+  [
+   367,
+   129
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 2,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/26924779",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     1024.0,
+     -142.34
+    ],
+    [
+     1009.21,
+     -164.19
+    ],
+    [
+     981.75,
+     -202.9
+    ],
+    [
+     967.44,
+     -223.7
+    ],
+    [
+     950.38,
+     -246.25
+    ],
+    [
+     923.8,
+     -278.08
+    ],
+    [
+     903.54,
+     -299.36
+    ],
+    [
+     885.28,
+     -317.12
+    ],
+    [
+     863.29,
+     -339.46
+    ],
+    [
+     833.05,
+     -367.2
+    ],
+    [
+     752.16,
+     -438.55
+    ],
+    [
+     641.02,
+     -537.49
+    ],
+    [
+     563.74,
+     -609.1
+    ],
+    [
+     510.7,
+     -663.67
+    ],
+    [
+     456.07,
+     -714.91
+    ],
+    [
+     439.87,
+     -732.48
+    ],
+    [
+     424.08,
+     -751.32
+    ],
+    [
+     404.97,
+     -776.97
+    ],
+    [
+     387.51,
+     -804.16
+    ],
+    [
+     371.25,
+     -832.36
+    ],
+    [
+     360.39,
+     -854.91
+    ],
+    [
+     293.64,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/477487728",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     490.07
+    ],
+    [
+     992.1,
+     521.58
+    ],
+    [
+     802.4,
+     717.74
+    ],
+    [
+     696.33,
+     819.51
+    ],
+    [
+     606.78,
+     897.06
+    ],
+    [
+     585.73,
+     916.56
+    ],
+    [
+     570.53,
+     925.06
+    ],
+    [
+     552.54,
+     929.09
+    ],
+    [
+     545.08,
+     929.02
+    ],
+    [
+     536.42,
+     928.29
+    ],
+    [
+     522.49,
+     923.57
+    ],
+    [
+     508.17,
+     919.66
+    ],
+    [
+     502.34,
+     919.13
+    ],
+    [
+     496.98,
+     919.14
+    ],
+    [
+     486.98,
+     921.14
+    ],
+    [
+     436.22,
+     942.29
+    ],
+    [
+     381.31,
+     963.3
+    ],
+    [
+     361.19,
+     971.9
+    ],
+    [
+     344.0,
+     985.37
+    ],
+    [
+     308.6,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/771759897",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     570.53,
+     925.06
+    ],
+    [
+     588.43,
+     952.21
+    ],
+    [
+     586.98,
+     970.32
+    ],
+    [
+     603.93,
+     1007.51
+    ],
+    [
+     607.45,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/771759905",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     519.2
+    ],
+    [
+     992.1,
+     521.58
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,128 @@
+{
+ "id": "corridor_t87_-171",
+ "builder": "osm",
+ "name": "Corridor block 87,-171",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.60350276,
+  "lat": 29.93677324
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 87,-171",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   174,
+   -342
+  ],
+  [
+   175,
+   -342
+  ],
+  [
+   174,
+   -341
+  ],
+  [
+   175,
+   -341
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/34421509",
+   "class": "unclassified",
+   "name": "طريق راس سدر, نفق الشهيد احمد حمدى",
+   "centreline": [
+    [
+     -77.65,
+     1024.0
+    ],
+    [
+     -210.9,
+     836.49
+    ],
+    [
+     -278.93,
+     736.54
+    ],
+    [
+     -476.88,
+     455.52
+    ],
+    [
+     -575.22,
+     313.93
+    ],
+    [
+     -666.91,
+     181.19
+    ],
+    [
+     -753.32,
+     63.52
+    ],
+    [
+     -808.75,
+     -15.85
+    ],
+    [
+     -1007.77,
+     -299.04
+    ],
+    [
+     -1024.0,
+     -322.01
+    ]
+   ]
+  },
+  {
+   "id": "way/769974858",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     245.26
+    ],
+    [
+     1023.7,
+     245.23
+    ]
+   ]
+  },
+  {
+   "id": "way/769975063",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     529.59,
+     408.25
+    ],
+    [
+     1024.0,
+     424.05
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

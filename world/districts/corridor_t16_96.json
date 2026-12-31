@@ -1,0 +1,181 @@
+{
+ "id": "corridor_t16_96",
+ "builder": "osm",
+ "name": "Corridor block 16,96",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.14008909,
+  "lat": 25.02464154
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 16,96",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   32,
+   192
+  ],
+  [
+   33,
+   192
+  ],
+  [
+   32,
+   193
+  ],
+  [
+   33,
+   193
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/26265706",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -1024.0,
+     510.74
+    ],
+    [
+     -960.22,
+     409.49
+    ],
+    [
+     -888.74,
+     297.06
+    ],
+    [
+     -840.12,
+     221.59
+    ],
+    [
+     -820.99,
+     192.53
+    ],
+    [
+     -801.52,
+     163.88
+    ],
+    [
+     -780.9,
+     136.08
+    ],
+    [
+     -759.15,
+     109.18
+    ],
+    [
+     -736.3,
+     83.23
+    ],
+    [
+     -712.74,
+     57.92
+    ],
+    [
+     -614.72,
+     -44.32
+    ],
+    [
+     -455.71,
+     -210.22
+    ],
+    [
+     -296.57,
+     -375.89
+    ],
+    [
+     -118.99,
+     -561.65
+    ],
+    [
+     -30.83,
+     -652.55
+    ],
+    [
+     56.16,
+     -744.3
+    ],
+    [
+     159.1,
+     -851.29
+    ],
+    [
+     274.99,
+     -973.28
+    ],
+    [
+     322.82,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1467099510",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     548.81
+    ],
+    [
+     -959.32,
+     589.21
+    ],
+    [
+     -859.45,
+     657.03
+    ],
+    [
+     -775.4,
+     706.3
+    ],
+    [
+     -704.72,
+     754.86
+    ],
+    [
+     -614.34,
+     814.84
+    ],
+    [
+     -533.11,
+     870.53
+    ],
+    [
+     -500.75,
+     904.81
+    ],
+    [
+     -419.17,
+     1017.99
+    ],
+    [
+     -415.52,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

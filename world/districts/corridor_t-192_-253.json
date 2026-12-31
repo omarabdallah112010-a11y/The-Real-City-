@@ -1,0 +1,104 @@
+{
+ "id": "corridor_t-192_-253",
+ "builder": "osm",
+ "name": "Corridor block -192,-253",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.85290538,
+  "lat": 31.445368
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -192,-253",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -384,
+   -506
+  ],
+  [
+   -383,
+   -506
+  ],
+  [
+   -384,
+   -505
+  ],
+  [
+   -383,
+   -505
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/34421710",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     538.56
+    ],
+    [
+     -947.11,
+     548.86
+    ]
+   ]
+  },
+  {
+   "id": "way/101418836",
+   "class": "tertiary",
+   "name": "شارع الكورنيش",
+   "centreline": [
+    [
+     -947.11,
+     548.86
+    ],
+    [
+     0.9,
+     676.72
+    ],
+    [
+     17.93,
+     678.87
+    ],
+    [
+     35.01,
+     680.66
+    ],
+    [
+     52.13,
+     682.11
+    ],
+    [
+     69.27,
+     683.2
+    ],
+    [
+     86.44,
+     683.95
+    ],
+    [
+     1024.0,
+     688.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

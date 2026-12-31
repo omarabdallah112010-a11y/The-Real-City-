@@ -1,0 +1,135 @@
+{
+ "id": "corridor_t10_-91",
+ "builder": "osm",
+ "name": "Corridor block 10,-91",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.01642033,
+  "lat": 28.46497348
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 10,-91",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   20,
+   -182
+  ],
+  [
+   21,
+   -182
+  ],
+  [
+   20,
+   -181
+  ],
+  [
+   21,
+   -181
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/640992491",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الشرقى",
+   "centreline": [
+    [
+     201.22,
+     1024.0
+    ],
+    [
+     115.63,
+     29.01
+    ],
+    [
+     34.74,
+     -910.46
+    ],
+    [
+     24.99,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/644962086",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الشرقى",
+   "centreline": [
+    [
+     10.98,
+     -1024.0
+    ],
+    [
+     20.79,
+     -909.73
+    ],
+    [
+     101.67,
+     29.74
+    ],
+    [
+     187.2,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1263463770",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     213.77,
+     1024.0
+    ],
+    [
+     37.46,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1263463771",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -1.16,
+     -1024.0
+    ],
+    [
+     18.62,
+     -795.5
+    ],
+    [
+     142.55,
+     647.77
+    ],
+    [
+     174.8,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

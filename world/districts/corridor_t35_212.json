@@ -1,0 +1,298 @@
+{
+ "id": "corridor_t35_212",
+ "builder": "osm",
+ "name": "Corridor block 35,212",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.53170683,
+  "lat": 22.89053188
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 35,212",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   70,
+   424
+  ],
+  [
+   71,
+   424
+  ],
+  [
+   70,
+   425
+  ],
+  [
+   71,
+   425
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "unclassified": 4,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/167568698",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     1024.0,
+     680.5
+    ],
+    [
+     979.66,
+     717.96
+    ],
+    [
+     919.03,
+     768.44
+    ],
+    [
+     868.01,
+     812.2
+    ],
+    [
+     856.6,
+     822.69
+    ],
+    [
+     637.27,
+     1009.49
+    ],
+    [
+     620.16,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/179133491",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -284.29,
+     -1024.0
+    ],
+    [
+     -244.22,
+     -960.29
+    ],
+    [
+     -170.4,
+     -842.29
+    ],
+    [
+     -73.39,
+     -683.58
+    ],
+    [
+     19.36,
+     -534.5
+    ],
+    [
+     126.76,
+     -360.12
+    ],
+    [
+     202.98,
+     -236.07
+    ],
+    [
+     286.67,
+     -104.03
+    ],
+    [
+     343.7,
+     -9.95
+    ],
+    [
+     422.06,
+     116.85
+    ],
+    [
+     491.61,
+     229.08
+    ],
+    [
+     649.52,
+     486.55
+    ],
+    [
+     690.03,
+     548.71
+    ],
+    [
+     718.15,
+     593.14
+    ],
+    [
+     741.2,
+     631.51
+    ],
+    [
+     778.78,
+     693.82
+    ],
+    [
+     818.62,
+     754.07
+    ]
+   ]
+  },
+  {
+   "id": "way/840937205",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     818.62,
+     754.07
+    ],
+    [
+     818.26,
+     757.89
+    ],
+    [
+     818.48,
+     761.72
+    ],
+    [
+     819.29,
+     765.49
+    ],
+    [
+     821.14,
+     770.04
+    ],
+    [
+     823.84,
+     774.11
+    ],
+    [
+     856.6,
+     822.69
+    ]
+   ]
+  },
+  {
+   "id": "way/840937206",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     868.01,
+     812.2
+    ],
+    [
+     834.6,
+     765.02
+    ],
+    [
+     832.71,
+     762.21
+    ],
+    [
+     830.43,
+     759.74
+    ],
+    [
+     827.81,
+     757.64
+    ],
+    [
+     824.94,
+     755.98
+    ],
+    [
+     821.85,
+     754.78
+    ],
+    [
+     818.62,
+     754.07
+    ]
+   ]
+  },
+  {
+   "id": "way/1228988631",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     649.52,
+     486.55
+    ],
+    [
+     598.84,
+     559.38
+    ],
+    [
+     564.1,
+     669.07
+    ],
+    [
+     548.02,
+     749.23
+    ],
+    [
+     477.74,
+     834.35
+    ],
+    [
+     385.64,
+     869.46
+    ],
+    [
+     72.08,
+     916.51
+    ],
+    [
+     -252.34,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1315397167",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     680.34,
+     1024.0
+    ],
+    [
+     701.35,
+     1006.18
+    ],
+    [
+     1000.91,
+     756.95
+    ],
+    [
+     1024.0,
+     737.43
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

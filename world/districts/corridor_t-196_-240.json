@@ -1,0 +1,258 @@
+{
+ "id": "corridor_t-196_-240",
+ "builder": "osm",
+ "name": "Corridor block -196,-240",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.77045954,
+  "lat": 31.20620054
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -196,-240",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -392,
+   -480
+  ],
+  [
+   -391,
+   -480
+  ],
+  [
+   -392,
+   -479
+  ],
+  [
+   -391,
+   -479
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 4
+ },
+ "roads": [
+  {
+   "id": "way/586686582",
+   "class": "tertiary",
+   "name": "طريق الضبعه, السلوم",
+   "centreline": [
+    [
+     -1024.0,
+     140.52
+    ],
+    [
+     -980.22,
+     146.82
+    ],
+    [
+     -830.29,
+     165.9
+    ],
+    [
+     -739.84,
+     176.4
+    ],
+    [
+     -546.42,
+     201.76
+    ],
+    [
+     -337.41,
+     227.62
+    ],
+    [
+     -230.45,
+     241.55
+    ],
+    [
+     -138.34,
+     251.71
+    ],
+    [
+     -121.78,
+     254.05
+    ],
+    [
+     -78.75,
+     261.52
+    ],
+    [
+     19.06,
+     275.45
+    ],
+    [
+     117.27,
+     286.36
+    ],
+    [
+     208.62,
+     297.16
+    ],
+    [
+     309.63,
+     308.97
+    ],
+    [
+     401.27,
+     321.17
+    ],
+    [
+     454.48,
+     328.74
+    ],
+    [
+     587.28,
+     345.09
+    ],
+    [
+     825.59,
+     375.69
+    ],
+    [
+     975.33,
+     394.28
+    ],
+    [
+     1024.0,
+     401.03
+    ]
+   ]
+  },
+  {
+   "id": "way/638232272",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     252.68,
+     -1024.0
+    ],
+    [
+     279.18,
+     -824.51
+    ],
+    [
+     295.27,
+     -709.65
+    ],
+    [
+     301.75,
+     -661.26
+    ],
+    [
+     307.89,
+     -612.82
+    ],
+    [
+     314.28,
+     -564.22
+    ],
+    [
+     319.48,
+     -520.69
+    ],
+    [
+     325.88,
+     -466.56
+    ],
+    [
+     348.07,
+     -305.21
+    ],
+    [
+     360.5,
+     -215.49
+    ],
+    [
+     389.25,
+     16.28
+    ],
+    [
+     423.56,
+     272.0
+    ]
+   ]
+  },
+  {
+   "id": "way/638240385",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     423.56,
+     272.0
+    ],
+    [
+     429.08,
+     289.41
+    ],
+    [
+     432.76,
+     298.48
+    ],
+    [
+     437.3,
+     307.19
+    ],
+    [
+     442.66,
+     315.45
+    ],
+    [
+     454.48,
+     328.74
+    ]
+   ]
+  },
+  {
+   "id": "way/638240386",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     423.56,
+     272.0
+    ],
+    [
+     421.82,
+     290.25
+    ],
+    [
+     420.27,
+     297.37
+    ],
+    [
+     417.37,
+     304.11
+    ],
+    [
+     413.22,
+     310.21
+    ],
+    [
+     407.98,
+     315.47
+    ],
+    [
+     401.27,
+     321.17
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

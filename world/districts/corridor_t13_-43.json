@@ -1,0 +1,228 @@
+{
+ "id": "corridor_t13_-43",
+ "builder": "osm",
+ "name": "Corridor block 13,-43",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.07825471,
+  "lat": 27.58189362
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 13,-43",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   26,
+   -86
+  ],
+  [
+   27,
+   -86
+  ],
+  [
+   26,
+   -85
+  ],
+  [
+   27,
+   -85
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "trunk_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/845346087",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     -557.77,
+     -1024.0
+    ],
+    [
+     -491.19,
+     -915.36
+    ],
+    [
+     -288.05,
+     -583.82
+    ],
+    [
+     -250.69,
+     -525.71
+    ],
+    [
+     -166.09,
+     -387.72
+    ],
+    [
+     237.65,
+     255.89
+    ],
+    [
+     356.55,
+     444.48
+    ],
+    [
+     476.08,
+     636.88
+    ],
+    [
+     614.95,
+     857.92
+    ],
+    [
+     714.4,
+     1021.14
+    ],
+    [
+     715.93,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1349877682",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -571.19,
+     -1024.0
+    ],
+    [
+     -553.05,
+     -994.92
+    ],
+    [
+     -535.2,
+     -967.4
+    ],
+    [
+     -518.94,
+     -941.19
+    ],
+    [
+     -500.01,
+     -912.08
+    ],
+    [
+     -488.02,
+     -892.5
+    ],
+    [
+     -440.85,
+     -816.56
+    ],
+    [
+     -312.26,
+     -614.37
+    ],
+    [
+     -306.93,
+     -606.57
+    ],
+    [
+     -303.19,
+     -600.61
+    ],
+    [
+     -299.87,
+     -595.59
+    ],
+    [
+     -296.27,
+     -590.56
+    ],
+    [
+     -292.14,
+     -586.72
+    ],
+    [
+     -288.05,
+     -583.82
+    ]
+   ]
+  },
+  {
+   "id": "way/1545682911",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -288.05,
+     -583.82
+    ],
+    [
+     -286.94,
+     -590.02
+    ],
+    [
+     -287.48,
+     -595.19
+    ],
+    [
+     -289.47,
+     -600.88
+    ],
+    [
+     -292.14,
+     -606.04
+    ],
+    [
+     -295.87,
+     -612.52
+    ],
+    [
+     -300.67,
+     -620.86
+    ],
+    [
+     -425.12,
+     -828.46
+    ],
+    [
+     -466.97,
+     -902.55
+    ],
+    [
+     -474.17,
+     -917.64
+    ],
+    [
+     -481.02,
+     -939.89
+    ],
+    [
+     -485.22,
+     -971.61
+    ],
+    [
+     -482.94,
+     -1003.12
+    ],
+    [
+     -477.47,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

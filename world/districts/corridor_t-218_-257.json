@@ -1,0 +1,132 @@
+{
+ "id": "corridor_t-218_-257",
+ "builder": "osm",
+ "name": "Corridor block -218,-257",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.31700742,
+  "lat": 31.51895799
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -218,-257",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -436,
+   -514
+  ],
+  [
+   -435,
+   -514
+  ],
+  [
+   -436,
+   -513
+  ],
+  [
+   -435,
+   -513
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/415163349",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -361.29
+    ],
+    [
+     -1015.23,
+     -359.13
+    ],
+    [
+     -1012.27,
+     -359.19
+    ],
+    [
+     -1009.48,
+     -360.08
+    ],
+    [
+     -994.22,
+     -370.85
+    ]
+   ]
+  },
+  {
+   "id": "way/546194329",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     857.25,
+     1024.0
+    ],
+    [
+     868.87,
+     997.79
+    ],
+    [
+     890.8,
+     936.55
+    ],
+    [
+     894.15,
+     926.13
+    ],
+    [
+     897.09,
+     915.61
+    ],
+    [
+     899.64,
+     904.99
+    ],
+    [
+     901.8,
+     894.29
+    ],
+    [
+     903.56,
+     883.53
+    ],
+    [
+     913.34,
+     842.39
+    ],
+    [
+     928.52,
+     778.76
+    ],
+    [
+     942.24,
+     723.39
+    ],
+    [
+     975.02,
+     599.04
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

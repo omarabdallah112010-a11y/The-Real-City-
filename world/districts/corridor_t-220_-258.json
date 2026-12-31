@@ -1,0 +1,232 @@
+{
+ "id": "corridor_t-220_-258",
+ "builder": "osm",
+ "name": "Corridor block -220,-258",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.2757845,
+  "lat": 31.53735548
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -220,-258",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -440,
+   -516
+  ],
+  [
+   -439,
+   -516
+  ],
+  [
+   -440,
+   -515
+  ],
+  [
+   -439,
+   -515
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/546194312",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     942.68
+    ],
+    [
+     -936.38,
+     907.62
+    ],
+    [
+     -928.39,
+     903.56
+    ],
+    [
+     -920.93,
+     898.71
+    ],
+    [
+     -913.47,
+     891.33
+    ],
+    [
+     -852.43,
+     821.6
+    ],
+    [
+     -845.5,
+     815.49
+    ],
+    [
+     -839.37,
+     812.19
+    ],
+    [
+     -831.37,
+     809.89
+    ],
+    [
+     -798.07,
+     807.6
+    ],
+    [
+     -790.07,
+     805.82
+    ],
+    [
+     -783.4,
+     803.02
+    ],
+    [
+     -775.67,
+     796.66
+    ],
+    [
+     -510.23,
+     596.11
+    ],
+    [
+     -497.97,
+     580.34
+    ],
+    [
+     -492.11,
+     566.08
+    ],
+    [
+     -487.85,
+     548.27
+    ],
+    [
+     -452.43,
+     270.05
+    ],
+    [
+     -412.15,
+     -46.21
+    ]
+   ]
+  },
+  {
+   "id": "way/758918308",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     938.31
+    ],
+    [
+     -984.08,
+     899.98
+    ],
+    [
+     -966.76,
+     882.68
+    ],
+    [
+     -952.38,
+     866.4
+    ],
+    [
+     -943.57,
+     853.42
+    ],
+    [
+     -934.51,
+     836.88
+    ],
+    [
+     -928.65,
+     823.9
+    ],
+    [
+     -925.19,
+     812.7
+    ],
+    [
+     -908.67,
+     742.2
+    ],
+    [
+     -901.47,
+     708.35
+    ],
+    [
+     -899.87,
+     698.93
+    ],
+    [
+     -899.07,
+     689.77
+    ],
+    [
+     -898.53,
+     676.29
+    ],
+    [
+     -898.01,
+     665.84
+    ],
+    [
+     -895.87,
+     654.9
+    ],
+    [
+     -889.74,
+     631.49
+    ],
+    [
+     -887.08,
+     621.82
+    ],
+    [
+     -883.35,
+     613.93
+    ],
+    [
+     -880.68,
+     607.57
+    ],
+    [
+     -878.55,
+     599.42
+    ],
+    [
+     -877.22,
+     590.51
+    ],
+    [
+     -875.89,
+     580.08
+    ],
+    [
+     -865.75,
+     528.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

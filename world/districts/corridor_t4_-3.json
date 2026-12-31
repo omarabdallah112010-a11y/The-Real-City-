@@ -1,0 +1,230 @@
+{
+ "id": "corridor_t4_-3",
+ "builder": "osm",
+ "name": "Corridor block 4,-3",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.89275157,
+  "lat": 26.84599374
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 4,-3",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   8,
+   -6
+  ],
+  [
+   9,
+   -6
+  ],
+  [
+   8,
+   -5
+  ],
+  [
+   9,
+   -5
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/248164771",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     718.48,
+     1024.0
+    ],
+    [
+     721.45,
+     1010.44
+    ],
+    [
+     725.78,
+     991.47
+    ],
+    [
+     730.6,
+     972.63
+    ],
+    [
+     735.89,
+     953.9
+    ],
+    [
+     742.18,
+     931.13
+    ],
+    [
+     748.24,
+     908.29
+    ],
+    [
+     754.06,
+     885.38
+    ],
+    [
+     780.22,
+     770.12
+    ],
+    [
+     823.55,
+     600.72
+    ],
+    [
+     831.08,
+     573.1
+    ],
+    [
+     838.06,
+     545.34
+    ],
+    [
+     844.51,
+     517.44
+    ],
+    [
+     857.0,
+     461.55
+    ],
+    [
+     863.98,
+     433.75
+    ],
+    [
+     871.6,
+     406.72
+    ],
+    [
+     878.94,
+     378.95
+    ],
+    [
+     885.7,
+     351.03
+    ],
+    [
+     890.06,
+     332.64
+    ],
+    [
+     894.71,
+     314.34
+    ],
+    [
+     899.66,
+     296.1
+    ],
+    [
+     904.71,
+     279.57
+    ],
+    [
+     909.33,
+     262.92
+    ],
+    [
+     913.51,
+     246.14
+    ],
+    [
+     921.97,
+     212.84
+    ],
+    [
+     927.95,
+     189.15
+    ],
+    [
+     935.97,
+     157.33
+    ],
+    [
+     945.82,
+     120.62
+    ],
+    [
+     956.55,
+     84.15
+    ],
+    [
+     968.15,
+     47.95
+    ],
+    [
+     980.62,
+     12.03
+    ],
+    [
+     988.26,
+     -9.23
+    ],
+    [
+     996.28,
+     -30.37
+    ],
+    [
+     1004.65,
+     -51.37
+    ],
+    [
+     1013.39,
+     -72.22
+    ],
+    [
+     1021.22,
+     -89.96
+    ],
+    [
+     1024.0,
+     -96.71
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1118723252",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     537.07,
+     -417.51
+    ],
+    [
+     533.15,
+     -409.17
+    ],
+    [
+     528.43,
+     -411.39
+    ],
+    [
+     532.35,
+     -419.73
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

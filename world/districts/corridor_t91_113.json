@@ -1,0 +1,176 @@
+{
+ "id": "corridor_t91_113",
+ "builder": "osm",
+ "name": "Corridor block 91,113",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.6859486,
+  "lat": 24.71188409
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 91,113",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   182,
+   226
+  ],
+  [
+   183,
+   226
+  ],
+  [
+   182,
+   227
+  ],
+  [
+   183,
+   227
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/34421840",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     989.55,
+     1024.0
+    ],
+    [
+     956.16,
+     840.49
+    ],
+    [
+     887.1,
+     475.15
+    ],
+    [
+     847.4,
+     262.36
+    ],
+    [
+     816.14,
+     90.21
+    ],
+    [
+     792.1,
+     -32.62
+    ],
+    [
+     775.2,
+     -128.11
+    ],
+    [
+     754.66,
+     -233.74
+    ],
+    [
+     725.09,
+     -392.39
+    ],
+    [
+     687.76,
+     -591.95
+    ],
+    [
+     667.23,
+     -695.21
+    ],
+    [
+     629.87,
+     -892.14
+    ],
+    [
+     605.88,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/113033635",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     524.22,
+     -1024.0
+    ],
+    [
+     569.18,
+     -812.18
+    ],
+    [
+     585.95,
+     -731.58
+    ],
+    [
+     600.74,
+     -651.58
+    ],
+    [
+     706.68,
+     -71.55
+    ],
+    [
+     775.98,
+     348.74
+    ],
+    [
+     799.21,
+     492.24
+    ],
+    [
+     887.23,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1230289543",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     445.66
+    ],
+    [
+     955.07,
+     457.24
+    ],
+    [
+     918.69,
+     466.06
+    ],
+    [
+     887.1,
+     475.15
+    ],
+    [
+     799.21,
+     492.24
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

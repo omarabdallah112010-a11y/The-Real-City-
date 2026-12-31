@@ -1,0 +1,121 @@
+{
+ "id": "corridor_t-9_-106",
+ "builder": "osm",
+ "name": "Corridor block -9,-106",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.62480259,
+  "lat": 28.74093594
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -9,-106",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -18,
+   -212
+  ],
+  [
+   -17,
+   -212
+  ],
+  [
+   -18,
+   -211
+  ],
+  [
+   -17,
+   -211
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/220289515",
+   "class": "unclassified",
+   "name": "مدق دير الأنبا صمويل",
+   "centreline": [
+    [
+     960.54,
+     1024.0
+    ],
+    [
+     938.66,
+     1012.55
+    ],
+    [
+     852.58,
+     966.21
+    ],
+    [
+     728.91,
+     889.5
+    ],
+    [
+     603.66,
+     812.27
+    ],
+    [
+     247.07,
+     596.53
+    ],
+    [
+     127.67,
+     517.21
+    ],
+    [
+     10.4,
+     444.16
+    ],
+    [
+     -127.38,
+     352.52
+    ],
+    [
+     -258.64,
+     265.48
+    ],
+    [
+     -406.95,
+     166.13
+    ],
+    [
+     -506.36,
+     103.15
+    ],
+    [
+     -618.02,
+     30.77
+    ],
+    [
+     -735.02,
+     -39.92
+    ],
+    [
+     -868.01,
+     -120.02
+    ],
+    [
+     -1024.0,
+     -213.94
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

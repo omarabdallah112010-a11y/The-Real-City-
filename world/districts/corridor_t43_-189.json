@@ -1,0 +1,306 @@
+{
+ "id": "corridor_t43_-189",
+ "builder": "osm",
+ "name": "Corridor block 43,-189",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.69659852,
+  "lat": 30.26792819
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 43,-189",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   86,
+   -378
+  ],
+  [
+   87,
+   -378
+  ],
+  [
+   86,
+   -377
+  ],
+  [
+   87,
+   -377
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "construction": 7,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/102247541",
+   "class": "trunk",
+   "name": "طريق بلبيس, العاشر من رمضان",
+   "centreline": [
+    [
+     201.59,
+     -1024.0
+    ],
+    [
+     329.03,
+     -883.42
+    ],
+    [
+     409.19,
+     -794.61
+    ],
+    [
+     674.12,
+     -499.47
+    ],
+    [
+     844.02,
+     -311.32
+    ],
+    [
+     870.52,
+     -281.52
+    ],
+    [
+     898.95,
+     -249.55
+    ],
+    [
+     922.01,
+     -223.61
+    ],
+    [
+     1013.11,
+     -124.49
+    ],
+    [
+     1024.0,
+     -112.13
+    ]
+   ]
+  },
+  {
+   "id": "way/676068931",
+   "class": "trunk",
+   "name": "طريق بلبيس, العاشر من رمضان",
+   "centreline": [
+    [
+     1024.0,
+     -139.76
+    ],
+    [
+     914.2,
+     -262.0
+    ],
+    [
+     634.31,
+     -573.6
+    ],
+    [
+     229.1,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1133560555",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -782.72,
+     1024.0
+    ],
+    [
+     -315.29,
+     662.65
+    ],
+    [
+     173.88,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1133560556",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     230.56,
+     1024.0
+    ],
+    [
+     593.12,
+     744.85
+    ],
+    [
+     980.67,
+     446.46
+    ],
+    [
+     1024.0,
+     413.1
+    ]
+   ]
+  },
+  {
+   "id": "way/1133560557",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     593.12,
+     744.85
+    ],
+    [
+     810.97,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1133560558",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     971.96,
+     1024.0
+    ],
+    [
+     1024.0,
+     984.33
+    ]
+   ]
+  },
+  {
+   "id": "way/1175042214",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     898.95,
+     -249.55
+    ],
+    [
+     883.31,
+     -258.63
+    ],
+    [
+     868.6,
+     -267.09
+    ],
+    [
+     858.58,
+     -268.74
+    ],
+    [
+     847.92,
+     -265.84
+    ],
+    [
+     819.78,
+     -250.58
+    ],
+    [
+     796.33,
+     -232.22
+    ],
+    [
+     759.22,
+     -201.48
+    ],
+    [
+     733.0,
+     -179.62
+    ],
+    [
+     672.66,
+     -136.88
+    ]
+   ]
+  },
+  {
+   "id": "way/1349879728",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     870.52,
+     -281.52
+    ],
+    [
+     22.9,
+     370.16
+    ],
+    [
+     -629.79,
+     872.42
+    ],
+    [
+     -828.48,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1349879730",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -315.29,
+     662.65
+    ],
+    [
+     -42.32,
+     460.78
+    ],
+    [
+     567.46,
+     -14.75
+    ],
+    [
+     612.34,
+     -48.74
+    ],
+    [
+     880.87,
+     -252.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1349879731",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     980.67,
+     446.46
+    ],
+    [
+     612.34,
+     -48.74
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

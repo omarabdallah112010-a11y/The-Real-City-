@@ -1,0 +1,189 @@
+{
+ "id": "corridor_t147_-20",
+ "builder": "osm",
+ "name": "Corridor block 147,-20",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.84019037,
+  "lat": 27.15875119
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 147,-20",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   294,
+   -40
+  ],
+  [
+   295,
+   -40
+  ],
+  [
+   294,
+   -39
+  ],
+  [
+   295,
+   -39
+  ]
+ ],
+ "road_class_counts": {
+  "service": 5
+ },
+ "roads": [
+  {
+   "id": "way/94519150",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     588.24
+    ],
+    [
+     -883.75,
+     538.65
+    ],
+    [
+     -775.8,
+     500.47
+    ]
+   ]
+  },
+  {
+   "id": "way/138715216",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -926.63,
+     -223.92
+    ],
+    [
+     -966.15,
+     -210.31
+    ],
+    [
+     -972.87,
+     -207.58
+    ],
+    [
+     -979.53,
+     -206.32
+    ],
+    [
+     -988.79,
+     -205.85
+    ],
+    [
+     -996.66,
+     -205.59
+    ],
+    [
+     -1004.39,
+     -205.0
+    ],
+    [
+     -1012.45,
+     -202.74
+    ],
+    [
+     -1024.0,
+     -198.64
+    ]
+   ]
+  },
+  {
+   "id": "way/416261159",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     221.82
+    ],
+    [
+     -788.33,
+     135.85
+    ]
+   ]
+  },
+  {
+   "id": "way/585989779",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -883.75,
+     538.65
+    ],
+    [
+     -928.19,
+     403.77
+    ]
+   ]
+  },
+  {
+   "id": "way/585989780",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     585.09
+    ],
+    [
+     -1013.37,
+     574.22
+    ],
+    [
+     -1005.49,
+     557.91
+    ],
+    [
+     -997.32,
+     523.98
+    ],
+    [
+     -985.09,
+     483.62
+    ],
+    [
+     -966.92,
+     432.07
+    ],
+    [
+     -956.42,
+     417.57
+    ],
+    [
+     -943.49,
+     409.92
+    ],
+    [
+     -928.19,
+     403.77
+    ],
+    [
+     -812.45,
+     357.94
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,183 @@
+{
+ "id": "corridor_t-178_-237",
+ "builder": "osm",
+ "name": "Corridor block -178,-237",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 27.14146583,
+  "lat": 31.15100804
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -178,-237",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -356,
+   -474
+  ],
+  [
+   -355,
+   -474
+  ],
+  [
+   -356,
+   -473
+  ],
+  [
+   -355,
+   -473
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 3,
+  "tertiary": 1,
+  "motorway": 1
+ },
+ "roads": [
+  {
+   "id": "way/1549067724",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     1010.25
+    ],
+    [
+     372.08,
+     806.3
+    ],
+    [
+     -1024.0,
+     369.68
+    ]
+   ]
+  },
+  {
+   "id": "way/1549284406",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     450.94
+    ],
+    [
+     343.83,
+     874.27
+    ],
+    [
+     632.73,
+     966.78
+    ],
+    [
+     814.15,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1549377742",
+   "class": "tertiary",
+   "name": "طريق الضبعه, السلوم",
+   "centreline": [
+    [
+     -1024.0,
+     216.73
+    ],
+    [
+     -909.99,
+     251.83
+    ],
+    [
+     -676.29,
+     320.42
+    ],
+    [
+     -328.15,
+     423.68
+    ],
+    [
+     -162.0,
+     475.05
+    ],
+    [
+     4.9,
+     523.84
+    ],
+    [
+     133.04,
+     561.8
+    ],
+    [
+     253.35,
+     598.28
+    ],
+    [
+     418.25,
+     652.9
+    ],
+    [
+     680.83,
+     730.53
+    ],
+    [
+     1024.0,
+     832.99
+    ]
+   ]
+  },
+  {
+   "id": "way/1549377743",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     422.64
+    ],
+    [
+     351.29,
+     851.28
+    ],
+    [
+     901.05,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1549377749",
+   "class": "motorway",
+   "name": "",
+   "centreline": [
+    [
+     987.0,
+     1024.0
+    ],
+    [
+     358.75,
+     827.25
+    ],
+    [
+     -1024.0,
+     395.24
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

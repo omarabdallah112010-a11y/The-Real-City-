@@ -1,0 +1,65 @@
+{
+ "id": "corridor_t-13_-92",
+ "builder": "osm",
+ "name": "Corridor block -13,-92",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.54235675,
+  "lat": 28.48337098
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -13,-92",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -26,
+   -184
+  ],
+  [
+   -25,
+   -184
+  ],
+  [
+   -26,
+   -183
+  ],
+  [
+   -25,
+   -183
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/739742842",
+   "class": "trunk",
+   "name": "طريق بنى مزار, الواحات البحريه",
+   "centreline": [
+    [
+     1024.0,
+     -624.22
+    ],
+    [
+     381.7,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,156 @@
+{
+ "id": "corridor_t178_56",
+ "builder": "osm",
+ "name": "Corridor block 178,56",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.47914564,
+  "lat": 25.76054142
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 178,56",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   356,
+   112
+  ],
+  [
+   357,
+   112
+  ],
+  [
+   356,
+   113
+  ],
+  [
+   357,
+   113
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "track": 1,
+  "trunk_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/26924779",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     1024.0,
+     -749.47
+    ],
+    [
+     988.43,
+     -782.03
+    ],
+    [
+     963.65,
+     -806.76
+    ],
+    [
+     934.06,
+     -839.84
+    ],
+    [
+     898.35,
+     -883.66
+    ],
+    [
+     823.2,
+     -978.05
+    ],
+    [
+     799.74,
+     -1007.36
+    ],
+    [
+     786.39,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/242348527",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -926.67
+    ],
+    [
+     986.3,
+     -926.18
+    ],
+    [
+     949.52,
+     -921.88
+    ],
+    [
+     920.87,
+     -901.65
+    ],
+    [
+     898.35,
+     -883.66
+    ]
+   ]
+  },
+  {
+   "id": "way/917060207",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     535.14,
+     -1024.0
+    ],
+    [
+     722.99,
+     -778.8
+    ],
+    [
+     1018.03,
+     -392.73
+    ],
+    [
+     1024.0,
+     -384.92
+    ]
+   ]
+  },
+  {
+   "id": "way/998188582",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     1018.03,
+     -392.73
+    ],
+    [
+     1024.0,
+     -387.99
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

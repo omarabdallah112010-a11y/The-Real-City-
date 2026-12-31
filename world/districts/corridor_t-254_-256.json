@@ -1,0 +1,132 @@
+{
+ "id": "corridor_t-254_-256",
+ "builder": "osm",
+ "name": "Corridor block -254,-256",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 25.57499485,
+  "lat": 31.50056049
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -254,-256",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -508,
+   -512
+  ],
+  [
+   -507,
+   -512
+  ],
+  [
+   -508,
+   -511
+  ],
+  [
+   -507,
+   -511
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/101394574",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -442.8,
+     -967.8
+    ],
+    [
+     -619.1,
+     -271.19
+    ],
+    [
+     -875.42,
+     659.99
+    ],
+    [
+     -983.05,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/638155176",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     -352.56,
+     -1024.0
+    ],
+    [
+     -441.89,
+     -994.49
+    ],
+    [
+     -947.76,
+     -829.62
+    ],
+    [
+     -1008.52,
+     -810.53
+    ],
+    [
+     -1024.0,
+     -805.85
+    ]
+   ]
+  },
+  {
+   "id": "way/639719515",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     -1024.0,
+     -778.6
+    ],
+    [
+     -1019.58,
+     -779.86
+    ],
+    [
+     -991.06,
+     -788.13
+    ],
+    [
+     -932.77,
+     -807.49
+    ],
+    [
+     -442.8,
+     -967.8
+    ],
+    [
+     -271.59,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

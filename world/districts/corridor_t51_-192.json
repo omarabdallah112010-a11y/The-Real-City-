@@ -1,0 +1,207 @@
+{
+ "id": "corridor_t51_-192",
+ "builder": "osm",
+ "name": "Corridor block 51,-192",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.8614902,
+  "lat": 30.32312068
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 51,-192",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   102,
+   -384
+  ],
+  [
+   103,
+   -384
+  ],
+  [
+   102,
+   -383
+  ],
+  [
+   103,
+   -383
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2,
+  "motorway_link": 1,
+  "service": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/46726168",
+   "class": "motorway",
+   "name": "طريق القاهرة, الاسماعيليه الصحراوي",
+   "centreline": [
+    [
+     -803.93,
+     -1024.0
+    ],
+    [
+     -963.82,
+     -901.45
+    ],
+    [
+     -1024.0,
+     -855.56
+    ]
+   ]
+  },
+  {
+   "id": "way/52095566",
+   "class": "motorway",
+   "name": "طريق القاهرة, الاسماعيليه الصحراوي",
+   "centreline": [
+    [
+     -1024.0,
+     -827.57
+    ],
+    [
+     -885.62,
+     -933.15
+    ],
+    [
+     -767.11,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/583454798",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -803.09
+    ],
+    [
+     -941.19,
+     -866.54
+    ],
+    [
+     -796.74,
+     -968.33
+    ],
+    [
+     -723.82,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/914744852",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -846.83,
+     -1024.0
+    ],
+    [
+     -963.82,
+     -901.45
+    ]
+   ]
+  },
+  {
+   "id": "way/914744860",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -850.22,
+     -1024.0
+    ],
+    [
+     -1024.0,
+     -892.05
+    ]
+   ]
+  },
+  {
+   "id": "way/1009652076",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     693.1,
+     -1024.0
+    ],
+    [
+     711.18,
+     -998.74
+    ],
+    [
+     759.96,
+     -926.97
+    ],
+    [
+     809.52,
+     -855.72
+    ],
+    [
+     852.68,
+     -794.96
+    ],
+    [
+     896.41,
+     -734.59
+    ],
+    [
+     961.96,
+     -642.74
+    ],
+    [
+     1024.0,
+     -556.37
+    ]
+   ]
+  },
+  {
+   "id": "way/1363164658",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     258.01,
+     1024.0
+    ],
+    [
+     159.76,
+     802.28
+    ],
+    [
+     -398.84,
+     -1.87
+    ],
+    [
+     -874.29,
+     -853.39
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

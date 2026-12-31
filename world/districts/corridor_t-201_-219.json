@@ -1,0 +1,150 @@
+{
+ "id": "corridor_t-201_-219",
+ "builder": "osm",
+ "name": "Corridor block -201,-219",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.66740224,
+  "lat": 30.8198531
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -201,-219",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -402,
+   -438
+  ],
+  [
+   -401,
+   -438
+  ],
+  [
+   -402,
+   -437
+  ],
+  [
+   -401,
+   -437
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "primary": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     1024.0,
+     768.48
+    ],
+    [
+     1015.25,
+     787.63
+    ],
+    [
+     1003.92,
+     813.86
+    ],
+    [
+     968.07,
+     896.87
+    ],
+    [
+     909.83,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/418358765",
+   "class": "primary",
+   "name": "Umm Baraka Road",
+   "centreline": [
+    [
+     -1024.0,
+     686.41
+    ],
+    [
+     574.55,
+     772.9
+    ],
+    [
+     945.29,
+     784.15
+    ],
+    [
+     1015.25,
+     787.63
+    ]
+   ]
+  },
+  {
+   "id": "way/1221292443",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     1003.92,
+     813.86
+    ],
+    [
+     1022.82,
+     832.44
+    ],
+    [
+     1024.0,
+     833.98
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1221292444",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     1023.49,
+     861.67
+    ],
+    [
+     1024.0,
+     862.16
+    ],
+    [
+     1024.0,
+     865.39
+    ],
+    [
+     1022.69,
+     866.67
+    ],
+    [
+     1020.5,
+     864.58
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

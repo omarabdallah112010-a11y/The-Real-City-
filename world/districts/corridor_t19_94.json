@@ -1,0 +1,193 @@
+{
+ "id": "corridor_t19_94",
+ "builder": "osm",
+ "name": "Corridor block 19,94",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.20192347,
+  "lat": 25.06143653
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 19,94",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   38,
+   188
+  ],
+  [
+   39,
+   188
+  ],
+  [
+   38,
+   189
+  ],
+  [
+   39,
+   189
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/26265706",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -1024.0,
+     562.96
+    ],
+    [
+     -960.84,
+     538.38
+    ],
+    [
+     -859.82,
+     500.48
+    ],
+    [
+     -747.35,
+     455.12
+    ],
+    [
+     -545.61,
+     367.14
+    ],
+    [
+     -470.38,
+     335.78
+    ],
+    [
+     -436.98,
+     320.89
+    ],
+    [
+     -404.04,
+     304.97
+    ],
+    [
+     -371.6,
+     288.05
+    ],
+    [
+     -339.68,
+     270.13
+    ],
+    [
+     -266.57,
+     228.59
+    ],
+    [
+     -193.46,
+     185.85
+    ],
+    [
+     -56.3,
+     103.56
+    ],
+    [
+     23.2,
+     56.97
+    ],
+    [
+     131.87,
+     -8.21
+    ],
+    [
+     237.96,
+     -72.21
+    ],
+    [
+     629.94,
+     -306.84
+    ],
+    [
+     759.04,
+     -384.29
+    ],
+    [
+     927.4,
+     -486.2
+    ],
+    [
+     1024.0,
+     -544.6
+    ]
+   ]
+  },
+  {
+   "id": "way/247610063",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     919.03,
+     -1024.0
+    ],
+    [
+     893.58,
+     -988.55
+    ],
+    [
+     806.69,
+     -864.38
+    ],
+    [
+     753.77,
+     -792.69
+    ],
+    [
+     701.8,
+     -718.34
+    ],
+    [
+     650.23,
+     -649.56
+    ],
+    [
+     593.59,
+     -569.7
+    ],
+    [
+     536.03,
+     -490.73
+    ],
+    [
+     422.49,
+     -331.56
+    ],
+    [
+     331.35,
+     -200.18
+    ],
+    [
+     284.9,
+     -135.06
+    ],
+    [
+     237.96,
+     -72.21
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,120 @@
+{
+ "id": "corridor_t128_-233",
+ "builder": "osm",
+ "name": "Corridor block 128,-233",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.44857263,
+  "lat": 31.07741806
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 128,-233",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   256,
+   -466
+  ],
+  [
+   257,
+   -466
+  ],
+  [
+   256,
+   -465
+  ],
+  [
+   257,
+   -465
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/93650309",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     566.73,
+     1024.0
+    ],
+    [
+     584.53,
+     1018.28
+    ],
+    [
+     620.24,
+     1009.59
+    ],
+    [
+     678.87,
+     998.07
+    ],
+    [
+     1024.0,
+     930.29
+    ]
+   ]
+  },
+  {
+   "id": "way/174417756",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     1024.0,
+     867.79
+    ],
+    [
+     985.52,
+     872.09
+    ],
+    [
+     803.02,
+     894.02
+    ],
+    [
+     664.24,
+     911.49
+    ],
+    [
+     601.83,
+     920.97
+    ],
+    [
+     544.7,
+     933.77
+    ],
+    [
+     458.54,
+     957.8
+    ],
+    [
+     334.88,
+     995.89
+    ],
+    [
+     243.39,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

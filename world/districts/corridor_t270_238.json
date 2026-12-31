@@ -1,0 +1,199 @@
+{
+ "id": "corridor_t270_238",
+ "builder": "osm",
+ "name": "Corridor block 270,238",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 36.37539997,
+  "lat": 22.41219696
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 270,238",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   540,
+   476
+  ],
+  [
+   541,
+   476
+  ],
+  [
+   540,
+   477
+  ],
+  [
+   541,
+   477
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "unclassified": 3
+ },
+ "roads": [
+  {
+   "id": "way/30175607",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     -903.66,
+     -1024.0
+    ],
+    [
+     -888.42,
+     -1000.3
+    ],
+    [
+     -781.54,
+     -835.41
+    ],
+    [
+     -682.12,
+     -686.17
+    ],
+    [
+     -602.61,
+     -569.01
+    ],
+    [
+     -564.97,
+     -514.6
+    ],
+    [
+     -541.02,
+     -478.33
+    ],
+    [
+     -517.28,
+     -442.48
+    ],
+    [
+     -492.32,
+     -403.08
+    ],
+    [
+     -462.53,
+     -354.09
+    ],
+    [
+     -408.39,
+     -260.91
+    ],
+    [
+     -297.08,
+     -72.89
+    ],
+    [
+     -189.8,
+     110.15
+    ],
+    [
+     -162.71,
+     157.15
+    ],
+    [
+     -145.12,
+     187.07
+    ],
+    [
+     -48.31,
+     356.75
+    ],
+    [
+     44.08,
+     518.32
+    ],
+    [
+     139.08,
+     686.56
+    ],
+    [
+     243.34,
+     873.98
+    ],
+    [
+     322.84,
+     1020.53
+    ],
+    [
+     324.7,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/378016527",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -102.45,
+     106.08
+    ],
+    [
+     57.37,
+     57.2
+    ],
+    [
+     507.21,
+     -82.27
+    ],
+    [
+     900.05,
+     -199.23
+    ],
+    [
+     1024.0,
+     -236.5
+    ]
+   ]
+  },
+  {
+   "id": "way/750514834",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -162.71,
+     157.15
+    ],
+    [
+     -102.45,
+     106.08
+    ]
+   ]
+  },
+  {
+   "id": "way/750527157",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -102.45,
+     106.08
+    ],
+    [
+     -189.8,
+     110.15
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

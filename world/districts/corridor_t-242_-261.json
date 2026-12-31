@@ -1,0 +1,298 @@
+{
+ "id": "corridor_t-242_-261",
+ "builder": "osm",
+ "name": "Corridor block -242,-261",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 25.82233238,
+  "lat": 31.59254797
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -242,-261",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -484,
+   -522
+  ],
+  [
+   -483,
+   -522
+  ],
+  [
+   -484,
+   -521
+  ],
+  [
+   -483,
+   -521
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/638155176",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     1024.0,
+     1018.16
+    ],
+    [
+     993.78,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1338704049",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     476.67,
+     1024.0
+    ],
+    [
+     426.99,
+     980.48
+    ],
+    [
+     412.89,
+     955.5
+    ],
+    [
+     330.32,
+     813.25
+    ],
+    [
+     318.64,
+     792.1
+    ],
+    [
+     306.15,
+     739.05
+    ],
+    [
+     304.14,
+     684.08
+    ],
+    [
+     304.14,
+     658.32
+    ],
+    [
+     295.28,
+     629.49
+    ],
+    [
+     267.08,
+     559.52
+    ],
+    [
+     262.65,
+     540.3
+    ],
+    [
+     263.86,
+     529.15
+    ],
+    [
+     283.18,
+     462.26
+    ],
+    [
+     284.8,
+     428.43
+    ],
+    [
+     289.24,
+     400.37
+    ],
+    [
+     296.89,
+     368.84
+    ],
+    [
+     325.48,
+     301.96
+    ],
+    [
+     328.71,
+     289.27
+    ],
+    [
+     342.4,
+     202.01
+    ],
+    [
+     341.19,
+     186.25
+    ],
+    [
+     337.57,
+     175.48
+    ],
+    [
+     322.26,
+     138.58
+    ],
+    [
+     320.25,
+     116.28
+    ],
+    [
+     311.79,
+     32.48
+    ],
+    [
+     306.55,
+     17.87
+    ],
+    [
+     292.85,
+     -9.03
+    ],
+    [
+     275.53,
+     -28.63
+    ],
+    [
+     200.61,
+     -100.52
+    ],
+    [
+     180.87,
+     -107.44
+    ],
+    [
+     159.53,
+     -106.67
+    ],
+    [
+     136.16,
+     -98.99
+    ],
+    [
+     23.44,
+     -63.43
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1338704050",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     259.97,
+     159.22
+    ],
+    [
+     263.16,
+     168.67
+    ],
+    [
+     273.95,
+     165.34
+    ],
+    [
+     270.75,
+     155.9
+    ]
+   ]
+  },
+  {
+   "id": "way/1338704051",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     354.76,
+     123.54
+    ],
+    [
+     358.53,
+     132.79
+    ],
+    [
+     369.09,
+     128.86
+    ],
+    [
+     365.32,
+     119.61
+    ]
+   ]
+  },
+  {
+   "id": "way/1338704052",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     369.16,
+     63.96
+    ],
+    [
+     372.35,
+     73.4
+    ],
+    [
+     383.14,
+     70.08
+    ],
+    [
+     379.95,
+     60.64
+    ]
+   ]
+  },
+  {
+   "id": "way/1338704053",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     232.43,
+     41.94
+    ],
+    [
+     236.21,
+     51.19
+    ],
+    [
+     246.77,
+     47.26
+    ],
+    [
+     242.99,
+     38.01
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

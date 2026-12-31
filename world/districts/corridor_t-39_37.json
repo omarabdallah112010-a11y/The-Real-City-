@@ -1,0 +1,177 @@
+{
+ "id": "corridor_t-39_37",
+ "builder": "osm",
+ "name": "Corridor block -39,37",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.00645878,
+  "lat": 26.11009386
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -39,37",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -78,
+   74
+  ],
+  [
+   -77,
+   74
+  ],
+  [
+   -78,
+   75
+  ],
+  [
+   -77,
+   75
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/1533178222",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     1024.0,
+     -340.65
+    ],
+    [
+     986.71,
+     -277.88
+    ],
+    [
+     936.07,
+     -192.89
+    ],
+    [
+     883.57,
+     -105.48
+    ],
+    [
+     848.39,
+     -49.72
+    ],
+    [
+     822.27,
+     -6.82
+    ],
+    [
+     795.36,
+     34.2
+    ],
+    [
+     769.77,
+     78.18
+    ],
+    [
+     751.11,
+     109.55
+    ],
+    [
+     731.66,
+     147.35
+    ],
+    [
+     715.4,
+     181.39
+    ],
+    [
+     701.81,
+     211.69
+    ],
+    [
+     689.02,
+     250.3
+    ],
+    [
+     678.36,
+     287.3
+    ],
+    [
+     666.89,
+     341.46
+    ],
+    [
+     655.43,
+     415.2
+    ],
+    [
+     646.1,
+     478.47
+    ],
+    [
+     638.91,
+     526.47
+    ],
+    [
+     631.72,
+     576.61
+    ],
+    [
+     622.12,
+     624.6
+    ],
+    [
+     609.6,
+     680.37
+    ],
+    [
+     593.33,
+     733.19
+    ],
+    [
+     570.69,
+     792.45
+    ],
+    [
+     556.02,
+     828.11
+    ],
+    [
+     536.84,
+     865.1
+    ],
+    [
+     517.38,
+     899.7
+    ],
+    [
+     497.66,
+     932.41
+    ],
+    [
+     472.88,
+     968.61
+    ],
+    [
+     447.29,
+     1002.93
+    ],
+    [
+     429.52,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

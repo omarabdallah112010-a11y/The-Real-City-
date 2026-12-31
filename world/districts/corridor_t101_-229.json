@@ -1,0 +1,173 @@
+{
+ "id": "corridor_t101_-229",
+ "builder": "osm",
+ "name": "Corridor block 101,-229",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.8920632,
+  "lat": 31.00382807
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 101,-229",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   202,
+   -458
+  ],
+  [
+   203,
+   -458
+  ],
+  [
+   202,
+   -457
+  ],
+  [
+   203,
+   -457
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "trunk": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/96923322",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     803.47
+    ],
+    [
+     -724.98,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/174419567",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     976.64,
+     -1024.0
+    ],
+    [
+     1024.0,
+     -1004.92
+    ]
+   ]
+  },
+  {
+   "id": "way/755904030",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     710.28
+    ],
+    [
+     -784.07,
+     885.25
+    ],
+    [
+     -598.61,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/755951067",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     765.95,
+     -1018.55
+    ],
+    [
+     876.82,
+     -965.08
+    ],
+    [
+     925.06,
+     -946.4
+    ],
+    [
+     1024.0,
+     -899.57
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1544383098",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     948.97,
+     -912.95
+    ],
+    [
+     944.59,
+     -904.05
+    ],
+    [
+     953.77,
+     -899.88
+    ],
+    [
+     958.15,
+     -908.77
+    ]
+   ]
+  },
+  {
+   "id": "way/1544383099",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     918.18,
+     -812.61
+    ],
+    [
+     918.03,
+     -800.27
+    ],
+    [
+     928.59,
+     -799.82
+    ],
+    [
+     929.5,
+     -812.47
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

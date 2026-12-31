@@ -1,0 +1,145 @@
+{
+ "id": "corridor_t1_102",
+ "builder": "osm",
+ "name": "Corridor block 1,102",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.83091719,
+  "lat": 24.91425656
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 1,102",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   2,
+   204
+  ],
+  [
+   3,
+   204
+  ],
+  [
+   2,
+   205
+  ],
+  [
+   3,
+   205
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/26265706",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -1024.0,
+     805.06
+    ],
+    [
+     -994.03,
+     811.88
+    ],
+    [
+     -965.51,
+     817.85
+    ],
+    [
+     -935.6,
+     822.31
+    ],
+    [
+     -883.7,
+     828.75
+    ],
+    [
+     -845.65,
+     834.3
+    ],
+    [
+     -601.66,
+     873.36
+    ],
+    [
+     -483.59,
+     890.96
+    ],
+    [
+     -353.83,
+     911.31
+    ],
+    [
+     -282.32,
+     922.89
+    ],
+    [
+     -236.31,
+     929.69
+    ],
+    [
+     -197.54,
+     935.92
+    ],
+    [
+     -184.96,
+     937.86
+    ],
+    [
+     -134.66,
+     944.42
+    ],
+    [
+     -115.83,
+     947.27
+    ],
+    [
+     -38.19,
+     959.68
+    ],
+    [
+     50.56,
+     971.26
+    ],
+    [
+     273.23,
+     996.3
+    ],
+    [
+     344.96,
+     1004.85
+    ],
+    [
+     422.61,
+     1012.06
+    ],
+    [
+     470.3,
+     1017.63
+    ],
+    [
+     517.04,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

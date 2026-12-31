@@ -1,0 +1,132 @@
+{
+ "id": "corridor_t-16_76",
+ "builder": "osm",
+ "name": "Corridor block -16,76",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.48052237,
+  "lat": 25.39259148
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -16,76",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -32,
+   152
+  ],
+  [
+   -31,
+   152
+  ],
+  [
+   -32,
+   153
+  ],
+  [
+   -31,
+   153
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/106103319",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     630.85
+    ],
+    [
+     -620.11,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/873450130",
+   "class": "trunk",
+   "name": "طريق الخارجه, موط",
+   "centreline": [
+    [
+     -1024.0,
+     933.92
+    ],
+    [
+     -903.72,
+     1022.83
+    ],
+    [
+     -902.07,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/873450130",
+   "class": "trunk",
+   "name": "طريق الخارجه, موط",
+   "centreline": [
+    [
+     438.36,
+     1024.0
+    ],
+    [
+     554.31,
+     872.84
+    ],
+    [
+     719.34,
+     658.53
+    ],
+    [
+     733.81,
+     638.13
+    ],
+    [
+     747.72,
+     617.33
+    ],
+    [
+     761.07,
+     596.16
+    ],
+    [
+     773.84,
+     574.63
+    ],
+    [
+     913.76,
+     317.29
+    ],
+    [
+     1014.1,
+     129.56
+    ],
+    [
+     1024.0,
+     111.36
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

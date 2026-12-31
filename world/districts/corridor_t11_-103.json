@@ -1,0 +1,127 @@
+{
+ "id": "corridor_t11_-103",
+ "builder": "osm",
+ "name": "Corridor block 11,-103",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.03703179,
+  "lat": 28.68574344
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 11,-103",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   22,
+   -206
+  ],
+  [
+   23,
+   -206
+  ],
+  [
+   22,
+   -205
+  ],
+  [
+   23,
+   -205
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/640520679",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الشرقى",
+   "centreline": [
+    [
+     -575.72,
+     -1024.0
+    ],
+    [
+     -894.75,
+     180.54
+    ],
+    [
+     -1024.0,
+     669.15
+    ]
+   ]
+  },
+  {
+   "id": "way/644962088",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الشرقى",
+   "centreline": [
+    [
+     -1024.0,
+     719.66
+    ],
+    [
+     -882.32,
+     184.07
+    ],
+    [
+     -562.36,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1263423729",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     765.37
+    ],
+    [
+     -870.99,
+     186.97
+    ],
+    [
+     -550.26,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1263423731",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -587.08,
+     -1024.0
+    ],
+    [
+     -905.48,
+     178.15
+    ],
+    [
+     -1024.0,
+     626.18
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

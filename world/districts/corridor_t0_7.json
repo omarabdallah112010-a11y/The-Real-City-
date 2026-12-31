@@ -1,0 +1,140 @@
+{
+ "id": "corridor_t0_7",
+ "builder": "osm",
+ "name": "Corridor block 0,7",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.81030573,
+  "lat": 26.66201877
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 0,7",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   0,
+   14
+  ],
+  [
+   1,
+   14
+  ],
+  [
+   0,
+   15
+  ],
+  [
+   1,
+   15
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "unclassified": 1,
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/248164771",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     682.84,
+     1024.0
+    ],
+    [
+     904.12,
+     338.59
+    ],
+    [
+     996.65,
+     -0.28
+    ],
+    [
+     1024.0,
+     -93.66
+    ]
+   ]
+  },
+  {
+   "id": "way/630781899",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     144.76
+    ],
+    [
+     -533.7,
+     -204.95
+    ],
+    [
+     -510.77,
+     -214.56
+    ],
+    [
+     -485.73,
+     -220.97
+    ],
+    [
+     -460.14,
+     -222.56
+    ],
+    [
+     161.9,
+     -127.58
+    ],
+    [
+     996.65,
+     -0.28
+    ]
+   ]
+  },
+  {
+   "id": "way/656496894",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -746.95
+    ],
+    [
+     -1021.94,
+     -753.01
+    ]
+   ]
+  },
+  {
+   "id": "way/656496894",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1021.94,
+     -753.01
+    ],
+    [
+     -885.85,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

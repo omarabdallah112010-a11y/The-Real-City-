@@ -1,0 +1,115 @@
+{
+ "id": "corridor_t10_-160",
+ "builder": "osm",
+ "name": "Corridor block 10,-160",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.01642033,
+  "lat": 29.73440077
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 10,-160",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   20,
+   -320
+  ],
+  [
+   21,
+   -320
+  ],
+  [
+   20,
+   -319
+  ],
+  [
+   21,
+   -319
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "motorway": 2
+ },
+ "roads": [
+  {
+   "id": "way/1558134568",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     833.82,
+     -1024.0
+    ],
+    [
+     752.83,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1558134569",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     855.05,
+     1024.0
+    ],
+    [
+     929.7,
+     -813.09
+    ],
+    [
+     937.28,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1558134571",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     856.42,
+     -1024.0
+    ],
+    [
+     773.84,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1558134572",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     835.77,
+     1024.0
+    ],
+    [
+     915.68,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

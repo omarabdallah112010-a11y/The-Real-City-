@@ -1,0 +1,117 @@
+{
+ "id": "corridor_t14_-109",
+ "builder": "osm",
+ "name": "Corridor block 14,-109",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.09886617,
+  "lat": 28.79612843
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 14,-109",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   28,
+   -218
+  ],
+  [
+   29,
+   -218
+  ],
+  [
+   28,
+   -217
+  ],
+  [
+   29,
+   -217
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/377912217",
+   "class": "primary",
+   "name": "طريق سنور",
+   "centreline": [
+    [
+     -1024.0,
+     174.51
+    ],
+    [
+     -989.3,
+     208.19
+    ],
+    [
+     -941.73,
+     257.03
+    ],
+    [
+     -894.2,
+     315.06
+    ],
+    [
+     -848.76,
+     374.68
+    ],
+    [
+     -805.49,
+     435.84
+    ],
+    [
+     -767.33,
+     498.11
+    ],
+    [
+     -731.83,
+     561.94
+    ],
+    [
+     -699.51,
+     627.39
+    ],
+    [
+     -670.44,
+     694.28
+    ],
+    [
+     -644.71,
+     762.49
+    ],
+    [
+     -622.36,
+     831.83
+    ],
+    [
+     -603.45,
+     902.15
+    ],
+    [
+     -588.03,
+     973.28
+    ],
+    [
+     -579.62,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

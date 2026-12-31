@@ -1,0 +1,179 @@
+{
+ "id": "corridor_t-70_64",
+ "builder": "osm",
+ "name": "Corridor block -70,64",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.36750352,
+  "lat": 25.61336144
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -70,64",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -140,
+   128
+  ],
+  [
+   -139,
+   128
+  ],
+  [
+   -140,
+   129
+  ],
+  [
+   -139,
+   129
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 3
+ },
+ "roads": [
+  {
+   "id": "way/767316505",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     696.55,
+     -185.73
+    ],
+    [
+     492.8,
+     -45.87
+    ],
+    [
+     331.03,
+     63.45
+    ],
+    [
+     167.39,
+     177.07
+    ],
+    [
+     -31.69,
+     304.15
+    ],
+    [
+     -136.16,
+     366.35
+    ],
+    [
+     -235.83,
+     423.7
+    ],
+    [
+     -461.03,
+     537.86
+    ],
+    [
+     -694.49,
+     648.52
+    ],
+    [
+     -1024.0,
+     809.11
+    ]
+   ]
+  },
+  {
+   "id": "way/985767616",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     1024.0,
+     -413.7
+    ],
+    [
+     749.58,
+     -226.53
+    ],
+    [
+     722.54,
+     -207.54
+    ],
+    [
+     713.48,
+     -201.22
+    ],
+    [
+     708.41,
+     -197.44
+    ],
+    [
+     704.81,
+     -194.48
+    ],
+    [
+     700.15,
+     -190.45
+    ],
+    [
+     696.55,
+     -185.73
+    ]
+   ]
+  },
+  {
+   "id": "way/1533178223",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     696.55,
+     -185.73
+    ],
+    [
+     702.15,
+     -186.81
+    ],
+    [
+     706.95,
+     -188.83
+    ],
+    [
+     711.88,
+     -191.93
+    ],
+    [
+     716.81,
+     -194.89
+    ],
+    [
+     727.61,
+     -201.88
+    ],
+    [
+     754.26,
+     -220.33
+    ],
+    [
+     866.72,
+     -297.46
+    ],
+    [
+     1024.0,
+     -403.84
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

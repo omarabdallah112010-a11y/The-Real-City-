@@ -1,0 +1,113 @@
+{
+ "id": "corridor_t-62_61",
+ "builder": "osm",
+ "name": "Corridor block -62,61",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.5323952,
+  "lat": 25.66855393
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -62,61",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -124,
+   122
+  ],
+  [
+   -123,
+   122
+  ],
+  [
+   -124,
+   123
+  ],
+  [
+   -123,
+   123
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/1533178222",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     1024.0,
+     241.71
+    ],
+    [
+     959.44,
+     279.5
+    ],
+    [
+     596.19,
+     494.41
+    ],
+    [
+     413.63,
+     601.93
+    ],
+    [
+     233.74,
+     709.04
+    ],
+    [
+     153.26,
+     757.76
+    ],
+    [
+     111.41,
+     784.66
+    ],
+    [
+     72.49,
+     812.11
+    ],
+    [
+     12.8,
+     856.8
+    ],
+    [
+     -44.23,
+     902.82
+    ],
+    [
+     -72.22,
+     928.92
+    ],
+    [
+     -103.66,
+     959.88
+    ],
+    [
+     -137.78,
+     995.67
+    ],
+    [
+     -163.58,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,132 @@
+{
+ "id": "corridor_t170_-72",
+ "builder": "osm",
+ "name": "Corridor block 170,-72",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.31425395,
+  "lat": 28.11542104
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 170,-72",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   340,
+   -144
+  ],
+  [
+   341,
+   -144
+  ],
+  [
+   340,
+   -143
+  ],
+  [
+   341,
+   -143
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/174374011",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -499.16,
+     -1007.2
+    ],
+    [
+     -618.55,
+     -960.96
+    ],
+    [
+     -659.06,
+     -958.86
+    ],
+    [
+     -767.26,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/229507009",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     163.34,
+     1024.0
+    ],
+    [
+     150.65,
+     1017.86
+    ],
+    [
+     54.7,
+     912.52
+    ],
+    [
+     -56.16,
+     768.2
+    ],
+    [
+     -136.11,
+     662.84
+    ],
+    [
+     -220.33,
+     541.7
+    ],
+    [
+     -321.6,
+     424.77
+    ],
+    [
+     -449.53,
+     328.91
+    ],
+    [
+     -565.72,
+     277.29
+    ],
+    [
+     -758.69,
+     211.98
+    ],
+    [
+     -935.64,
+     185.64
+    ],
+    [
+     -974.02,
+     183.54
+    ],
+    [
+     -1024.0,
+     184.8
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

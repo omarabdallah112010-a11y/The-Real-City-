@@ -1,0 +1,256 @@
+{
+ "id": "corridor_t191_-133",
+ "builder": "osm",
+ "name": "Corridor block 191,-133",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.74709462,
+  "lat": 29.23766835
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 191,-133",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   382,
+   -266
+  ],
+  [
+   383,
+   -266
+  ],
+  [
+   382,
+   -265
+  ],
+  [
+   383,
+   -265
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/4423933",
+   "class": "trunk",
+   "name": "طريق نويبع, طابا",
+   "centreline": [
+    [
+     -784.36,
+     1024.0
+    ],
+    [
+     -778.67,
+     966.98
+    ],
+    [
+     -767.25,
+     850.22
+    ],
+    [
+     -766.78,
+     836.25
+    ],
+    [
+     -768.09,
+     822.32
+    ],
+    [
+     -771.18,
+     808.68
+    ],
+    [
+     -775.98,
+     795.51
+    ],
+    [
+     -782.42,
+     783.03
+    ],
+    [
+     -790.42,
+     771.44
+    ],
+    [
+     -802.61,
+     758.62
+    ],
+    [
+     -816.98,
+     748.18
+    ],
+    [
+     -833.06,
+     740.5
+    ],
+    [
+     -850.31,
+     735.82
+    ],
+    [
+     -885.22,
+     728.16
+    ],
+    [
+     -929.96,
+     718.96
+    ],
+    [
+     -968.59,
+     706.18
+    ],
+    [
+     -995.07,
+     695.7
+    ],
+    [
+     -1024.0,
+     679.77
+    ]
+   ]
+  },
+  {
+   "id": "way/575411117",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     346.0
+    ],
+    [
+     -1019.09,
+     352.42
+    ],
+    [
+     -996.67,
+     379.98
+    ],
+    [
+     -986.29,
+     396.35
+    ],
+    [
+     -979.94,
+     401.55
+    ],
+    [
+     -972.48,
+     410.06
+    ],
+    [
+     -971.3,
+     411.57
+    ],
+    [
+     -970.05,
+     413.47
+    ],
+    [
+     -968.83,
+     419.78
+    ]
+   ]
+  },
+  {
+   "id": "way/575411842",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     391.61
+    ],
+    [
+     -1010.2,
+     398.16
+    ],
+    [
+     -996.64,
+     404.57
+    ],
+    [
+     -992.71,
+     407.99
+    ],
+    [
+     -976.3,
+     415.9
+    ],
+    [
+     -968.83,
+     419.78
+    ],
+    [
+     -952.91,
+     424.88
+    ],
+    [
+     -931.49,
+     432.78
+    ],
+    [
+     -923.62,
+     436.85
+    ],
+    [
+     -922.75,
+     440.48
+    ],
+    [
+     -912.91,
+     445.61
+    ],
+    [
+     -896.3,
+     452.44
+    ],
+    [
+     -888.65,
+     455.01
+    ],
+    [
+     -884.28,
+     457.15
+    ],
+    [
+     -880.78,
+     456.08
+    ],
+    [
+     -880.78,
+     452.88
+    ],
+    [
+     -882.96,
+     449.67
+    ],
+    [
+     -919.03,
+     436.41
+    ],
+    [
+     -923.62,
+     436.85
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

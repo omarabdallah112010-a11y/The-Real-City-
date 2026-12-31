@@ -1,0 +1,128 @@
+{
+ "id": "corridor_t184_-118",
+ "builder": "osm",
+ "name": "Corridor block 184,-118",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.6028144,
+  "lat": 28.9617059
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 184,-118",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   368,
+   -236
+  ],
+  [
+   369,
+   -236
+  ],
+  [
+   368,
+   -235
+  ],
+  [
+   369,
+   -235
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/174339126",
+   "class": "trunk",
+   "name": "طريق دهب, نويبع",
+   "centreline": [
+    [
+     876.42,
+     1024.0
+    ],
+    [
+     879.15,
+     1020.74
+    ],
+    [
+     890.55,
+     1008.09
+    ],
+    [
+     902.37,
+     995.81
+    ],
+    [
+     914.6,
+     983.91
+    ],
+    [
+     935.56,
+     963.3
+    ],
+    [
+     955.9,
+     942.11
+    ],
+    [
+     975.55,
+     920.43
+    ],
+    [
+     994.55,
+     898.21
+    ],
+    [
+     1024.0,
+     862.76
+    ]
+   ]
+  },
+  {
+   "id": "way/174339635",
+   "class": "trunk",
+   "name": "طريق دهب, نويبع",
+   "centreline": [
+    [
+     1024.0,
+     846.93
+    ],
+    [
+     1004.67,
+     868.69
+    ],
+    [
+     970.56,
+     909.71
+    ],
+    [
+     904.46,
+     979.99
+    ],
+    [
+     883.15,
+     1002.72
+    ],
+    [
+     863.86,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

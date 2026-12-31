@@ -1,0 +1,137 @@
+{
+ "id": "corridor_t74_69",
+ "builder": "osm",
+ "name": "Corridor block 74,69",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.33555378,
+  "lat": 25.52137396
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 74,69",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   148,
+   138
+  ],
+  [
+   149,
+   138
+  ],
+  [
+   148,
+   139
+  ],
+  [
+   149,
+   139
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/113033636",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     -1024.0,
+     324.03
+    ],
+    [
+     -723.11,
+     440.4
+    ],
+    [
+     -383.57,
+     573.51
+    ],
+    [
+     -157.83,
+     662.17
+    ],
+    [
+     202.22,
+     801.74
+    ],
+    [
+     339.47,
+     854.15
+    ],
+    [
+     439.55,
+     894.17
+    ],
+    [
+     553.08,
+     937.02
+    ],
+    [
+     743.1,
+     1009.91
+    ],
+    [
+     779.98,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/754036300",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     873.79,
+     1024.0
+    ],
+    [
+     869.16,
+     1021.63
+    ],
+    [
+     855.57,
+     1015.97
+    ],
+    [
+     844.64,
+     1012.6
+    ],
+    [
+     836.78,
+     1011.79
+    ],
+    [
+     829.45,
+     1013.0
+    ],
+    [
+     820.26,
+     1017.99
+    ],
+    [
+     811.52,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

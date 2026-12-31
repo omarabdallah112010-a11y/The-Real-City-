@@ -1,0 +1,141 @@
+{
+ "id": "corridor_t-31_20",
+ "builder": "osm",
+ "name": "Corridor block -31,20",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.17135047,
+  "lat": 26.42285131
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -31,20",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -62,
+   40
+  ],
+  [
+   -61,
+   40
+  ],
+  [
+   -62,
+   41
+  ],
+  [
+   -61,
+   41
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/985767607",
+   "class": "track",
+   "name": "Darb el-Tawil",
+   "centreline": [
+    [
+     -1024.0,
+     680.78
+    ],
+    [
+     -997.75,
+     687.61
+    ],
+    [
+     -911.66,
+     695.36
+    ],
+    [
+     -807.2,
+     687.88
+    ],
+    [
+     -655.82,
+     696.16
+    ],
+    [
+     -613.44,
+     702.85
+    ],
+    [
+     -564.67,
+     697.24
+    ],
+    [
+     -525.49,
+     658.72
+    ],
+    [
+     -438.61,
+     558.18
+    ],
+    [
+     -388.5,
+     517.54
+    ],
+    [
+     -293.63,
+     462.72
+    ],
+    [
+     -42.31,
+     348.81
+    ],
+    [
+     179.43,
+     254.69
+    ],
+    [
+     315.88,
+     162.71
+    ],
+    [
+     556.81,
+     -38.38
+    ],
+    [
+     685.26,
+     -134.11
+    ],
+    [
+     736.96,
+     -186.51
+    ],
+    [
+     907.0,
+     -367.26
+    ],
+    [
+     952.84,
+     -403.62
+    ],
+    [
+     1017.33,
+     -423.41
+    ],
+    [
+     1024.0,
+     -424.19
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

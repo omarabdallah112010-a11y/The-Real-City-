@@ -1,0 +1,192 @@
+{
+ "id": "corridor_t79_-164",
+ "builder": "osm",
+ "name": "Corridor block 79,-164",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.43861108,
+  "lat": 29.80799076
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 79,-164",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   158,
+   -328
+  ],
+  [
+   159,
+   -328
+  ],
+  [
+   158,
+   -327
+  ],
+  [
+   159,
+   -327
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/672629785",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -185.93,
+     1024.0
+    ],
+    [
+     -402.51,
+     851.09
+    ],
+    [
+     -513.5,
+     750.7
+    ],
+    [
+     -582.26,
+     665.2
+    ],
+    [
+     -645.16,
+     552.75
+    ],
+    [
+     -740.57,
+     331.49
+    ],
+    [
+     -847.18,
+     122.15
+    ],
+    [
+     -910.08,
+     12.3
+    ],
+    [
+     -969.77,
+     -47.8
+    ],
+    [
+     -998.02,
+     -71.38
+    ],
+    [
+     -1009.21,
+     -87.96
+    ],
+    [
+     -1011.22,
+     -93.01
+    ],
+    [
+     -1014.55,
+     -112.7
+    ],
+    [
+     -1016.41,
+     -136.67
+    ],
+    [
+     -1017.21,
+     -173.45
+    ],
+    [
+     -1016.94,
+     -206.1
+    ],
+    [
+     -1005.75,
+     -229.93
+    ],
+    [
+     -989.75,
+     -261.54
+    ],
+    [
+     -964.32,
+     -310.65
+    ]
+   ]
+  },
+  {
+   "id": "way/672629787",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -582.26,
+     665.2
+    ],
+    [
+     -518.3,
+     638.51
+    ],
+    [
+     -504.71,
+     628.93
+    ],
+    [
+     -496.18,
+     617.01
+    ],
+    [
+     -478.33,
+     529.43
+    ],
+    [
+     -467.54,
+     504.94
+    ],
+    [
+     -451.41,
+     484.87
+    ],
+    [
+     -444.22,
+     469.84
+    ],
+    [
+     -438.76,
+     440.69
+    ]
+   ]
+  },
+  {
+   "id": "way/1343520490",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -402.51,
+     851.09
+    ],
+    [
+     -553.51,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,193 @@
+{
+ "id": "corridor_t42_210",
+ "builder": "osm",
+ "name": "Corridor block 42,210",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.67598706,
+  "lat": 22.92732688
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 42,210",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   84,
+   420
+  ],
+  [
+   85,
+   420
+  ],
+  [
+   84,
+   421
+  ],
+  [
+   85,
+   421
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/167568698",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     1024.0,
+     462.99
+    ],
+    [
+     1020.94,
+     463.6
+    ],
+    [
+     978.8,
+     473.05
+    ],
+    [
+     951.97,
+     479.52
+    ],
+    [
+     927.75,
+     485.03
+    ],
+    [
+     912.75,
+     488.43
+    ],
+    [
+     884.67,
+     494.83
+    ],
+    [
+     856.7,
+     501.78
+    ],
+    [
+     843.79,
+     505.49
+    ],
+    [
+     829.8,
+     509.07
+    ],
+    [
+     812.37,
+     513.14
+    ],
+    [
+     795.17,
+     516.69
+    ],
+    [
+     778.13,
+     519.96
+    ],
+    [
+     759.57,
+     523.92
+    ],
+    [
+     741.39,
+     528.39
+    ],
+    [
+     718.93,
+     533.89
+    ],
+    [
+     696.43,
+     538.83
+    ],
+    [
+     656.3,
+     547.63
+    ],
+    [
+     588.29,
+     563.12
+    ],
+    [
+     521.84,
+     575.89
+    ],
+    [
+     461.34,
+     588.27
+    ],
+    [
+     417.28,
+     597.24
+    ],
+    [
+     196.9,
+     646.43
+    ],
+    [
+     59.85,
+     677.43
+    ],
+    [
+     -77.74,
+     708.23
+    ],
+    [
+     -621.81,
+     830.55
+    ],
+    [
+     -780.5,
+     866.61
+    ],
+    [
+     -847.15,
+     881.63
+    ],
+    [
+     -950.09,
+     904.59
+    ],
+    [
+     -1024.0,
+     921.13
+    ]
+   ]
+  },
+  {
+   "id": "way/1315731140",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     505.57
+    ],
+    [
+     965.32,
+     518.82
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

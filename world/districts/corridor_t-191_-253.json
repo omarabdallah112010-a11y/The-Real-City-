@@ -1,0 +1,168 @@
+{
+ "id": "corridor_t-191_-253",
+ "builder": "osm",
+ "name": "Corridor block -191,-253",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.87351684,
+  "lat": 31.445368
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -191,-253",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -382,
+   -506
+  ],
+  [
+   -381,
+   -506
+  ],
+  [
+   -382,
+   -505
+  ],
+  [
+   -381,
+   -505
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/101418836",
+   "class": "tertiary",
+   "name": "شارع الكورنيش",
+   "centreline": [
+    [
+     -1024.0,
+     688.14
+    ],
+    [
+     -277.97,
+     691.48
+    ],
+    [
+     85.47,
+     693.11
+    ],
+    [
+     1024.0,
+     697.0
+    ]
+   ]
+  },
+  {
+   "id": "way/219931370",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -277.97,
+     691.48
+    ],
+    [
+     -307.76,
+     726.9
+    ],
+    [
+     -314.75,
+     735.88
+    ],
+    [
+     -321.41,
+     745.07
+    ],
+    [
+     -327.74,
+     754.49
+    ],
+    [
+     -333.71,
+     764.11
+    ],
+    [
+     -339.33,
+     773.93
+    ],
+    [
+     -344.58,
+     783.92
+    ],
+    [
+     -384.83,
+     860.24
+    ],
+    [
+     -414.49,
+     917.21
+    ],
+    [
+     -451.54,
+     997.44
+    ],
+    [
+     -465.37,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/638546187",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     85.47,
+     693.11
+    ],
+    [
+     67.09,
+     898.09
+    ],
+    [
+     60.16,
+     934.78
+    ],
+    [
+     59.63,
+     943.7
+    ],
+    [
+     58.56,
+     954.65
+    ],
+    [
+     58.03,
+     963.57
+    ],
+    [
+     51.1,
+     1011.2
+    ],
+    [
+     49.47,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

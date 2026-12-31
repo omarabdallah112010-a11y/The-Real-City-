@@ -1,0 +1,200 @@
+{
+ "id": "corridor_t165_30",
+ "builder": "osm",
+ "name": "Corridor block 165,30",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.21119665,
+  "lat": 26.23887634
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 165,30",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   330,
+   60
+  ],
+  [
+   331,
+   60
+  ],
+  [
+   330,
+   61
+  ],
+  [
+   331,
+   61
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1,
+  "primary": 1,
+  "secondary": 2
+ },
+ "roads": [
+  {
+   "id": "way/416265202",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -891.88,
+     -1024.0
+    ],
+    [
+     -900.3,
+     -1021.46
+    ]
+   ]
+  },
+  {
+   "id": "way/704428788",
+   "class": "primary",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     -213.27,
+     1024.0
+    ],
+    [
+     -213.92,
+     1021.74
+    ],
+    [
+     -241.17,
+     931.53
+    ],
+    [
+     -345.93,
+     584.65
+    ],
+    [
+     -361.28,
+     529.52
+    ],
+    [
+     -371.4,
+     483.18
+    ],
+    [
+     -407.65,
+     309.15
+    ],
+    [
+     -461.21,
+     -24.29
+    ],
+    [
+     -475.08,
+     -105.72
+    ],
+    [
+     -488.53,
+     -155.39
+    ],
+    [
+     -503.32,
+     -208.21
+    ],
+    [
+     -531.84,
+     -285.41
+    ],
+    [
+     -550.9,
+     -336.56
+    ],
+    [
+     -569.15,
+     -384.76
+    ],
+    [
+     -640.57,
+     -578.12
+    ],
+    [
+     -652.97,
+     -607.84
+    ],
+    [
+     -676.03,
+     -667.3
+    ],
+    [
+     -718.0,
+     -772.94
+    ],
+    [
+     -732.39,
+     -814.85
+    ],
+    [
+     -813.52,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/750356861",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -213.92,
+     1021.74
+    ],
+    [
+     -217.51,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/998195020",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -241.17,
+     931.53
+    ],
+    [
+     -239.71,
+     950.11
+    ],
+    [
+     -240.84,
+     961.09
+    ],
+    [
+     -252.52,
+     980.03
+    ],
+    [
+     -267.6,
+     1005.41
+    ],
+    [
+     -275.21,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

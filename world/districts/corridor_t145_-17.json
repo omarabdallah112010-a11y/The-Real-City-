@@ -1,0 +1,244 @@
+{
+ "id": "corridor_t145_-17",
+ "builder": "osm",
+ "name": "Corridor block 145,-17",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.79896745,
+  "lat": 27.1035587
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 145,-17",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   290,
+   -34
+  ],
+  [
+   291,
+   -34
+  ],
+  [
+   290,
+   -33
+  ],
+  [
+   291,
+   -33
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "service": 5
+ },
+ "roads": [
+  {
+   "id": "way/4420332",
+   "class": "trunk",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     1024.0,
+     23.91
+    ],
+    [
+     966.8,
+     -34.9
+    ],
+    [
+     834.34,
+     -169.52
+    ],
+    [
+     615.21,
+     -393.31
+    ],
+    [
+     429.38,
+     -582.68
+    ],
+    [
+     338.36,
+     -676.24
+    ],
+    [
+     270.67,
+     -743.75
+    ],
+    [
+     -4.03,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/88815976",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -497.63,
+     -904.18
+    ],
+    [
+     -494.55,
+     -904.8
+    ],
+    [
+     -490.49,
+     -906.26
+    ],
+    [
+     -446.7,
+     -949.92
+    ],
+    [
+     -365.84,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/88815978",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -599.03,
+     -1024.0
+    ],
+    [
+     -595.89,
+     -1017.49
+    ],
+    [
+     -584.96,
+     -999.95
+    ],
+    [
+     -571.15,
+     -981.03
+    ],
+    [
+     -562.23,
+     -971.02
+    ],
+    [
+     -503.34,
+     -908.39
+    ],
+    [
+     -500.68,
+     -905.87
+    ],
+    [
+     -497.63,
+     -904.18
+    ]
+   ]
+  },
+  {
+   "id": "way/88815981",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -534.0,
+     -1024.0
+    ],
+    [
+     -521.58,
+     -1011.83
+    ]
+   ]
+  },
+  {
+   "id": "way/88815982",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -506.68,
+     -1024.0
+    ],
+    [
+     -512.66,
+     -1018.91
+    ],
+    [
+     -521.58,
+     -1011.83
+    ],
+    [
+     -562.23,
+     -971.02
+    ]
+   ]
+  },
+  {
+   "id": "way/416260349",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -446.7,
+     -949.92
+    ],
+    [
+     -477.05,
+     -982.0
+    ],
+    [
+     -512.66,
+     -1018.91
+    ]
+   ]
+  },
+  {
+   "id": "way/771075462",
+   "class": "trunk",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     -57.49,
+     -1024.0
+    ],
+    [
+     216.56,
+     -747.73
+    ],
+    [
+     402.32,
+     -559.29
+    ],
+    [
+     675.1,
+     -277.16
+    ],
+    [
+     863.25,
+     -85.93
+    ],
+    [
+     1024.0,
+     75.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

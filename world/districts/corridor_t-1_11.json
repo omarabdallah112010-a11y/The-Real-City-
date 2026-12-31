@@ -1,0 +1,169 @@
+{
+ "id": "corridor_t-1_11",
+ "builder": "osm",
+ "name": "Corridor block -1,11",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.78969427,
+  "lat": 26.58842878
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -1,11",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -2,
+   22
+  ],
+  [
+   -1,
+   22
+  ],
+  [
+   -2,
+   23
+  ],
+  [
+   -1,
+   23
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/656483819",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     485.58,
+     -1024.0
+    ],
+    [
+     449.06,
+     -993.76
+    ],
+    [
+     393.89,
+     -963.73
+    ],
+    [
+     358.31,
+     -947.83
+    ],
+    [
+     327.0,
+     -929.95
+    ],
+    [
+     283.03,
+     -901.11
+    ],
+    [
+     179.08,
+     -842.91
+    ],
+    [
+     115.12,
+     -802.46
+    ],
+    [
+     71.68,
+     -770.02
+    ],
+    [
+     11.18,
+     -733.44
+    ],
+    [
+     -37.05,
+     -707.82
+    ],
+    [
+     -60.24,
+     -685.38
+    ],
+    [
+     -62.37,
+     -668.56
+    ],
+    [
+     -55.44,
+     -660.56
+    ],
+    [
+     -42.38,
+     -642.4
+    ],
+    [
+     -30.66,
+     -628.26
+    ],
+    [
+     -15.74,
+     -609.03
+    ],
+    [
+     38.1,
+     -533.73
+    ],
+    [
+     58.76,
+     -468.46
+    ],
+    [
+     49.56,
+     -425.2
+    ],
+    [
+     35.17,
+     -402.51
+    ],
+    [
+     -11.33,
+     -368.74
+    ],
+    [
+     -37.19,
+     -351.52
+    ],
+    [
+     -44.78,
+     -323.47
+    ],
+    [
+     -75.04,
+     -297.45
+    ],
+    [
+     -107.41,
+     -293.84
+    ],
+    [
+     -135.0,
+     -261.8
+    ],
+    [
+     -167.11,
+     -238.04
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

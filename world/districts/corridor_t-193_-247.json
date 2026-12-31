@@ -1,0 +1,207 @@
+{
+ "id": "corridor_t-193_-247",
+ "builder": "osm",
+ "name": "Corridor block -193,-247",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.83229392,
+  "lat": 31.33498302
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -193,-247",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -386,
+   -494
+  ],
+  [
+   -385,
+   -494
+  ],
+  [
+   -386,
+   -493
+  ],
+  [
+   -385,
+   -493
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "service": 2,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/638155176",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     1024.0,
+     445.16
+    ],
+    [
+     869.07,
+     408.1
+    ],
+    [
+     467.4,
+     313.92
+    ],
+    [
+     123.72,
+     233.45
+    ],
+    [
+     -782.0,
+     17.82
+    ],
+    [
+     -1024.0,
+     -39.2
+    ]
+   ]
+  },
+  {
+   "id": "way/639719515",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     -1024.0,
+     -12.74
+    ],
+    [
+     -786.01,
+     43.06
+    ],
+    [
+     119.53,
+     257.44
+    ],
+    [
+     471.08,
+     340.47
+    ],
+    [
+     579.61,
+     366.14
+    ],
+    [
+     861.22,
+     432.04
+    ],
+    [
+     1024.0,
+     470.34
+    ]
+   ]
+  },
+  {
+   "id": "way/755270305",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     546.82,
+     556.72
+    ],
+    [
+     556.14,
+     478.04
+    ],
+    [
+     574.16,
+     370.4
+    ]
+   ]
+  },
+  {
+   "id": "way/755270306",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     839.44,
+     530.45
+    ],
+    [
+     861.22,
+     432.04
+    ]
+   ]
+  },
+  {
+   "id": "way/755271115",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     471.08,
+     340.47
+    ],
+    [
+     475.22,
+     350.85
+    ],
+    [
+     477.02,
+     354.47
+    ],
+    [
+     479.55,
+     357.66
+    ],
+    [
+     482.7,
+     360.3
+    ],
+    [
+     486.36,
+     362.26
+    ],
+    [
+     553.1,
+     377.56
+    ],
+    [
+     558.75,
+     377.11
+    ],
+    [
+     564.25,
+     375.67
+    ],
+    [
+     569.43,
+     373.41
+    ],
+    [
+     574.16,
+     370.4
+    ],
+    [
+     579.61,
+     366.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

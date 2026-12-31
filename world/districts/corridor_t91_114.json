@@ -1,0 +1,175 @@
+{
+ "id": "corridor_t91_114",
+ "builder": "osm",
+ "name": "Corridor block 91,114",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.6859486,
+  "lat": 24.69348659
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 91,114",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   182,
+   228
+  ],
+  [
+   183,
+   228
+  ],
+  [
+   182,
+   229
+  ],
+  [
+   183,
+   229
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "tertiary": 1,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/34421840",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     1024.0,
+     -836.42
+    ],
+    [
+     1019.68,
+     -859.54
+    ],
+    [
+     1014.79,
+     -885.93
+    ],
+    [
+     1006.38,
+     -931.48
+    ],
+    [
+     989.55,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/113033635",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     887.23,
+     -1024.0
+    ],
+    [
+     918.69,
+     -833.95
+    ],
+    [
+     1024.0,
+     -310.94
+    ]
+   ]
+  },
+  {
+   "id": "way/267005485",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -904.78
+    ],
+    [
+     1021.83,
+     -908.01
+    ],
+    [
+     1006.38,
+     -931.48
+    ]
+   ]
+  },
+  {
+   "id": "way/753233309",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     1014.79,
+     -885.93
+    ],
+    [
+     980.56,
+     -875.94
+    ],
+    [
+     978.31,
+     -874.97
+    ],
+    [
+     976.51,
+     -873.3
+    ],
+    [
+     975.36,
+     -871.12
+    ],
+    [
+     974.96,
+     -868.67
+    ],
+    [
+     975.39,
+     -866.23
+    ],
+    [
+     979.8,
+     -849.11
+    ]
+   ]
+  },
+  {
+   "id": "way/1230289541",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     966.73,
+     -845.68
+    ],
+    [
+     979.8,
+     -849.11
+    ],
+    [
+     1019.68,
+     -859.54
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

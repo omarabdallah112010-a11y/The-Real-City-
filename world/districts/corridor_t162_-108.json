@@ -1,0 +1,197 @@
+{
+ "id": "corridor_t162_-108",
+ "builder": "osm",
+ "name": "Corridor block 162,-108",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.14936227,
+  "lat": 28.77773093
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 162,-108",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   324,
+   -216
+  ],
+  [
+   325,
+   -216
+  ],
+  [
+   324,
+   -215
+  ],
+  [
+   325,
+   -215
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/578452363",
+   "class": "trunk",
+   "name": "طريق سانت كاترين, نويبع",
+   "centreline": [
+    [
+     -529.87,
+     -1024.0
+    ],
+    [
+     -532.36,
+     -1020.56
+    ],
+    [
+     -610.63,
+     -920.03
+    ],
+    [
+     -717.52,
+     -791.19
+    ],
+    [
+     -769.16,
+     -724.86
+    ],
+    [
+     -823.26,
+     -657.18
+    ],
+    [
+     -915.88,
+     -544.09
+    ],
+    [
+     -959.35,
+     -489.06
+    ],
+    [
+     -1000.25,
+     -440.43
+    ],
+    [
+     -1024.0,
+     -413.96
+    ]
+   ]
+  },
+  {
+   "id": "way/587070056",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     968.02
+    ],
+    [
+     1022.05,
+     967.56
+    ],
+    [
+     1007.13,
+     957.35
+    ],
+    [
+     947.43,
+     890.87
+    ],
+    [
+     927.44,
+     874.38
+    ],
+    [
+     903.99,
+     861.04
+    ],
+    [
+     817.64,
+     844.02
+    ],
+    [
+     774.73,
+     806.59
+    ],
+    [
+     746.75,
+     769.43
+    ],
+    [
+     728.36,
+     765.5
+    ],
+    [
+     701.17,
+     778.85
+    ],
+    [
+     645.48,
+     819.68
+    ],
+    [
+     625.22,
+     834.33
+    ],
+    [
+     602.04,
+     824.39
+    ],
+    [
+     578.05,
+     823.34
+    ],
+    [
+     554.32,
+     821.51
+    ],
+    [
+     506.89,
+     775.19
+    ],
+    [
+     504.49,
+     756.86
+    ],
+    [
+     489.57,
+     723.89
+    ],
+    [
+     485.83,
+     706.61
+    ],
+    [
+     472.78,
+     694.31
+    ],
+    [
+     432.0,
+     688.56
+    ],
+    [
+     390.43,
+     686.72
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

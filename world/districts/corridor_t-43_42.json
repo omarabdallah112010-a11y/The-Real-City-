@@ -1,0 +1,217 @@
+{
+ "id": "corridor_t-43_42",
+ "builder": "osm",
+ "name": "Corridor block -43,42",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.92401294,
+  "lat": 26.01810638
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -43,42",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -86,
+   84
+  ],
+  [
+   -85,
+   84
+  ],
+  [
+   -86,
+   85
+  ],
+  [
+   -85,
+   85
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/985767611",
+   "class": "track",
+   "name": "Darb el-Tawil",
+   "centreline": [
+    [
+     832.01,
+     -234.27
+    ],
+    [
+     816.16,
+     -242.69
+    ],
+    [
+     797.2,
+     -256.67
+    ],
+    [
+     718.33,
+     -356.45
+    ],
+    [
+     677.3,
+     -452.51
+    ],
+    [
+     647.98,
+     -553.93
+    ],
+    [
+     635.19,
+     -649.44
+    ],
+    [
+     632.53,
+     -692.38
+    ],
+    [
+     633.05,
+     -742.82
+    ],
+    [
+     650.11,
+     -793.25
+    ],
+    [
+     676.23,
+     -848.52
+    ],
+    [
+     713.01,
+     -963.36
+    ],
+    [
+     732.06,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1533178222",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     1024.0,
+     -1018.44
+    ],
+    [
+     1020.3,
+     -1005.48
+    ],
+    [
+     1001.11,
+     -933.05
+    ],
+    [
+     979.79,
+     -847.19
+    ],
+    [
+     945.8,
+     -711.16
+    ],
+    [
+     920.88,
+     -603.57
+    ],
+    [
+     895.57,
+     -505.89
+    ],
+    [
+     871.32,
+     -406.62
+    ],
+    [
+     838.27,
+     -262.54
+    ],
+    [
+     832.01,
+     -234.27
+    ],
+    [
+     821.75,
+     -186.61
+    ],
+    [
+     812.15,
+     -144.47
+    ],
+    [
+     801.49,
+     -90.82
+    ],
+    [
+     790.77,
+     -36.26
+    ],
+    [
+     776.44,
+     30.2
+    ],
+    [
+     764.72,
+     88.43
+    ],
+    [
+     748.19,
+     155.24
+    ],
+    [
+     732.09,
+     217.97
+    ],
+    [
+     691.0,
+     391.72
+    ],
+    [
+     667.44,
+     487.16
+    ],
+    [
+     644.01,
+     579.57
+    ],
+    [
+     575.45,
+     874.81
+    ],
+    [
+     560.17,
+     938.1
+    ],
+    [
+     546.28,
+     996.92
+    ],
+    [
+     540.25,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

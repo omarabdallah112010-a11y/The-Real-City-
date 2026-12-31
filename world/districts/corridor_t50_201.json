@@ -1,0 +1,189 @@
+{
+ "id": "corridor_t50_201",
+ "builder": "osm",
+ "name": "Corridor block 50,201",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.84087874,
+  "lat": 23.09290435
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 50,201",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   100,
+   402
+  ],
+  [
+   101,
+   402
+  ],
+  [
+   100,
+   403
+  ],
+  [
+   101,
+   403
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/167568698",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     1024.0,
+     202.01
+    ],
+    [
+     1014.07,
+     212.76
+    ],
+    [
+     997.93,
+     230.48
+    ],
+    [
+     981.56,
+     247.98
+    ],
+    [
+     964.94,
+     265.24
+    ],
+    [
+     948.11,
+     282.26
+    ],
+    [
+     916.39,
+     314.45
+    ],
+    [
+     884.47,
+     348.11
+    ],
+    [
+     848.63,
+     387.59
+    ],
+    [
+     811.86,
+     427.88
+    ],
+    [
+     793.26,
+     448.29
+    ],
+    [
+     774.47,
+     468.26
+    ],
+    [
+     752.78,
+     490.51
+    ],
+    [
+     735.17,
+     508.3
+    ],
+    [
+     722.04,
+     520.79
+    ],
+    [
+     708.52,
+     534.08
+    ],
+    [
+     695.05,
+     548.27
+    ],
+    [
+     682.29,
+     563.04
+    ],
+    [
+     654.94,
+     594.66
+    ],
+    [
+     631.36,
+     620.1
+    ],
+    [
+     603.44,
+     651.19
+    ],
+    [
+     575.73,
+     680.79
+    ],
+    [
+     521.02,
+     735.73
+    ],
+    [
+     458.31,
+     804.99
+    ],
+    [
+     437.02,
+     828.09
+    ],
+    [
+     415.75,
+     849.95
+    ],
+    [
+     405.42,
+     861.01
+    ],
+    [
+     394.9,
+     872.85
+    ],
+    [
+     381.24,
+     887.54
+    ],
+    [
+     367.32,
+     902.25
+    ],
+    [
+     292.76,
+     980.6
+    ],
+    [
+     259.05,
+     1017.5
+    ],
+    [
+     253.03,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

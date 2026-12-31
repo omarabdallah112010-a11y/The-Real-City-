@@ -1,0 +1,303 @@
+{
+ "id": "corridor_t89_-175",
+ "builder": "osm",
+ "name": "Corridor block 89,-175",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.64472568,
+  "lat": 30.01036323
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 89,-175",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   178,
+   -350
+  ],
+  [
+   179,
+   -350
+  ],
+  [
+   178,
+   -349
+  ],
+  [
+   179,
+   -349
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1,
+  "track": 7,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/419048060",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     662.45,
+     -334.28
+    ],
+    [
+     708.08,
+     -366.62
+    ],
+    [
+     731.18,
+     -381.4
+    ]
+   ]
+  },
+  {
+   "id": "way/419048066",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     851.54,
+     81.09
+    ],
+    [
+     482.34,
+     -447.63
+    ]
+   ]
+  },
+  {
+   "id": "way/419048077",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     319.75,
+     -686.5
+    ],
+    [
+     377.72,
+     -592.57
+    ]
+   ]
+  },
+  {
+   "id": "way/419048089",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     104.74,
+     -195.26
+    ],
+    [
+     467.34,
+     -437.62
+    ],
+    [
+     482.34,
+     -447.63
+    ]
+   ]
+  },
+  {
+   "id": "way/419048094",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     482.34,
+     -447.63
+    ],
+    [
+     377.72,
+     -592.57
+    ]
+   ]
+  },
+  {
+   "id": "way/419048097",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     377.72,
+     -592.57
+    ],
+    [
+     -0.51,
+     -346.13
+    ]
+   ]
+  },
+  {
+   "id": "way/419048102",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     708.08,
+     -366.62
+    ],
+    [
+     711.61,
+     -381.6
+    ],
+    [
+     714.02,
+     -389.36
+    ],
+    [
+     716.95,
+     -393.88
+    ],
+    [
+     722.01,
+     -398.4
+    ],
+    [
+     995.92,
+     -585.15
+    ],
+    [
+     1024.0,
+     -604.23
+    ]
+   ]
+  },
+  {
+   "id": "way/648586147",
+   "class": "tertiary",
+   "name": "طريق رأس سدر, البحيرات المرة",
+   "centreline": [
+    [
+     1024.0,
+     183.6
+    ],
+    [
+     855.53,
+     -59.06
+    ],
+    [
+     805.02,
+     -130.16
+    ],
+    [
+     756.65,
+     -199.33
+    ],
+    [
+     662.45,
+     -334.28
+    ],
+    [
+     453.5,
+     -635.1
+    ],
+    [
+     280.0,
+     -884.06
+    ],
+    [
+     198.72,
+     -999.37
+    ],
+    [
+     181.7,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/765481554",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     695.38
+    ],
+    [
+     -822.95,
+     700.2
+    ],
+    [
+     -568.43,
+     708.73
+    ],
+    [
+     -352.82,
+     716.49
+    ],
+    [
+     -121.23,
+     722.96
+    ],
+    [
+     -91.91,
+     723.47
+    ],
+    [
+     -69.25,
+     720.11
+    ],
+    [
+     -51.67,
+     712.09
+    ],
+    [
+     4.04,
+     675.9
+    ],
+    [
+     186.33,
+     553.6
+    ],
+    [
+     406.46,
+     410.09
+    ],
+    [
+     673.51,
+     229.88
+    ],
+    [
+     856.56,
+     107.03
+    ],
+    [
+     859.2,
+     102.8
+    ],
+    [
+     859.89,
+     97.79
+    ],
+    [
+     859.18,
+     93.46
+    ],
+    [
+     851.54,
+     81.09
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

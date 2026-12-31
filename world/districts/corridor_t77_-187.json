@@ -1,0 +1,207 @@
+{
+ "id": "corridor_t77_-187",
+ "builder": "osm",
+ "name": "Corridor block 77,-187",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.39738816,
+  "lat": 30.23113319
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 77,-187",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   154,
+   -374
+  ],
+  [
+   155,
+   -374
+  ],
+  [
+   154,
+   -373
+  ],
+  [
+   155,
+   -373
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "trunk_link": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/100143113",
+   "class": "trunk",
+   "name": "طريق السويس, الاسماعيلية الصحراوى",
+   "centreline": [
+    [
+     850.94,
+     -1024.0
+    ],
+    [
+     886.91,
+     -947.91
+    ],
+    [
+     904.92,
+     -909.46
+    ],
+    [
+     1024.0,
+     -656.49
+    ]
+   ]
+  },
+  {
+   "id": "way/100143130",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     886.91,
+     -947.91
+    ],
+    [
+     891.25,
+     -945.15
+    ],
+    [
+     896.23,
+     -943.7
+    ],
+    [
+     901.43,
+     -943.69
+    ],
+    [
+     906.41,
+     -945.13
+    ],
+    [
+     910.76,
+     -947.88
+    ],
+    [
+     914.11,
+     -951.72
+    ],
+    [
+     916.19,
+     -956.32
+    ],
+    [
+     916.82,
+     -961.32
+    ]
+   ]
+  },
+  {
+   "id": "way/100143182",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     935.68,
+     -922.63
+    ],
+    [
+     931.19,
+     -924.22
+    ],
+    [
+     926.44,
+     -924.83
+    ],
+    [
+     921.67,
+     -924.43
+    ],
+    [
+     917.11,
+     -923.03
+    ],
+    [
+     912.96,
+     -920.7
+    ],
+    [
+     909.45,
+     -917.56
+    ],
+    [
+     906.72,
+     -913.76
+    ],
+    [
+     904.92,
+     -909.46
+    ]
+   ]
+  },
+  {
+   "id": "way/773754185",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     73.97
+    ],
+    [
+     893.14,
+     133.74
+    ],
+    [
+     354.52,
+     372.12
+    ],
+    [
+     -158.24,
+     600.69
+    ]
+   ]
+  },
+  {
+   "id": "way/812873767",
+   "class": "trunk",
+   "name": "طريق السويس, الاسماعيلية الصحراوى",
+   "centreline": [
+    [
+     1024.0,
+     -735.02
+    ],
+    [
+     935.68,
+     -922.63
+    ],
+    [
+     916.82,
+     -961.32
+    ],
+    [
+     886.24,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

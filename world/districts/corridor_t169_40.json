@@ -1,0 +1,232 @@
+{
+ "id": "corridor_t169_40",
+ "builder": "osm",
+ "name": "Corridor block 169,40",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.29364249,
+  "lat": 26.05490137
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 169,40",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   338,
+   80
+  ],
+  [
+   339,
+   80
+  ],
+  [
+   338,
+   81
+  ],
+  [
+   339,
+   81
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "trunk_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/917060207",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     452.94,
+     -1024.0
+    ],
+    [
+     480.36,
+     -821.81
+    ],
+    [
+     535.02,
+     -373.87
+    ],
+    [
+     527.94,
+     -267.37
+    ],
+    [
+     512.4,
+     -194.76
+    ],
+    [
+     487.71,
+     -102.98
+    ],
+    [
+     358.02,
+     233.68
+    ],
+    [
+     134.16,
+     815.25
+    ],
+    [
+     63.48,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/998243623",
+   "class": "trunk_link",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     535.02,
+     -373.87
+    ],
+    [
+     568.3,
+     -123.88
+    ],
+    [
+     612.02,
+     251.04
+    ],
+    [
+     630.46,
+     343.85
+    ],
+    [
+     649.45,
+     409.92
+    ],
+    [
+     681.6,
+     505.01
+    ],
+    [
+     719.31,
+     586.0
+    ],
+    [
+     766.26,
+     665.32
+    ],
+    [
+     831.34,
+     755.69
+    ],
+    [
+     857.73,
+     787.35
+    ],
+    [
+     909.6,
+     842.51
+    ],
+    [
+     1006.0,
+     920.13
+    ],
+    [
+     1024.0,
+     933.56
+    ]
+   ]
+  },
+  {
+   "id": "way/1331306252",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     1024.0,
+     896.58
+    ],
+    [
+     1019.86,
+     893.77
+    ],
+    [
+     976.73,
+     855.49
+    ],
+    [
+     935.02,
+     819.0
+    ],
+    [
+     901.57,
+     784.4
+    ],
+    [
+     861.33,
+     736.78
+    ],
+    [
+     793.51,
+     646.33
+    ],
+    [
+     749.7,
+     567.94
+    ],
+    [
+     711.97,
+     489.54
+    ],
+    [
+     686.5,
+     411.93
+    ],
+    [
+     664.51,
+     331.53
+    ],
+    [
+     656.78,
+     294.04
+    ],
+    [
+     647.99,
+     247.09
+    ],
+    [
+     637.33,
+     168.23
+    ],
+    [
+     579.02,
+     -317.68
+    ],
+    [
+     552.71,
+     -505.04
+    ],
+    [
+     496.47,
+     -965.84
+    ],
+    [
+     489.47,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

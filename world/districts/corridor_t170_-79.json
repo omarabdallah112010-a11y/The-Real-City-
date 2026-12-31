@@ -1,0 +1,160 @@
+{
+ "id": "corridor_t170_-79",
+ "builder": "osm",
+ "name": "Corridor block 170,-79",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.31425395,
+  "lat": 28.24420352
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 170,-79",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   340,
+   -158
+  ],
+  [
+   341,
+   -158
+  ],
+  [
+   340,
+   -157
+  ],
+  [
+   341,
+   -157
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 6
+ },
+ "roads": [
+  {
+   "id": "way/848007034",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     -917.66,
+     816.9
+    ],
+    [
+     -963.33,
+     713.2
+    ],
+    [
+     -1024.0,
+     571.75
+    ]
+   ]
+  },
+  {
+   "id": "way/848007036",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     -1024.0,
+     641.64
+    ],
+    [
+     -988.23,
+     724.62
+    ],
+    [
+     -938.13,
+     828.8
+    ]
+   ]
+  },
+  {
+   "id": "way/848007037",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     -938.13,
+     828.8
+    ],
+    [
+     -929.34,
+     847.1
+    ]
+   ]
+  },
+  {
+   "id": "way/848007038",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     -929.34,
+     847.1
+    ],
+    [
+     -860.73,
+     989.75
+    ],
+    [
+     -841.52,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/848007039",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     -907.85,
+     837.4
+    ],
+    [
+     -917.66,
+     816.9
+    ]
+   ]
+  },
+  {
+   "id": "way/848007040",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ, دهب",
+   "centreline": [
+    [
+     -808.66,
+     1024.0
+    ],
+    [
+     -833.71,
+     979.12
+    ],
+    [
+     -902.44,
+     848.69
+    ],
+    [
+     -907.85,
+     837.4
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

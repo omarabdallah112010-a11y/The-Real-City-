@@ -1,0 +1,144 @@
+{
+ "id": "corridor_t288_258",
+ "builder": "osm",
+ "name": "Corridor block 288,258",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 36.74640625,
+  "lat": 22.04424702
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 288,258",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   576,
+   516
+  ],
+  [
+   577,
+   516
+  ],
+  [
+   576,
+   517
+  ],
+  [
+   577,
+   517
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [
+  {
+   "id": "way/1076816621",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -553.1,
+     390.14
+    ],
+    [
+     -557.76,
+     391.37
+    ],
+    [
+     -559.58,
+     383.9
+    ],
+    [
+     -554.92,
+     382.67
+    ]
+   ]
+  },
+  {
+   "id": "way/1076816622",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -528.82,
+     376.26
+    ],
+    [
+     -533.48,
+     377.49
+    ],
+    [
+     -535.3,
+     370.01
+    ],
+    [
+     -530.64,
+     368.79
+    ]
+   ]
+  },
+  {
+   "id": "way/1076816623",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -557.3,
+     368.17
+    ],
+    [
+     -559.5,
+     368.35
+    ],
+    [
+     -559.83,
+     364.09
+    ],
+    [
+     -557.63,
+     363.92
+    ]
+   ]
+  },
+  {
+   "id": "way/1076816624",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -507.5,
+     293.91
+    ],
+    [
+     -507.38,
+     298.85
+    ],
+    [
+     -513.34,
+     299.01
+    ],
+    [
+     -513.46,
+     294.06
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

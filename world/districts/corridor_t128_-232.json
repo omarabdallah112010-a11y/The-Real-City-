@@ -1,0 +1,224 @@
+{
+ "id": "corridor_t128_-232",
+ "builder": "osm",
+ "name": "Corridor block 128,-232",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.44857263,
+  "lat": 31.05902056
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 128,-232",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   256,
+   -464
+  ],
+  [
+   257,
+   -464
+  ],
+  [
+   256,
+   -463
+  ],
+  [
+   257,
+   -463
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/93650309",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     -1024.0,
+     -346.43
+    ],
+    [
+     -1007.28,
+     -359.18
+    ],
+    [
+     -956.58,
+     -393.85
+    ],
+    [
+     -931.91,
+     -404.91
+    ],
+    [
+     -880.21,
+     -438.41
+    ],
+    [
+     -830.91,
+     -468.85
+    ],
+    [
+     -777.07,
+     -494.93
+    ],
+    [
+     -720.04,
+     -517.95
+    ],
+    [
+     -637.15,
+     -546.59
+    ],
+    [
+     -512.42,
+     -586.76
+    ],
+    [
+     -349.59,
+     -638.68
+    ],
+    [
+     -216.07,
+     -681.64
+    ],
+    [
+     -88.94,
+     -722.06
+    ],
+    [
+     -1.0,
+     -751.98
+    ],
+    [
+     30.18,
+     -763.49
+    ],
+    [
+     61.9,
+     -777.55
+    ],
+    [
+     102.14,
+     -797.24
+    ],
+    [
+     179.7,
+     -838.93
+    ],
+    [
+     285.24,
+     -894.43
+    ],
+    [
+     351.33,
+     -929.98
+    ],
+    [
+     424.62,
+     -968.08
+    ],
+    [
+     477.92,
+     -991.87
+    ],
+    [
+     535.22,
+     -1013.87
+    ],
+    [
+     566.73,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/174417756",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     243.39,
+     -1024.0
+    ],
+    [
+     195.19,
+     -1009.19
+    ],
+    [
+     55.87,
+     -965.28
+    ],
+    [
+     -216.1,
+     -880.49
+    ],
+    [
+     -339.08,
+     -842.2
+    ],
+    [
+     -429.11,
+     -814.25
+    ],
+    [
+     -523.02,
+     -787.14
+    ],
+    [
+     -627.91,
+     -752.74
+    ],
+    [
+     -688.62,
+     -729.0
+    ],
+    [
+     -733.3,
+     -709.89
+    ],
+    [
+     -766.34,
+     -694.03
+    ],
+    [
+     -795.03,
+     -679.69
+    ],
+    [
+     -821.06,
+     -664.45
+    ],
+    [
+     -856.58,
+     -641.77
+    ],
+    [
+     -951.07,
+     -574.08
+    ],
+    [
+     -1024.0,
+     -519.22
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

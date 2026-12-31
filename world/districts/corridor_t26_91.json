@@ -1,0 +1,225 @@
+{
+ "id": "corridor_t26_91",
+ "builder": "osm",
+ "name": "Corridor block 26,91",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.34620369,
+  "lat": 25.11662902
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 26,91",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   52,
+   182
+  ],
+  [
+   53,
+   182
+  ],
+  [
+   52,
+   183
+  ],
+  [
+   53,
+   183
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "tertiary": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/26265706",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -1024.0,
+     297.45
+    ],
+    [
+     -1005.02,
+     291.82
+    ],
+    [
+     -596.04,
+     177.02
+    ],
+    [
+     -512.77,
+     153.02
+    ],
+    [
+     -444.33,
+     131.16
+    ],
+    [
+     -336.68,
+     100.94
+    ],
+    [
+     -96.7,
+     31.18
+    ],
+    [
+     346.46,
+     -100.47
+    ],
+    [
+     570.5,
+     -168.13
+    ],
+    [
+     794.7,
+     -234.9
+    ],
+    [
+     1006.81,
+     -296.57
+    ],
+    [
+     1024.0,
+     -301.85
+    ]
+   ]
+  },
+  {
+   "id": "way/247610093",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -395.82
+    ],
+    [
+     770.52,
+     -310.76
+    ],
+    [
+     287.55,
+     -148.25
+    ],
+    [
+     -213.42,
+     16.02
+    ],
+    [
+     -490.99,
+     107.7
+    ],
+    [
+     -722.05,
+     185.56
+    ],
+    [
+     -869.3,
+     233.42
+    ],
+    [
+     -941.12,
+     257.07
+    ],
+    [
+     -957.25,
+     262.64
+    ],
+    [
+     -979.77,
+     271.0
+    ],
+    [
+     -986.97,
+     274.0
+    ],
+    [
+     -993.49,
+     278.33
+    ],
+    [
+     -999.09,
+     283.83
+    ],
+    [
+     -1005.02,
+     291.82
+    ]
+   ]
+  },
+  {
+   "id": "way/871890809",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -596.04,
+     177.02
+    ],
+    [
+     -592.92,
+     162.17
+    ],
+    [
+     -591.46,
+     157.16
+    ],
+    [
+     -588.83,
+     152.65
+    ],
+    [
+     -585.2,
+     148.94
+    ],
+    [
+     -580.8,
+     146.23
+    ],
+    [
+     -546.96,
+     135.93
+    ],
+    [
+     -541.59,
+     134.8
+    ],
+    [
+     -536.13,
+     135.17
+    ],
+    [
+     -530.95,
+     136.98
+    ],
+    [
+     -526.43,
+     140.14
+    ],
+    [
+     -512.77,
+     153.02
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

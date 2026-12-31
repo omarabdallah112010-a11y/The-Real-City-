@@ -1,0 +1,261 @@
+{
+ "id": "corridor_t75_-152",
+ "builder": "osm",
+ "name": "Corridor block 75,-152",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.35616524,
+  "lat": 29.5872208
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 75,-152",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   150,
+   -304
+  ],
+  [
+   151,
+   -304
+  ],
+  [
+   150,
+   -303
+  ],
+  [
+   151,
+   -303
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "residential": 5,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/232028698",
+   "class": "trunk",
+   "name": "طريق العين السخنه, الزعفرانه",
+   "centreline": [
+    [
+     -1024.0,
+     332.34
+    ],
+    [
+     -1019.82,
+     334.18
+    ],
+    [
+     -965.58,
+     358.69
+    ],
+    [
+     -933.75,
+     378.72
+    ],
+    [
+     -907.09,
+     398.03
+    ],
+    [
+     -881.72,
+     418.93
+    ],
+    [
+     -857.73,
+     441.31
+    ],
+    [
+     -835.21,
+     465.1
+    ],
+    [
+     -814.25,
+     490.22
+    ],
+    [
+     -794.93,
+     516.54
+    ],
+    [
+     -677.4,
+     678.1
+    ],
+    [
+     -636.75,
+     736.53
+    ],
+    [
+     -599.45,
+     785.99
+    ],
+    [
+     -522.23,
+     876.54
+    ],
+    [
+     -456.24,
+     947.86
+    ],
+    [
+     -387.98,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/419268613",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -1016.29,
+     226.8
+    ],
+    [
+     -1024.0,
+     233.35
+    ]
+   ]
+  },
+  {
+   "id": "way/925889455",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -965.58,
+     358.69
+    ],
+    [
+     -969.6,
+     349.48
+    ],
+    [
+     -972.32,
+     339.84
+    ],
+    [
+     -973.7,
+     329.92
+    ]
+   ]
+  },
+  {
+   "id": "way/925889456",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -756.09,
+     498.74
+    ],
+    [
+     -854.78,
+     384.23
+    ],
+    [
+     -860.69,
+     377.91
+    ],
+    [
+     -867.35,
+     372.33
+    ],
+    [
+     -874.71,
+     367.67
+    ],
+    [
+     -969.66,
+     322.54
+    ],
+    [
+     -973.47,
+     320.74
+    ]
+   ]
+  },
+  {
+   "id": "way/925889457",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -973.7,
+     329.92
+    ],
+    [
+     -982.9,
+     327.12
+    ],
+    [
+     -992.49,
+     326.15
+    ],
+    [
+     -1002.09,
+     327.05
+    ],
+    [
+     -1011.32,
+     329.75
+    ],
+    [
+     -1019.82,
+     334.18
+    ]
+   ]
+  },
+  {
+   "id": "way/927812554",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -969.66,
+     322.54
+    ],
+    [
+     -972.67,
+     327.9
+    ],
+    [
+     -973.7,
+     329.92
+    ]
+   ]
+  },
+  {
+   "id": "way/985482446",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1019.82,
+     334.18
+    ],
+    [
+     -1024.0,
+     341.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

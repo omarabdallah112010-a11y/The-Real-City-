@@ -1,0 +1,226 @@
+{
+ "id": "corridor_t78_-163",
+ "builder": "osm",
+ "name": "Corridor block 78,-163",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.41799962,
+  "lat": 29.78959327
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 78,-163",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   156,
+   -326
+  ],
+  [
+   157,
+   -326
+  ],
+  [
+   156,
+   -325
+  ],
+  [
+   157,
+   -325
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "trunk": 2,
+  "trunk_link": 1,
+  "construction": 2
+ },
+ "roads": [
+  {
+   "id": "way/750634500",
+   "class": "primary",
+   "name": "طريق السويس, العين السخنه الجانبي",
+   "centreline": [
+    [
+     1024.0,
+     800.34
+    ],
+    [
+     1021.52,
+     802.16
+    ],
+    [
+     879.9,
+     906.3
+    ],
+    [
+     826.48,
+     944.71
+    ],
+    [
+     772.46,
+     983.88
+    ],
+    [
+     729.89,
+     1016.2
+    ],
+    [
+     720.23,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1168199677",
+   "class": "primary",
+   "name": "طريق السويس, العين السخنه الجانبي",
+   "centreline": [
+    [
+     904.38,
+     1024.0
+    ],
+    [
+     934.2,
+     1005.55
+    ],
+    [
+     961.35,
+     987.7
+    ],
+    [
+     988.17,
+     969.41
+    ],
+    [
+     1024.0,
+     945.82
+    ]
+   ]
+  },
+  {
+   "id": "way/1198208730",
+   "class": "trunk",
+   "name": "طريق السويس, العين السخنه",
+   "centreline": [
+    [
+     1024.0,
+     820.43
+    ],
+    [
+     967.45,
+     862.4
+    ],
+    [
+     937.05,
+     888.31
+    ],
+    [
+     909.05,
+     915.8
+    ],
+    [
+     881.41,
+     943.79
+    ],
+    [
+     818.65,
+     1001.06
+    ],
+    [
+     792.49,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1198208731",
+   "class": "trunk",
+   "name": "طريق السويس, العين السخنه",
+   "centreline": [
+    [
+     867.88,
+     1024.0
+    ],
+    [
+     982.7,
+     950.59
+    ],
+    [
+     1024.0,
+     923.7
+    ]
+   ]
+  },
+  {
+   "id": "way/1307902779",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     1021.52,
+     802.16
+    ],
+    [
+     1024.0,
+     805.7
+    ]
+   ]
+  },
+  {
+   "id": "way/1343520490",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -485.23
+    ],
+    [
+     952.39,
+     -403.24
+    ],
+    [
+     818.75,
+     -441.13
+    ],
+    [
+     773.57,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1343520490",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     682.61,
+     -1024.0
+    ],
+    [
+     557.04,
+     -877.84
+    ],
+    [
+     428.97,
+     -663.1
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

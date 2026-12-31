@@ -1,0 +1,220 @@
+{
+ "id": "corridor_t163_-110",
+ "builder": "osm",
+ "name": "Corridor block 163,-110",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.16997373,
+  "lat": 28.81452592
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 163,-110",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   326,
+   -220
+  ],
+  [
+   327,
+   -220
+  ],
+  [
+   326,
+   -219
+  ],
+  [
+   327,
+   -219
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/578452363",
+   "class": "trunk",
+   "name": "طريق سانت كاترين, نويبع",
+   "centreline": [
+    [
+     1024.0,
+     -712.8
+    ],
+    [
+     793.77,
+     -578.77
+    ],
+    [
+     419.34,
+     -360.15
+    ],
+    [
+     398.69,
+     -347.05
+    ],
+    [
+     378.89,
+     -333.62
+    ],
+    [
+     360.92,
+     -319.68
+    ],
+    [
+     343.9,
+     -304.65
+    ],
+    [
+     327.9,
+     -288.56
+    ],
+    [
+     312.98,
+     -271.51
+    ],
+    [
+     299.2,
+     -253.56
+    ],
+    [
+     281.15,
+     -228.94
+    ],
+    [
+     264.56,
+     -203.95
+    ],
+    [
+     232.12,
+     -152.61
+    ],
+    [
+     162.69,
+     -42.14
+    ],
+    [
+     64.31,
+     116.4
+    ],
+    [
+     -61.5,
+     319.37
+    ],
+    [
+     -344.45,
+     773.45
+    ],
+    [
+     -410.24,
+     882.1
+    ],
+    [
+     -474.88,
+     990.57
+    ],
+    [
+     -496.53,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/587070063",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     793.77,
+     -578.77
+    ],
+    [
+     794.19,
+     -565.49
+    ],
+    [
+     793.65,
+     -554.64
+    ],
+    [
+     792.18,
+     -543.9
+    ],
+    [
+     790.85,
+     -530.17
+    ],
+    [
+     792.72,
+     -512.38
+    ],
+    [
+     798.31,
+     -492.24
+    ],
+    [
+     809.78,
+     -467.26
+    ],
+    [
+     971.81,
+     -166.93
+    ],
+    [
+     998.99,
+     -111.47
+    ],
+    [
+     1024.0,
+     -52.87
+    ]
+   ]
+  },
+  {
+   "id": "way/587070063",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     480.78
+    ],
+    [
+     1008.59,
+     551.47
+    ],
+    [
+     981.94,
+     639.9
+    ],
+    [
+     959.55,
+     715.25
+    ],
+    [
+     908.39,
+     925.08
+    ],
+    [
+     886.12,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

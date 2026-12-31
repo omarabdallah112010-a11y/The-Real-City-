@@ -1,0 +1,101 @@
+{
+ "id": "corridor_t236_214",
+ "builder": "osm",
+ "name": "Corridor block 236,214",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 35.67461032,
+  "lat": 22.85373689
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 236,214",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   472,
+   428
+  ],
+  [
+   473,
+   428
+  ],
+  [
+   472,
+   429
+  ],
+  [
+   473,
+   429
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/30175607",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     -968.3,
+     -1024.0
+    ],
+    [
+     -830.38,
+     -881.07
+    ],
+    [
+     -657.65,
+     -701.43
+    ],
+    [
+     -543.07,
+     -584.47
+    ],
+    [
+     -417.33,
+     -456.21
+    ],
+    [
+     342.05,
+     326.0
+    ],
+    [
+     480.24,
+     469.32
+    ],
+    [
+     636.66,
+     630.16
+    ],
+    [
+     802.53,
+     800.3
+    ],
+    [
+     912.17,
+     914.61
+    ],
+    [
+     1019.94,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

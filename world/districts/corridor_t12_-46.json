@@ -1,0 +1,137 @@
+{
+ "id": "corridor_t12_-46",
+ "builder": "osm",
+ "name": "Corridor block 12,-46",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.05764325,
+  "lat": 27.63708611
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 12,-46",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   24,
+   -92
+  ],
+  [
+   25,
+   -92
+  ],
+  [
+   24,
+   -91
+  ],
+  [
+   25,
+   -91
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/845346087",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     -683.27,
+     -1024.0
+    ],
+    [
+     -678.07,
+     -857.36
+    ],
+    [
+     -673.74,
+     -711.66
+    ],
+    [
+     -673.45,
+     -704.51
+    ],
+    [
+     -661.38,
+     -406.67
+    ],
+    [
+     -651.92,
+     -112.01
+    ],
+    [
+     -643.01,
+     182.33
+    ],
+    [
+     -634.47,
+     356.85
+    ],
+    [
+     -628.2,
+     530.77
+    ],
+    [
+     -614.62,
+     879.15
+    ],
+    [
+     -606.05,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/845346089",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -673.45,
+     -704.51
+    ],
+    [
+     -725.55,
+     -702.31
+    ],
+    [
+     -727.57,
+     -703.14
+    ],
+    [
+     -728.47,
+     -705.13
+    ],
+    [
+     -727.73,
+     -707.18
+    ],
+    [
+     -725.78,
+     -708.16
+    ],
+    [
+     -673.74,
+     -711.66
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

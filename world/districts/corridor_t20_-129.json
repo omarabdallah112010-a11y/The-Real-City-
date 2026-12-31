@@ -1,0 +1,231 @@
+{
+ "id": "corridor_t20_-129",
+ "builder": "osm",
+ "name": "Corridor block 20,-129",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.22253493,
+  "lat": 29.16407837
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 20,-129",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   40,
+   -258
+  ],
+  [
+   41,
+   -258
+  ],
+  [
+   40,
+   -257
+  ],
+  [
+   41,
+   -257
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 3,
+  "motorway_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/175352486",
+   "class": "primary",
+   "name": "طريق مخرج أبو صالح من أسيوط الشرقى",
+   "centreline": [
+    [
+     900.24,
+     1016.55
+    ],
+    [
+     883.56,
+     990.48
+    ],
+    [
+     861.33,
+     954.82
+    ],
+    [
+     838.64,
+     919.43
+    ],
+    [
+     816.01,
+     885.08
+    ],
+    [
+     792.94,
+     850.99
+    ],
+    [
+     742.57,
+     777.33
+    ],
+    [
+     734.22,
+     765.31
+    ],
+    [
+     725.28,
+     753.68
+    ],
+    [
+     715.78,
+     742.52
+    ],
+    [
+     705.89,
+     731.96
+    ],
+    [
+     695.48,
+     721.86
+    ],
+    [
+     684.6,
+     712.26
+    ],
+    [
+     451.68,
+     508.76
+    ],
+    [
+     439.28,
+     496.83
+    ],
+    [
+     426.88,
+     484.75
+    ],
+    [
+     415.0,
+     472.16
+    ],
+    [
+     403.71,
+     459.09
+    ],
+    [
+     391.78,
+     443.96
+    ],
+    [
+     380.62,
+     428.29
+    ],
+    [
+     370.24,
+     412.11
+    ],
+    [
+     360.66,
+     395.47
+    ],
+    [
+     313.78,
+     312.37
+    ],
+    [
+     240.48,
+     178.25
+    ],
+    [
+     5.97,
+     -243.15
+    ],
+    [
+     -106.0,
+     -436.0
+    ],
+    [
+     -160.9,
+     -534.55
+    ],
+    [
+     -280.03,
+     -746.26
+    ],
+    [
+     -400.76,
+     -961.86
+    ],
+    [
+     -436.04,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/361146588",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     908.42,
+     1024.0
+    ],
+    [
+     900.24,
+     1016.55
+    ]
+   ]
+  },
+  {
+   "id": "way/706391884",
+   "class": "primary",
+   "name": "طريق مخرج أبو صالح من أسيوط الشرقى",
+   "centreline": [
+    [
+     900.24,
+     1016.55
+    ],
+    [
+     902.47,
+     1022.27
+    ],
+    [
+     903.28,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1263408087",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     1013.05
+    ],
+    [
+     1016.89,
+     1020.87
+    ],
+    [
+     1013.66,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

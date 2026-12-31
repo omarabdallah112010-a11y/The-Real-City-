@@ -1,0 +1,279 @@
+{
+ "id": "corridor_t61_-196",
+ "builder": "osm",
+ "name": "Corridor block 61,-196",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.0676048,
+  "lat": 30.39671067
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 61,-196",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   122,
+   -392
+  ],
+  [
+   123,
+   -392
+  ],
+  [
+   122,
+   -391
+  ],
+  [
+   123,
+   -391
+  ]
+ ],
+ "road_class_counts": {
+  "trunk_link": 2,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/584293781",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     534.08,
+     938.7
+    ],
+    [
+     546.2,
+     930.17
+    ],
+    [
+     550.89,
+     922.98
+    ],
+    [
+     551.92,
+     916.48
+    ],
+    [
+     550.32,
+     910.56
+    ],
+    [
+     545.65,
+     905.54
+    ],
+    [
+     535.6,
+     899.65
+    ],
+    [
+     529.4,
+     895.85
+    ]
+   ]
+  },
+  {
+   "id": "way/584293782",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     586.86,
+     899.9
+    ],
+    [
+     570.83,
+     910.0
+    ],
+    [
+     566.84,
+     914.16
+    ],
+    [
+     565.32,
+     919.11
+    ],
+    [
+     565.37,
+     924.2
+    ],
+    [
+     567.33,
+     928.77
+    ],
+    [
+     570.81,
+     934.0
+    ],
+    [
+     580.2,
+     941.76
+    ]
+   ]
+  },
+  {
+   "id": "way/622255188",
+   "class": "trunk",
+   "name": "طريق القاهرة, فايد",
+   "centreline": [
+    [
+     -1024.0,
+     826.43
+    ],
+    [
+     -529.99,
+     859.82
+    ],
+    [
+     -13.9,
+     894.78
+    ],
+    [
+     165.34,
+     907.21
+    ],
+    [
+     326.05,
+     920.62
+    ],
+    [
+     427.85,
+     929.87
+    ],
+    [
+     534.08,
+     938.7
+    ],
+    [
+     580.2,
+     941.76
+    ],
+    [
+     609.54,
+     944.07
+    ],
+    [
+     670.38,
+     947.38
+    ],
+    [
+     782.6,
+     952.2
+    ],
+    [
+     846.54,
+     954.08
+    ],
+    [
+     898.24,
+     956.91
+    ],
+    [
+     949.42,
+     960.0
+    ],
+    [
+     1024.0,
+     965.15
+    ]
+   ]
+  },
+  {
+   "id": "way/851985072",
+   "class": "trunk",
+   "name": "طريق القاهرة, فايد",
+   "centreline": [
+    [
+     1024.0,
+     944.05
+    ],
+    [
+     1004.62,
+     942.58
+    ],
+    [
+     890.25,
+     934.77
+    ],
+    [
+     838.82,
+     929.61
+    ],
+    [
+     771.12,
+     921.63
+    ],
+    [
+     586.86,
+     899.9
+    ],
+    [
+     542.68,
+     896.21
+    ],
+    [
+     529.4,
+     895.85
+    ],
+    [
+     352.16,
+     892.52
+    ],
+    [
+     254.05,
+     890.85
+    ],
+    [
+     203.19,
+     889.43
+    ],
+    [
+     126.16,
+     884.8
+    ],
+    [
+     65.13,
+     879.9
+    ],
+    [
+     -114.51,
+     868.15
+    ],
+    [
+     -210.17,
+     861.1
+    ],
+    [
+     -326.37,
+     853.12
+    ],
+    [
+     -528.95,
+     840.48
+    ],
+    [
+     -895.34,
+     815.18
+    ],
+    [
+     -1024.0,
+     805.77
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

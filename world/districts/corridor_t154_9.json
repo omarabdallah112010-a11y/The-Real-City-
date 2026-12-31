@@ -1,0 +1,149 @@
+{
+ "id": "corridor_t154_9",
+ "builder": "osm",
+ "name": "Corridor block 154,9",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.98447059,
+  "lat": 26.62522378
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 154,9",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   308,
+   18
+  ],
+  [
+   309,
+   18
+  ],
+  [
+   308,
+   19
+  ],
+  [
+   309,
+   19
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/28683695",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     1024.0,
+     239.82
+    ],
+    [
+     999.63,
+     216.95
+    ],
+    [
+     590.33,
+     -167.98
+    ],
+    [
+     178.83,
+     -554.95
+    ],
+    [
+     -309.41,
+     -1018.34
+    ],
+    [
+     -315.28,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/104017467",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     -1024.0,
+     743.99
+    ],
+    [
+     -1014.06,
+     755.4
+    ],
+    [
+     -945.57,
+     826.8
+    ],
+    [
+     -922.25,
+     848.42
+    ],
+    [
+     -885.08,
+     881.66
+    ],
+    [
+     -802.05,
+     946.93
+    ],
+    [
+     -745.09,
+     990.04
+    ],
+    [
+     -708.98,
+     1017.52
+    ],
+    [
+     -700.48,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1341402769",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -1024.0,
+     -961.19
+    ],
+    [
+     -983.36,
+     -993.27
+    ],
+    [
+     -1001.71,
+     -1016.59
+    ],
+    [
+     -1024.0,
+     -999.0
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

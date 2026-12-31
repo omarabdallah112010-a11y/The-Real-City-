@@ -1,0 +1,229 @@
+{
+ "id": "corridor_t-185_-252",
+ "builder": "osm",
+ "name": "Corridor block -185,-252",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.9971856,
+  "lat": 31.4269705
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -185,-252",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -370,
+   -504
+  ],
+  [
+   -369,
+   -504
+  ],
+  [
+   -370,
+   -503
+  ],
+  [
+   -369,
+   -503
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "service": 1,
+  "construction": 6
+ },
+ "roads": [
+  {
+   "id": "way/101418836",
+   "class": "tertiary",
+   "name": "شارع الكورنيش",
+   "centreline": [
+    [
+     -1024.0,
+     789.1
+    ],
+    [
+     -975.98,
+     811.88
+    ],
+    [
+     -646.5,
+     967.74
+    ],
+    [
+     -528.32,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/638566870",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -646.5,
+     967.74
+    ],
+    [
+     -635.71,
+     958.14
+    ],
+    [
+     -630.38,
+     951.51
+    ],
+    [
+     -624.25,
+     945.9
+    ],
+    [
+     -610.53,
+     936.1
+    ],
+    [
+     -310.3,
+     705.89
+    ]
+   ]
+  },
+  {
+   "id": "way/638571303",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     645.62,
+     1024.0
+    ],
+    [
+     663.52,
+     1015.72
+    ]
+   ]
+  },
+  {
+   "id": "way/638703014",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     250.43,
+     776.21
+    ],
+    [
+     474.31,
+     564.72
+    ],
+    [
+     483.89,
+     558.1
+    ],
+    [
+     494.56,
+     551.99
+    ]
+   ]
+  },
+  {
+   "id": "way/638703015",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     250.43,
+     776.21
+    ],
+    [
+     140.1,
+     877.11
+    ]
+   ]
+  },
+  {
+   "id": "way/638703016",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     250.43,
+     776.21
+    ],
+    [
+     459.69,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/638703018",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     140.1,
+     877.11
+    ],
+    [
+     230.1,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/638703019",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -17.04,
+     1024.0
+    ],
+    [
+     140.1,
+     877.11
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/638571307",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     581.73,
+     -0.09
+    ],
+    [
+     574.29,
+     -3.47
+    ],
+    [
+     578.49,
+     -11.91
+    ],
+    [
+     585.92,
+     -8.53
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

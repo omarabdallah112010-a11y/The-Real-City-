@@ -1,0 +1,173 @@
+{
+ "id": "corridor_t-219_-191",
+ "builder": "osm",
+ "name": "Corridor block -219,-191",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.29639596,
+  "lat": 30.30472318
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -219,-191",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -438,
+   -382
+  ],
+  [
+   -437,
+   -382
+  ],
+  [
+   -438,
+   -381
+  ],
+  [
+   -437,
+   -381
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -861.01,
+     -1024.0
+    ],
+    [
+     -891.39,
+     -984.68
+    ],
+    [
+     -924.52,
+     -936.67
+    ],
+    [
+     -955.7,
+     -884.08
+    ],
+    [
+     -1014.15,
+     -780.87
+    ],
+    [
+     -1024.0,
+     -763.72
+    ]
+   ]
+  },
+  {
+   "id": "way/581339061",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     20.36,
+     -1024.0
+    ],
+    [
+     129.85,
+     -905.36
+    ],
+    [
+     262.11,
+     -764.42
+    ],
+    [
+     372.31,
+     -622.29
+    ],
+    [
+     416.4,
+     -553.59
+    ],
+    [
+     493.55,
+     -469.5
+    ],
+    [
+     552.33,
+     -394.89
+    ],
+    [
+     696.82,
+     -282.36
+    ],
+    [
+     803.36,
+     -201.82
+    ],
+    [
+     853.57,
+     -135.5
+    ],
+    [
+     930.72,
+     -33.63
+    ],
+    [
+     1024.0,
+     74.98
+    ]
+   ]
+  },
+  {
+   "id": "way/1222198195",
+   "class": "construction",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -1024.0,
+     -658.28
+    ],
+    [
+     -996.38,
+     -705.9
+    ],
+    [
+     -924.59,
+     -820.24
+    ],
+    [
+     -873.38,
+     -899.85
+    ],
+    [
+     -815.95,
+     -972.99
+    ],
+    [
+     -775.75,
+     -1021.24
+    ],
+    [
+     -773.3,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

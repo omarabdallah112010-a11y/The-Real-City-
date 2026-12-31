@@ -1,0 +1,161 @@
+{
+ "id": "corridor_t168_-243",
+ "builder": "osm",
+ "name": "Corridor block 168,-243",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.27303103,
+  "lat": 31.26139303
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 168,-243",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   336,
+   -486
+  ],
+  [
+   337,
+   -486
+  ],
+  [
+   336,
+   -485
+  ],
+  [
+   337,
+   -485
+  ]
+ ],
+ "road_class_counts": {
+  "services": 2,
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/41313250",
+   "class": "services",
+   "name": "מעבר רפיח",
+   "centreline": [
+    [
+     -1003.41,
+     1021.35
+    ],
+    [
+     -1000.45,
+     1024.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/41313250",
+   "class": "services",
+   "name": "מעבר רפיח",
+   "centreline": [
+    [
+     -1024.0,
+     878.83
+    ],
+    [
+     -1015.01,
+     870.99
+    ],
+    [
+     -1006.98,
+     879.36
+    ],
+    [
+     -983.1,
+     858.1
+    ],
+    [
+     -963.96,
+     875.81
+    ],
+    [
+     -948.4,
+     860.21
+    ],
+    [
+     -910.53,
+     901.58
+    ],
+    [
+     -1002.07,
+     990.81
+    ],
+    [
+     -993.03,
+     1010.36
+    ],
+    [
+     -1003.41,
+     1021.35
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/1003000723",
+   "class": "tertiary",
+   "name": "صلاح الدين",
+   "centreline": [
+    [
+     -936.87,
+     864.19
+    ],
+    [
+     -993.2,
+     915.78
+    ],
+    [
+     -1016.17,
+     907.05
+    ],
+    [
+     -1023.31,
+     902.01
+    ],
+    [
+     -1024.0,
+     901.75
+    ]
+   ]
+  },
+  {
+   "id": "way/1540061978",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -1013.43,
+     1024.0
+    ],
+    [
+     -1018.22,
+     1016.45
+    ],
+    [
+     -1024.0,
+     1011.16
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

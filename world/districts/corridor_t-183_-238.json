@@ -1,0 +1,296 @@
+{
+ "id": "corridor_t-183_-238",
+ "builder": "osm",
+ "name": "Corridor block -183,-238",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 27.03840852,
+  "lat": 31.16940554
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -183,-238",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -366,
+   -476
+  ],
+  [
+   -365,
+   -476
+  ],
+  [
+   -366,
+   -475
+  ],
+  [
+   -365,
+   -475
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "tertiary": 1,
+  "construction": 2,
+  "motorway": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     1024.0,
+     -348.08
+    ],
+    [
+     830.09,
+     -192.12
+    ],
+    [
+     816.39,
+     -180.14
+    ],
+    [
+     789.39,
+     -157.51
+    ],
+    [
+     778.53,
+     -147.93
+    ],
+    [
+     762.62,
+     -133.88
+    ],
+    [
+     743.56,
+     -116.58
+    ],
+    [
+     657.92,
+     -38.88
+    ],
+    [
+     557.52,
+     44.43
+    ],
+    [
+     446.41,
+     137.78
+    ],
+    [
+     358.39,
+     209.29
+    ],
+    [
+     269.89,
+     284.95
+    ],
+    [
+     181.01,
+     360.45
+    ],
+    [
+     3.85,
+     511.04
+    ],
+    [
+     -216.63,
+     697.23
+    ],
+    [
+     -491.62,
+     930.55
+    ],
+    [
+     -603.71,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/586686582",
+   "class": "tertiary",
+   "name": "طريق الضبعه, السلوم",
+   "centreline": [
+    [
+     -1024.0,
+     -583.46
+    ],
+    [
+     -759.84,
+     -553.23
+    ],
+    [
+     -519.97,
+     -526.05
+    ],
+    [
+     -310.12,
+     -504.43
+    ],
+    [
+     -268.42,
+     -499.6
+    ],
+    [
+     -226.97,
+     -493.12
+    ],
+    [
+     -185.82,
+     -485.0
+    ],
+    [
+     -145.06,
+     -475.27
+    ],
+    [
+     -41.78,
+     -445.4
+    ],
+    [
+     533.71,
+     -280.02
+    ],
+    [
+     541.23,
+     -277.73
+    ],
+    [
+     548.41,
+     -274.56
+    ],
+    [
+     555.13,
+     -270.58
+    ],
+    [
+     561.29,
+     -265.85
+    ],
+    [
+     566.81,
+     -260.43
+    ],
+    [
+     571.59,
+     -254.39
+    ],
+    [
+     575.56,
+     -247.85
+    ],
+    [
+     578.67,
+     -240.89
+    ],
+    [
+     587.79,
+     -220.0
+    ],
+    [
+     594.76,
+     -209.15
+    ],
+    [
+     603.59,
+     -199.65
+    ],
+    [
+     614.03,
+     -191.75
+    ],
+    [
+     625.73,
+     -185.73
+    ],
+    [
+     638.35,
+     -181.76
+    ],
+    [
+     667.52,
+     -174.02
+    ],
+    [
+     722.69,
+     -161.12
+    ],
+    [
+     778.53,
+     -147.93
+    ]
+   ]
+  },
+  {
+   "id": "way/1549377741",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -90.95
+    ],
+    [
+     999.86,
+     -97.63
+    ],
+    [
+     927.1,
+     -118.84
+    ],
+    [
+     789.39,
+     -157.51
+    ]
+   ]
+  },
+  {
+   "id": "way/1549377743",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     762.62,
+     -133.88
+    ],
+    [
+     1024.0,
+     -64.08
+    ]
+   ]
+  },
+  {
+   "id": "way/1549377749",
+   "class": "motorway",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -136.45
+    ],
+    [
+     830.09,
+     -192.12
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

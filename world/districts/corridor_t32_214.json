@@ -1,0 +1,143 @@
+{
+ "id": "corridor_t32_214",
+ "builder": "osm",
+ "name": "Corridor block 32,214",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.46987245,
+  "lat": 22.85373689
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 32,214",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   64,
+   428
+  ],
+  [
+   65,
+   428
+  ],
+  [
+   64,
+   429
+  ],
+  [
+   65,
+   429
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 3
+ },
+ "roads": [
+  {
+   "id": "way/195201874",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -944.57,
+     1024.0
+    ],
+    [
+     -936.74,
+     829.85
+    ],
+    [
+     -928.48,
+     628.44
+    ],
+    [
+     -920.75,
+     430.33
+    ],
+    [
+     -915.15,
+     303.49
+    ],
+    [
+     -911.95,
+     139.77
+    ],
+    [
+     -911.68,
+     -47.6
+    ],
+    [
+     -911.68,
+     -221.49
+    ],
+    [
+     -911.68,
+     -432.52
+    ],
+    [
+     -910.09,
+     -963.79
+    ],
+    [
+     -910.04,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/758343208",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -981.46,
+     -1024.0
+    ],
+    [
+     -986.31,
+     -96.03
+    ],
+    [
+     -985.78,
+     253.41
+    ],
+    [
+     -995.38,
+     567.63
+    ],
+    [
+     -1017.74,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1228988631",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -40.45,
+     -1024.0
+    ],
+    [
+     -29.32,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

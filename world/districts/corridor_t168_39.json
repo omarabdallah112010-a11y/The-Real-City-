@@ -1,0 +1,188 @@
+{
+ "id": "corridor_t168_39",
+ "builder": "osm",
+ "name": "Corridor block 168,39",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.27303103,
+  "lat": 26.07329887
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 168,39",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   336,
+   78
+  ],
+  [
+   337,
+   78
+  ],
+  [
+   336,
+   79
+  ],
+  [
+   337,
+   79
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/131423119",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     70.69,
+     1024.0
+    ],
+    [
+     70.32,
+     1023.14
+    ],
+    [
+     59.14,
+     1002.76
+    ],
+    [
+     45.54,
+     979.43
+    ],
+    [
+     42.08,
+     960.12
+    ],
+    [
+     41.55,
+     941.6
+    ],
+    [
+     42.61,
+     922.02
+    ],
+    [
+     46.35,
+     899.77
+    ],
+    [
+     54.07,
+     880.99
+    ],
+    [
+     59.74,
+     865.81
+    ],
+    [
+     78.32,
+     833.51
+    ],
+    [
+     94.83,
+     805.35
+    ],
+    [
+     142.29,
+     718.99
+    ],
+    [
+     178.27,
+     644.16
+    ],
+    [
+     214.23,
+     558.6
+    ],
+    [
+     258.76,
+     457.22
+    ],
+    [
+     303.53,
+     374.34
+    ],
+    [
+     338.44,
+     331.16
+    ],
+    [
+     373.08,
+     299.78
+    ],
+    [
+     413.58,
+     272.16
+    ],
+    [
+     511.01,
+     223.35
+    ],
+    [
+     667.29,
+     109.09
+    ],
+    [
+     723.79,
+     31.84
+    ],
+    [
+     802.68,
+     -78.65
+    ],
+    [
+     855.98,
+     -182.7
+    ],
+    [
+     949.8,
+     -449.82
+    ],
+    [
+     1024.0,
+     -704.08
+    ]
+   ]
+  },
+  {
+   "id": "way/416265557",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     59.74,
+     865.81
+    ],
+    [
+     21.84,
+     880.79
+    ],
+    [
+     0.43,
+     905.77
+    ],
+    [
+     -17.85,
+     938.24
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

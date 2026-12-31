@@ -1,0 +1,371 @@
+{
+ "id": "corridor_t284_250",
+ "builder": "osm",
+ "name": "Corridor block 284,250",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 36.66396041,
+  "lat": 22.191427
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 284,250",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   568,
+   500
+  ],
+  [
+   569,
+   500
+  ],
+  [
+   568,
+   501
+  ],
+  [
+   569,
+   501
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "secondary": 3,
+  "unclassified": 2,
+  "track": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/30175607",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     -1024.0,
+     -107.25
+    ],
+    [
+     -201.96,
+     354.51
+    ],
+    [
+     -178.05,
+     368.79
+    ],
+    [
+     123.8,
+     535.68
+    ],
+    [
+     169.7,
+     568.78
+    ],
+    [
+     196.93,
+     605.09
+    ],
+    [
+     231.94,
+     677.72
+    ],
+    [
+     256.84,
+     737.45
+    ],
+    [
+     356.11,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/33182095",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -689.94
+    ],
+    [
+     988.64,
+     -696.95
+    ],
+    [
+     930.76,
+     -702.11
+    ],
+    [
+     856.06,
+     -681.65
+    ],
+    [
+     508.16,
+     -470.98
+    ],
+    [
+     229.95,
+     -293.44
+    ],
+    [
+     173.94,
+     -241.14
+    ],
+    [
+     148.64,
+     -207.32
+    ],
+    [
+     112.94,
+     -157.21
+    ],
+    [
+     -75.83,
+     180.01
+    ],
+    [
+     -171.68,
+     341.28
+    ]
+   ]
+  },
+  {
+   "id": "way/33182269",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -719.6
+    ],
+    [
+     994.56,
+     -767.23
+    ],
+    [
+     980.23,
+     -820.94
+    ],
+    [
+     976.24,
+     -865.98
+    ],
+    [
+     1006.9,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/126129982",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     976.24,
+     -865.98
+    ],
+    [
+     963.66,
+     -812.18
+    ],
+    [
+     943.9,
+     -770.87
+    ],
+    [
+     915.22,
+     -732.19
+    ],
+    [
+     856.06,
+     -681.65
+    ]
+   ]
+  },
+  {
+   "id": "way/668057105",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -17.39,
+     208.43
+    ],
+    [
+     53.73,
+     151.94
+    ],
+    [
+     122.89,
+     127.32
+    ],
+    [
+     260.15,
+     90.42
+    ],
+    [
+     365.73,
+     77.75
+    ],
+    [
+     406.3,
+     60.45
+    ],
+    [
+     449.64,
+     5.69
+    ],
+    [
+     600.24,
+     -223.17
+    ],
+    [
+     661.36,
+     -284.28
+    ],
+    [
+     706.93,
+     -313.68
+    ],
+    [
+     739.72,
+     -330.96
+    ]
+   ]
+  },
+  {
+   "id": "way/668057108",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -17.39,
+     208.43
+    ],
+    [
+     -75.83,
+     180.01
+    ]
+   ]
+  },
+  {
+   "id": "way/760438213",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -171.68,
+     341.28
+    ],
+    [
+     -201.96,
+     354.51
+    ]
+   ]
+  },
+  {
+   "id": "way/760438214",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -178.05,
+     368.79
+    ],
+    [
+     -171.68,
+     341.28
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/668057104",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     340.71,
+     -270.14
+    ],
+    [
+     345.17,
+     -257.19
+    ],
+    [
+     355.18,
+     -260.91
+    ],
+    [
+     350.72,
+     -273.86
+    ]
+   ]
+  },
+  {
+   "id": "way/668057106",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     952.55,
+     -641.06
+    ],
+    [
+     946.1,
+     -632.96
+    ],
+    [
+     954.66,
+     -625.6
+    ],
+    [
+     961.13,
+     -633.71
+    ]
+   ]
+  },
+  {
+   "id": "way/668057109",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     71.33,
+     -38.12
+    ],
+    [
+     64.63,
+     -24.22
+    ],
+    [
+     75.69,
+     -18.48
+    ],
+    [
+     82.39,
+     -32.37
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

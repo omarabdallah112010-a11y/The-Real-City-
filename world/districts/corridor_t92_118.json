@@ -1,0 +1,132 @@
+{
+ "id": "corridor_t92_118",
+ "builder": "osm",
+ "name": "Corridor block 92,118",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.70656006,
+  "lat": 24.6198966
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 92,118",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   184,
+   236
+  ],
+  [
+   185,
+   236
+  ],
+  [
+   184,
+   237
+  ],
+  [
+   185,
+   237
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/34421840",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     851.09,
+     1024.0
+    ],
+    [
+     813.28,
+     822.05
+    ],
+    [
+     752.89,
+     493.3
+    ],
+    [
+     654.43,
+     -35.15
+    ],
+    [
+     630.81,
+     -154.99
+    ],
+    [
+     604.44,
+     -303.92
+    ],
+    [
+     592.23,
+     -373.01
+    ],
+    [
+     532.12,
+     -690.28
+    ],
+    [
+     501.6,
+     -855.71
+    ],
+    [
+     469.86,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/113033635",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     439.39,
+     -1024.0
+    ],
+    [
+     472.15,
+     -850.69
+    ],
+    [
+     525.59,
+     -560.4
+    ],
+    [
+     664.71,
+     184.41
+    ],
+    [
+     724.53,
+     506.35
+    ],
+    [
+     786.37,
+     838.74
+    ],
+    [
+     820.91,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

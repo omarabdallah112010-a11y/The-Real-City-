@@ -1,0 +1,145 @@
+{
+ "id": "corridor_t77_71",
+ "builder": "osm",
+ "name": "Corridor block 77,71",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.39738816,
+  "lat": 25.48457896
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 77,71",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   154,
+   142
+  ],
+  [
+   155,
+   142
+  ],
+  [
+   154,
+   143
+  ],
+  [
+   155,
+   143
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/113033636",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     -1024.0,
+     -1002.34
+    ],
+    [
+     -923.13,
+     -928.02
+    ],
+    [
+     -752.16,
+     -802.15
+    ],
+    [
+     -554.68,
+     -657.42
+    ],
+    [
+     -414.62,
+     -555.68
+    ],
+    [
+     -260.58,
+     -441.94
+    ],
+    [
+     -128.93,
+     -344.24
+    ],
+    [
+     -3.0,
+     -252.06
+    ],
+    [
+     93.21,
+     -182.26
+    ],
+    [
+     119.46,
+     -162.72
+    ],
+    [
+     154.1,
+     -136.7
+    ],
+    [
+     203.15,
+     -93.45
+    ],
+    [
+     245.93,
+     -47.23
+    ],
+    [
+     281.64,
+     1.15
+    ],
+    [
+     313.88,
+     49.0
+    ],
+    [
+     352.39,
+     115.43
+    ],
+    [
+     374.24,
+     165.84
+    ],
+    [
+     386.43,
+     199.34
+    ],
+    [
+     396.77,
+     235.11
+    ],
+    [
+     405.56,
+     265.3
+    ],
+    [
+     413.15,
+     302.23
+    ],
+    [
+     539.15,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

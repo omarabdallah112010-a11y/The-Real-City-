@@ -1,0 +1,160 @@
+{
+ "id": "corridor_t89_101",
+ "builder": "osm",
+ "name": "Corridor block 89,101",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.64472568,
+  "lat": 24.93265405
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 89,101",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   178,
+   202
+  ],
+  [
+   179,
+   202
+  ],
+  [
+   178,
+   203
+  ],
+  [
+   179,
+   203
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/113033632",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     -580.32,
+     1024.0
+    ],
+    [
+     -672.9,
+     957.02
+    ],
+    [
+     -731.49,
+     913.5
+    ],
+    [
+     -1024.0,
+     699.65
+    ]
+   ]
+  },
+  {
+   "id": "way/113033635",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     -1024.0,
+     739.53
+    ],
+    [
+     -636.82,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1230530676",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -731.49,
+     913.5
+    ],
+    [
+     -717.81,
+     878.77
+    ],
+    [
+     -711.86,
+     868.15
+    ],
+    [
+     -704.39,
+     858.58
+    ],
+    [
+     -695.58,
+     850.26
+    ],
+    [
+     -685.63,
+     843.4
+    ],
+    [
+     -674.77,
+     838.15
+    ],
+    [
+     -653.82,
+     828.09
+    ],
+    [
+     -633.15,
+     817.47
+    ],
+    [
+     -612.77,
+     806.28
+    ],
+    [
+     -538.94,
+     764.29
+    ],
+    [
+     -533.26,
+     759.88
+    ],
+    [
+     -528.5,
+     754.45
+    ],
+    [
+     -524.84,
+     748.2
+    ],
+    [
+     -522.42,
+     741.36
+    ],
+    [
+     -521.33,
+     734.17
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,129 @@
+{
+ "id": "corridor_t190_-132",
+ "builder": "osm",
+ "name": "Corridor block 190,-132",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.72648316,
+  "lat": 29.21927086
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 190,-132",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   380,
+   -264
+  ],
+  [
+   381,
+   -264
+  ],
+  [
+   380,
+   -263
+  ],
+  [
+   381,
+   -263
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/4423933",
+   "class": "trunk",
+   "name": "طريق نويبع, طابا",
+   "centreline": [
+    [
+     805.07,
+     1024.0
+    ],
+    [
+     814.08,
+     1000.48
+    ],
+    [
+     818.32,
+     990.05
+    ],
+    [
+     824.0,
+     980.27
+    ],
+    [
+     830.99,
+     971.37
+    ],
+    [
+     839.18,
+     963.49
+    ],
+    [
+     848.39,
+     956.79
+    ],
+    [
+     858.46,
+     951.38
+    ],
+    [
+     869.2,
+     947.39
+    ],
+    [
+     912.65,
+     937.03
+    ],
+    [
+     959.22,
+     927.46
+    ],
+    [
+     971.19,
+     924.65
+    ],
+    [
+     982.71,
+     920.43
+    ],
+    [
+     993.62,
+     914.86
+    ],
+    [
+     1003.75,
+     908.03
+    ],
+    [
+     1012.95,
+     900.05
+    ],
+    [
+     1021.09,
+     891.02
+    ],
+    [
+     1024.0,
+     886.86
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,132 @@
+{
+ "id": "corridor_t281_246",
+ "builder": "osm",
+ "name": "Corridor block 281,246",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 36.60212603,
+  "lat": 22.26501698
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 281,246",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   562,
+   492
+  ],
+  [
+   563,
+   492
+  ],
+  [
+   562,
+   493
+  ],
+  [
+   563,
+   493
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/668057135",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -898.27,
+     -833.68
+    ],
+    [
+     -794.53,
+     -885.83
+    ]
+   ]
+  },
+  {
+   "id": "way/668057136",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -1008.95
+    ],
+    [
+     -946.98,
+     -891.53
+    ],
+    [
+     -898.27,
+     -833.68
+    ],
+    [
+     -746.6,
+     -716.36
+    ],
+    [
+     -635.02,
+     -589.27
+    ],
+    [
+     -516.36,
+     -467.88
+    ],
+    [
+     -350.54,
+     -275.61
+    ],
+    [
+     -257.82,
+     -249.54
+    ],
+    [
+     -180.02,
+     -169.69
+    ],
+    [
+     -32.29,
+     -97.17
+    ],
+    [
+     170.45,
+     -25.47
+    ],
+    [
+     304.83,
+     103.26
+    ],
+    [
+     581.44,
+     306.94
+    ],
+    [
+     923.28,
+     591.31
+    ],
+    [
+     1024.0,
+     664.69
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

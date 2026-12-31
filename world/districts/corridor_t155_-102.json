@@ -1,0 +1,216 @@
+{
+ "id": "corridor_t155_-102",
+ "builder": "osm",
+ "name": "Corridor block 155,-102",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.00508205,
+  "lat": 28.66734595
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 155,-102",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   310,
+   -204
+  ],
+  [
+   311,
+   -204
+  ],
+  [
+   310,
+   -203
+  ],
+  [
+   311,
+   -203
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/1597087151",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     874.56,
+     871.44
+    ],
+    [
+     824.72,
+     945.06
+    ],
+    [
+     755.43,
+     1006.89
+    ],
+    [
+     746.72,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1597087154",
+   "class": "trunk",
+   "name": "طريق سانت كاترين, نويبع",
+   "centreline": [
+    [
+     1024.0,
+     550.19
+    ],
+    [
+     1009.94,
+     566.73
+    ],
+    [
+     982.23,
+     602.89
+    ],
+    [
+     927.32,
+     669.44
+    ],
+    [
+     908.94,
+     694.33
+    ],
+    [
+     886.81,
+     726.03
+    ],
+    [
+     860.7,
+     755.37
+    ],
+    [
+     853.77,
+     764.28
+    ],
+    [
+     848.44,
+     772.93
+    ],
+    [
+     836.45,
+     791.79
+    ],
+    [
+     754.36,
+     893.18
+    ],
+    [
+     675.48,
+     957.11
+    ],
+    [
+     621.63,
+     984.88
+    ],
+    [
+     563.54,
+     1019.47
+    ],
+    [
+     554.44,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1597087155",
+   "class": "trunk",
+   "name": "طريق سانت كاترين, نويبع",
+   "centreline": [
+    [
+     589.89,
+     1024.0
+    ],
+    [
+     672.81,
+     977.02
+    ],
+    [
+     712.79,
+     953.97
+    ],
+    [
+     743.97,
+     926.72
+    ],
+    [
+     792.47,
+     875.11
+    ],
+    [
+     825.26,
+     834.76
+    ],
+    [
+     863.36,
+     788.38
+    ],
+    [
+     879.09,
+     765.33
+    ],
+    [
+     890.55,
+     750.65
+    ],
+    [
+     900.94,
+     734.94
+    ],
+    [
+     922.79,
+     708.73
+    ],
+    [
+     945.98,
+     678.86
+    ],
+    [
+     964.37,
+     655.81
+    ],
+    [
+     980.63,
+     632.23
+    ],
+    [
+     997.15,
+     611.02
+    ],
+    [
+     1013.68,
+     588.22
+    ],
+    [
+     1024.0,
+     576.15
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

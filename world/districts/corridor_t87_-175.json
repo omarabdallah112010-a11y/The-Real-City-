@@ -1,0 +1,173 @@
+{
+ "id": "corridor_t87_-175",
+ "builder": "osm",
+ "name": "Corridor block 87,-175",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.60350276,
+  "lat": 30.01036323
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 87,-175",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   174,
+   -350
+  ],
+  [
+   175,
+   -350
+  ],
+  [
+   174,
+   -349
+  ],
+  [
+   175,
+   -349
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/34421509",
+   "class": "unclassified",
+   "name": "طريق راس سدر, نفق الشهيد احمد حمدى",
+   "centreline": [
+    [
+     500.83,
+     1024.0
+    ],
+    [
+     566.78,
+     860.51
+    ],
+    [
+     637.26,
+     686.37
+    ],
+    [
+     664.05,
+     624.96
+    ],
+    [
+     683.77,
+     571.44
+    ],
+    [
+     714.15,
+     475.68
+    ],
+    [
+     718.65,
+     461.11
+    ],
+    [
+     722.28,
+     446.32
+    ],
+    [
+     725.03,
+     431.36
+    ],
+    [
+     726.89,
+     416.25
+    ],
+    [
+     727.84,
+     401.08
+    ],
+    [
+     727.91,
+     385.87
+    ],
+    [
+     727.08,
+     370.69
+    ],
+    [
+     725.22,
+     349.85
+    ],
+    [
+     714.29,
+     260.9
+    ],
+    [
+     702.03,
+     178.68
+    ],
+    [
+     662.04,
+     -41.22
+    ],
+    [
+     640.86,
+     -143.61
+    ],
+    [
+     600.36,
+     -357.03
+    ],
+    [
+     579.97,
+     -467.24
+    ],
+    [
+     533.45,
+     -704.72
+    ],
+    [
+     512.81,
+     -806.24
+    ],
+    [
+     496.42,
+     -891.04
+    ],
+    [
+     480.42,
+     -970.02
+    ],
+    [
+     469.49,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/419048056",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     590.35,
+     1024.0
+    ],
+    [
+     608.92,
+     976.19
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,105 @@
+{
+ "id": "corridor_t-12_102",
+ "builder": "osm",
+ "name": "Corridor block -12,102",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.56296821,
+  "lat": 24.91425656
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -12,102",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -24,
+   204
+  ],
+  [
+   -23,
+   204
+  ],
+  [
+   -24,
+   205
+  ],
+  [
+   -23,
+   205
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/752868809",
+   "class": "trunk",
+   "name": "شارع درب الاربعين",
+   "centreline": [
+    [
+     207.01,
+     1024.0
+    ],
+    [
+     172.58,
+     661.99
+    ],
+    [
+     158.19,
+     500.72
+    ],
+    [
+     152.73,
+     447.51
+    ],
+    [
+     104.86,
+     -37.86
+    ],
+    [
+     89.5,
+     -197.05
+    ],
+    [
+     72.91,
+     -373.4
+    ],
+    [
+     60.78,
+     -504.19
+    ],
+    [
+     40.4,
+     -718.66
+    ],
+    [
+     31.14,
+     -815.46
+    ],
+    [
+     18.68,
+     -950.04
+    ],
+    [
+     11.38,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,145 @@
+{
+ "id": "corridor_t34_231",
+ "builder": "osm",
+ "name": "Corridor block 34,231",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.51109537,
+  "lat": 22.54097944
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 34,231",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   68,
+   462
+  ],
+  [
+   69,
+   462
+  ],
+  [
+   68,
+   463
+  ],
+  [
+   69,
+   463
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/7856619",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     1024.0,
+     684.42
+    ],
+    [
+     1010.4,
+     620.99
+    ],
+    [
+     976.05,
+     463.42
+    ],
+    [
+     960.34,
+     388.94
+    ],
+    [
+     944.16,
+     314.58
+    ],
+    [
+     927.5,
+     240.34
+    ],
+    [
+     883.72,
+     38.74
+    ],
+    [
+     812.36,
+     -285.83
+    ],
+    [
+     792.91,
+     -377.28
+    ],
+    [
+     773.45,
+     -468.25
+    ],
+    [
+     753.42,
+     -559.34
+    ],
+    [
+     696.16,
+     -821.85
+    ],
+    [
+     679.36,
+     -901.84
+    ],
+    [
+     661.61,
+     -981.9
+    ],
+    [
+     652.04,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/562409329",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     927.5,
+     240.34
+    ],
+    [
+     894.45,
+     247.91
+    ],
+    [
+     869.39,
+     253.7
+    ],
+    [
+     797.43,
+     270.53
+    ],
+    [
+     629.53,
+     312.72
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,113 @@
+{
+ "id": "corridor_t-192_-239",
+ "builder": "osm",
+ "name": "Corridor block -192,-239",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.85290538,
+  "lat": 31.18780304
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -192,-239",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -384,
+   -478
+  ],
+  [
+   -383,
+   -478
+  ],
+  [
+   -384,
+   -477
+  ],
+  [
+   -383,
+   -477
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/586686582",
+   "class": "tertiary",
+   "name": "طريق الضبعه, السلوم",
+   "centreline": [
+    [
+     -1024.0,
+     -864.18
+    ],
+    [
+     -899.79,
+     -848.13
+    ],
+    [
+     -631.84,
+     -814.95
+    ],
+    [
+     -240.11,
+     -765.04
+    ],
+    [
+     -128.45,
+     -751.65
+    ],
+    [
+     121.13,
+     -719.55
+    ],
+    [
+     319.35,
+     -692.61
+    ],
+    [
+     582.81,
+     -659.12
+    ],
+    [
+     635.96,
+     -653.2
+    ],
+    [
+     669.54,
+     -649.43
+    ],
+    [
+     749.81,
+     -637.96
+    ],
+    [
+     867.18,
+     -625.14
+    ],
+    [
+     991.2,
+     -606.76
+    ],
+    [
+     1024.0,
+     -602.94
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

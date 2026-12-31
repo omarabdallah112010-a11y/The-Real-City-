@@ -1,0 +1,165 @@
+{
+ "id": "corridor_t17_-122",
+ "builder": "osm",
+ "name": "Corridor block 17,-122",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.16070055,
+  "lat": 29.03529589
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 17,-122",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   34,
+   -244
+  ],
+  [
+   35,
+   -244
+  ],
+  [
+   34,
+   -243
+  ],
+  [
+   35,
+   -243
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/175353371",
+   "class": "primary",
+   "name": "طريق المنيا, الواسطى",
+   "centreline": [
+    [
+     -1024.0,
+     -1013.71
+    ],
+    [
+     -1008.03,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/601392964",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -532.93
+    ],
+    [
+     1002.83,
+     -505.89
+    ],
+    [
+     983.23,
+     -482.92
+    ],
+    [
+     939.6,
+     -432.99
+    ],
+    [
+     852.38,
+     -329.69
+    ],
+    [
+     811.61,
+     -282.56
+    ],
+    [
+     768.43,
+     -233.09
+    ],
+    [
+     736.05,
+     -195.11
+    ],
+    [
+     638.24,
+     -77.64
+    ],
+    [
+     575.88,
+     -3.75
+    ],
+    [
+     472.47,
+     119.59
+    ],
+    [
+     360.8,
+     251.04
+    ],
+    [
+     325.23,
+     293.33
+    ],
+    [
+     244.07,
+     388.61
+    ],
+    [
+     112.41,
+     546.23
+    ],
+    [
+     -124.25,
+     825.91
+    ],
+    [
+     -151.56,
+     860.11
+    ],
+    [
+     -187.94,
+     907.63
+    ],
+    [
+     -204.6,
+     931.25
+    ],
+    [
+     -221.13,
+     956.71
+    ],
+    [
+     -238.32,
+     985.5
+    ],
+    [
+     -257.97,
+     1015.98
+    ],
+    [
+     -263.28,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

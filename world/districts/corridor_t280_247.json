@@ -1,0 +1,157 @@
+{
+ "id": "corridor_t280_247",
+ "builder": "osm",
+ "name": "Corridor block 280,247",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 36.58151457,
+  "lat": 22.24661949
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 280,247",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   560,
+   494
+  ],
+  [
+   561,
+   494
+  ],
+  [
+   560,
+   495
+  ],
+  [
+   561,
+   495
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/30175607",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     -1024.0,
+     -943.82
+    ],
+    [
+     -959.03,
+     -887.84
+    ],
+    [
+     -806.26,
+     -764.05
+    ],
+    [
+     -618.65,
+     -611.38
+    ],
+    [
+     -529.63,
+     -540.01
+    ],
+    [
+     -444.34,
+     -476.93
+    ],
+    [
+     -297.73,
+     -377.54
+    ],
+    [
+     -10.83,
+     -188.97
+    ],
+    [
+     268.62,
+     -14.76
+    ],
+    [
+     317.69,
+     19.98
+    ],
+    [
+     357.69,
+     50.62
+    ],
+    [
+     394.48,
+     82.35
+    ],
+    [
+     626.1,
+     281.75
+    ],
+    [
+     844.06,
+     473.44
+    ],
+    [
+     913.92,
+     531.18
+    ],
+    [
+     997.1,
+     596.11
+    ],
+    [
+     1024.0,
+     615.62
+    ]
+   ]
+  },
+  {
+   "id": "way/668057138",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     780.2,
+     -61.33
+    ],
+    [
+     757.41,
+     -25.27
+    ],
+    [
+     743.27,
+     12.82
+    ],
+    [
+     714.19,
+     97.17
+    ],
+    [
+     642.68,
+     254.58
+    ],
+    [
+     626.1,
+     281.75
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

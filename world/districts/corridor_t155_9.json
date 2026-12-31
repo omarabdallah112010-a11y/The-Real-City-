@@ -1,0 +1,121 @@
+{
+ "id": "corridor_t155_9",
+ "builder": "osm",
+ "name": "Corridor block 155,9",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.00508205,
+  "lat": 26.62522378
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 155,9",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   310,
+   18
+  ],
+  [
+   311,
+   18
+  ],
+  [
+   310,
+   19
+  ],
+  [
+   311,
+   19
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/28683695",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     255.46,
+     1024.0
+    ],
+    [
+     199.48,
+     992.03
+    ],
+    [
+     100.61,
+     935.85
+    ],
+    [
+     23.45,
+     891.93
+    ],
+    [
+     -87.01,
+     828.4
+    ],
+    [
+     -183.49,
+     773.14
+    ],
+    [
+     -380.97,
+     663.27
+    ],
+    [
+     -826.58,
+     402.91
+    ],
+    [
+     -939.57,
+     319.3
+    ],
+    [
+     -982.37,
+     278.9
+    ],
+    [
+     -1024.0,
+     239.82
+    ]
+   ]
+  },
+  {
+   "id": "way/416264437",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -6.45,
+     1024.0
+    ],
+    [
+     14.44,
+     926.99
+    ],
+    [
+     23.45,
+     891.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

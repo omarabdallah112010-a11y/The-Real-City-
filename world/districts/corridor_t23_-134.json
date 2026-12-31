@@ -1,0 +1,141 @@
+{
+ "id": "corridor_t23_-134",
+ "builder": "osm",
+ "name": "Corridor block 23,-134",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.28436931,
+  "lat": 29.25606585
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 23,-134",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   46,
+   -268
+  ],
+  [
+   47,
+   -268
+  ],
+  [
+   46,
+   -267
+  ],
+  [
+   47,
+   -267
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/657335080",
+   "class": "primary",
+   "name": "طريق الكريمات, الزعفرانه",
+   "centreline": [
+    [
+     1024.0,
+     728.59
+    ],
+    [
+     913.79,
+     661.2
+    ],
+    [
+     488.05,
+     399.79
+    ],
+    [
+     439.54,
+     362.8
+    ],
+    [
+     410.76,
+     335.96
+    ],
+    [
+     391.31,
+     315.77
+    ],
+    [
+     370.78,
+     291.42
+    ],
+    [
+     354.39,
+     268.49
+    ],
+    [
+     337.33,
+     239.97
+    ],
+    [
+     319.61,
+     205.97
+    ],
+    [
+     304.42,
+     173.27
+    ],
+    [
+     275.5,
+     97.08
+    ],
+    [
+     125.32,
+     -281.54
+    ],
+    [
+     79.76,
+     -395.38
+    ],
+    [
+     -114.27,
+     -883.53
+    ],
+    [
+     -130.79,
+     -919.21
+    ],
+    [
+     -144.91,
+     -946.96
+    ],
+    [
+     -155.91,
+     -966.16
+    ],
+    [
+     -168.37,
+     -985.76
+    ],
+    [
+     -182.36,
+     -1004.64
+    ],
+    [
+     -197.41,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

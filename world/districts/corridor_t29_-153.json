@@ -1,0 +1,143 @@
+{
+ "id": "corridor_t29_-153",
+ "builder": "osm",
+ "name": "Corridor block 29,-153",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.40803807,
+  "lat": 29.6056183
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 29,-153",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   58,
+   -306
+  ],
+  [
+   59,
+   -306
+  ],
+  [
+   58,
+   -305
+  ],
+  [
+   59,
+   -305
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/640520678",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوي",
+   "centreline": [
+    [
+     209.35,
+     1024.0
+    ],
+    [
+     209.53,
+     642.62
+    ],
+    [
+     208.73,
+     -754.8
+    ],
+    [
+     208.79,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/640882396",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوي",
+   "centreline": [
+    [
+     196.88,
+     -1024.0
+    ],
+    [
+     196.96,
+     -754.94
+    ],
+    [
+     196.69,
+     642.62
+    ],
+    [
+     196.52,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1559950161",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوي",
+   "centreline": [
+    [
+     184.17,
+     -1024.0
+    ],
+    [
+     184.25,
+     -754.81
+    ],
+    [
+     183.98,
+     642.75
+    ],
+    [
+     183.81,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1559950162",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     221.67,
+     1024.0
+    ],
+    [
+     221.85,
+     642.62
+    ],
+    [
+     221.05,
+     -754.8
+    ],
+    [
+     221.11,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,133 @@
+{
+ "id": "corridor_t234_207",
+ "builder": "osm",
+ "name": "Corridor block 234,207",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 35.6333874,
+  "lat": 22.98251937
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 234,207",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   468,
+   414
+  ],
+  [
+   469,
+   414
+  ],
+  [
+   468,
+   415
+  ],
+  [
+   469,
+   415
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/30175607",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     -907.36,
+     -1024.0
+    ],
+    [
+     -901.35,
+     -997.53
+    ],
+    [
+     -860.37,
+     -818.75
+    ],
+    [
+     -825.65,
+     -674.15
+    ],
+    [
+     -789.37,
+     -515.47
+    ],
+    [
+     -739.88,
+     -299.26
+    ],
+    [
+     -726.88,
+     -239.44
+    ],
+    [
+     -697.55,
+     -123.95
+    ],
+    [
+     -681.2,
+     -52.33
+    ],
+    [
+     -661.94,
+     32.9
+    ],
+    [
+     -606.84,
+     263.89
+    ],
+    [
+     -560.04,
+     465.09
+    ],
+    [
+     -544.58,
+     533.01
+    ],
+    [
+     -522.42,
+     624.94
+    ],
+    [
+     -507.86,
+     681.08
+    ],
+    [
+     -490.39,
+     752.92
+    ],
+    [
+     -467.54,
+     829.85
+    ],
+    [
+     -435.51,
+     927.1
+    ],
+    [
+     -403.39,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

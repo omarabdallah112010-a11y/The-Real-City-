@@ -1,0 +1,101 @@
+{
+ "id": "corridor_t14_-37",
+ "builder": "osm",
+ "name": "Corridor block 14,-37",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.09886617,
+  "lat": 27.47150864
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 14,-37",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   28,
+   -74
+  ],
+  [
+   29,
+   -74
+  ],
+  [
+   28,
+   -73
+  ],
+  [
+   29,
+   -73
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/25519966",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     609.45,
+     -1024.0
+    ],
+    [
+     635.43,
+     -987.7
+    ],
+    [
+     1024.0,
+     -448.42
+    ]
+   ]
+  },
+  {
+   "id": "way/1286785960",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -837.13,
+     -1024.0
+    ],
+    [
+     -835.85,
+     -1023.41
+    ],
+    [
+     -833.71,
+     -1023.0
+    ],
+    [
+     -831.39,
+     -1023.13
+    ],
+    [
+     -829.17,
+     -1023.83
+    ],
+    [
+     -828.88,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,225 @@
+{
+ "id": "corridor_t-5_35",
+ "builder": "osm",
+ "name": "Corridor block -5,35",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.70724843,
+  "lat": 26.14688886
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -5,35",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -10,
+   70
+  ],
+  [
+   -9,
+   70
+  ],
+  [
+   -10,
+   71
+  ],
+  [
+   -9,
+   71
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/248164771",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     24.68,
+     1024.0
+    ],
+    [
+     35.31,
+     978.15
+    ],
+    [
+     73.03,
+     804.82
+    ],
+    [
+     101.41,
+     660.09
+    ],
+    [
+     129.88,
+     519.36
+    ],
+    [
+     131.83,
+     508.91
+    ],
+    [
+     134.07,
+     494.58
+    ],
+    [
+     135.64,
+     481.83
+    ],
+    [
+     136.88,
+     468.31
+    ],
+    [
+     151.91,
+     202.27
+    ],
+    [
+     161.77,
+     65.85
+    ],
+    [
+     171.07,
+     -87.68
+    ],
+    [
+     178.22,
+     -211.58
+    ],
+    [
+     182.52,
+     -292.24
+    ],
+    [
+     204.99,
+     -626.05
+    ],
+    [
+     215.73,
+     -806.61
+    ],
+    [
+     227.08,
+     -910.81
+    ],
+    [
+     229.63,
+     -924.61
+    ],
+    [
+     233.83,
+     -942.41
+    ],
+    [
+     239.68,
+     -962.06
+    ],
+    [
+     246.2,
+     -979.98
+    ],
+    [
+     252.84,
+     -995.59
+    ],
+    [
+     260.42,
+     -1011.1
+    ],
+    [
+     268.04,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/686977169",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     178.22,
+     -211.58
+    ],
+    [
+     179.69,
+     -203.29
+    ],
+    [
+     182.51,
+     -195.35
+    ],
+    [
+     186.57,
+     -187.98
+    ],
+    [
+     193.77,
+     -177.23
+    ],
+    [
+     196.67,
+     -173.28
+    ],
+    [
+     198.63,
+     -168.8
+    ],
+    [
+     199.56,
+     -163.98
+    ],
+    [
+     199.07,
+     -123.56
+    ],
+    [
+     197.9,
+     -119.57
+    ],
+    [
+     195.71,
+     -116.04
+    ],
+    [
+     192.68,
+     -113.23
+    ],
+    [
+     182.09,
+     -104.48
+    ],
+    [
+     177.46,
+     -99.55
+    ],
+    [
+     173.74,
+     -93.9
+    ],
+    [
+     171.07,
+     -87.68
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

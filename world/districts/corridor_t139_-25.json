@@ -1,0 +1,104 @@
+{
+ "id": "corridor_t139_-25",
+ "builder": "osm",
+ "name": "Corridor block 139,-25",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.67529869,
+  "lat": 27.25073868
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 139,-25",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   278,
+   -50
+  ],
+  [
+   279,
+   -50
+  ],
+  [
+   278,
+   -49
+  ],
+  [
+   279,
+   -49
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/28684977",
+   "class": "trunk",
+   "name": "طريق راس غارب, الغردقة",
+   "centreline": [
+    [
+     935.68,
+     -1024.0
+    ],
+    [
+     955.23,
+     -978.2
+    ],
+    [
+     970.39,
+     -942.72
+    ],
+    [
+     994.91,
+     -885.27
+    ],
+    [
+     999.38,
+     -874.78
+    ],
+    [
+     1004.72,
+     -861.29
+    ],
+    [
+     1015.43,
+     -836.81
+    ],
+    [
+     1024.0,
+     -816.67
+    ]
+   ]
+  },
+  {
+   "id": "way/771075463",
+   "class": "trunk",
+   "name": "طريق راس غارب, الغردقة",
+   "centreline": [
+    [
+     1024.0,
+     -919.77
+    ],
+    [
+     980.01,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

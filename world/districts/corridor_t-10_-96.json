@@ -1,0 +1,168 @@
+{
+ "id": "corridor_t-10_-96",
+ "builder": "osm",
+ "name": "Corridor block -10,-96",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.60419113,
+  "lat": 28.55696097
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -10,-96",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -20,
+   -192
+  ],
+  [
+   -19,
+   -192
+  ],
+  [
+   -20,
+   -191
+  ],
+  [
+   -19,
+   -191
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 1,
+  "primary": 1,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/100717348",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     1024.0,
+     855.19
+    ],
+    [
+     1009.18,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/917428756",
+   "class": "primary",
+   "name": "طريق القاهرة, اسيوط الصحراوى الغربى",
+   "centreline": [
+    [
+     1024.0,
+     603.26
+    ],
+    [
+     1008.83,
+     736.36
+    ],
+    [
+     1006.02,
+     767.78
+    ],
+    [
+     984.23,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/918802254",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     984.35,
+     733.84
+    ],
+    [
+     981.67,
+     765.26
+    ]
+   ]
+  },
+  {
+   "id": "way/918802255",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     1008.83,
+     736.36
+    ],
+    [
+     984.35,
+     733.84
+    ],
+    [
+     965.12,
+     732.09
+    ],
+    [
+     962.8,
+     732.12
+    ],
+    [
+     960.64,
+     732.97
+    ],
+    [
+     958.91,
+     734.48
+    ],
+    [
+     957.83,
+     736.5
+    ],
+    [
+     955.71,
+     756.38
+    ],
+    [
+     955.69,
+     758.44
+    ],
+    [
+     956.36,
+     760.4
+    ],
+    [
+     957.66,
+     762.06
+    ],
+    [
+     959.45,
+     763.21
+    ],
+    [
+     981.67,
+     765.26
+    ],
+    [
+     1006.02,
+     767.78
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

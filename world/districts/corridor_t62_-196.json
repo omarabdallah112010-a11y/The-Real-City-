@@ -1,0 +1,236 @@
+{
+ "id": "corridor_t62_-196",
+ "builder": "osm",
+ "name": "Corridor block 62,-196",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.08821626,
+  "lat": 30.39671067
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 62,-196",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   124,
+   -392
+  ],
+  [
+   125,
+   -392
+  ],
+  [
+   124,
+   -391
+  ],
+  [
+   125,
+   -391
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/622255188",
+   "class": "trunk",
+   "name": "طريق القاهرة, فايد",
+   "centreline": [
+    [
+     -1024.0,
+     965.15
+    ],
+    [
+     -926.96,
+     971.85
+    ],
+    [
+     -856.48,
+     976.82
+    ],
+    [
+     -764.21,
+     981.82
+    ],
+    [
+     -713.08,
+     983.83
+    ],
+    [
+     -679.87,
+     984.32
+    ],
+    [
+     -659.37,
+     983.7
+    ],
+    [
+     -633.53,
+     982.02
+    ],
+    [
+     -595.02,
+     978.16
+    ],
+    [
+     -546.78,
+     972.75
+    ],
+    [
+     -407.26,
+     957.18
+    ],
+    [
+     -288.93,
+     943.77
+    ],
+    [
+     -178.19,
+     931.93
+    ],
+    [
+     -29.08,
+     915.32
+    ],
+    [
+     112.03,
+     899.87
+    ],
+    [
+     247.82,
+     884.8
+    ],
+    [
+     338.17,
+     874.62
+    ],
+    [
+     436.38,
+     864.33
+    ],
+    [
+     542.05,
+     852.99
+    ],
+    [
+     638.0,
+     842.68
+    ],
+    [
+     769.51,
+     828.65
+    ],
+    [
+     1024.0,
+     800.74
+    ]
+   ]
+  },
+  {
+   "id": "way/851985072",
+   "class": "trunk",
+   "name": "طريق القاهرة, فايد",
+   "centreline": [
+    [
+     1024.0,
+     778.61
+    ],
+    [
+     856.87,
+     797.66
+    ],
+    [
+     740.06,
+     809.85
+    ],
+    [
+     563.01,
+     830.37
+    ],
+    [
+     428.38,
+     845.26
+    ],
+    [
+     313.52,
+     857.88
+    ],
+    [
+     121.67,
+     879.31
+    ],
+    [
+     25.02,
+     888.79
+    ],
+    [
+     -74.66,
+     899.99
+    ],
+    [
+     -275.65,
+     921.97
+    ],
+    [
+     -370.35,
+     932.58
+    ],
+    [
+     -476.86,
+     944.17
+    ],
+    [
+     -554.39,
+     953.21
+    ],
+    [
+     -589.85,
+     957.76
+    ],
+    [
+     -626.59,
+     961.67
+    ],
+    [
+     -660.97,
+     963.4
+    ],
+    [
+     -690.03,
+     964.12
+    ],
+    [
+     -731.33,
+     963.36
+    ],
+    [
+     -777.63,
+     961.86
+    ],
+    [
+     -894.43,
+     953.83
+    ],
+    [
+     -1024.0,
+     944.05
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

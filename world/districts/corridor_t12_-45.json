@@ -1,0 +1,161 @@
+{
+ "id": "corridor_t12_-45",
+ "builder": "osm",
+ "name": "Corridor block 12,-45",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.05764325,
+  "lat": 27.61868862
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 12,-45",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   24,
+   -90
+  ],
+  [
+   25,
+   -90
+  ],
+  [
+   24,
+   -89
+  ],
+  [
+   25,
+   -89
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/845346087",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     -606.05,
+     -1024.0
+    ],
+    [
+     -599.7,
+     -916.61
+    ],
+    [
+     -588.09,
+     -755.1
+    ],
+    [
+     -581.97,
+     -697.83
+    ],
+    [
+     -571.84,
+     -610.01
+    ],
+    [
+     -554.78,
+     -435.93
+    ],
+    [
+     -539.06,
+     -259.61
+    ],
+    [
+     -523.73,
+     -148.75
+    ],
+    [
+     -498.81,
+     -26.27
+    ],
+    [
+     -456.84,
+     183.0
+    ],
+    [
+     -447.12,
+     226.39
+    ],
+    [
+     -435.71,
+     266.68
+    ],
+    [
+     -426.59,
+     297.29
+    ],
+    [
+     -411.0,
+     334.33
+    ],
+    [
+     -389.54,
+     373.49
+    ],
+    [
+     -369.29,
+     403.66
+    ],
+    [
+     -347.31,
+     432.88
+    ],
+    [
+     -308.0,
+     483.02
+    ],
+    [
+     -269.35,
+     526.54
+    ],
+    [
+     -156.08,
+     626.55
+    ],
+    [
+     -40.42,
+     724.7
+    ],
+    [
+     140.79,
+     879.95
+    ],
+    [
+     174.52,
+     912.42
+    ],
+    [
+     196.92,
+     937.03
+    ],
+    [
+     223.16,
+     973.01
+    ],
+    [
+     255.8,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

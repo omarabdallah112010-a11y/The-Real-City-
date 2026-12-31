@@ -1,0 +1,241 @@
+{
+ "id": "corridor_t-221_-188",
+ "builder": "osm",
+ "name": "Corridor block -221,-188",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.25517304,
+  "lat": 30.24953069
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -221,-188",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -442,
+   -376
+  ],
+  [
+   -441,
+   -376
+  ],
+  [
+   -442,
+   -375
+  ],
+  [
+   -441,
+   -375
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "secondary": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -130.35,
+     -1024.0
+    ],
+    [
+     -137.16,
+     -1010.29
+    ],
+    [
+     -224.11,
+     -836.31
+    ],
+    [
+     -335.89,
+     -609.46
+    ],
+    [
+     -449.44,
+     -379.36
+    ],
+    [
+     -581.65,
+     -113.38
+    ],
+    [
+     -711.31,
+     152.93
+    ],
+    [
+     -800.13,
+     343.0
+    ],
+    [
+     -847.1,
+     441.17
+    ],
+    [
+     -1024.0,
+     813.46
+    ]
+   ]
+  },
+  {
+   "id": "way/845405072",
+   "class": "secondary",
+   "name": "طريق واحه القارة",
+   "centreline": [
+    [
+     879.84,
+     -1024.0
+    ],
+    [
+     997.58,
+     -973.11
+    ],
+    [
+     1024.0,
+     -962.43
+    ]
+   ]
+  },
+  {
+   "id": "way/1222198195",
+   "class": "construction",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -1024.0,
+     947.47
+    ],
+    [
+     -1004.31,
+     905.3
+    ],
+    [
+     -889.92,
+     669.99
+    ],
+    [
+     -842.31,
+     563.92
+    ],
+    [
+     -780.92,
+     434.8
+    ],
+    [
+     -747.55,
+     364.74
+    ],
+    [
+     -728.4,
+     325.6
+    ],
+    [
+     -705.43,
+     279.05
+    ],
+    [
+     -685.56,
+     236.21
+    ],
+    [
+     -660.43,
+     186.88
+    ],
+    [
+     -641.54,
+     149.36
+    ],
+    [
+     -621.43,
+     109.98
+    ],
+    [
+     -610.9,
+     90.3
+    ],
+    [
+     -561.61,
+     -15.07
+    ],
+    [
+     -516.86,
+     -107.7
+    ],
+    [
+     -467.09,
+     -202.19
+    ],
+    [
+     -435.02,
+     -264.48
+    ],
+    [
+     -412.53,
+     -313.12
+    ],
+    [
+     -386.92,
+     -370.78
+    ],
+    [
+     -340.74,
+     -463.88
+    ],
+    [
+     -298.14,
+     -551.64
+    ],
+    [
+     -264.53,
+     -617.07
+    ],
+    [
+     -227.31,
+     -696.85
+    ],
+    [
+     -193.81,
+     -771.18
+    ],
+    [
+     -164.62,
+     -833.71
+    ],
+    [
+     -145.95,
+     -875.4
+    ],
+    [
+     -118.91,
+     -936.99
+    ],
+    [
+     -88.04,
+     -1006.11
+    ],
+    [
+     -80.7,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

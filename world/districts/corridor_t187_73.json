@@ -1,0 +1,121 @@
+{
+ "id": "corridor_t187_73",
+ "builder": "osm",
+ "name": "Corridor block 187,73",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.66464878,
+  "lat": 25.44778397
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 187,73",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   374,
+   146
+  ],
+  [
+   375,
+   146
+  ],
+  [
+   374,
+   147
+  ],
+  [
+   375,
+   147
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/301763657",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     880.68,
+     1024.0
+    ],
+    [
+     735.7,
+     739.5
+    ],
+    [
+     689.89,
+     639.82
+    ],
+    [
+     657.28,
+     550.65
+    ],
+    [
+     644.48,
+     508.99
+    ],
+    [
+     637.85,
+     472.73
+    ],
+    [
+     621.19,
+     380.06
+    ],
+    [
+     581.64,
+     112.59
+    ],
+    [
+     456.26,
+     -703.52
+    ],
+    [
+     440.05,
+     -809.11
+    ],
+    [
+     417.93,
+     -948.36
+    ],
+    [
+     408.59,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/917481846",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     456.26,
+     -703.52
+    ],
+    [
+     1024.0,
+     -898.19
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

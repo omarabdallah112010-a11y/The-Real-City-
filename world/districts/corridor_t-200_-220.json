@@ -1,0 +1,169 @@
+{
+ "id": "corridor_t-200_-220",
+ "builder": "osm",
+ "name": "Corridor block -200,-220",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.6880137,
+  "lat": 30.8382506
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -200,-220",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -400,
+   -440
+  ],
+  [
+   -399,
+   -440
+  ],
+  [
+   -400,
+   -439
+  ],
+  [
+   -399,
+   -439
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     1024.0,
+     -936.71
+    ],
+    [
+     906.9,
+     -844.25
+    ],
+    [
+     791.76,
+     -752.4
+    ],
+    [
+     677.2,
+     -660.82
+    ],
+    [
+     640.91,
+     -628.33
+    ],
+    [
+     608.73,
+     -596.27
+    ],
+    [
+     564.69,
+     -547.84
+    ],
+    [
+     525.08,
+     -499.81
+    ],
+    [
+     495.53,
+     -456.7
+    ],
+    [
+     468.57,
+     -414.01
+    ],
+    [
+     417.31,
+     -316.08
+    ],
+    [
+     369.74,
+     -213.54
+    ],
+    [
+     274.74,
+     -7.83
+    ],
+    [
+     165.18,
+     230.54
+    ],
+    [
+     74.76,
+     428.91
+    ],
+    [
+     48.01,
+     485.03
+    ],
+    [
+     -2.02,
+     591.65
+    ],
+    [
+     -93.44,
+     789.86
+    ],
+    [
+     -202.51,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/840080560",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     48.01,
+     485.03
+    ],
+    [
+     67.12,
+     479.45
+    ],
+    [
+     74.0,
+     475.71
+    ],
+    [
+     78.88,
+     469.72
+    ],
+    [
+     81.02,
+     462.4
+    ],
+    [
+     80.08,
+     454.84
+    ],
+    [
+     74.76,
+     428.91
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,309 @@
+{
+ "id": "corridor_t-45_-236",
+ "builder": "osm",
+ "name": "Corridor block -45,-236",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.88279002,
+  "lat": 31.13261055
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -45,-236",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -90,
+   -472
+  ],
+  [
+   -89,
+   -472
+  ],
+  [
+   -90,
+   -471
+  ],
+  [
+   -89,
+   -471
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/555722814",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     859.31
+    ],
+    [
+     918.63,
+     806.46
+    ],
+    [
+     409.46,
+     544.99
+    ],
+    [
+     338.97,
+     508.45
+    ]
+   ]
+  },
+  {
+   "id": "way/555722816",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     338.97,
+     508.45
+    ],
+    [
+     316.18,
+     520.19
+    ],
+    [
+     298.12,
+     527.86
+    ],
+    [
+     293.99,
+     529.52
+    ],
+    [
+     290.59,
+     531.82
+    ],
+    [
+     288.0,
+     534.7
+    ],
+    [
+     286.53,
+     538.4
+    ],
+    [
+     288.47,
+     549.85
+    ],
+    [
+     301.24,
+     589.54
+    ],
+    [
+     327.64,
+     680.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/660166364",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     637.09,
+     620.56
+    ],
+    [
+     656.55,
+     630.61
+    ],
+    [
+     642.26,
+     656.07
+    ],
+    [
+     622.8,
+     646.01
+    ]
+   ]
+  },
+  {
+   "id": "way/660166365",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     656.55,
+     630.61
+    ],
+    [
+     694.81,
+     649.35
+    ],
+    [
+     683.21,
+     671.02
+    ],
+    [
+     671.42,
+     665.22
+    ],
+    [
+     669.32,
+     669.12
+    ],
+    [
+     642.26,
+     656.07
+    ]
+   ]
+  },
+  {
+   "id": "way/660166378",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     312.99,
+     693.49
+    ],
+    [
+     349.76,
+     681.47
+    ],
+    [
+     394.27,
+     813.87
+    ],
+    [
+     363.36,
+     834.32
+    ],
+    [
+     355.89,
+     818.47
+    ]
+   ]
+  },
+  {
+   "id": "way/660166381",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     239.85,
+     437.35
+    ],
+    [
+     248.38,
+     440.88
+    ],
+    [
+     244.2,
+     450.19
+    ],
+    [
+     235.66,
+     446.67
+    ]
+   ]
+  },
+  {
+   "id": "way/660166382",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     248.86,
+     458.16
+    ],
+    [
+     257.27,
+     444.14
+    ],
+    [
+     264.81,
+     448.29
+    ],
+    [
+     266.45,
+     445.55
+    ],
+    [
+     272.98,
+     449.15
+    ],
+    [
+     262.93,
+     465.91
+    ]
+   ]
+  },
+  {
+   "id": "way/660166383",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -37.79,
+     185.25
+    ],
+    [
+     -31.55,
+     187.66
+    ],
+    [
+     -34.23,
+     194.07
+    ],
+    [
+     -40.47,
+     191.65
+    ]
+   ]
+  },
+  {
+   "id": "way/660166384",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -108.26,
+     261.61
+    ],
+    [
+     -96.3,
+     267.18
+    ],
+    [
+     -99.82,
+     274.12
+    ],
+    [
+     -111.77,
+     268.55
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

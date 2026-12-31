@@ -1,0 +1,199 @@
+{
+ "id": "corridor_t97_144",
+ "builder": "osm",
+ "name": "Corridor block 97,144",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.80961736,
+  "lat": 24.14156168
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 97,144",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   194,
+   288
+  ],
+  [
+   195,
+   288
+  ],
+  [
+   194,
+   289
+  ],
+  [
+   195,
+   289
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 3,
+  "trunk_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/147087724",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     327.41,
+     -1024.0
+    ],
+    [
+     347.05,
+     -905.19
+    ],
+    [
+     390.39,
+     -588.58
+    ],
+    [
+     397.38,
+     -536.54
+    ],
+    [
+     405.01,
+     -484.6
+    ],
+    [
+     413.28,
+     -432.76
+    ],
+    [
+     422.17,
+     -381.02
+    ],
+    [
+     431.7,
+     -329.4
+    ],
+    [
+     542.02,
+     231.69
+    ],
+    [
+     698.01,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/147087752",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     402.33,
+     -781.49
+    ],
+    [
+     410.86,
+     -874.53
+    ],
+    [
+     413.47,
+     -903.99
+    ],
+    [
+     417.48,
+     -933.28
+    ],
+    [
+     423.76,
+     -971.49
+    ],
+    [
+     433.44,
+     -1010.06
+    ],
+    [
+     437.95,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/147087764",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     347.05,
+     -905.19
+    ],
+    [
+     381.3,
+     -911.41
+    ]
+   ]
+  },
+  {
+   "id": "way/1240377595",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     735.04,
+     1024.0
+    ],
+    [
+     649.77,
+     604.17
+    ],
+    [
+     468.77,
+     -335.74
+    ],
+    [
+     457.98,
+     -386.94
+    ],
+    [
+     448.14,
+     -438.33
+    ],
+    [
+     439.22,
+     -489.91
+    ],
+    [
+     431.27,
+     -541.64
+    ],
+    [
+     424.89,
+     -588.65
+    ],
+    [
+     402.33,
+     -781.49
+    ],
+    [
+     381.3,
+     -911.41
+    ],
+    [
+     363.01,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

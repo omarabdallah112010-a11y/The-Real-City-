@@ -1,0 +1,137 @@
+{
+ "id": "corridor_t169_-108",
+ "builder": "osm",
+ "name": "Corridor block 169,-108",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.29364249,
+  "lat": 28.77773093
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 169,-108",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   338,
+   -216
+  ],
+  [
+   339,
+   -216
+  ],
+  [
+   338,
+   -215
+  ],
+  [
+   339,
+   -215
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/583050026",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -887.64,
+     1024.0
+    ],
+    [
+     -887.64,
+     1018.59
+    ],
+    [
+     -880.98,
+     1012.05
+    ],
+    [
+     -871.39,
+     1003.67
+    ],
+    [
+     -872.18,
+     993.46
+    ],
+    [
+     -875.11,
+     986.14
+    ],
+    [
+     -817.28,
+     928.03
+    ],
+    [
+     -793.83,
+     900.81
+    ],
+    [
+     -761.85,
+     829.1
+    ],
+    [
+     -744.79,
+     787.74
+    ],
+    [
+     -718.68,
+     764.71
+    ],
+    [
+     -688.83,
+     738.02
+    ],
+    [
+     -686.69,
+     706.09
+    ],
+    [
+     -694.69,
+     675.21
+    ],
+    [
+     -712.81,
+     661.6
+    ],
+    [
+     -738.4,
+     651.13
+    ],
+    [
+     -759.71,
+     638.57
+    ],
+    [
+     -762.39,
+     628.1
+    ],
+    [
+     -769.31,
+     604.02
+    ],
+    [
+     -766.65,
+     574.19
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

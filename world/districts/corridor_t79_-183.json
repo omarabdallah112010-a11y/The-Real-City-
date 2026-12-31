@@ -1,0 +1,155 @@
+{
+ "id": "corridor_t79_-183",
+ "builder": "osm",
+ "name": "Corridor block 79,-183",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.43861108,
+  "lat": 30.15754321
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 79,-183",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   158,
+   -366
+  ],
+  [
+   159,
+   -366
+  ],
+  [
+   158,
+   -365
+  ],
+  [
+   159,
+   -365
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/1287862538",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     873.83,
+     -393.64
+    ],
+    [
+     860.91,
+     -371.45
+    ],
+    [
+     839.18,
+     -325.36
+    ],
+    [
+     839.76,
+     -302.6
+    ],
+    [
+     853.27,
+     -273.58
+    ],
+    [
+     894.39,
+     -230.91
+    ],
+    [
+     981.32,
+     -249.12
+    ],
+    [
+     1002.47,
+     -279.28
+    ],
+    [
+     1010.68,
+     -332.76
+    ],
+    [
+     1001.87,
+     -370.3
+    ],
+    [
+     968.4,
+     -394.2
+    ],
+    [
+     899.09,
+     -409.0
+    ],
+    [
+     873.83,
+     -393.64
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/1287862540",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -215.08
+    ],
+    [
+     1013.63,
+     -201.32
+    ],
+    [
+     1020.08,
+     -160.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1287862539",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     899.75,
+     -332.49
+    ],
+    [
+     913.13,
+     -294.67
+    ],
+    [
+     954.83,
+     -308.52
+    ],
+    [
+     941.44,
+     -346.34
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

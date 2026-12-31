@@ -1,0 +1,117 @@
+{
+ "id": "corridor_t-56_83",
+ "builder": "osm",
+ "name": "Corridor block -56,83",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.65606396,
+  "lat": 25.263809
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -56,83",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -112,
+   166
+  ],
+  [
+   -111,
+   166
+  ],
+  [
+   -112,
+   167
+  ],
+  [
+   -111,
+   167
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/868710193",
+   "class": "trunk",
+   "name": "طريق الخارجه, موط",
+   "centreline": [
+    [
+     -1024.0,
+     -284.77
+    ],
+    [
+     -509.8,
+     -44.24
+    ],
+    [
+     -441.71,
+     -8.85
+    ],
+    [
+     -424.54,
+     0.69
+    ],
+    [
+     -407.72,
+     10.85
+    ],
+    [
+     -391.26,
+     21.63
+    ],
+    [
+     -375.21,
+     32.98
+    ],
+    [
+     -359.56,
+     44.92
+    ],
+    [
+     -291.85,
+     97.89
+    ],
+    [
+     362.4,
+     613.67
+    ],
+    [
+     383.94,
+     631.08
+    ],
+    [
+     404.68,
+     649.32
+    ],
+    [
+     424.71,
+     668.33
+    ],
+    [
+     443.87,
+     688.12
+    ],
+    [
+     749.03,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,174 @@
+{
+ "id": "corridor_t181_63",
+ "builder": "osm",
+ "name": "Corridor block 181,63",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.54098002,
+  "lat": 25.63175894
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 181,63",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   362,
+   126
+  ],
+  [
+   363,
+   126
+  ],
+  [
+   362,
+   127
+  ],
+  [
+   363,
+   127
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/1521716233",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     482.69,
+     -1024.0
+    ],
+    [
+     473.13,
+     -804.12
+    ],
+    [
+     335.08,
+     300.64
+    ],
+    [
+     240.91,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/312139296",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     174.17,
+     -151.49
+    ],
+    [
+     178.95,
+     -155.43
+    ],
+    [
+     182.43,
+     -155.14
+    ],
+    [
+     185.91,
+     -150.9
+    ],
+    [
+     186.77,
+     -147.09
+    ],
+    [
+     181.7,
+     -143.44
+    ],
+    [
+     178.37,
+     -143.44
+    ],
+    [
+     174.32,
+     -147.68
+    ]
+   ]
+  },
+  {
+   "id": "way/312139297",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     183.15,
+     -141.54
+    ],
+    [
+     188.8,
+     -145.92
+    ],
+    [
+     212.12,
+     -117.69
+    ],
+    [
+     261.2,
+     -133.49
+    ],
+    [
+     263.09,
+     -128.96
+    ],
+    [
+     213.86,
+     -111.11
+    ],
+    [
+     207.48,
+     -114.62
+    ]
+   ]
+  },
+  {
+   "id": "way/312139298",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     111.94,
+     -31.05
+    ],
+    [
+     113.82,
+     -25.34
+    ],
+    [
+     138.15,
+     -33.97
+    ],
+    [
+     135.84,
+     -38.8
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

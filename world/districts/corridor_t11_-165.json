@@ -1,0 +1,226 @@
+{
+ "id": "corridor_t11_-165",
+ "builder": "osm",
+ "name": "Corridor block 11,-165",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.03703179,
+  "lat": 29.82638826
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 11,-165",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   22,
+   -330
+  ],
+  [
+   23,
+   -330
+  ],
+  [
+   22,
+   -329
+  ],
+  [
+   23,
+   -329
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "trunk_link": 1,
+  "service": 3
+ },
+ "roads": [
+  {
+   "id": "way/44636913",
+   "class": "trunk",
+   "name": "طريق القاهرة, الفيوم الصحراوى",
+   "centreline": [
+    [
+     233.56,
+     1024.0
+    ],
+    [
+     301.39,
+     920.93
+    ],
+    [
+     403.06,
+     763.17
+    ],
+    [
+     709.15,
+     247.16
+    ],
+    [
+     750.38,
+     175.72
+    ],
+    [
+     831.87,
+     38.5
+    ],
+    [
+     979.65,
+     -217.68
+    ],
+    [
+     1024.0,
+     -293.12
+    ]
+   ]
+  },
+  {
+   "id": "way/93767943",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     711.38,
+     153.92
+    ],
+    [
+     711.56,
+     163.39
+    ],
+    [
+     715.63,
+     172.01
+    ],
+    [
+     722.9,
+     178.31
+    ],
+    [
+     732.17,
+     181.26
+    ],
+    [
+     741.87,
+     180.34
+    ],
+    [
+     750.38,
+     175.72
+    ]
+   ]
+  },
+  {
+   "id": "way/104410450",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     986.04,
+     -391.54
+    ],
+    [
+     995.95,
+     -381.18
+    ],
+    [
+     1003.69,
+     -369.22
+    ],
+    [
+     1008.99,
+     -356.05
+    ],
+    [
+     1011.67,
+     -342.16
+    ],
+    [
+     1011.62,
+     -328.03
+    ]
+   ]
+  },
+  {
+   "id": "way/104410511",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -385.55
+    ],
+    [
+     1019.6,
+     -385.24
+    ],
+    [
+     1002.54,
+     -386.94
+    ],
+    [
+     986.04,
+     -391.54
+    ]
+   ]
+  },
+  {
+   "id": "way/544115786",
+   "class": "trunk",
+   "name": "طريق القاهرة, الفيوم الصحراوى",
+   "centreline": [
+    [
+     1024.0,
+     -346.61
+    ],
+    [
+     1011.62,
+     -328.03
+    ],
+    [
+     887.99,
+     -127.13
+    ],
+    [
+     711.38,
+     153.92
+    ],
+    [
+     601.89,
+     325.91
+    ],
+    [
+     156.82,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/670001272",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     986.04,
+     -391.54
+    ],
+    [
+     923.83,
+     -429.11
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

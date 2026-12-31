@@ -1,0 +1,203 @@
+{
+ "id": "corridor_t-45_45",
+ "builder": "osm",
+ "name": "Corridor block -45,45",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.88279002,
+  "lat": 25.96291389
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -45,45",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -90,
+   90
+  ],
+  [
+   -89,
+   90
+  ],
+  [
+   -90,
+   91
+  ],
+  [
+   -89,
+   91
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "service": 3
+ },
+ "roads": [
+  {
+   "id": "way/1533178222",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     698.36,
+     -1024.0
+    ],
+    [
+     5.36,
+     -812.6
+    ],
+    [
+     -58.72,
+     -794.02
+    ],
+    [
+     -311.45,
+     -716.72
+    ],
+    [
+     -476.68,
+     -667.05
+    ],
+    [
+     -651.72,
+     -613.56
+    ],
+    [
+     -993.19,
+     -510.28
+    ],
+    [
+     -1024.0,
+     -500.92
+    ]
+   ]
+  },
+  {
+   "id": "way/1533181352",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -55.84,
+     -831.19
+    ],
+    [
+     -97.18,
+     -954.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1533181353",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     5.36,
+     -812.6
+    ],
+    [
+     3.17,
+     -815.34
+    ],
+    [
+     0.37,
+     -816.43
+    ],
+    [
+     -4.62,
+     -817.11
+    ],
+    [
+     -8.61,
+     -816.82
+    ],
+    [
+     -24.18,
+     -816.62
+    ],
+    [
+     -29.67,
+     -816.65
+    ],
+    [
+     -34.21,
+     -816.7
+    ],
+    [
+     -38.37,
+     -817.52
+    ],
+    [
+     -42.74,
+     -819.26
+    ],
+    [
+     -47.07,
+     -822.56
+    ],
+    [
+     -51.66,
+     -826.65
+    ],
+    [
+     -55.84,
+     -831.19
+    ]
+   ]
+  },
+  {
+   "id": "way/1533181354",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -55.84,
+     -831.19
+    ],
+    [
+     -55.46,
+     -823.2
+    ],
+    [
+     -55.29,
+     -815.53
+    ],
+    [
+     -55.75,
+     -810.36
+    ],
+    [
+     -56.67,
+     -805.22
+    ],
+    [
+     -57.7,
+     -800.76
+    ],
+    [
+     -58.47,
+     -796.9
+    ],
+    [
+     -58.72,
+     -794.02
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

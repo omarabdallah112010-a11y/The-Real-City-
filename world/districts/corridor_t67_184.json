@@ -1,0 +1,129 @@
+{
+ "id": "corridor_t67_184",
+ "builder": "osm",
+ "name": "Corridor block 67,184",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.19127356,
+  "lat": 23.4056618
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 67,184",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   134,
+   368
+  ],
+  [
+   135,
+   368
+  ],
+  [
+   134,
+   369
+  ],
+  [
+   135,
+   369
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/167568698",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     243.93,
+     -1024.0
+    ],
+    [
+     -57.35,
+     -534.59
+    ],
+    [
+     -186.94,
+     -324.36
+    ],
+    [
+     -281.23,
+     -171.47
+    ],
+    [
+     -396.21,
+     14.38
+    ],
+    [
+     -492.27,
+     170.29
+    ],
+    [
+     -587.5,
+     325.01
+    ],
+    [
+     -740.42,
+     573.94
+    ],
+    [
+     -811.03,
+     688.88
+    ],
+    [
+     -862.0,
+     772.39
+    ],
+    [
+     -913.61,
+     855.67
+    ],
+    [
+     -958.25,
+     928.07
+    ],
+    [
+     -1017.17,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1454237761",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     292.25,
+     -1024.0
+    ],
+    [
+     -448.01,
+     171.21
+    ],
+    [
+     -972.02,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

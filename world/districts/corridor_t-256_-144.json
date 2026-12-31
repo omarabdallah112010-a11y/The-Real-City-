@@ -1,0 +1,173 @@
+{
+ "id": "corridor_t-256_-144",
+ "builder": "osm",
+ "name": "Corridor block -256,-144",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 25.53377193,
+  "lat": 29.44004082
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -256,-144",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -512,
+   -288
+  ],
+  [
+   -511,
+   -288
+  ],
+  [
+   -512,
+   -287
+  ],
+  [
+   -511,
+   -287
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/204284337",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     91.05,
+     -1024.0
+    ],
+    [
+     72.44,
+     -925.27
+    ],
+    [
+     58.86,
+     -850.58
+    ],
+    [
+     45.27,
+     -763.74
+    ],
+    [
+     27.14,
+     -623.59
+    ],
+    [
+     11.68,
+     -534.67
+    ],
+    [
+     -23.22,
+     -381.78
+    ],
+    [
+     -64.0,
+     -211.46
+    ],
+    [
+     -72.8,
+     -178.7
+    ],
+    [
+     -81.59,
+     -149.05
+    ],
+    [
+     -97.05,
+     -100.17
+    ],
+    [
+     -131.97,
+     28.8
+    ],
+    [
+     -168.47,
+     159.08
+    ],
+    [
+     -196.73,
+     272.71
+    ],
+    [
+     -239.37,
+     432.63
+    ],
+    [
+     -282.01,
+     592.56
+    ],
+    [
+     -301.2,
+     664.85
+    ],
+    [
+     -320.66,
+     734.8
+    ],
+    [
+     -371.29,
+     885.1
+    ],
+    [
+     -385.95,
+     935.81
+    ],
+    [
+     -396.08,
+     964.15
+    ],
+    [
+     -420.32,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1188171813",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     414.67,
+     -1024.0
+    ],
+    [
+     353.36,
+     -869.83
+    ],
+    [
+     -42.42,
+     126.57
+    ],
+    [
+     -204.32,
+     533.13
+    ],
+    [
+     -399.44,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

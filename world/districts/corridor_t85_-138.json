@@ -1,0 +1,96 @@
+{
+ "id": "corridor_t85_-138",
+ "builder": "osm",
+ "name": "Corridor block 85,-138",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.56227984,
+  "lat": 29.32965584
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 85,-138",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   170,
+   -276
+  ],
+  [
+   171,
+   -276
+  ],
+  [
+   170,
+   -275
+  ],
+  [
+   171,
+   -275
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2
+ },
+ "roads": [
+  {
+   "id": "way/488652762",
+   "class": "motorway",
+   "name": "",
+   "centreline": [
+    [
+     337.29,
+     1024.0
+    ],
+    [
+     568.11,
+     883.44
+    ],
+    [
+     831.02,
+     720.73
+    ],
+    [
+     1024.0,
+     605.9
+    ]
+   ]
+  },
+  {
+   "id": "way/640503410",
+   "class": "motorway",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     594.54
+    ],
+    [
+     820.63,
+     717.08
+    ],
+    [
+     563.98,
+     875.37
+    ],
+    [
+     320.93,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,222 @@
+{
+ "id": "corridor_t69_-240",
+ "builder": "osm",
+ "name": "Corridor block 69,-240",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.23249648,
+  "lat": 31.20620054
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 69,-240",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   138,
+   -480
+  ],
+  [
+   139,
+   -480
+  ],
+  [
+   138,
+   -479
+  ],
+  [
+   139,
+   -479
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "motorway_link": 2,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/723830499",
+   "class": "motorway",
+   "name": "محور 30 يونيو",
+   "centreline": [
+    [
+     928.54,
+     1024.0
+    ],
+    [
+     941.99,
+     1000.35
+    ],
+    [
+     969.27,
+     946.34
+    ],
+    [
+     993.83,
+     891.15
+    ],
+    [
+     1015.61,
+     834.9
+    ],
+    [
+     1024.0,
+     809.59
+    ]
+   ]
+  },
+  {
+   "id": "way/723830502",
+   "class": "motorway",
+   "name": "محور 30 يونيو",
+   "centreline": [
+    [
+     1024.0,
+     736.4
+    ],
+    [
+     1023.43,
+     738.81
+    ],
+    [
+     1005.3,
+     799.02
+    ],
+    [
+     983.41,
+     858.07
+    ],
+    [
+     964.98,
+     902.14
+    ],
+    [
+     945.09,
+     945.63
+    ],
+    [
+     923.7,
+     988.47
+    ],
+    [
+     906.39,
+     1018.93
+    ],
+    [
+     903.45,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/723830638",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -752.31
+    ],
+    [
+     1002.34,
+     -748.69
+    ],
+    [
+     975.62,
+     -748.64
+    ],
+    [
+     949.29,
+     -752.96
+    ],
+    [
+     924.11,
+     -761.52
+    ],
+    [
+     900.82,
+     -774.06
+    ],
+    [
+     880.09,
+     -790.21
+    ]
+   ]
+  },
+  {
+   "id": "way/723830639",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     1017.58,
+     -606.42
+    ],
+    [
+     1024.0,
+     -596.22
+    ]
+   ]
+  },
+  {
+   "id": "way/858455193",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     691.6,
+     -1024.0
+    ],
+    [
+     703.68,
+     -1008.05
+    ],
+    [
+     833.24,
+     -833.88
+    ],
+    [
+     1017.58,
+     -606.42
+    ]
+   ]
+  },
+  {
+   "id": "way/858455194",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     880.09,
+     -790.21
+    ],
+    [
+     853.71,
+     -824.44
+    ],
+    [
+     711.03,
+     -1013.48
+    ],
+    [
+     703.06,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

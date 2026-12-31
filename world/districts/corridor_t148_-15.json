@@ -1,0 +1,209 @@
+{
+ "id": "corridor_t148_-15",
+ "builder": "osm",
+ "name": "Corridor block 148,-15",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.86080183,
+  "lat": 27.06676371
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 148,-15",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   296,
+   -30
+  ],
+  [
+   297,
+   -30
+  ],
+  [
+   296,
+   -29
+  ],
+  [
+   297,
+   -29
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/146075804",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     882.52
+    ],
+    [
+     -992.7,
+     907.17
+    ],
+    [
+     -921.04,
+     974.16
+    ],
+    [
+     -888.79,
+     1008.86
+    ],
+    [
+     -876.92,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1086604447",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     684.06
+    ],
+    [
+     1022.04,
+     682.43
+    ],
+    [
+     1012.74,
+     675.93
+    ],
+    [
+     992.98,
+     661.72
+    ],
+    [
+     973.52,
+     647.1
+    ],
+    [
+     963.76,
+     639.83
+    ],
+    [
+     954.35,
+     632.12
+    ],
+    [
+     942.18,
+     620.97
+    ],
+    [
+     930.72,
+     609.09
+    ],
+    [
+     920.03,
+     596.52
+    ],
+    [
+     916.24,
+     592.5
+    ],
+    [
+     912.94,
+     588.08
+    ],
+    [
+     910.15,
+     583.3
+    ],
+    [
+     907.44,
+     576.8
+    ],
+    [
+     905.7,
+     569.98
+    ],
+    [
+     904.98,
+     562.98
+    ],
+    [
+     905.3,
+     555.94
+    ],
+    [
+     906.63,
+     549.03
+    ],
+    [
+     908.96,
+     542.38
+    ],
+    [
+     912.25,
+     536.16
+    ],
+    [
+     916.41,
+     530.47
+    ],
+    [
+     931.79,
+     508.54
+    ],
+    [
+     946.47,
+     486.13
+    ],
+    [
+     960.43,
+     463.28
+    ],
+    [
+     973.66,
+     439.99
+    ],
+    [
+     986.15,
+     416.3
+    ],
+    [
+     997.88,
+     392.23
+    ],
+    [
+     1003.02,
+     379.87
+    ],
+    [
+     1008.84,
+     367.81
+    ],
+    [
+     1016.32,
+     354.38
+    ],
+    [
+     1024.0,
+     342.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

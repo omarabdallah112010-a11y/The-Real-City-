@@ -1,0 +1,137 @@
+{
+ "id": "corridor_t-4_39",
+ "builder": "osm",
+ "name": "Corridor block -4,39",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.72785989,
+  "lat": 26.07329887
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -4,39",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -8,
+   78
+  ],
+  [
+   -7,
+   78
+  ],
+  [
+   -8,
+   79
+  ],
+  [
+   -7,
+   79
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/248164771",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     -491.77,
+     1024.0
+    ],
+    [
+     -492.98,
+     1017.13
+    ],
+    [
+     -510.91,
+     926.3
+    ],
+    [
+     -530.62,
+     835.83
+    ],
+    [
+     -538.83,
+     798.34
+    ],
+    [
+     -547.87,
+     762.58
+    ],
+    [
+     -557.04,
+     729.78
+    ],
+    [
+     -568.35,
+     697.67
+    ],
+    [
+     -581.73,
+     666.38
+    ],
+    [
+     -597.14,
+     636.03
+    ],
+    [
+     -614.49,
+     606.79
+    ],
+    [
+     -697.05,
+     469.55
+    ],
+    [
+     -756.36,
+     369.58
+    ],
+    [
+     -823.99,
+     252.9
+    ],
+    [
+     -857.1,
+     190.9
+    ],
+    [
+     -888.19,
+     131.14
+    ],
+    [
+     -953.98,
+     -3.29
+    ],
+    [
+     -980.75,
+     -60.27
+    ],
+    [
+     -1011.1,
+     -118.89
+    ],
+    [
+     -1024.0,
+     -145.61
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

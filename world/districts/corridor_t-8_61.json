@@ -1,0 +1,163 @@
+{
+ "id": "corridor_t-8_61",
+ "builder": "osm",
+ "name": "Corridor block -8,61",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.64541405,
+  "lat": 25.66855393
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -8,61",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -16,
+   122
+  ],
+  [
+   -15,
+   122
+  ],
+  [
+   -16,
+   123
+  ],
+  [
+   -15,
+   123
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "trunk_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/30472830",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     403.04,
+     -1024.0
+    ],
+    [
+     397.5,
+     -977.66
+    ],
+    [
+     387.87,
+     -885.88
+    ],
+    [
+     328.52,
+     -350.15
+    ],
+    [
+     222.68,
+     600.41
+    ],
+    [
+     217.38,
+     652.74
+    ],
+    [
+     213.71,
+     705.2
+    ],
+    [
+     211.29,
+     757.76
+    ],
+    [
+     198.29,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/874763222",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     221.59,
+     1024.0
+    ],
+    [
+     233.68,
+     758.79
+    ],
+    [
+     236.0,
+     706.1
+    ],
+    [
+     239.32,
+     654.32
+    ],
+    [
+     244.6,
+     602.26
+    ],
+    [
+     286.97,
+     221.73
+    ],
+    [
+     351.42,
+     -347.69
+    ],
+    [
+     427.34,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/874763225",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     222.68,
+     600.41
+    ],
+    [
+     244.6,
+     602.26
+    ]
+   ]
+  },
+  {
+   "id": "way/874763226",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     328.52,
+     -350.15
+    ],
+    [
+     351.42,
+     -347.69
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

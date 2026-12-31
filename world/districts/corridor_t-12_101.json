@@ -1,0 +1,165 @@
+{
+ "id": "corridor_t-12_101",
+ "builder": "osm",
+ "name": "Corridor block -12,101",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.56296821,
+  "lat": 24.93265405
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -12,101",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -24,
+   202
+  ],
+  [
+   -23,
+   202
+  ],
+  [
+   -24,
+   203
+  ],
+  [
+   -23,
+   203
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/752868809",
+   "class": "trunk",
+   "name": "شارع درب الاربعين",
+   "centreline": [
+    [
+     11.38,
+     1024.0
+    ],
+    [
+     -17.44,
+     731.88
+    ],
+    [
+     -23.37,
+     670.53
+    ],
+    [
+     -27.45,
+     609.02
+    ],
+    [
+     -29.7,
+     547.42
+    ],
+    [
+     -31.3,
+     436.88
+    ],
+    [
+     -31.71,
+     384.08
+    ],
+    [
+     -31.77,
+     331.28
+    ],
+    [
+     -32.9,
+     165.44
+    ],
+    [
+     -34.83,
+     89.96
+    ],
+    [
+     -37.56,
+     -0.81
+    ],
+    [
+     -36.23,
+     -134.97
+    ],
+    [
+     -33.89,
+     -268.24
+    ],
+    [
+     -34.09,
+     -408.83
+    ],
+    [
+     -35.31,
+     -442.76
+    ],
+    [
+     -35.98,
+     -476.69
+    ],
+    [
+     -36.1,
+     -510.63
+    ],
+    [
+     -34.78,
+     -589.49
+    ],
+    [
+     -34.35,
+     -625.97
+    ],
+    [
+     -34.35,
+     -662.46
+    ],
+    [
+     -34.79,
+     -698.94
+    ],
+    [
+     -35.77,
+     -843.51
+    ],
+    [
+     -35.8,
+     -876.59
+    ],
+    [
+     -36.28,
+     -909.66
+    ],
+    [
+     -37.02,
+     -942.74
+    ],
+    [
+     -38.23,
+     -981.18
+    ],
+    [
+     -38.0,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

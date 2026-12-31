@@ -1,0 +1,133 @@
+{
+ "id": "corridor_t64_82",
+ "builder": "osm",
+ "name": "Corridor block 64,82",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.12943918,
+  "lat": 25.2822065
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 64,82",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   128,
+   164
+  ],
+  [
+   129,
+   164
+  ],
+  [
+   128,
+   165
+  ],
+  [
+   129,
+   165
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/247610074",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -756.26
+    ],
+    [
+     -952.99,
+     497.36
+    ],
+    [
+     -1024.0,
+     543.59
+    ]
+   ]
+  },
+  {
+   "id": "way/872255580",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -1024.0,
+     591.57
+    ],
+    [
+     -972.24,
+     560.48
+    ],
+    [
+     -697.18,
+     391.67
+    ],
+    [
+     -356.96,
+     184.96
+    ],
+    [
+     -124.3,
+     42.11
+    ],
+    [
+     0.43,
+     -32.36
+    ],
+    [
+     108.81,
+     -97.83
+    ],
+    [
+     265.87,
+     -199.05
+    ],
+    [
+     314.6,
+     -228.96
+    ],
+    [
+     440.47,
+     -305.48
+    ],
+    [
+     560.53,
+     -377.22
+    ],
+    [
+     696.2,
+     -458.24
+    ],
+    [
+     972.79,
+     -626.68
+    ],
+    [
+     1024.0,
+     -658.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

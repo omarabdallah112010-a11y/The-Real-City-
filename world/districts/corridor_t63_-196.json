@@ -1,0 +1,156 @@
+{
+ "id": "corridor_t63_-196",
+ "builder": "osm",
+ "name": "Corridor block 63,-196",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.10882772,
+  "lat": 30.39671067
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 63,-196",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   126,
+   -392
+  ],
+  [
+   127,
+   -392
+  ],
+  [
+   126,
+   -391
+  ],
+  [
+   127,
+   -391
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/622255188",
+   "class": "trunk",
+   "name": "طريق القاهرة, فايد",
+   "centreline": [
+    [
+     -1024.0,
+     800.74
+    ],
+    [
+     22.75,
+     685.96
+    ],
+    [
+     152.0,
+     671.54
+    ],
+    [
+     647.45,
+     617.45
+    ],
+    [
+     1024.0,
+     576.81
+    ]
+   ]
+  },
+  {
+   "id": "way/851985072",
+   "class": "trunk",
+   "name": "طريق القاهرة, فايد",
+   "centreline": [
+    [
+     1024.0,
+     553.43
+    ],
+    [
+     758.32,
+     584.48
+    ],
+    [
+     415.61,
+     619.48
+    ],
+    [
+     15.29,
+     665.35
+    ],
+    [
+     -437.78,
+     714.29
+    ],
+    [
+     -773.75,
+     750.1
+    ],
+    [
+     -1024.0,
+     778.61
+    ]
+   ]
+  },
+  {
+   "id": "way/1009866229",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     152.0,
+     671.54
+    ],
+    [
+     149.88,
+     736.7
+    ],
+    [
+     147.21,
+     803.41
+    ],
+    [
+     145.63,
+     815.7
+    ],
+    [
+     143.22,
+     827.88
+    ],
+    [
+     140.24,
+     839.04
+    ],
+    [
+     136.55,
+     850.02
+    ],
+    [
+     105.1,
+     940.95
+    ],
+    [
+     74.69,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

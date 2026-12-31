@@ -1,0 +1,160 @@
+{
+ "id": "corridor_t68_69",
+ "builder": "osm",
+ "name": "Corridor block 68,69",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.21188502,
+  "lat": 25.52137396
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 68,69",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   136,
+   138
+  ],
+  [
+   137,
+   138
+  ],
+  [
+   136,
+   139
+  ],
+  [
+   137,
+   139
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/113038866",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -98.29
+    ],
+    [
+     -1020.51,
+     -93.11
+    ],
+    [
+     -995.1,
+     -48.87
+    ],
+    [
+     -975.47,
+     -11.74
+    ],
+    [
+     -955.22,
+     33.26
+    ],
+    [
+     -916.08,
+     122.89
+    ],
+    [
+     -877.36,
+     215.16
+    ],
+    [
+     -866.47,
+     245.86
+    ],
+    [
+     -855.54,
+     285.73
+    ],
+    [
+     -848.13,
+     317.83
+    ],
+    [
+     -839.43,
+     361.37
+    ],
+    [
+     -833.11,
+     396.53
+    ],
+    [
+     -827.83,
+     432.58
+    ],
+    [
+     -823.57,
+     483.78
+    ],
+    [
+     -822.84,
+     550.33
+    ],
+    [
+     -824.02,
+     607.04
+    ],
+    [
+     -827.18,
+     651.79
+    ],
+    [
+     -834.23,
+     698.0
+    ],
+    [
+     -847.33,
+     772.03
+    ],
+    [
+     -864.87,
+     863.72
+    ],
+    [
+     -898.24,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/872255580",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     1009.03,
+     1024.0
+    ],
+    [
+     1016.95,
+     1009.77
+    ],
+    [
+     1024.0,
+     997.09
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

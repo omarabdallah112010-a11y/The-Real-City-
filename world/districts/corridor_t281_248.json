@@ -1,0 +1,196 @@
+{
+ "id": "corridor_t281_248",
+ "builder": "osm",
+ "name": "Corridor block 281,248",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 36.60212603,
+  "lat": 22.22822199
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 281,248",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   562,
+   496
+  ],
+  [
+   563,
+   496
+  ],
+  [
+   562,
+   497
+  ],
+  [
+   563,
+   497
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/30175607",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     -469.05,
+     -1024.0
+    ],
+    [
+     -348.44,
+     -937.46
+    ],
+    [
+     -258.9,
+     -879.06
+    ],
+    [
+     -176.74,
+     -829.42
+    ],
+    [
+     -20.91,
+     -740.14
+    ],
+    [
+     271.5,
+     -584.09
+    ],
+    [
+     409.57,
+     -506.55
+    ],
+    [
+     520.72,
+     -443.92
+    ],
+    [
+     625.93,
+     -382.46
+    ],
+    [
+     686.42,
+     -344.03
+    ],
+    [
+     759.91,
+     -291.17
+    ],
+    [
+     879.36,
+     -197.01
+    ],
+    [
+     979.95,
+     -117.73
+    ],
+    [
+     1024.0,
+     -83.0
+    ]
+   ]
+  },
+  {
+   "id": "way/248476440",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -36.78
+    ],
+    [
+     114.64,
+     933.39
+    ],
+    [
+     25.4,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/248477086",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     868.44
+    ],
+    [
+     -990.84,
+     810.66
+    ],
+    [
+     -760.26,
+     405.57
+    ],
+    [
+     -698.75,
+     273.34
+    ],
+    [
+     -657.17,
+     135.14
+    ],
+    [
+     -631.59,
+     9.1
+    ],
+    [
+     -588.62,
+     -236.78
+    ],
+    [
+     -568.37,
+     -419.19
+    ],
+    [
+     -527.12,
+     -1012.41
+    ],
+    [
+     -524.14,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/668057141",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -313.84
+    ],
+    [
+     879.36,
+     -197.01
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

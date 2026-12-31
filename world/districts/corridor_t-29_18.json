@@ -1,0 +1,129 @@
+{
+ "id": "corridor_t-29_18",
+ "builder": "osm",
+ "name": "Corridor block -29,18",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.21257339,
+  "lat": 26.45964631
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -29,18",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -58,
+   36
+  ],
+  [
+   -57,
+   36
+  ],
+  [
+   -58,
+   37
+  ],
+  [
+   -57,
+   37
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/985767600",
+   "class": "primary",
+   "name": "طريق منفلوط -بلاط",
+   "centreline": [
+    [
+     -1024.0,
+     -650.51
+    ],
+    [
+     -921.39,
+     -740.72
+    ],
+    [
+     -686.01,
+     -948.27
+    ],
+    [
+     -598.96,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/985767603",
+   "class": "track",
+   "name": "Darb el-Tawil",
+   "centreline": [
+    [
+     176.53,
+     1024.0
+    ],
+    [
+     182.35,
+     1011.88
+    ],
+    [
+     201.54,
+     952.54
+    ],
+    [
+     226.6,
+     855.22
+    ],
+    [
+     272.97,
+     768.62
+    ],
+    [
+     392.36,
+     624.8
+    ],
+    [
+     506.97,
+     492.75
+    ],
+    [
+     614.64,
+     354.27
+    ],
+    [
+     793.2,
+     156.46
+    ],
+    [
+     892.87,
+     32.44
+    ],
+    [
+     980.82,
+     -58.99
+    ],
+    [
+     1024.0,
+     -83.5
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

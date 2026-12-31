@@ -1,0 +1,148 @@
+{
+ "id": "corridor_t-185_-236",
+ "builder": "osm",
+ "name": "Corridor block -185,-236",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.9971856,
+  "lat": 31.13261055
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -185,-236",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -370,
+   -472
+  ],
+  [
+   -369,
+   -472
+  ],
+  [
+   -370,
+   -471
+  ],
+  [
+   -369,
+   -471
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "path": 2
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     640.31,
+     -1024.0
+    ],
+    [
+     575.05,
+     -981.68
+    ],
+    [
+     420.58,
+     -878.45
+    ],
+    [
+     243.33,
+     -767.58
+    ],
+    [
+     35.39,
+     -635.88
+    ],
+    [
+     -36.86,
+     -589.14
+    ],
+    [
+     -122.28,
+     -536.37
+    ],
+    [
+     -280.38,
+     -437.55
+    ],
+    [
+     -391.27,
+     -369.22
+    ],
+    [
+     -484.78,
+     -306.45
+    ],
+    [
+     -618.92,
+     -223.55
+    ],
+    [
+     -750.23,
+     -141.72
+    ],
+    [
+     -854.52,
+     -75.96
+    ],
+    [
+     -961.39,
+     -8.87
+    ],
+    [
+     -1024.0,
+     30.39
+    ]
+   ]
+  },
+  {
+   "id": "way/34422463",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -615.62,
+     919.97
+    ],
+    [
+     -508.3,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/34422840",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -484.78,
+     -306.45
+    ],
+    [
+     -615.62,
+     919.97
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

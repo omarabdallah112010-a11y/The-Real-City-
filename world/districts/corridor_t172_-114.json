@@ -1,0 +1,224 @@
+{
+ "id": "corridor_t172_-114",
+ "builder": "osm",
+ "name": "Corridor block 172,-114",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.35547687,
+  "lat": 28.88811591
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 172,-114",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   344,
+   -228
+  ],
+  [
+   345,
+   -228
+  ],
+  [
+   344,
+   -227
+  ],
+  [
+   345,
+   -227
+  ]
+ ],
+ "road_class_counts": {
+  "path": 4,
+  "track": 3
+ },
+ "roads": [
+  {
+   "id": "way/254895279",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     862.7,
+     1024.0
+    ],
+    [
+     872.4,
+     1015.54
+    ],
+    [
+     884.25,
+     997.23
+    ]
+   ]
+  },
+  {
+   "id": "way/255132864",
+   "class": "track",
+   "name": "Wadi Ghilim",
+   "centreline": [
+    [
+     964.34,
+     273.56
+    ],
+    [
+     600.88,
+     -62.99
+    ],
+    [
+     498.02,
+     -155.0
+    ],
+    [
+     482.53,
+     -165.69
+    ],
+    [
+     314.18,
+     -315.43
+    ],
+    [
+     276.33,
+     -363.79
+    ],
+    [
+     249.41,
+     -412.42
+    ],
+    [
+     185.12,
+     -630.8
+    ],
+    [
+     64.73,
+     -957.72
+    ],
+    [
+     43.15,
+     -984.63
+    ],
+    [
+     -26.6,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/257762270",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     964.34,
+     273.56
+    ],
+    [
+     1024.0,
+     255.04
+    ]
+   ]
+  },
+  {
+   "id": "way/257762506",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     384.93
+    ],
+    [
+     964.34,
+     273.56
+    ]
+   ]
+  },
+  {
+   "id": "way/308030635",
+   "class": "path",
+   "name": "Fraisch Ghilim",
+   "centreline": [
+    [
+     884.25,
+     997.23
+    ],
+    [
+     924.76,
+     906.25
+    ],
+    [
+     994.04,
+     764.02
+    ],
+    [
+     1024.0,
+     707.04
+    ]
+   ]
+  },
+  {
+   "id": "way/332286344",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     54.52,
+     -1024.0
+    ],
+    [
+     43.15,
+     -984.63
+    ]
+   ]
+  },
+  {
+   "id": "way/332286416",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     479.14,
+     -1024.0
+    ],
+    [
+     477.12,
+     -978.33
+    ],
+    [
+     441.4,
+     -889.98
+    ],
+    [
+     376.38,
+     -802.14
+    ],
+    [
+     389.16,
+     -549.1
+    ],
+    [
+     416.89,
+     -383.36
+    ],
+    [
+     482.53,
+     -165.69
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

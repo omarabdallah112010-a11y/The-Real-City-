@@ -1,0 +1,237 @@
+{
+ "id": "corridor_t89_-169",
+ "builder": "osm",
+ "name": "Corridor block 89,-169",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.64472568,
+  "lat": 29.89997825
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 89,-169",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   178,
+   -338
+  ],
+  [
+   179,
+   -338
+  ],
+  [
+   178,
+   -337
+  ],
+  [
+   179,
+   -337
+  ]
+ ],
+ "road_class_counts": {
+  "service": 4,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/648586150",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -979.05,
+     804.53
+    ],
+    [
+     -978.86,
+     764.6
+    ],
+    [
+     -980.99,
+     739.76
+    ],
+    [
+     -989.65,
+     678.54
+    ],
+    [
+     -1006.17,
+     591.82
+    ],
+    [
+     -1013.5,
+     540.44
+    ],
+    [
+     -1015.64,
+     515.33
+    ],
+    [
+     -1015.77,
+     492.94
+    ],
+    [
+     -1013.77,
+     438.19
+    ],
+    [
+     -1011.37,
+     383.97
+    ],
+    [
+     -1009.51,
+     249.1
+    ]
+   ]
+  },
+  {
+   "id": "way/648586151",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -979.05,
+     804.53
+    ],
+    [
+     -992.32,
+     815.34
+    ],
+    [
+     -1008.11,
+     829.65
+    ],
+    [
+     -1024.0,
+     842.69
+    ]
+   ]
+  },
+  {
+   "id": "way/648586152",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -972.53,
+     886.01
+    ],
+    [
+     -973.06,
+     855.34
+    ],
+    [
+     -975.46,
+     835.28
+    ],
+    [
+     -979.05,
+     804.53
+    ]
+   ]
+  },
+  {
+   "id": "way/770291581",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     210.97
+    ],
+    [
+     -1020.43,
+     216.49
+    ],
+    [
+     -1014.97,
+     225.62
+    ],
+    [
+     -1010.77,
+     237.78
+    ],
+    [
+     -1009.51,
+     249.1
+    ]
+   ]
+  },
+  {
+   "id": "way/1188417612",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ الدولي",
+   "centreline": [
+    [
+     -811.87,
+     1024.0
+    ],
+    [
+     -858.27,
+     982.05
+    ],
+    [
+     -898.64,
+     944.38
+    ],
+    [
+     -937.28,
+     912.8
+    ],
+    [
+     -972.53,
+     886.01
+    ],
+    [
+     -999.51,
+     867.5
+    ],
+    [
+     -1024.0,
+     849.49
+    ]
+   ]
+  },
+  {
+   "id": "way/1188417615",
+   "class": "trunk",
+   "name": "طريق شرم الشيخ الدولي",
+   "centreline": [
+    [
+     -1024.0,
+     866.55
+    ],
+    [
+     -961.27,
+     915.65
+    ],
+    [
+     -917.29,
+     956.3
+    ],
+    [
+     -877.85,
+     998.1
+    ],
+    [
+     -855.26,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

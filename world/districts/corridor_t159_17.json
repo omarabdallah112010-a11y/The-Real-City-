@@ -1,0 +1,245 @@
+{
+ "id": "corridor_t159_17",
+ "builder": "osm",
+ "name": "Corridor block 159,17",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.08752789,
+  "lat": 26.4780438
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 159,17",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   318,
+   34
+  ],
+  [
+   319,
+   34
+  ],
+  [
+   318,
+   35
+  ],
+  [
+   319,
+   35
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "trunk_link": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/28683695",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     -721.86,
+     1024.0
+    ],
+    [
+     -758.54,
+     805.68
+    ],
+    [
+     -761.41,
+     783.79
+    ],
+    [
+     -775.15,
+     699.34
+    ],
+    [
+     -805.27,
+     574.52
+    ],
+    [
+     -810.86,
+     550.2
+    ],
+    [
+     -819.93,
+     507.31
+    ],
+    [
+     -839.11,
+     417.5
+    ],
+    [
+     -860.7,
+     324.75
+    ],
+    [
+     -883.09,
+     228.67
+    ],
+    [
+     -904.94,
+     138.74
+    ],
+    [
+     -922.26,
+     63.91
+    ],
+    [
+     -935.99,
+     3.24
+    ],
+    [
+     -949.85,
+     -62.24
+    ],
+    [
+     -974.36,
+     -172.62
+    ],
+    [
+     -1010.74,
+     -332.31
+    ],
+    [
+     -1015.94,
+     -358.36
+    ],
+    [
+     -1024.0,
+     -392.48
+    ]
+   ]
+  },
+  {
+   "id": "way/91905098",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -810.86,
+     550.2
+    ],
+    [
+     -825.25,
+     545.52
+    ],
+    [
+     -835.91,
+     545.39
+    ],
+    [
+     -849.24,
+     547.93
+    ],
+    [
+     -906.77,
+     571.47
+    ],
+    [
+     -954.24,
+     594.57
+    ],
+    [
+     -1024.0,
+     625.75
+    ]
+   ]
+  },
+  {
+   "id": "way/104017467",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     -1024.0,
+     876.6
+    ],
+    [
+     -1016.47,
+     899.66
+    ],
+    [
+     -984.09,
+     1001.1
+    ],
+    [
+     -976.57,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/514491099",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -761.41,
+     783.79
+    ],
+    [
+     -736.44,
+     760.81
+    ],
+    [
+     -732.97,
+     749.06
+    ],
+    [
+     -737.51,
+     722.86
+    ],
+    [
+     -758.03,
+     712.43
+    ],
+    [
+     -775.15,
+     699.34
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/514491098",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -705.99,
+     723.99
+    ],
+    [
+     -701.48,
+     741.5
+    ],
+    [
+     -707.66,
+     743.1
+    ],
+    [
+     -712.17,
+     725.59
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

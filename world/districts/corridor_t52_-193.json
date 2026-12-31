@@ -1,0 +1,191 @@
+{
+ "id": "corridor_t52_-193",
+ "builder": "osm",
+ "name": "Corridor block 52,-193",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.88210166,
+  "lat": 30.34151818
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 52,-193",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   104,
+   -386
+  ],
+  [
+   105,
+   -386
+  ],
+  [
+   104,
+   -385
+  ],
+  [
+   105,
+   -385
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "primary": 2,
+  "tertiary": 1,
+  "motorway_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/46726168",
+   "class": "motorway",
+   "name": "طريق القاهرة, الاسماعيليه الصحراوي",
+   "centreline": [
+    [
+     255.49,
+     -1024.0
+    ],
+    [
+     -352.42,
+     -689.06
+    ],
+    [
+     -1024.0,
+     -312.56
+    ]
+   ]
+  },
+  {
+   "id": "way/52095566",
+   "class": "motorway",
+   "name": "طريق القاهرة, الاسماعيليه الصحراوي",
+   "centreline": [
+    [
+     -1024.0,
+     -285.26
+    ],
+    [
+     -447.67,
+     -606.54
+    ],
+    [
+     -357.0,
+     -655.59
+    ],
+    [
+     74.22,
+     -895.12
+    ],
+    [
+     308.45,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/583454798",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -266.69
+    ],
+    [
+     -772.09,
+     -407.73
+    ],
+    [
+     -203.89,
+     -722.87
+    ],
+    [
+     362.27,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/745685084",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -984.04,
+     -361.77
+    ],
+    [
+     -999.55,
+     -381.45
+    ],
+    [
+     -1006.35,
+     -389.95
+    ],
+    [
+     -1020.34,
+     -407.09
+    ],
+    [
+     -1024.0,
+     -411.47
+    ]
+   ]
+  },
+  {
+   "id": "way/914744853",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -352.42,
+     -689.06
+    ],
+    [
+     -509.6,
+     -629.95
+    ]
+   ]
+  },
+  {
+   "id": "way/914744860",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     221.71,
+     -1024.0
+    ],
+    [
+     -0.81,
+     -900.4
+    ],
+    [
+     -509.6,
+     -629.95
+    ],
+    [
+     -984.04,
+     -361.77
+    ],
+    [
+     -1024.0,
+     -339.07
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

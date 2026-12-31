@@ -1,0 +1,165 @@
+{
+ "id": "corridor_t-190_-253",
+ "builder": "osm",
+ "name": "Corridor block -190,-253",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.8941283,
+  "lat": 31.445368
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -190,-253",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -380,
+   -506
+  ],
+  [
+   -379,
+   -506
+  ],
+  [
+   -380,
+   -505
+  ],
+  [
+   -379,
+   -505
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/101418836",
+   "class": "tertiary",
+   "name": "شارع الكورنيش",
+   "centreline": [
+    [
+     -1024.0,
+     697.0
+    ],
+    [
+     -314.68,
+     699.94
+    ],
+    [
+     -52.9,
+     698.05
+    ],
+    [
+     52.89,
+     700.92
+    ],
+    [
+     167.69,
+     700.28
+    ],
+    [
+     174.96,
+     700.31
+    ],
+    [
+     182.22,
+     700.54
+    ],
+    [
+     266.77,
+     704.35
+    ],
+    [
+     270.7,
+     704.23
+    ],
+    [
+     320.14,
+     703.08
+    ],
+    [
+     324.87,
+     702.96
+    ],
+    [
+     451.52,
+     702.69
+    ],
+    [
+     641.15,
+     704.35
+    ],
+    [
+     647.22,
+     704.37
+    ],
+    [
+     652.51,
+     704.26
+    ],
+    [
+     719.17,
+     702.38
+    ],
+    [
+     727.03,
+     702.19
+    ],
+    [
+     734.1,
+     702.31
+    ],
+    [
+     934.91,
+     704.93
+    ],
+    [
+     1024.0,
+     704.42
+    ]
+   ]
+  },
+  {
+   "id": "way/219931368",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -314.68,
+     699.94
+    ],
+    [
+     -337.08,
+     819.12
+    ],
+    [
+     -343.73,
+     858.86
+    ],
+    [
+     -354.66,
+     931.47
+    ],
+    [
+     -366.78,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

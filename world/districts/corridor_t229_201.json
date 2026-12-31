@@ -1,0 +1,73 @@
+{
+ "id": "corridor_t229_201",
+ "builder": "osm",
+ "name": "Corridor block 229,201",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 35.5303301,
+  "lat": 23.09290435
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 229,201",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   458,
+   402
+  ],
+  [
+   459,
+   402
+  ],
+  [
+   458,
+   403
+  ],
+  [
+   459,
+   403
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/668158966",
+   "class": "tertiary",
+   "name": "طريق شلاتين - سوهين",
+   "centreline": [
+    [
+     448.32,
+     1024.0
+    ],
+    [
+     483.07,
+     1011.19
+    ],
+    [
+     1010.3,
+     832.41
+    ],
+    [
+     1024.0,
+     827.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

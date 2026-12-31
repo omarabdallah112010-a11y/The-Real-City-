@@ -1,0 +1,128 @@
+{
+ "id": "corridor_t63_-246",
+ "builder": "osm",
+ "name": "Corridor block 63,-246",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.10882772,
+  "lat": 31.31658552
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 63,-246",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   126,
+   -492
+  ],
+  [
+   127,
+   -492
+  ],
+  [
+   126,
+   -491
+  ],
+  [
+   127,
+   -491
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/99297294",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     1024.0,
+     64.47
+    ],
+    [
+     890.26,
+     -12.38
+    ],
+    [
+     584.51,
+     -189.12
+    ],
+    [
+     -246.85,
+     -666.37
+    ],
+    [
+     -865.98,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/635333921",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     27.49
+    ],
+    [
+     502.38,
+     -268.46
+    ],
+    [
+     -141.38,
+     -633.56
+    ],
+    [
+     -821.31,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/706839012",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     -891.72,
+     -1024.0
+    ],
+    [
+     -259.11,
+     -658.31
+    ],
+    [
+     578.72,
+     -179.76
+    ],
+    [
+     884.0,
+     -4.46
+    ],
+    [
+     1024.0,
+     75.99
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

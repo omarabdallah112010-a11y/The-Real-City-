@@ -1,0 +1,208 @@
+{
+ "id": "corridor_t199_100",
+ "builder": "osm",
+ "name": "Corridor block 199,100",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.9119863,
+  "lat": 24.95105155
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 199,100",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   398,
+   200
+  ],
+  [
+   399,
+   200
+  ],
+  [
+   398,
+   201
+  ],
+  [
+   399,
+   201
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "track": 1,
+  "path": 2
+ },
+ "roads": [
+  {
+   "id": "way/206967664",
+   "class": "unclassified",
+   "name": "مدق منجم السكرى El Sokkary Quarry Trail",
+   "centreline": [
+    [
+     1024.0,
+     -283.36
+    ],
+    [
+     1018.23,
+     -281.18
+    ],
+    [
+     26.66,
+     84.31
+    ],
+    [
+     -930.93,
+     437.65
+    ],
+    [
+     -987.66,
+     458.9
+    ],
+    [
+     -1007.51,
+     465.67
+    ],
+    [
+     -1024.0,
+     469.92
+    ]
+   ]
+  },
+  {
+   "id": "way/206974060",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     811.5
+    ],
+    [
+     1022.19,
+     811.66
+    ],
+    [
+     1015.1,
+     815.31
+    ],
+    [
+     1004.24,
+     822.76
+    ],
+    [
+     994.38,
+     831.42
+    ],
+    [
+     987.18,
+     845.22
+    ],
+    [
+     981.85,
+     871.21
+    ],
+    [
+     977.32,
+     890.17
+    ],
+    [
+     959.33,
+     938.36
+    ],
+    [
+     946.8,
+     968.01
+    ],
+    [
+     939.34,
+     976.67
+    ],
+    [
+     932.29,
+     981.94
+    ],
+    [
+     925.35,
+     985.19
+    ],
+    [
+     917.09,
+     988.44
+    ],
+    [
+     905.63,
+     994.4
+    ],
+    [
+     900.03,
+     1000.09
+    ],
+    [
+     894.71,
+     1008.2
+    ],
+    [
+     890.97,
+     1015.52
+    ],
+    [
+     889.64,
+     1019.1
+    ],
+    [
+     888.96,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/206974065",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     807.6,
+     1024.0
+    ],
+    [
+     845.69,
+     1004.79
+    ],
+    [
+     946.8,
+     968.01
+    ]
+   ]
+  },
+  {
+   "id": "way/414454927",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     1018.23,
+     -281.18
+    ],
+    [
+     952.29,
+     -415.38
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

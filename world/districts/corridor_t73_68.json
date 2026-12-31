@@ -1,0 +1,232 @@
+{
+ "id": "corridor_t73_68",
+ "builder": "osm",
+ "name": "Corridor block 73,68",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.31494232,
+  "lat": 25.53977145
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 73,68",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   146,
+   136
+  ],
+  [
+   147,
+   136
+  ],
+  [
+   146,
+   137
+  ],
+  [
+   147,
+   137
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/417114150",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -21.37,
+     282.27
+    ],
+    [
+     -58.16,
+     211.01
+    ],
+    [
+     -99.2,
+     140.42
+    ],
+    [
+     -130.64,
+     85.33
+    ],
+    [
+     -189.55,
+     -21.36
+    ],
+    [
+     -238.45,
+     -105.55
+    ],
+    [
+     -274.3,
+     -173.43
+    ],
+    [
+     -306.81,
+     -235.53
+    ],
+    [
+     -349.05,
+     -311.37
+    ],
+    [
+     -390.37,
+     -387.21
+    ],
+    [
+     -435.0,
+     -468.29
+    ],
+    [
+     -474.71,
+     -540.08
+    ],
+    [
+     -534.68,
+     -646.77
+    ],
+    [
+     -580.52,
+     -731.63
+    ],
+    [
+     -629.55,
+     -818.64
+    ],
+    [
+     -674.07,
+     -901.88
+    ],
+    [
+     -720.96,
+     -987.41
+    ],
+    [
+     -741.28,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/417114152",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -21.37,
+     282.27
+    ],
+    [
+     30.99,
+     374.41
+    ],
+    [
+     63.1,
+     431.39
+    ],
+    [
+     96.96,
+     496.46
+    ],
+    [
+     128.53,
+     552.36
+    ],
+    [
+     148.92,
+     590.21
+    ],
+    [
+     165.05,
+     620.39
+    ],
+    [
+     176.9,
+     640.73
+    ],
+    [
+     181.97,
+     651.24
+    ],
+    [
+     185.84,
+     661.47
+    ],
+    [
+     189.29,
+     674.8
+    ],
+    [
+     195.42,
+     709.42
+    ],
+    [
+     198.35,
+     732.2
+    ],
+    [
+     201.43,
+     752.94
+    ],
+    [
+     203.02,
+     771.39
+    ],
+    [
+     202.89,
+     802.79
+    ],
+    [
+     199.16,
+     867.57
+    ],
+    [
+     191.83,
+     942.61
+    ],
+    [
+     183.54,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/752880906",
+   "class": "unclassified",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     -1024.0,
+     724.57
+    ],
+    [
+     -924.98,
+     813.56
+    ],
+    [
+     -690.68,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

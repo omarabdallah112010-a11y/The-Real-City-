@@ -1,0 +1,137 @@
+{
+ "id": "corridor_t34_230",
+ "builder": "osm",
+ "name": "Corridor block 34,230",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.51109537,
+  "lat": 22.55937694
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 34,230",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   68,
+   460
+  ],
+  [
+   69,
+   460
+  ],
+  [
+   68,
+   461
+  ],
+  [
+   69,
+   461
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/7856619",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     652.04,
+     1024.0
+    ],
+    [
+     643.39,
+     985.96
+    ],
+    [
+     618.84,
+     880.6
+    ],
+    [
+     594.75,
+     775.11
+    ],
+    [
+     557.47,
+     611.43
+    ],
+    [
+     537.68,
+     522.91
+    ],
+    [
+     517.37,
+     434.5
+    ],
+    [
+     493.94,
+     332.99
+    ],
+    [
+     476.77,
+     257.78
+    ],
+    [
+     459.88,
+     181.05
+    ],
+    [
+     442.48,
+     105.3
+    ],
+    [
+     424.55,
+     29.57
+    ],
+    [
+     400.91,
+     -77.4
+    ],
+    [
+     376.79,
+     -184.24
+    ],
+    [
+     352.17,
+     -290.96
+    ],
+    [
+     312.21,
+     -466.77
+    ],
+    [
+     271.9,
+     -642.77
+    ],
+    [
+     231.58,
+     -819.56
+    ],
+    [
+     192.03,
+     -996.33
+    ],
+    [
+     185.66,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

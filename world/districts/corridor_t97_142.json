@@ -1,0 +1,108 @@
+{
+ "id": "corridor_t97_142",
+ "builder": "osm",
+ "name": "Corridor block 97,142",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.80961736,
+  "lat": 24.17835667
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 97,142",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   194,
+   284
+  ],
+  [
+   195,
+   284
+  ],
+  [
+   194,
+   285
+  ],
+  [
+   195,
+   285
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/34421840",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     -1.95,
+     1024.0
+    ],
+    [
+     -80.21,
+     555.38
+    ],
+    [
+     -138.58,
+     216.25
+    ],
+    [
+     -327.26,
+     -917.95
+    ],
+    [
+     -344.47,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1088730117",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     -373.52,
+     -1024.0
+    ],
+    [
+     -354.44,
+     -911.95
+    ],
+    [
+     -282.48,
+     -481.6
+    ],
+    [
+     -167.35,
+     222.79
+    ],
+    [
+     -109.26,
+     566.55
+    ],
+    [
+     -33.47,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,209 @@
+{
+ "id": "corridor_t-8_59",
+ "builder": "osm",
+ "name": "Corridor block -8,59",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.64541405,
+  "lat": 25.70534893
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -8,59",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -16,
+   118
+  ],
+  [
+   -15,
+   118
+  ],
+  [
+   -16,
+   119
+  ],
+  [
+   -15,
+   119
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/98903775",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -912.86,
+     1024.0
+    ],
+    [
+     -898.26,
+     973.17
+    ],
+    [
+     -875.61,
+     891.92
+    ],
+    [
+     -866.02,
+     864.74
+    ],
+    [
+     -855.35,
+     844.29
+    ],
+    [
+     -843.36,
+     827.61
+    ],
+    [
+     -827.9,
+     816.59
+    ],
+    [
+     -804.99,
+     810.12
+    ],
+    [
+     -677.33,
+     814.69
+    ],
+    [
+     -578.45,
+     822.23
+    ],
+    [
+     -524.89,
+     826.81
+    ],
+    [
+     -264.51,
+     866.63
+    ],
+    [
+     -173.09,
+     879.81
+    ],
+    [
+     -111.26,
+     894.33
+    ],
+    [
+     144.86,
+     957.83
+    ],
+    [
+     212.01,
+     975.05
+    ],
+    [
+     307.16,
+     1007.88
+    ],
+    [
+     334.88,
+     1014.07
+    ],
+    [
+     362.33,
+     1016.76
+    ],
+    [
+     444.68,
+     1016.76
+    ],
+    [
+     553.68,
+     1013.26
+    ],
+    [
+     572.34,
+     1015.41
+    ],
+    [
+     592.06,
+     1021.06
+    ],
+    [
+     598.11,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/751787269",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     656.57,
+     1024.0
+    ],
+    [
+     669.68,
+     909.17
+    ],
+    [
+     677.92,
+     830.15
+    ],
+    [
+     682.7,
+     790.27
+    ],
+    [
+     689.45,
+     750.7
+    ],
+    [
+     698.14,
+     711.51
+    ],
+    [
+     708.77,
+     672.82
+    ],
+    [
+     721.3,
+     634.7
+    ],
+    [
+     735.69,
+     597.27
+    ],
+    [
+     755.1,
+     545.86
+    ],
+    [
+     919.48,
+     130.9
+    ],
+    [
+     1024.0,
+     -134.96
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

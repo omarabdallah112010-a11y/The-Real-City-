@@ -1,0 +1,157 @@
+{
+ "id": "corridor_t-233_-174",
+ "builder": "osm",
+ "name": "Corridor block -233,-174",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.00783552,
+  "lat": 29.99196573
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -233,-174",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -466,
+   -348
+  ],
+  [
+   -465,
+   -348
+  ],
+  [
+   -466,
+   -347
+  ],
+  [
+   -465,
+   -347
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -116.34,
+     -1024.0
+    ],
+    [
+     -343.0,
+     -685.59
+    ],
+    [
+     -534.39,
+     -398.68
+    ],
+    [
+     -582.82,
+     -329.38
+    ],
+    [
+     -631.33,
+     -259.43
+    ],
+    [
+     -728.19,
+     -119.48
+    ],
+    [
+     -763.98,
+     -68.32
+    ],
+    [
+     -1024.0,
+     308.93
+    ]
+   ]
+  },
+  {
+   "id": "way/1222198195",
+   "class": "construction",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -1024.0,
+     390.17
+    ],
+    [
+     -1017.23,
+     380.74
+    ],
+    [
+     -918.63,
+     243.8
+    ],
+    [
+     -844.0,
+     132.86
+    ],
+    [
+     -765.12,
+     15.86
+    ],
+    [
+     -708.09,
+     -66.25
+    ],
+    [
+     -655.32,
+     -145.9
+    ],
+    [
+     -605.74,
+     -219.34
+    ],
+    [
+     -539.38,
+     -316.83
+    ],
+    [
+     -510.34,
+     -362.61
+    ],
+    [
+     -431.44,
+     -479.1
+    ],
+    [
+     -371.75,
+     -567.67
+    ],
+    [
+     -311.78,
+     -657.66
+    ],
+    [
+     -143.35,
+     -908.22
+    ],
+    [
+     -66.08,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

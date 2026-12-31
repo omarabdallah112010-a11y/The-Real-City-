@@ -1,0 +1,125 @@
+{
+ "id": "corridor_t-43_41",
+ "builder": "osm",
+ "name": "Corridor block -43,41",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.92401294,
+  "lat": 26.03650387
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -43,41",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -86,
+   82
+  ],
+  [
+   -85,
+   82
+  ],
+  [
+   -86,
+   83
+  ],
+  [
+   -85,
+   83
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/985767611",
+   "class": "track",
+   "name": "Darb el-Tawil",
+   "centreline": [
+    [
+     732.06,
+     1024.0
+    ],
+    [
+     752.46,
+     959.07
+    ],
+    [
+     762.58,
+     895.22
+    ],
+    [
+     771.11,
+     826.0
+    ],
+    [
+     779.1,
+     746.58
+    ],
+    [
+     789.23,
+     702.04
+    ],
+    [
+     799.36,
+     680.58
+    ],
+    [
+     810.02,
+     651.07
+    ],
+    [
+     821.21,
+     584.54
+    ],
+    [
+     827.08,
+     508.87
+    ],
+    [
+     840.94,
+     339.31
+    ],
+    [
+     855.86,
+     244.88
+    ],
+    [
+     863.32,
+     206.24
+    ],
+    [
+     880.37,
+     174.05
+    ],
+    [
+     932.08,
+     75.33
+    ],
+    [
+     992.32,
+     -23.95
+    ],
+    [
+     1024.0,
+     -72.05
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

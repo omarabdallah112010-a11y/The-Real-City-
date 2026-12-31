@@ -1,0 +1,192 @@
+{
+ "id": "corridor_t120_-231",
+ "builder": "osm",
+ "name": "Corridor block 120,-231",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.28368095,
+  "lat": 31.04062306
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 120,-231",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   240,
+   -462
+  ],
+  [
+   241,
+   -462
+  ],
+  [
+   240,
+   -461
+  ],
+  [
+   241,
+   -461
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "trunk_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/93650309",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     -1024.0,
+     -144.89
+    ],
+    [
+     -967.35,
+     -130.55
+    ],
+    [
+     -241.37,
+     52.37
+    ],
+    [
+     -19.63,
+     109.42
+    ],
+    [
+     439.7,
+     226.72
+    ],
+    [
+     485.54,
+     237.72
+    ],
+    [
+     530.85,
+     246.67
+    ],
+    [
+     579.75,
+     252.3
+    ],
+    [
+     891.83,
+     274.43
+    ],
+    [
+     1024.0,
+     283.35
+    ]
+   ]
+  },
+  {
+   "id": "way/93650325",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     451.03,
+     189.24
+    ],
+    [
+     439.7,
+     226.72
+    ]
+   ]
+  },
+  {
+   "id": "way/174417756",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     1024.0,
+     256.58
+    ],
+    [
+     945.93,
+     250.12
+    ],
+    [
+     836.14,
+     236.56
+    ],
+    [
+     667.43,
+     219.43
+    ],
+    [
+     566.96,
+     207.91
+    ],
+    [
+     505.93,
+     198.7
+    ],
+    [
+     451.03,
+     189.24
+    ],
+    [
+     395.85,
+     173.12
+    ],
+    [
+     344.16,
+     157.26
+    ],
+    [
+     214.37,
+     109.42
+    ],
+    [
+     79.77,
+     57.74
+    ],
+    [
+     -302.66,
+     -85.01
+    ],
+    [
+     -524.4,
+     -169.94
+    ],
+    [
+     -702.69,
+     -237.99
+    ],
+    [
+     -802.11,
+     -274.57
+    ],
+    [
+     -876.73,
+     -299.9
+    ],
+    [
+     -1019.84,
+     -340.57
+    ],
+    [
+     -1024.0,
+     -341.71
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

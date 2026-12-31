@@ -1,0 +1,148 @@
+{
+ "id": "corridor_t-13_-201",
+ "builder": "osm",
+ "name": "Corridor block -13,-201",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.54235675,
+  "lat": 30.48869815
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -13,-201",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -26,
+   -402
+  ],
+  [
+   -25,
+   -402
+  ],
+  [
+   -26,
+   -401
+  ],
+  [
+   -25,
+   -401
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "secondary_link": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/211818380",
+   "class": "secondary",
+   "name": "طريق الاكسدة",
+   "centreline": [
+    [
+     1024.0,
+     535.14
+    ],
+    [
+     610.33,
+     149.5
+    ],
+    [
+     147.4,
+     -281.99
+    ],
+    [
+     -68.87,
+     -483.7
+    ],
+    [
+     -241.04,
+     -645.28
+    ],
+    [
+     -426.7,
+     -817.37
+    ],
+    [
+     -582.17,
+     -961.47
+    ],
+    [
+     -647.68,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/211818381",
+   "class": "secondary",
+   "name": "طريق الاكسدة",
+   "centreline": [
+    [
+     -670.68,
+     -1024.0
+    ],
+    [
+     -437.32,
+     -805.56
+    ],
+    [
+     -211.59,
+     -593.82
+    ],
+    [
+     671.89,
+     227.98
+    ],
+    [
+     1024.0,
+     557.5
+    ]
+   ]
+  },
+  {
+   "id": "way/745854790",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     -437.32,
+     -805.56
+    ],
+    [
+     -426.7,
+     -817.37
+    ]
+   ]
+  },
+  {
+   "id": "way/1014997907",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     684.03,
+     -1024.0
+    ],
+    [
+     1024.0,
+     -847.56
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,116 @@
+{
+ "id": "corridor_t8_-81",
+ "builder": "osm",
+ "name": "Corridor block 8,-81",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.97519741,
+  "lat": 28.28099851
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 8,-81",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   16,
+   -162
+  ],
+  [
+   17,
+   -162
+  ],
+  [
+   16,
+   -161
+  ],
+  [
+   17,
+   -161
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2
+ },
+ "roads": [
+  {
+   "id": "way/248216832",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الشرقى",
+   "centreline": [
+    [
+     450.66,
+     1024.0
+    ],
+    [
+     499.31,
+     901.27
+    ],
+    [
+     588.65,
+     674.69
+    ],
+    [
+     654.04,
+     478.52
+    ],
+    [
+     742.07,
+     158.76
+    ],
+    [
+     827.08,
+     -151.77
+    ],
+    [
+     1024.0,
+     -887.35
+    ]
+   ]
+  },
+  {
+   "id": "way/640992492",
+   "class": "motorway",
+   "name": "طريق القاهرة, اسيوط الشرقى",
+   "centreline": [
+    [
+     1023.63,
+     -1024.0
+    ],
+    [
+     828.29,
+     -297.9
+    ],
+    [
+     626.7,
+     439.66
+    ],
+    [
+     556.31,
+     662.84
+    ],
+    [
+     468.9,
+     891.25
+    ],
+    [
+     415.53,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

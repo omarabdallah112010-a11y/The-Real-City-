@@ -1,0 +1,265 @@
+{
+ "id": "corridor_t-203_-217",
+ "builder": "osm",
+ "name": "Corridor block -203,-217",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.62617932,
+  "lat": 30.7830581
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -203,-217",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -406,
+   -434
+  ],
+  [
+   -405,
+   -434
+  ],
+  [
+   -406,
+   -433
+  ],
+  [
+   -405,
+   -433
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     -255.75,
+     -1024.0
+    ],
+    [
+     -266.82,
+     -993.59
+    ],
+    [
+     -307.73,
+     -879.71
+    ],
+    [
+     -387.46,
+     -654.34
+    ],
+    [
+     -441.41,
+     -506.08
+    ],
+    [
+     -472.86,
+     -419.65
+    ],
+    [
+     -611.12,
+     -34.94
+    ],
+    [
+     -742.47,
+     331.12
+    ],
+    [
+     -842.07,
+     610.92
+    ],
+    [
+     -896.44,
+     761.26
+    ],
+    [
+     -991.45,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1221604606",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -251.22
+    ],
+    [
+     -987.99,
+     -263.86
+    ],
+    [
+     -922.97,
+     -313.62
+    ],
+    [
+     -847.81,
+     -367.49
+    ],
+    [
+     -706.03,
+     -461.36
+    ],
+    [
+     -626.61,
+     -509.07
+    ],
+    [
+     -567.98,
+     -533.19
+    ],
+    [
+     -537.59,
+     -540.62
+    ],
+    [
+     -515.74,
+     -543.96
+    ],
+    [
+     -498.14,
+     -542.94
+    ],
+    [
+     -484.29,
+     -537.04
+    ],
+    [
+     -474.96,
+     -530.1
+    ],
+    [
+     -466.43,
+     -520.11
+    ],
+    [
+     -456.57,
+     -511.89
+    ],
+    [
+     -441.41,
+     -506.08
+    ]
+   ]
+  },
+  {
+   "id": "way/1221604613",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -896.44,
+     761.26
+    ],
+    [
+     -923.76,
+     740.42
+    ],
+    [
+     -937.62,
+     719.14
+    ],
+    [
+     -944.28,
+     694.24
+    ],
+    [
+     -956.54,
+     618.06
+    ],
+    [
+     -960.28,
+     578.04
+    ],
+    [
+     -968.8,
+     547.26
+    ],
+    [
+     -980.53,
+     519.55
+    ],
+    [
+     -1023.17,
+     450.8
+    ],
+    [
+     -1024.0,
+     449.07
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1221604604",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -626.37,
+     -538.83
+    ],
+    [
+     -625.38,
+     -533.1
+    ],
+    [
+     -634.44,
+     -531.64
+    ],
+    [
+     -635.43,
+     -537.38
+    ]
+   ]
+  },
+  {
+   "id": "way/1221604605",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -480.56,
+     -515.1
+    ],
+    [
+     -478.1,
+     -509.79
+    ],
+    [
+     -486.5,
+     -506.19
+    ],
+    [
+     -488.95,
+     -511.51
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

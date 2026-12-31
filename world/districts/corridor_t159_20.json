@@ -1,0 +1,196 @@
+{
+ "id": "corridor_t159_20",
+ "builder": "osm",
+ "name": "Corridor block 159,20",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.08752789,
+  "lat": 26.42285131
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 159,20",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   318,
+   40
+  ],
+  [
+   319,
+   40
+  ],
+  [
+   318,
+   41
+  ],
+  [
+   319,
+   41
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/91905107",
+   "class": "trunk",
+   "name": "طريق سفاجا, القصير",
+   "centreline": [
+    [
+     1024.0,
+     -789.19
+    ],
+    [
+     916.12,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/751971890",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -475.87,
+     -1024.0
+    ],
+    [
+     -479.19,
+     -1012.04
+    ],
+    [
+     -530.76,
+     -838.38
+    ],
+    [
+     -589.4,
+     -640.25
+    ],
+    [
+     -615.24,
+     -555.23
+    ],
+    [
+     -638.43,
+     -459.24
+    ],
+    [
+     -645.63,
+     -421.01
+    ],
+    [
+     -650.42,
+     -392.13
+    ],
+    [
+     -654.69,
+     -366.46
+    ],
+    [
+     -658.15,
+     -340.79
+    ],
+    [
+     -661.09,
+     -315.66
+    ],
+    [
+     -666.95,
+     -255.77
+    ],
+    [
+     -669.61,
+     -203.09
+    ],
+    [
+     -670.42,
+     -108.44
+    ],
+    [
+     -668.55,
+     -66.72
+    ],
+    [
+     -664.29,
+     -9.76
+    ],
+    [
+     -657.35,
+     43.98
+    ],
+    [
+     -648.82,
+     106.55
+    ],
+    [
+     -636.83,
+     168.58
+    ],
+    [
+     -625.37,
+     220.99
+    ],
+    [
+     -605.38,
+     293.19
+    ],
+    [
+     -576.07,
+     380.09
+    ],
+    [
+     -551.28,
+     442.4
+    ],
+    [
+     -506.51,
+     540.54
+    ],
+    [
+     -480.65,
+     587.6
+    ],
+    [
+     -456.67,
+     632.79
+    ],
+    [
+     -422.83,
+     684.67
+    ],
+    [
+     -380.98,
+     745.1
+    ],
+    [
+     -318.36,
+     828.8
+    ],
+    [
+     -259.99,
+     908.49
+    ],
+    [
+     -173.09,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

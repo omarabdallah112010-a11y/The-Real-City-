@@ -1,0 +1,180 @@
+{
+ "id": "corridor_t55_24",
+ "builder": "osm",
+ "name": "Corridor block 55,24",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.94393604,
+  "lat": 26.34926132
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 55,24",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   110,
+   48
+  ],
+  [
+   111,
+   48
+  ],
+  [
+   110,
+   49
+  ],
+  [
+   111,
+   49
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/765963361",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -789.72,
+     1024.0
+    ],
+    [
+     -836.33,
+     999.75
+    ],
+    [
+     -842.85,
+     995.88
+    ],
+    [
+     -847.51,
+     991.32
+    ],
+    [
+     -849.78,
+     987.58
+    ],
+    [
+     -852.44,
+     982.23
+    ],
+    [
+     -855.38,
+     977.01
+    ],
+    [
+     -858.18,
+     973.14
+    ],
+    [
+     -867.63,
+     963.9
+    ],
+    [
+     -874.87,
+     957.65
+    ],
+    [
+     -879.23,
+     954.27
+    ],
+    [
+     -885.36,
+     950.79
+    ],
+    [
+     -912.41,
+     935.54
+    ],
+    [
+     -916.94,
+     931.26
+    ],
+    [
+     -919.47,
+     927.51
+    ],
+    [
+     -922.01,
+     922.03
+    ],
+    [
+     -926.67,
+     907.58
+    ],
+    [
+     -931.2,
+     897.94
+    ],
+    [
+     -936.26,
+     891.25
+    ],
+    [
+     -942.39,
+     886.04
+    ],
+    [
+     -946.29,
+     883.29
+    ],
+    [
+     -949.59,
+     880.95
+    ],
+    [
+     -958.38,
+     876.93
+    ],
+    [
+     -1024.0,
+     854.28
+    ]
+   ]
+  },
+  {
+   "id": "way/765966226",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     957.09
+    ],
+    [
+     -991.57,
+     931.79
+    ],
+    [
+     -985.57,
+     926.04
+    ],
+    [
+     -979.04,
+     919.35
+    ],
+    [
+     -946.29,
+     883.29
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

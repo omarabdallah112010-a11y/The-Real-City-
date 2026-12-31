@@ -1,0 +1,205 @@
+{
+ "id": "corridor_t38_85",
+ "builder": "osm",
+ "name": "Corridor block 38,85",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.59354122,
+  "lat": 25.227014
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 38,85",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   76,
+   170
+  ],
+  [
+   77,
+   170
+  ],
+  [
+   76,
+   171
+  ],
+  [
+   77,
+   171
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/26265706",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -738.41,
+     1024.0
+    ],
+    [
+     -695.05,
+     997.46
+    ],
+    [
+     -616.39,
+     948.52
+    ],
+    [
+     -517.02,
+     889.4
+    ],
+    [
+     -415.1,
+     826.11
+    ],
+    [
+     -305.43,
+     759.48
+    ],
+    [
+     -263.41,
+     732.84
+    ],
+    [
+     -180.64,
+     681.67
+    ],
+    [
+     -158.82,
+     668.18
+    ],
+    [
+     -89.47,
+     627.36
+    ],
+    [
+     -61.14,
+     610.22
+    ],
+    [
+     -29.9,
+     589.94
+    ],
+    [
+     2.03,
+     570.25
+    ],
+    [
+     37.26,
+     549.08
+    ],
+    [
+     75.79,
+     524.64
+    ],
+    [
+     118.63,
+     498.59
+    ],
+    [
+     185.92,
+     456.19
+    ],
+    [
+     259.46,
+     410.4
+    ],
+    [
+     279.74,
+     398.76
+    ],
+    [
+     326.11,
+     372.52
+    ],
+    [
+     375.17,
+     342.92
+    ],
+    [
+     472.16,
+     282.53
+    ],
+    [
+     518.32,
+     255.16
+    ],
+    [
+     591.94,
+     210.02
+    ],
+    [
+     720.36,
+     128.33
+    ],
+    [
+     760.08,
+     101.67
+    ],
+    [
+     842.11,
+     43.17
+    ],
+    [
+     911.23,
+     -12.72
+    ],
+    [
+     956.47,
+     -49.12
+    ],
+    [
+     1001.24,
+     -87.11
+    ],
+    [
+     1024.0,
+     -107.12
+    ]
+   ]
+  },
+  {
+   "id": "way/247610090",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     -57.18
+    ],
+    [
+     997.04,
+     -31.18
+    ],
+    [
+     850.89,
+     72.63
+    ],
+    [
+     -648.01,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,100 @@
+{
+ "id": "corridor_t143_-21",
+ "builder": "osm",
+ "name": "Corridor block 143,-21",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.75774453,
+  "lat": 27.17714869
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 143,-21",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   286,
+   -42
+  ],
+  [
+   287,
+   -42
+  ],
+  [
+   286,
+   -41
+  ],
+  [
+   287,
+   -41
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/4420332",
+   "class": "trunk",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     -330.09,
+     1024.0
+    ],
+    [
+     -639.46,
+     742.63
+    ],
+    [
+     -850.27,
+     553.77
+    ],
+    [
+     -981.39,
+     436.1
+    ],
+    [
+     -1024.0,
+     397.69
+    ]
+   ]
+  },
+  {
+   "id": "way/771075462",
+   "class": "trunk",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     -1024.0,
+     454.58
+    ],
+    [
+     -975.39,
+     498.39
+    ],
+    [
+     -646.65,
+     790.98
+    ],
+    [
+     -390.71,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,157 @@
+{
+ "id": "corridor_t33_88",
+ "builder": "osm",
+ "name": "Corridor block 33,88",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.49048391,
+  "lat": 25.17182151
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 33,88",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   66,
+   176
+  ],
+  [
+   67,
+   176
+  ],
+  [
+   66,
+   177
+  ],
+  [
+   67,
+   177
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/26265706",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -1024.0,
+     -123.93
+    ],
+    [
+     -978.25,
+     -145.15
+    ],
+    [
+     -912.2,
+     -174.87
+    ],
+    [
+     -788.84,
+     -230.91
+    ],
+    [
+     -606.61,
+     -313.91
+    ],
+    [
+     -486.39,
+     -371.73
+    ],
+    [
+     -346.8,
+     -437.26
+    ],
+    [
+     -226.03,
+     -491.02
+    ],
+    [
+     -17.1,
+     -587.06
+    ],
+    [
+     226.87,
+     -698.75
+    ],
+    [
+     274.59,
+     -721.24
+    ],
+    [
+     355.81,
+     -759.51
+    ],
+    [
+     444.67,
+     -799.74
+    ],
+    [
+     525.59,
+     -835.7
+    ],
+    [
+     642.97,
+     -889.67
+    ],
+    [
+     765.19,
+     -946.38
+    ],
+    [
+     917.01,
+     -1015.15
+    ],
+    [
+     935.98,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/247610090",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     753.67,
+     -1024.0
+    ],
+    [
+     616.53,
+     -935.81
+    ],
+    [
+     274.59,
+     -721.24
+    ],
+    [
+     -762.87,
+     -66.14
+    ],
+    [
+     -1024.0,
+     84.38
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

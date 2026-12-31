@@ -1,0 +1,129 @@
+{
+ "id": "corridor_t33_226",
+ "builder": "osm",
+ "name": "Corridor block 33,226",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.49048391,
+  "lat": 22.63296693
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 33,226",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   66,
+   452
+  ],
+  [
+   67,
+   452
+  ],
+  [
+   66,
+   453
+  ],
+  [
+   67,
+   453
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/7856619",
+   "class": "trunk",
+   "name": "طريق اسوان, ابو سمبل",
+   "centreline": [
+    [
+     833.73,
+     1024.0
+    ],
+    [
+     824.12,
+     990.76
+    ],
+    [
+     788.62,
+     874.81
+    ],
+    [
+     743.03,
+     727.29
+    ],
+    [
+     690.9,
+     555.82
+    ],
+    [
+     636.75,
+     381.49
+    ],
+    [
+     584.74,
+     213.3
+    ],
+    [
+     554.62,
+     115.69
+    ],
+    [
+     525.27,
+     18.11
+    ],
+    [
+     498.4,
+     -69.03
+    ],
+    [
+     471.95,
+     -156.31
+    ],
+    [
+     445.91,
+     -243.72
+    ],
+    [
+     420.26,
+     -331.26
+    ],
+    [
+     345.29,
+     -579.34
+    ],
+    [
+     315.25,
+     -681.66
+    ],
+    [
+     287.19,
+     -772.22
+    ],
+    [
+     259.89,
+     -863.12
+    ],
+    [
+     211.11,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

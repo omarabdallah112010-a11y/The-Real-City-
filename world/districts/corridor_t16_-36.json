@@ -1,0 +1,132 @@
+{
+ "id": "corridor_t16_-36",
+ "builder": "osm",
+ "name": "Corridor block 16,-36",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.14008909,
+  "lat": 27.45311114
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 16,-36",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   32,
+   -72
+  ],
+  [
+   33,
+   -72
+  ],
+  [
+   32,
+   -71
+  ],
+  [
+   33,
+   -71
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/25519966",
+   "class": "trunk",
+   "name": "طريق القاهرة, اسوان الصحراوى الشرقى",
+   "centreline": [
+    [
+     -1024.0,
+     372.21
+    ],
+    [
+     -994.12,
+     415.06
+    ],
+    [
+     -969.01,
+     449.21
+    ],
+    [
+     -835.96,
+     631.33
+    ],
+    [
+     -703.64,
+     813.9
+    ],
+    [
+     -599.3,
+     955.93
+    ],
+    [
+     -550.16,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/756540086",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -994.12,
+     415.06
+    ],
+    [
+     -1024.0,
+     444.17
+    ]
+   ]
+  },
+  {
+   "id": "way/756540086",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     460.48
+    ],
+    [
+     -1014.52,
+     472.48
+    ],
+    [
+     -1012.52,
+     473.67
+    ],
+    [
+     -1010.39,
+     473.67
+    ],
+    [
+     -1008.13,
+     473.01
+    ],
+    [
+     -969.01,
+     449.21
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

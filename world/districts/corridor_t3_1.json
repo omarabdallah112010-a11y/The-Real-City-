@@ -1,0 +1,157 @@
+{
+ "id": "corridor_t3_1",
+ "builder": "osm",
+ "name": "Corridor block 3,1",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.87214011,
+  "lat": 26.77240375
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 3,1",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   6,
+   2
+  ],
+  [
+   7,
+   2
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   7,
+   3
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/248164771",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     -1024.0,
+     69.78
+    ],
+    [
+     -936.01,
+     -152.81
+    ],
+    [
+     -880.27,
+     -297.16
+    ],
+    [
+     -860.02,
+     -343.09
+    ],
+    [
+     -840.5,
+     -383.31
+    ],
+    [
+     -816.4,
+     -428.59
+    ],
+    [
+     -804.31,
+     -449.77
+    ],
+    [
+     -786.72,
+     -479.05
+    ],
+    [
+     -767.61,
+     -508.99
+    ],
+    [
+     -745.2,
+     -541.95
+    ],
+    [
+     -727.67,
+     -566.29
+    ],
+    [
+     -707.11,
+     -593.38
+    ],
+    [
+     -688.77,
+     -616.37
+    ],
+    [
+     -669.0,
+     -640.0
+    ],
+    [
+     -640.96,
+     -671.64
+    ],
+    [
+     -620.06,
+     -693.92
+    ],
+    [
+     -502.39,
+     -814.53
+    ],
+    [
+     -441.89,
+     -873.04
+    ],
+    [
+     -293.66,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/656496872",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -520.43
+    ],
+    [
+     -833.66,
+     -810.0
+    ],
+    [
+     -765.44,
+     -958.2
+    ],
+    [
+     -741.88,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

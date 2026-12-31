@@ -1,0 +1,216 @@
+{
+ "id": "corridor_t86_96",
+ "builder": "osm",
+ "name": "Corridor block 86,96",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.5828913,
+  "lat": 25.02464154
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 86,96",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   172,
+   192
+  ],
+  [
+   173,
+   192
+  ],
+  [
+   172,
+   193
+  ],
+  [
+   173,
+   193
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/113033632",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     855.3,
+     1024.0
+    ],
+    [
+     836.43,
+     943.39
+    ],
+    [
+     792.24,
+     748.86
+    ],
+    [
+     517.43,
+     -412.65
+    ],
+    [
+     375.18,
+     -1018.64
+    ],
+    [
+     373.92,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/113033635",
+   "class": "trunk",
+   "name": "طريق الاقصر, اسوان الغربى",
+   "centreline": [
+    [
+     336.48,
+     -1024.0
+    ],
+    [
+     416.25,
+     -684.54
+    ],
+    [
+     427.44,
+     -630.32
+    ],
+    [
+     439.27,
+     -576.24
+    ],
+    [
+     451.76,
+     -522.31
+    ],
+    [
+     464.9,
+     -468.53
+    ],
+    [
+     478.68,
+     -414.92
+    ],
+    [
+     799.53,
+     946.43
+    ],
+    [
+     818.37,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1230264062",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     517.43,
+     -412.65
+    ],
+    [
+     528.68,
+     -414.94
+    ],
+    [
+     540.02,
+     -416.56
+    ],
+    [
+     551.45,
+     -417.52
+    ],
+    [
+     562.92,
+     -417.79
+    ],
+    [
+     572.4,
+     -418.46
+    ],
+    [
+     581.84,
+     -419.68
+    ],
+    [
+     592.03,
+     -421.65
+    ],
+    [
+     602.09,
+     -424.28
+    ],
+    [
+     611.95,
+     -427.53
+    ],
+    [
+     630.14,
+     -433.45
+    ],
+    [
+     648.5,
+     -438.87
+    ],
+    [
+     666.99,
+     -443.76
+    ],
+    [
+     685.18,
+     -448.06
+    ],
+    [
+     703.48,
+     -451.84
+    ],
+    [
+     721.89,
+     -455.1
+    ],
+    [
+     754.45,
+     -461.17
+    ],
+    [
+     787.03,
+     -467.17
+    ],
+    [
+     819.61,
+     -473.08
+    ],
+    [
+     852.21,
+     -478.93
+    ],
+    [
+     1024.0,
+     -514.29
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

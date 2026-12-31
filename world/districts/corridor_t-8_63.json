@@ -1,0 +1,790 @@
+{
+ "id": "corridor_t-8_63",
+ "builder": "osm",
+ "name": "Corridor block -8,63",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.64541405,
+  "lat": 25.63175894
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -8,63",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -16,
+   126
+  ],
+  [
+   -15,
+   126
+  ],
+  [
+   -16,
+   127
+  ],
+  [
+   -15,
+   127
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "residential": 35,
+  "trunk_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/30472830",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     103.16,
+     -1024.0
+    ],
+    [
+     64.38,
+     -194.96
+    ],
+    [
+     38.87,
+     361.14
+    ],
+    [
+     35.52,
+     433.93
+    ],
+    [
+     31.52,
+     506.69
+    ],
+    [
+     26.89,
+     579.4
+    ],
+    [
+     5.98,
+     853.07
+    ],
+    [
+     -8.87,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/416248664",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     705.14,
+     1024.0
+    ],
+    [
+     705.14,
+     1020.68
+    ],
+    [
+     693.54,
+     992.21
+    ],
+    [
+     679.67,
+     963.33
+    ],
+    [
+     672.03,
+     940.49
+    ],
+    [
+     680.55,
+     932.48
+    ],
+    [
+     734.86,
+     919.74
+    ],
+    [
+     759.22,
+     915.58
+    ],
+    [
+     769.21,
+     908.17
+    ],
+    [
+     770.31,
+     890.67
+    ]
+   ]
+  },
+  {
+   "id": "way/416248666",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     1017.29,
+     1006.19
+    ],
+    [
+     1021.95,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/416248688",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     951.74,
+     916.26
+    ],
+    [
+     996.33,
+     909.77
+    ]
+   ]
+  },
+  {
+   "id": "way/416248690",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     105.82,
+     938.25
+    ],
+    [
+     95.11,
+     933.75
+    ]
+   ]
+  },
+  {
+   "id": "way/416248720",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     731.9,
+     771.88
+    ],
+    [
+     828.66,
+     774.39
+    ]
+   ]
+  },
+  {
+   "id": "way/416248730",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     95.11,
+     933.75
+    ],
+    [
+     88.87,
+     900.28
+    ]
+   ]
+  },
+  {
+   "id": "way/416248758",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     829.1,
+     693.45
+    ],
+    [
+     828.66,
+     774.39
+    ]
+   ]
+  },
+  {
+   "id": "way/416248863",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     677.5,
+     747.4
+    ],
+    [
+     625.32,
+     762.89
+    ]
+   ]
+  },
+  {
+   "id": "way/416248871",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     131.68,
+     821.34
+    ],
+    [
+     133.46,
+     885.8
+    ]
+   ]
+  },
+  {
+   "id": "way/416248919",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     133.46,
+     885.8
+    ],
+    [
+     88.87,
+     900.28
+    ]
+   ]
+  },
+  {
+   "id": "way/416248937",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     1017.29,
+     1006.19
+    ],
+    [
+     936.57,
+     1022.18
+    ]
+   ]
+  },
+  {
+   "id": "way/416248941",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     1024.0,
+     907.62
+    ],
+    [
+     996.33,
+     909.77
+    ]
+   ]
+  },
+  {
+   "id": "way/416248990",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     980.27,
+     828.34
+    ],
+    [
+     1022.19,
+     819.35
+    ]
+   ]
+  },
+  {
+   "id": "way/416249003",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     1006.58,
+     962.23
+    ],
+    [
+     996.33,
+     909.77
+    ]
+   ]
+  },
+  {
+   "id": "way/416249025",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     78.16,
+     899.28
+    ],
+    [
+     88.87,
+     900.28
+    ]
+   ]
+  },
+  {
+   "id": "way/416249043",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     133.46,
+     885.8
+    ],
+    [
+     180.73,
+     881.3
+    ]
+   ]
+  },
+  {
+   "id": "way/416249128",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     677.5,
+     747.4
+    ],
+    [
+     663.22,
+     709.43
+    ]
+   ]
+  },
+  {
+   "id": "way/416249163",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     78.16,
+     899.28
+    ],
+    [
+     46.95,
+     896.28
+    ]
+   ]
+  },
+  {
+   "id": "way/416249199",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     1017.29,
+     1006.19
+    ],
+    [
+     1006.58,
+     962.23
+    ]
+   ]
+  },
+  {
+   "id": "way/416249224",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     799.22,
+     793.37
+    ],
+    [
+     720.3,
+     791.86
+    ]
+   ]
+  },
+  {
+   "id": "way/416249239",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     980.27,
+     828.34
+    ],
+    [
+     990.53,
+     866.3
+    ],
+    [
+     996.33,
+     909.77
+    ]
+   ]
+  },
+  {
+   "id": "way/416249245",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     720.3,
+     791.86
+    ],
+    [
+     724.32,
+     832.34
+    ],
+    [
+     770.31,
+     890.67
+    ]
+   ]
+  },
+  {
+   "id": "way/416249346",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     677.5,
+     747.4
+    ],
+    [
+     697.56,
+     735.92
+    ],
+    [
+     714.5,
+     735.41
+    ]
+   ]
+  },
+  {
+   "id": "way/416249384",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     105.82,
+     938.25
+    ],
+    [
+     114.41,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/416249394",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     169.59,
+     832.34
+    ],
+    [
+     179.84,
+     861.32
+    ],
+    [
+     180.73,
+     881.3
+    ]
+   ]
+  },
+  {
+   "id": "way/416249397",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     731.9,
+     771.88
+    ],
+    [
+     714.5,
+     742.91
+    ],
+    [
+     714.5,
+     735.41
+    ]
+   ]
+  },
+  {
+   "id": "way/416249398",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     720.3,
+     791.86
+    ],
+    [
+     721.64,
+     784.37
+    ],
+    [
+     731.9,
+     771.88
+    ]
+   ]
+  },
+  {
+   "id": "way/416249400",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     95.11,
+     933.75
+    ],
+    [
+     25.52,
+     952.28
+    ],
+    [
+     10.01,
+     956.19
+    ]
+   ]
+  },
+  {
+   "id": "way/416249414",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     955.75,
+     971.72
+    ],
+    [
+     966.45,
+     965.22
+    ],
+    [
+     1006.58,
+     962.23
+    ]
+   ]
+  },
+  {
+   "id": "way/416249431",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     78.16,
+     899.28
+    ],
+    [
+     74.6,
+     853.32
+    ],
+    [
+     33.88,
+     852.22
+    ],
+    [
+     20.18,
+     853.72
+    ]
+   ]
+  },
+  {
+   "id": "way/416249449",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     731.9,
+     771.88
+    ],
+    [
+     733.68,
+     749.41
+    ],
+    [
+     728.33,
+     735.41
+    ],
+    [
+     714.5,
+     735.41
+    ]
+   ]
+  },
+  {
+   "id": "way/416249477",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     469.69,
+     983.21
+    ],
+    [
+     457.2,
+     983.21
+    ],
+    [
+     411.72,
+     994.2
+    ],
+    [
+     415.27,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/416249500",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     105.82,
+     938.25
+    ],
+    [
+     150.41,
+     944.74
+    ],
+    [
+     195.0,
+     940.24
+    ],
+    [
+     195.0,
+     929.25
+    ],
+    [
+     180.73,
+     881.3
+    ]
+   ]
+  },
+  {
+   "id": "way/416249516",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     520.87,
+     1024.0
+    ],
+    [
+     539.25,
+     978.21
+    ],
+    [
+     524.54,
+     970.22
+    ]
+   ]
+  },
+  {
+   "id": "way/416249528",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     980.27,
+     828.34
+    ],
+    [
+     963.33,
+     766.39
+    ],
+    [
+     920.08,
+     781.88
+    ],
+    [
+     880.83,
+     782.38
+    ],
+    [
+     828.66,
+     774.39
+    ]
+   ]
+  },
+  {
+   "id": "way/874763222",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     2.68,
+     1024.0
+    ],
+    [
+     10.01,
+     956.19
+    ],
+    [
+     20.18,
+     853.72
+    ],
+    [
+     46.4,
+     581.15
+    ],
+    [
+     52.11,
+     507.29
+    ],
+    [
+     56.48,
+     434.66
+    ],
+    [
+     58.92,
+     361.28
+    ],
+    [
+     84.19,
+     -194.21
+    ],
+    [
+     123.84,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/874763224",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     64.38,
+     -194.96
+    ],
+    [
+     84.19,
+     -194.21
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

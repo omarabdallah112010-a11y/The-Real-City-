@@ -1,0 +1,185 @@
+{
+ "id": "corridor_t180_56",
+ "builder": "osm",
+ "name": "Corridor block 180,56",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.52036856,
+  "lat": 25.76054142
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 180,56",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   360,
+   112
+  ],
+  [
+   361,
+   112
+  ],
+  [
+   360,
+   113
+  ],
+  [
+   361,
+   113
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/26924779",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     755.8,
+     1024.0
+    ],
+    [
+     734.31,
+     1014.35
+    ],
+    [
+     220.08,
+     781.68
+    ],
+    [
+     -135.97,
+     621.63
+    ],
+    [
+     -477.11,
+     478.31
+    ],
+    [
+     -647.68,
+     409.05
+    ],
+    [
+     -907.79,
+     306.33
+    ],
+    [
+     -1024.0,
+     269.78
+    ]
+   ]
+  },
+  {
+   "id": "way/242348508",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -849.3,
+     -21.87
+    ],
+    [
+     -849.16,
+     -25.58
+    ],
+    [
+     -850.88,
+     -30.19
+    ],
+    [
+     -853.73,
+     -33.09
+    ],
+    [
+     -926.45,
+     -113.81
+    ],
+    [
+     -1000.8,
+     -198.51
+    ],
+    [
+     -1020.26,
+     -220.3
+    ],
+    [
+     -1024.0,
+     -224.35
+    ]
+   ]
+  },
+  {
+   "id": "way/998188579",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     -202.35
+    ],
+    [
+     -867.6,
+     -22.63
+    ],
+    [
+     -863.45,
+     -18.33
+    ],
+    [
+     -858.98,
+     -16.75
+    ],
+    [
+     -854.25,
+     -17.11
+    ],
+    [
+     -849.3,
+     -21.87
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1181178077",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     350.29,
+     554.47
+    ],
+    [
+     342.68,
+     553.08
+    ],
+    [
+     344.17,
+     544.8
+    ],
+    [
+     351.77,
+     546.18
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

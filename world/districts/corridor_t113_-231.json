@@ -1,0 +1,247 @@
+{
+ "id": "corridor_t113_-231",
+ "builder": "osm",
+ "name": "Corridor block 113,-231",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.13940073,
+  "lat": 31.04062306
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 113,-231",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   226,
+   -462
+  ],
+  [
+   227,
+   -462
+  ],
+  [
+   226,
+   -461
+  ],
+  [
+   227,
+   -461
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "unclassified": 1,
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/93650309",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     -1024.0,
+     831.11
+    ],
+    [
+     -930.68,
+     841.37
+    ],
+    [
+     -496.8,
+     894.58
+    ],
+    [
+     -250.67,
+     925.03
+    ],
+    [
+     -176.72,
+     932.71
+    ],
+    [
+     -120.22,
+     936.55
+    ],
+    [
+     -77.86,
+     938.09
+    ],
+    [
+     -36.0,
+     938.59
+    ],
+    [
+     357.9,
+     940.63
+    ],
+    [
+     1024.0,
+     947.92
+    ]
+   ]
+  },
+  {
+   "id": "way/174417756",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     1024.0,
+     885.3
+    ],
+    [
+     781.11,
+     889.08
+    ],
+    [
+     405.87,
+     892.02
+    ],
+    [
+     307.0,
+     891.25
+    ],
+    [
+     263.82,
+     888.45
+    ],
+    [
+     222.98,
+     884.01
+    ],
+    [
+     169.34,
+     877.06
+    ],
+    [
+     124.57,
+     870.92
+    ],
+    [
+     68.74,
+     861.45
+    ],
+    [
+     -20.81,
+     846.87
+    ],
+    [
+     -314.64,
+     799.54
+    ],
+    [
+     -449.13,
+     776.94
+    ],
+    [
+     -642.31,
+     747.98
+    ],
+    [
+     -770.51,
+     726.49
+    ],
+    [
+     -824.34,
+     718.31
+    ],
+    [
+     -891.5,
+     706.54
+    ],
+    [
+     -964.79,
+     686.84
+    ],
+    [
+     -1024.0,
+     668.81
+    ]
+   ]
+  },
+  {
+   "id": "way/330944700",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     351.59,
+     1024.0
+    ],
+    [
+     354.42,
+     998.23
+    ],
+    [
+     357.9,
+     940.63
+    ]
+   ]
+  },
+  {
+   "id": "way/414481298",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -36.0,
+     938.59
+    ],
+    [
+     -37.6,
+     973.38
+    ],
+    [
+     -40.01,
+     981.07
+    ],
+    [
+     -44.8,
+     984.64
+    ],
+    [
+     -53.59,
+     985.66
+    ]
+   ]
+  },
+  {
+   "id": "way/414481326",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -53.59,
+     985.66
+    ],
+    [
+     -311.64,
+     955.05
+    ],
+    [
+     -535.69,
+     930.34
+    ],
+    [
+     -816.24,
+     892.36
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

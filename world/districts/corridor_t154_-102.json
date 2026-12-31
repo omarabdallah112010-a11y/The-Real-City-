@@ -1,0 +1,249 @@
+{
+ "id": "corridor_t154_-102",
+ "builder": "osm",
+ "name": "Corridor block 154,-102",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.98447059,
+  "lat": 28.66734595
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 154,-102",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   308,
+   -204
+  ],
+  [
+   309,
+   -204
+  ],
+  [
+   308,
+   -203
+  ],
+  [
+   309,
+   -203
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/97628224",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -1017.43,
+     -1024.0
+    ],
+    [
+     -999.54,
+     -1013.11
+    ],
+    [
+     -965.16,
+     -991.24
+    ],
+    [
+     -958.23,
+     -987.19
+    ],
+    [
+     -952.76,
+     -986.01
+    ],
+    [
+     -946.5,
+     -985.22
+    ],
+    [
+     -941.84,
+     -985.48
+    ],
+    [
+     -935.44,
+     -987.05
+    ],
+    [
+     -927.45,
+     -990.46
+    ],
+    [
+     -902.79,
+     -996.75
+    ],
+    [
+     -895.33,
+     -997.8
+    ],
+    [
+     -887.74,
+     -997.66
+    ],
+    [
+     -880.94,
+     -997.27
+    ],
+    [
+     -876.15,
+     -996.62
+    ],
+    [
+     -870.95,
+     -994.0
+    ],
+    [
+     -850.96,
+     -979.72
+    ],
+    [
+     -846.3,
+     -976.18
+    ],
+    [
+     -838.44,
+     -973.95
+    ],
+    [
+     -829.77,
+     -974.08
+    ],
+    [
+     -824.44,
+     -975.53
+    ],
+    [
+     -817.51,
+     -978.93
+    ],
+    [
+     -812.71,
+     -983.39
+    ],
+    [
+     -806.99,
+     -990.19
+    ],
+    [
+     -778.45,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/837544324",
+   "class": "trunk",
+   "name": "طريق الطور, سانت كاترين",
+   "centreline": [
+    [
+     562.22,
+     1024.0
+    ],
+    [
+     556.28,
+     874.05
+    ],
+    [
+     544.68,
+     545.64
+    ],
+    [
+     537.36,
+     365.06
+    ],
+    [
+     533.82,
+     261.51
+    ],
+    [
+     532.03,
+     211.28
+    ],
+    [
+     525.1,
+     -35.77
+    ],
+    [
+     520.14,
+     -143.52
+    ],
+    [
+     518.45,
+     -163.65
+    ],
+    [
+     515.16,
+     -183.57
+    ],
+    [
+     510.3,
+     -203.19
+    ],
+    [
+     503.86,
+     -222.36
+    ],
+    [
+     495.91,
+     -240.98
+    ],
+    [
+     478.93,
+     -275.03
+    ],
+    [
+     458.54,
+     -308.9
+    ],
+    [
+     437.09,
+     -342.68
+    ],
+    [
+     413.1,
+     -379.68
+    ],
+    [
+     234.41,
+     -651.87
+    ],
+    [
+     162.05,
+     -760.85
+    ],
+    [
+     81.76,
+     -883.75
+    ],
+    [
+     2.21,
+     -1006.31
+    ],
+    [
+     -9.57,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

@@ -1,0 +1,93 @@
+{
+ "id": "corridor_t44_211",
+ "builder": "osm",
+ "name": "Corridor block 44,211",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.71720998,
+  "lat": 22.90892938
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 44,211",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   88,
+   422
+  ],
+  [
+   89,
+   422
+  ],
+  [
+   88,
+   423
+  ],
+  [
+   89,
+   423
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/7856889",
+   "class": "primary",
+   "name": "طريق وادى السبوع",
+   "centreline": [
+    [
+     1024.0,
+     -800.36
+    ],
+    [
+     1009.99,
+     -814.69
+    ],
+    [
+     956.48,
+     -864.23
+    ],
+    [
+     929.07,
+     -890.32
+    ],
+    [
+     899.76,
+     -919.07
+    ],
+    [
+     868.57,
+     -948.9
+    ],
+    [
+     835.39,
+     -980.8
+    ],
+    [
+     807.81,
+     -1005.15
+    ],
+    [
+     788.91,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

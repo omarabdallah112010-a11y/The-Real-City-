@@ -1,0 +1,172 @@
+{
+ "id": "corridor_t193_82",
+ "builder": "osm",
+ "name": "Corridor block 193,82",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.78831754,
+  "lat": 25.2822065
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 193,82",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   386,
+   164
+  ],
+  [
+   387,
+   164
+  ],
+  [
+   386,
+   165
+  ],
+  [
+   387,
+   165
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [
+  {
+   "id": "way/1389421342",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -1013.5,
+     836.7
+    ],
+    [
+     -1013.19,
+     825.87
+    ],
+    [
+     -1003.86,
+     826.13
+    ],
+    [
+     -1004.17,
+     836.97
+    ]
+   ]
+  },
+  {
+   "id": "way/1389421343",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -1024.0,
+     838.6
+    ],
+    [
+     -1017.75,
+     836.73
+    ],
+    [
+     -1014.29,
+     848.58
+    ],
+    [
+     -1024.0,
+     851.48
+    ]
+   ]
+  },
+  {
+   "id": "way/1389421345",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -1010.03,
+     868.56
+    ],
+    [
+     -1022.58,
+     883.4
+    ],
+    [
+     -1024.0,
+     882.16
+    ],
+    [
+     -1024.0,
+     865.32
+    ],
+    [
+     -1019.67,
+     860.2
+    ]
+   ]
+  },
+  {
+   "id": "way/1389421346",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -1006.83,
+     847.5
+    ],
+    [
+     -998.48,
+     856.85
+    ],
+    [
+     -1005.39,
+     863.17
+    ],
+    [
+     -1013.74,
+     853.83
+    ]
+   ]
+  },
+  {
+   "id": "way/1389421347",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -989.77,
+     849.12
+    ],
+    [
+     -1002.23,
+     847.36
+    ],
+    [
+     -999.83,
+     829.96
+    ],
+    [
+     -987.38,
+     831.72
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

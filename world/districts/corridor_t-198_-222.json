@@ -1,0 +1,133 @@
+{
+ "id": "corridor_t-198_-222",
+ "builder": "osm",
+ "name": "Corridor block -198,-222",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.72923662,
+  "lat": 30.87504559
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -198,-222",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -396,
+   -444
+  ],
+  [
+   -395,
+   -444
+  ],
+  [
+   -396,
+   -443
+  ],
+  [
+   -395,
+   -443
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/31740463",
+   "class": "trunk",
+   "name": "طريق مرسي مطروح, سيوه",
+   "centreline": [
+    [
+     1024.0,
+     -316.5
+    ],
+    [
+     940.45,
+     -151.02
+    ],
+    [
+     847.44,
+     35.01
+    ],
+    [
+     754.79,
+     221.89
+    ],
+    [
+     668.22,
+     395.84
+    ],
+    [
+     572.58,
+     588.27
+    ],
+    [
+     497.78,
+     740.07
+    ],
+    [
+     447.68,
+     840.38
+    ],
+    [
+     396.24,
+     941.48
+    ],
+    [
+     355.28,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1221328093",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -436.85,
+     1024.0
+    ],
+    [
+     -408.75,
+     996.98
+    ],
+    [
+     -357.58,
+     950.32
+    ],
+    [
+     -300.54,
+     894.45
+    ],
+    [
+     -269.09,
+     854.99
+    ],
+    [
+     -242.97,
+     822.18
+    ],
+    [
+     -201.94,
+     787.84
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

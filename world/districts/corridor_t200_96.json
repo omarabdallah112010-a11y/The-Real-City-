@@ -1,0 +1,105 @@
+{
+ "id": "corridor_t200_96",
+ "builder": "osm",
+ "name": "Corridor block 200,96",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.93259776,
+  "lat": 25.02464154
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 200,96",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   400,
+   192
+  ],
+  [
+   401,
+   192
+  ],
+  [
+   400,
+   193
+  ],
+  [
+   401,
+   193
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/33182901",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -829.07,
+     1024.0
+    ],
+    [
+     -836.53,
+     1009.43
+    ],
+    [
+     -847.37,
+     989.58
+    ],
+    [
+     -858.44,
+     970.37
+    ],
+    [
+     -870.88,
+     952.03
+    ],
+    [
+     -898.0,
+     909.72
+    ],
+    [
+     -914.83,
+     885.73
+    ],
+    [
+     -932.24,
+     862.17
+    ],
+    [
+     -950.9,
+     839.21
+    ],
+    [
+     -980.47,
+     805.75
+    ],
+    [
+     -1011.38,
+     773.06
+    ],
+    [
+     -1024.0,
+     760.42
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

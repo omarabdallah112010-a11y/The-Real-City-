@@ -1,0 +1,137 @@
+{
+ "id": "corridor_t40_84",
+ "builder": "osm",
+ "name": "Corridor block 40,84",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.63476414,
+  "lat": 25.2454115
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 40,84",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   80,
+   168
+  ],
+  [
+   81,
+   168
+  ],
+  [
+   80,
+   169
+  ],
+  [
+   81,
+   169
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/26265706",
+   "class": "trunk",
+   "name": "طريق الاقصر, الخارجه",
+   "centreline": [
+    [
+     -1024.0,
+     78.82
+    ],
+    [
+     -919.34,
+     -16.9
+    ],
+    [
+     -731.75,
+     -189.01
+    ],
+    [
+     -627.6,
+     -281.67
+    ],
+    [
+     -536.34,
+     -366.3
+    ],
+    [
+     -488.16,
+     -411.51
+    ],
+    [
+     -444.22,
+     -450.23
+    ],
+    [
+     -267.62,
+     -609.76
+    ],
+    [
+     -121.34,
+     -744.33
+    ],
+    [
+     8.16,
+     -860.71
+    ],
+    [
+     87.09,
+     -933.57
+    ],
+    [
+     153.8,
+     -995.17
+    ],
+    [
+     187.7,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/247610078",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     257.24,
+     -1024.0
+    ],
+    [
+     8.16,
+     -860.71
+    ],
+    [
+     -454.68,
+     -567.06
+    ],
+    [
+     -851.21,
+     -275.73
+    ],
+    [
+     -1024.0,
+     -98.73
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}

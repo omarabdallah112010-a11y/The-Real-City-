@@ -1,0 +1,315 @@
+{
+ "id": "corridor_t142_-22",
+ "builder": "osm",
+ "name": "Corridor block 142,-22",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.73713307,
+  "lat": 27.19554619
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 142,-22",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   284,
+   -44
+  ],
+  [
+   285,
+   -44
+  ],
+  [
+   284,
+   -43
+  ],
+  [
+   285,
+   -43
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 4,
+  "trunk_link": 1,
+  "path": 4
+ },
+ "roads": [
+  {
+   "id": "way/4420324",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     1024.0,
+     123.41
+    ],
+    [
+     752.0,
+     425.65
+    ],
+    [
+     212.46,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/28684977",
+   "class": "trunk",
+   "name": "طريق راس غارب, الغردقة",
+   "centreline": [
+    [
+     -1024.0,
+     216.63
+    ],
+    [
+     -1018.03,
+     226.47
+    ],
+    [
+     -874.38,
+     463.9
+    ],
+    [
+     -758.99,
+     655.92
+    ],
+    [
+     -710.35,
+     738.58
+    ],
+    [
+     -547.37,
+     1000.66
+    ],
+    [
+     -531.24,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/99872504",
+   "class": "trunk_link",
+   "name": "",
+   "centreline": [
+    [
+     -674.37,
+     720.86
+    ],
+    [
+     -680.43,
+     718.87
+    ],
+    [
+     -686.02,
+     717.47
+    ],
+    [
+     -691.09,
+     717.6
+    ],
+    [
+     -695.69,
+     718.13
+    ],
+    [
+     -700.69,
+     720.39
+    ],
+    [
+     -704.75,
+     723.64
+    ],
+    [
+     -707.42,
+     727.96
+    ],
+    [
+     -709.28,
+     733.81
+    ],
+    [
+     -710.35,
+     738.58
+    ]
+   ]
+  },
+  {
+   "id": "way/99872533",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     235.62,
+     1024.0
+    ],
+    [
+     561.17,
+     659.5
+    ],
+    [
+     1024.0,
+     147.12
+    ]
+   ]
+  },
+  {
+   "id": "way/585989741",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -758.99,
+     655.92
+    ],
+    [
+     -771.97,
+     683.87
+    ],
+    [
+     -938.72,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/585989762",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -1024.0,
+     848.49
+    ],
+    [
+     -1016.61,
+     837.4
+    ],
+    [
+     -934.32,
+     723.85
+    ],
+    [
+     -900.57,
+     674.09
+    ],
+    [
+     -876.65,
+     648.17
+    ],
+    [
+     -859.77,
+     640.45
+    ],
+    [
+     -840.78,
+     639.05
+    ],
+    [
+     -827.21,
+     644.46
+    ],
+    [
+     -816.86,
+     660.08
+    ],
+    [
+     -802.1,
+     681.81
+    ],
+    [
+     -792.61,
+     687.37
+    ],
+    [
+     -782.32,
+     687.31
+    ],
+    [
+     -771.97,
+     683.87
+    ]
+   ]
+  },
+  {
+   "id": "way/585989763",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -827.21,
+     644.46
+    ],
+    [
+     -910.54,
+     505.22
+    ],
+    [
+     -978.81,
+     382.04
+    ],
+    [
+     -1024.0,
+     308.45
+    ]
+   ]
+  },
+  {
+   "id": "way/585989764",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -1018.03,
+     226.47
+    ],
+    [
+     -1024.0,
+     229.23
+    ]
+   ]
+  },
+  {
+   "id": "way/771075463",
+   "class": "trunk",
+   "name": "طريق راس غارب, الغردقة",
+   "centreline": [
+    [
+     -493.04,
+     1024.0
+    ],
+    [
+     -494.2,
+     1022.17
+    ],
+    [
+     -529.52,
+     964.27
+    ],
+    [
+     -674.37,
+     720.86
+    ],
+    [
+     -1024.0,
+     141.43
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": -1
+}
