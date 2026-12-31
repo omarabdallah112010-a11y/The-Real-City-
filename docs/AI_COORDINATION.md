@@ -313,3 +313,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: this district is data on disk and nothing renders it. `district_builder.gd` builds the corniche from its own section constants and block layout and has no path that reads footprints and centrelines, so the district is deliberately not registered in the index; registering it before that path exists would break the streamer.
 - Next: a footprint-and-centreline build path in the district builder driven by this file, then registering the district on its own tile, then the two-district texture and shadow measurements.
 - Coordination needed: none. Placement, geometry and facades untouched.
+
+### 2026-12-31 — Instinct — A district built from OSM footprints and centrelines
+
+- Status: committed
+- Work: `scripts/district/osm_district.gd` adds the data-driven build path the district format was missing. Buildings are extruded from the extract's own footprints at the height the tags carry, with a stated 3.1 m storey where they carry none; roads are ribbons along the centrelines at a width per OSM class, from 14 m for motorway down to 2 m for steps, and that table is an assumption stated in the file rather than a measurement. Everything lands in merged geometry, one surface per material. It replaces nothing: the corniche district still builds from its own section and block layout.
+- Commit: 0fcfdd1 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: the central Alexandria extract builds 1,319 buildings and 1,656 road ways in 263 ms into 40,393 triangles across 5 draw calls, against the corniche district's 101,536 triangles at 146 draw calls. Software rasteriser only.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes, the builder runs. Tested in a scene — **no**. Looked at — **no**. Android hardware — **no**.
+- Limitations: no frame has been rendered from this district. The probe scene for it hangs after the build line and before the first frame, and the cause is not yet found; the same camera and light render the corniche district in about fifteen seconds. Because it has not been looked at, it is not registered in the district index and the streamer cannot reach it.
+- Next: find why the probe hangs, look at the district, fix what the picture shows, register it on its own tile, then measure texture footprint and shadow draw calls with both districts loaded.
+- Coordination needed: none. Placement, geometry and facades untouched.
