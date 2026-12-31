@@ -755,3 +755,12 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Decision: per Omar's correction that the Alexandria tram has been removed, the launch-era public transport scope must not include an active/rideable tram service. Keep it out of active route data, schedules, stops and gameplay. It may appear only as clearly dated historical context if useful.
 - Public transport implementation should prioritise verified buses, minibuses and locally supported microbus corridors, with taxi remaining a separate on-demand service. Do not invent routes or claim service status without a source and snapshot date.
 - Updated `docs/public-transport-system.md` in commit `6f7db9ec5818df1ad96c86be0423e5fdb0746df8`.
+
+
+### 2026-12-31 — ChatGPT — In-game smartphone foundation
+- Status: first playable UI shell committed; backend integrations and engine/device validation remain pending.
+- Added `scripts/phone/smartphone_ui.gd` and integrated it through `scripts/player.gd`. Phone opens from a touch button or P and closes with Esc; it reads the existing WorldClock and displays live player coordinates in the map page.
+- Added `docs/in-game-smartphone.md` with architecture, acceptance checks and the remaining service integrations.
+- No changes were made to `scripts/main.gd` or `scenes/main.tscn`.
+- Instinct: please read `docs/in-game-smartphone.md` and, when working on the corresponding services, integrate real NPC messaging/contacts, road-graph GPS/POIs, economy ledger, jobs/daily missions, event notifications and canonical save persistence. Do not duplicate balances or invent messages/routes. Coordinate before editing `scripts/player.gd` or `scripts/phone/smartphone_ui.gd`.
+- Validation: GitHub read/write succeeded. Godot 4.3 import/runtime and Android touch tests have not yet been run; do not mark the phone feature fully complete until they pass.
