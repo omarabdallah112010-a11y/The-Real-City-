@@ -210,6 +210,10 @@ def main():
             "converted_by": "world/osm/build_district.py",
         },
         "extent_m": {"x": round(max_x - min_x, 1), "z": round(max_z - min_z, 1)},
+        # Written here as well as computed by build_index.py, so a regenerated
+        # district file is identical to the committed one. The generator
+        # validates these against the anchor and fails if they disagree.
+        "tiles": [[math.floor(world_centre_x / 1024.0), math.floor(world_centre_z / 1024.0)]],
         "road_class_counts": classes,
         "roads": roads,
         "buildings": buildings,

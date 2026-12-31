@@ -20,11 +20,13 @@ func _init() -> void:
 		else:
 			builder = load("res://scripts/district/district_builder.gd").new()
 		root.add_child(builder)
+		var started := Time.get_ticks_usec()
 		builder.build(data, 0.0, font)
+		var build_ms := float(Time.get_ticks_usec() - started) / 1000.0
 		built[String(data.get("id", "?"))] = builder
 		var calls := int(builder.get("draw_calls")) if builder.get("draw_calls") != null else int(builder.get("batch_count"))
-		print("[two] %-20s buildings=%d triangles=%d draws=%d hulls=%d skipped=%d" % [
-			String(data.get("id", "?")), builder.building_count, builder.triangle_count, calls,
+		print("[two] %-20s build=%.0f ms buildings=%d triangles=%d draws=%d hulls=%d skipped=%d" % [
+			String(data.get("id", "?")), build_ms, builder.building_count, builder.triangle_count, calls,
 			int(builder.get("fallback_hulls")) if builder.get("fallback_hulls") != null else -1,
 			int(builder.get("skipped_polygons")) if builder.get("skipped_polygons") != null else -1])
 	# Texture footprint, split shared against per-district.
@@ -67,6 +69,15 @@ func _init() -> void:
 			own += int(seen[key])
 	print("[two] textures=%d total=%.2f MB shared=%.2f MB district-specific=%.2f MB" % [
 		seen.size(), float(shared + own) / 1048576.0, float(shared) / 1048576.0, float(own) / 1048576.0])
+	# Second build of the same district: if this is fast, the cost is one-time
+	# texture work rather than geometry, and the fix is preloading, not streaming.
+	for round_index in range(2):
+		var again = load("res://scripts/district/district_builder.gd").new()
+		root.add_child(again)
+		var data: Dictionary = registry.district_for(Vector2i(-86, -481))
+		var started := Time.get_ticks_usec()
+		again.build(data, 0.0, font)
+		print("[two] corniche rebuild %d: %.0f ms" % [round_index + 2, float(Time.get_ticks_usec() - started) / 1000.0])
 	quit()
 
 

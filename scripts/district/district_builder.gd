@@ -73,13 +73,23 @@ func build(district_data: Dictionary, ground_y: float, font: Font) -> void:
 		_static_box = BoxMesh.new()
 		_static_box.size = Vector3.ONE
 
+	var t0 := Time.get_ticks_usec()
 	_build_sea()
+	var t1 := Time.get_ticks_usec()
 	_build_ground()
 	_build_promenade()
 	_build_corniche_road()
+	var t2 := Time.get_ticks_usec()
 	_build_blocks()
+	var t3 := Time.get_ticks_usec()
 	_build_landmarks()
+	var t4 := Time.get_ticks_usec()
 	_flush()
+	var t5 := Time.get_ticks_usec()
+	if OS.has_environment("DISTRICT_TIMING"):
+		print("[timing] sea=%.0f ground+road=%.0f blocks=%.0f landmarks=%.0f flush=%.0f ms" % [
+			float(t1 - t0) / 1000.0, float(t2 - t1) / 1000.0, float(t3 - t2) / 1000.0,
+			float(t4 - t3) / 1000.0, float(t5 - t4) / 1000.0])
 
 
 # ---------------------------------------------------------------- helpers
@@ -216,26 +226,46 @@ func _wall_color() -> Color:
 # ---------------------------------------------------------------- textures
 
 ## Patchy noise used as asphalt wear, concrete stain and sea ripple.
+## Procedural surfaces are deterministic and identical for every district, so the
+## cache is static: the second district built in a session reuses them instead of
+## spending another two seconds generating the same pixels.
+static var _noise_cache: Dictionary = {}
+
+
 func _noise_texture(base: Color, strength: float, size: int = 256, seed_value: int = 7, lines: int = 0) -> ImageTexture:
 	var key := "%s|%.2f|%d|%d|%d" % [base.to_html(), strength, size, seed_value, lines]
+	if _noise_cache.has(key):
+		return _noise_cache[key]
 	if _textures.has(key):
 		return _textures[key]
 	var image := Image.create(size, size, false, Image.FORMAT_RGB8)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	# Coarse blotches, then per-pixel grain, so it never reads as a flat colour.
+	# The blotch field is soft and low-frequency, so it is computed on a quarter-
+	# size grid and scaled up: the same look for a sixteenth of the work. Doing it
+	# per pixel cost two seconds on the first district of a session.
+	var coarse := maxi(4, size / 4)
 	var blotches: Array = []
 	for i in range(24):
 		blotches.append(Vector3(rng.randf() * float(size), rng.randf() * float(size), rng.randf_range(8.0, 34.0)))
-	for y in range(size):
-		for x in range(size):
+	var field := Image.create(coarse, coarse, false, Image.FORMAT_RGB8)
+	for cy in range(coarse):
+		for cx in range(coarse):
+			var x := float(cx) * float(size) / float(coarse)
+			var y := float(cy) * float(size) / float(coarse)
 			var value := 1.0
 			for blotch in blotches:
-				var dx: float = fposmod(float(x) - blotch.x + float(size) * 0.5, float(size)) - float(size) * 0.5
-				var dy: float = fposmod(float(y) - blotch.y + float(size) * 0.5, float(size)) - float(size) * 0.5
+				var dx: float = fposmod(x - blotch.x + float(size) * 0.5, float(size)) - float(size) * 0.5
+				var dy: float = fposmod(y - blotch.y + float(size) * 0.5, float(size)) - float(size) * 0.5
 				var d := sqrt(dx * dx + dy * dy)
 				if d < blotch.z:
 					value -= (1.0 - d / blotch.z) * 0.10 * strength
+			field.set_pixel(cx, cy, Color(value, value, value))
+	field.resize(size, size, Image.INTERPOLATE_BILINEAR)
+	for y in range(size):
+		for x in range(size):
+			var value := field.get_pixel(x, y).r
 			value += rng.randf_range(-0.05, 0.05) * strength
 			image.set_pixel(x, y, Color(base.r * value, base.g * value, base.b * value))
 	if lines > 0:
@@ -251,6 +281,7 @@ func _noise_texture(base: Color, strength: float, size: int = 256, seed_value: i
 				image.set_pixel(x0, y, c2.darkened(0.30))
 	var texture := ImageTexture.create_from_image(image)
 	_textures[key] = texture
+	_noise_cache[key] = texture
 	return texture
 
 
@@ -769,8 +800,14 @@ func _car_mesh() -> ArrayMesh:
 	return tool.commit()
 
 
-## Greyscale facade, tinted per building instance. Drawn once per height variant.
+## Greyscale facade, tinted per building instance. Drawn once per height variant,
+## and cached statically for the same reason the noise textures are.
+static var _facade_cache: Dictionary = {}
+
+
 func _facade_texture(floors: int) -> ImageTexture:
+	if _facade_cache.has(floors):
+		return _facade_cache[floors]
 	var width := 256
 	var height := 512
 	var image := Image.create(width, height, false, Image.FORMAT_RGBA8)
@@ -800,4 +837,6 @@ func _facade_texture(floors: int) -> ImageTexture:
 			var ac_x := int(float(width) * 0.72)
 			image.fill_rect(Rect2i(ac_x, top + int(float(bottom - top) * 0.62), 14, 9), Color(0.55, 0.55, 0.54))
 	image.fill_rect(Rect2i(0, 0, width, 8), Color(0.90, 0.89, 0.86))
-	return ImageTexture.create_from_image(image)
+	var texture := ImageTexture.create_from_image(image)
+	_facade_cache[floors] = texture
+	return texture

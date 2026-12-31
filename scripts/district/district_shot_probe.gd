@@ -28,6 +28,18 @@ func _ready() -> void:
 	add_child(cam)
 	cam.position = Vector3(-300.0, 2.2, -395.0)
 	cam.look_at(Vector3(190.0, 4.2, -392.0))
+	var environment := WorldEnvironment.new()
+	var settings := Environment.new()
+	settings.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	sky.sky_material = ProceduralSkyMaterial.new()
+	settings.sky = sky
+	settings.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	settings.ambient_light_sky_contribution = 0.25
+	settings.ambient_light_color = Color("#a9a49a")
+	settings.ambient_light_energy = 0.5
+	environment.environment = settings
+	add_child(environment)
 	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-38.0, -35.0, 0.0)
 	sun.shadow_enabled = true
@@ -61,6 +73,9 @@ func _ready() -> void:
 				turned_off += 1
 	print("[probe] shadow casting left on buildings and palms only (%d batches off)" % turned_off)
 	await _measure("buildings+palms only")
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("/downloads/district_street.png")
+	print("[probe] shot /downloads/district_street.png")
 	_audit_textures()
 	get_tree().quit(0)
 
