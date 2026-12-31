@@ -43,7 +43,7 @@ The country overview can use a separate low-detail overview representation if ne
 1. Forward/inverse projection round-trip for sample points across west, centre, east and south Alexandria.
 2. Compare multiple real-world point-to-point geodesic distances with projected game-world distances. Target error: no more than 0.1% across the playable Alexandria footprint.
 3. For every streamed section, assert that tile-centre minus section-offset equals the district's stored geographic origin within 1 cm.
-4. Include a single-tile OSM district whose anchor is deliberately not at the tile centre; it must build without an offset error and remain at the correct world position.
+4. Run `scenes/single_tile_anchor_test.tscn`: a single-tile OSM district whose anchor is deliberately not at the tile centre must build without an offset error, place its district origin at (600, 600), and keep its tile ground centred at (512, 512).
 5. Walk continuously across every district/tile seam in both west-east and north-south directions. Check ground, roads, collision and POI continuity.
 6. Verify that LOD transitions and section unload/reload never alter player world coordinates, route length or saved POI positions.
 7. Run the same tests after regenerating the entire Alexandria dataset; record the projection identifier, source timestamps, test output and exit codes.
