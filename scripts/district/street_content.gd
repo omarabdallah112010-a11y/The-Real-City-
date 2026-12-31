@@ -95,11 +95,14 @@ static func surface_material(set_name: String, uv: Vector2, normal_strength: flo
 		anisotropic: bool = true) -> StandardMaterial3D:
 	var set_data: Dictionary = SURFACES.get(set_name, SURFACES["asphalt"])
 	var material := StandardMaterial3D.new()
-	material.albedo_texture = load(String(set_data["albedo"]))
+	# A texture that fails to load used to leave the material with its bare tint,
+	# which reads as a pale design choice instead of a fault: the frame looks
+	# deliberate and nobody is told. Every one of the three is checked and named.
+	material.albedo_texture = _require_texture(set_name, "albedo", String(set_data["albedo"]))
 	material.normal_enabled = true
-	material.normal_texture = load(String(set_data["normal"]))
+	material.normal_texture = _require_texture(set_name, "normal", String(set_data["normal"]))
 	material.normal_scale = normal_strength
-	material.roughness_texture = load(String(set_data["rough"]))
+	material.roughness_texture = _require_texture(set_name, "rough", String(set_data["rough"]))
 	material.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GRAYSCALE
 	material.roughness = 1.0
 	material.uv1_scale = Vector3(uv.x, uv.y, 1.0)
@@ -110,6 +113,16 @@ static func surface_material(set_name: String, uv: Vector2, normal_strength: flo
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC \
 		if anisotropic else BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	return material
+
+
+## Load a surface texture and refuse to carry on without it. The surface set and
+## the path are both named, because "a texture is missing" is not actionable and
+## "the plaster normal is missing at res://..." is.
+static func _require_texture(set_name: String, slot: String, path: String) -> Texture2D:
+	var texture: Texture2D = load(path)
+	if texture == null:
+		push_error("[street] surface set '%s' has no %s texture at %s" % [set_name, slot, path])
+	return texture
 
 
 ## Plaster for building walls: one CC0 set, tinted per building so a street

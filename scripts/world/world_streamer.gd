@@ -47,6 +47,18 @@ var max_tick_usec: int = 0
 ## swallowed a village is 250 ms built whole; at this budget it arrives over a
 ## handful of frames instead, and the section is not attached until it is whole.
 const DISTRICT_STEP_USEC := 6000
+## Section starts allowed per frame, across every chunk. The setup a section pays
+## before its first budgeted slice - materials, the ground plate, and the bucket
+## pass over the district - is not sliceable yet, so it is bounded here instead:
+## one district's setup per frame, whatever the load asked for. A spawn then fills
+## in over a few frames instead of freezing on one.
+const MAX_SECTION_STARTS := 1
+var _section_starts_frame: int = 0
+## The worst single chunk build since the last reset, so "the load frame" can be
+## attributed to a chunk rather than guessed at.
+var max_chunk_build_usec: int = 0
+var max_chunk_build_part: String = ""
+var max_chunk_build_coords: Vector2i = Vector2i.ZERO
 var _incomplete: Array = []
 var total_build_usec: int = 0
 var last_lod_counts := {0: 0, 1: 0, 2: 0}
@@ -136,6 +148,7 @@ func _queue_lod_changes() -> void:
 
 
 func _process_queues() -> void:
+	_section_starts_frame = 0
 	for coords in _pending_free:
 		if chunks.has(coords):
 			_free_chunk(coords)
@@ -175,6 +188,13 @@ func _process_queues() -> void:
 			if step_budget <= 0:
 				still.append(coords)
 				continue
+			# A prepared section that has not paid its setup is started here, one
+			# per frame, for the same reason as above.
+			if chunk.has_method("needs_section_start") and chunk.needs_section_start():
+				if _section_starts_frame >= MAX_SECTION_STARTS:
+					still.append(coords)
+					continue
+				_section_starts_frame += 1
 			var t0 := Time.get_ticks_usec()
 			var done: bool = chunk.step_district(step_budget)
 			step_budget -= Time.get_ticks_usec() - t0
@@ -186,6 +206,9 @@ func _process_queues() -> void:
 
 
 func _build_chunk(coords: Vector2i, count_as_load: bool = true) -> void:
+	var start_section := _section_starts_frame < MAX_SECTION_STARTS
+	if districts != null and districts.has_section(coords) and start_section:
+		_section_starts_frame += 1
 	var chunk = ChunkScript.new()
 	chunk.name = "Chunk_%d_%d" % [coords.x, coords.y]
 	chunk.position = tile_center(coords)
@@ -193,7 +216,13 @@ func _build_chunk(coords: Vector2i, count_as_load: bool = true) -> void:
 	var level := _lod_for_distance(player.global_position.distance_to(tile_center(coords)), -1)
 	chunk.districts = districts
 	chunk.district_step_usec = DISTRICT_STEP_USEC
-	chunk.build(coords, world_seed, region, level)
+	var build_started := Time.get_ticks_usec()
+	chunk.build(coords, world_seed, region, level, start_section)
+	var spent := int(Time.get_ticks_usec() - build_started)
+	if spent > max_chunk_build_usec:
+		max_chunk_build_usec = spent
+		max_chunk_build_part = String(chunk.build_part)
+		max_chunk_build_coords = coords
 	add_child(chunk)
 	chunks[coords] = chunk
 	if chunk.pending_district:

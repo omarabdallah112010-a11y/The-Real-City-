@@ -8,6 +8,13 @@ extends Node3D
 ## width per road class, and everything lands in merged geometry so a district of
 ## 1,319 buildings costs a handful of draw calls.
 ##
+## The ground layer is the same rule applied to land: the extract's own landuse
+## and natural rings (farmland, orchard, water, scrub, built-up land) are drawn as
+## flat polygons in the colour their kind is given. Nothing is scattered and
+## nothing is invented - a field appears where the map has a field, and the desert
+## stays desert because the map says so. The colours are placeholders like the
+## walls: neutral, plain, no texture, waiting on the design.
+##
 ## Attribution: the data is © OpenStreetMap contributors, ODbL 1.0. The district
 ## file records the source, the extract timestamp and the query.
 ##
@@ -39,9 +46,57 @@ const ROAD_WIDTH := {
 	"service": 5.0, "pedestrian": 6.0, "footway": 2.5, "path": 2.0, "steps": 2.0,
 }
 
+## Height of the land polygons. The plate is at 0 and roads at 0.02, so land sits
+## between them: a field never z-fights the plate it lies on, and a road still
+## draws over the field it crosses.
+const LAND_Y := 0.01
+## One colour per kind the extract names, and a neutral for the rest. Deliberately
+## dull: this says "this is farmland" and leaves the look to the design. A kind
+## missing here falls back to LAND_DEFAULT, so a new tag is visible rather than
+## invisible.
+const LAND_COLOUR := {
+	"farmland": Color("#8d9570"), "agriculture": Color("#8d9570"),
+	"farm": Color("#8d9570"), "farmyard": Color("#9a9481"),
+	"meadow": Color("#889670"), "grass": Color("#889670"),
+	"orchard": Color("#7a8660"), "vineyard": Color("#7a8660"),
+	"plant_nursery": Color("#7a8660"), "allotments": Color("#8d8f6d"),
+	"forest": Color("#6d7a58"), "wood": Color("#6d7a58"),
+	"water": Color("#5c7480"), "reservoir": Color("#5c7480"),
+	"basin": Color("#5c7480"), "wetland": Color("#6a7f74"),
+	"sand": Color("#a89b80"), "desert": Color("#a89b80"),
+	"bare_rock": Color("#a09a8e"), "scree": Color("#a09a8e"),
+	"shingle": Color("#a09a8e"), "mud": Color("#948a76"),
+	"scrub": Color("#96916c"), "heath": Color("#96916c"),
+	"residential": Color("#9a958b"), "commercial": Color("#9a958b"),
+	"industrial": Color("#9a958b"), "retail": Color("#9a958b"),
+	"brownfield": Color("#9a958b"), "greenfield": Color("#93977a"),
+	"construction": Color("#9a958b"), "military": Color("#95917f"),
+	"quarry": Color("#9c968c"), "railway": Color("#9a958b"),
+}
+const LAND_DEFAULT := Color("#8f8d85")
+
+## Water line width per OSM waterway kind, in metres. Same kind of stated
+## assumption as ROAD_WIDTH, and the place to change it when a real section
+## arrives. A canal in the Delta is 10-30 m wide on the ground; 8 m is the low
+## end and reads correctly at driving distance.
+const CANAL_WIDTH := {
+	"canal": 8.0, "river": 30.0, "stream": 4.0, "drain": 3.0,
+	"ditch": 2.0, "wadi": 6.0, "riverbank": 12.0,
+}
+const CANAL_Y := 0.015
+
 var triangle_count: int = 0
 var building_count: int = 0
 var road_count: int = 0
+## Land polygons drawn for this section, counted so the layer's cost is a number
+## and not an impression.
+var land_count: int = 0
+var canal_count: int = 0
+## A mesh committed without its material draws in the engine's default white,
+## which is plausible enough to survive a review: a Delta frame full of unlit
+## white boxes looked like a palette choice for a while. A missing material is a
+## fault, so it is counted and named here and the mesh is not drawn at all.
+var missing_materials: int = 0
 var draw_calls: int = 0
 ## The streamer reads these off a district builder, so this builder offers the
 ## same interface as the corniche builder even though it has no signs, no
@@ -75,12 +130,16 @@ var _built_per_material: Dictionary = {}
 # whole column cost 1,314 ms. The loops below are the same loops; they carry a
 # cursor and a deadline and stop when the budget runs out.
 var _setup_usec := 0
-var _phase := 0                  ## 0 not started, 1 roads, 2 buildings, 3 done
+var _phase := 0                  ## 0 not started, 1 land, 2 canals, 3 roads, 4 buildings, 5 done
 var _road_i := 0
 var _building_i := 0
+var _land_i := 0
+var _canal_i := 0
 var _deadline_usec := 0          ## 0 means no budget
 var _section_roads: Array = []
 var _section_buildings: Array = []
+var _section_land: Array = []
+var _section_canals: Array = []
 ## One merged surface per material can carry 60,000 vertices; splitting it into
 ## chunks keeps each submitted mesh small. This is also the test for the render
 ## hang recorded at the top of the file.
@@ -175,6 +234,9 @@ func begin_build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = nu
 	_phase = 1
 	_road_i = 0
 	_building_i = 0
+	_land_i = 0
+	_canal_i = 0
+	missing_materials = 0
 	_deadline_usec = 0
 	var t0 := Time.get_ticks_usec()
 	_setup_materials()
@@ -191,6 +253,15 @@ func begin_build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = nu
 	else:
 		_section_roads = buckets.get("all_roads", [])
 		_section_buildings = district.get("buildings", [])
+	# Land is not bucketed by tile: a field is often larger than the tile it is
+	# in, so each section clips every polygon to itself instead of drawing the
+	# ones whose centre it happens to own. Two sections then meet exactly on the
+	# seam, with no gap and nothing drawn twice.
+	_section_land = [] if OS.has_environment("OSM_NO_LAND") else district.get("ground", [])
+	# OSM_NO_CANALS turns the water layer off in the same code, so its cost can be
+	# measured as a difference on one crossing instead of compared against a
+	# different run on a different crossing on a machine with a moving noise floor.
+	_section_canals = [] if OS.has_environment("OSM_NO_CANALS") else district.get("canals", [])
 	_setup_usec = t3 - t0
 	if OS.has_environment("OSM_TIMING"):
 		print("[osm] materials=%.0f ground=%.0f buckets=%.0f ms" % [
@@ -203,7 +274,7 @@ func begin_build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = nu
 func step_build(budget_usec: int) -> bool:
 	if _phase == 0:
 		return false
-	if _phase == 3:
+	if _phase == 5:
 		# Already committed. Committing a SurfaceTool twice returns a null mesh,
 		# and asking a null mesh for its surface count is an engine error, so a
 		# second step on a finished section must be a no-op.
@@ -211,21 +282,31 @@ func step_build(budget_usec: int) -> bool:
 	var started := Time.get_ticks_usec()
 	_deadline_usec = started + budget_usec if budget_usec > 0 else 0
 	if _phase == 1:
-		_road_i = _build_roads(_section_roads, _road_i)
-		if _road_i < _section_roads.size():
+		_land_i = _build_land(_section_land, _land_i)
+		if _land_i < _section_land.size():
 			return false
 		_phase = 2
 	if _phase == 2:
+		_canal_i = _build_canals(_section_canals, _canal_i)
+		if _canal_i < _section_canals.size():
+			return false
+		_phase = 3
+	if _phase == 3:
+		_road_i = _build_roads(_section_roads, _road_i)
+		if _road_i < _section_roads.size():
+			return false
+		_phase = 4
+	if _phase == 4:
 		_building_i = _build_buildings(_section_buildings, _building_i)
 		if _building_i < _section_buildings.size():
 			return false
-		_phase = 3
+		_phase = 5
 	_commit()
 	var spent := Time.get_ticks_usec() - started
 	if OS.has_environment("OSM_TIMING"):
-		print("[osm] geometry=%.0f ms (buildings=%d, roads=%d, section %s)" % [
-			float(spent) / 1000.0, building_count, road_count, str(section_offset)])
-	_phase = 3
+		print("[osm] geometry=%.0f ms (buildings=%d, roads=%d, land=%d, section %s)" % [
+			float(spent) / 1000.0, building_count, road_count, land_count, canal_count, str(section_offset)])
+	_phase = 5
 	return true
 
 
@@ -357,6 +438,33 @@ static func warm_materials() -> void:
 	_materials_cache["wall_a"] = Content.wall_material(Color("#dcc9a8"), 6.0, false)
 	_materials_cache["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0, false)
 	_materials_cache["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
+	_materials_cache["land"] = _land_material()
+	_materials_cache["water"] = _water_material()
+
+
+## One plain material for every land polygon, coloured per vertex. A material per
+## kind would be eight more submitted meshes and eight more draw calls a section
+## for colours that only differ in albedo; the kind travels in the vertex colour
+## instead, so the whole ground layer of a section is one surface. No texture, so
+## the anisotropic-filtering stall recorded at the top of this file cannot apply.
+static func _land_material() -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.vertex_color_use_as_albedo = true
+	material.roughness = 1.0
+	material.metallic = 0.0
+	material.metallic_specular = 0.0
+	return material
+
+
+## Water is one plain material for the same reason as land: a texture on a long
+## thin ribbon across a tile seam buys nothing and can stall the software
+## rasteriser. Blue-grey, flat, slightly glossier than ground.
+static func _water_material() -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("#4f6b78")
+	material.roughness = 0.35
+	material.metallic = 0.0
+	return material
 
 
 func _setup_materials() -> void:
@@ -375,6 +483,8 @@ func _setup_materials() -> void:
 		_materials_cache["wall_a"] = Content.wall_material(Color("#dcc9a8"), 6.0, false)
 		_materials_cache["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0, false)
 		_materials_cache["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
+		_materials_cache["land"] = _land_material()
+	_materials_cache["water"] = _water_material()
 	_materials = _materials_cache
 
 
@@ -457,6 +567,147 @@ func _build_ground() -> void:
 	add_child(node)
 	draw_calls += 1
 	triangle_count += 2
+
+
+## Clip a polygon to one half-plane, keeping the side the bound is on.
+## Sutherland-Hodgman, one edge at a time; the ring stays a ring, and its winding
+## is preserved, which is what the triangulator and the culling rely on.
+func _clip_polygon_edge(ring: PackedVector2Array, axis: int, bound: float, keep_greater: bool) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var n := ring.size()
+	if n == 0:
+		return out
+	for i in range(n):
+		var a: Vector2 = ring[i]
+		var b: Vector2 = ring[(i + 1) % n]
+		var av := a.x if axis == 0 else a.y
+		var bv := b.x if axis == 0 else b.y
+		var a_in := av >= bound if keep_greater else av <= bound
+		var b_in := bv >= bound if keep_greater else bv <= bound
+		if a_in:
+			out.append(a)
+			if not b_in and absf(bv - av) > 0.000001:
+				out.append(a + (b - a) * ((bound - av) / (bv - av)))
+		elif b_in and absf(bv - av) > 0.000001:
+			out.append(a + (b - a) * ((bound - av) / (bv - av)))
+	return out
+
+
+## The part of a land polygon that belongs to this section, in district-local
+## metres. A section draws only its own share, so a field lying across a tile
+## boundary is drawn once on each side of it and the two halves meet exactly.
+func _clip_polygon_to_section(ring: PackedVector2Array) -> PackedVector2Array:
+	if not section_enabled:
+		return ring
+	var half := section_size * 0.5
+	var clipped := _clip_polygon_edge(ring, 0, section_offset.x - half, true)
+	clipped = _clip_polygon_edge(clipped, 0, section_offset.x + half, false)
+	clipped = _clip_polygon_edge(clipped, 1, section_offset.y - half, true)
+	clipped = _clip_polygon_edge(clipped, 1, section_offset.y + half, false)
+	# Clipping a corner to a point leaves repeated vertices, and a repeated
+	# vertex makes triangulate_polygon fail.
+	var clean := PackedVector2Array()
+	for point in clipped:
+		if clean.is_empty() or not clean[clean.size() - 1].is_equal_approx(point):
+			clean.append(point)
+	if clean.size() > 1 and clean[0].is_equal_approx(clean[clean.size() - 1]):
+		clean.remove_at(clean.size() - 1)
+	return clean
+
+
+## The land: one flat polygon per landuse/natural ring the extract carries, at
+## LAND_Y, coloured by kind. The ring is the map's own outline, clipped to the
+## section; nothing is scattered, resampled or filled in. Water is the same
+## treatment as a field because at this height the difference is the colour.
+func _build_land(areas: Array, start: int = 0) -> int:
+	var tool := _tool("land")
+	var cursor := start - 1
+	for area in areas:
+		cursor += 1
+		if cursor < start:
+			continue
+		if _out_of_budget():
+			return cursor
+		var outline: Array = area.get("outline", [])
+		if outline.size() < 3:
+			continue
+		var ring := PackedVector2Array()
+		for point in outline:
+			ring.append(Vector2(float(point[0]), float(point[1])))
+		ring = _clip_polygon_to_section(ring)
+		if ring.size() < 3:
+			continue
+		if Geometry2D.is_polygon_clockwise(ring):
+			ring.reverse()
+		var indices := Geometry2D.triangulate_polygon(ring)
+		if indices.is_empty():
+			# A self-intersecting ring cannot be triangulated; a slightly fatter
+			# field beats a hole in the ground, the same call the buildings make.
+			ring = Geometry2D.convex_hull(ring)
+			if ring.size() > 1 and ring[0].is_equal_approx(ring[ring.size() - 1]):
+				ring.remove_at(ring.size() - 1)
+			if ring.size() < 3:
+				continue
+			indices = Geometry2D.triangulate_polygon(ring)
+			if indices.is_empty():
+				continue
+		var colour: Color = LAND_COLOUR.get(String(area.get("kind", "")), LAND_DEFAULT)
+		for index in indices:
+			var point := ring[index]
+			tool.set_normal(Vector3.UP)
+			tool.set_color(colour)
+			tool.set_uv(Vector2(point.x * 0.05, point.y * 0.05))
+			tool.add_vertex(Vector3(point.x, LAND_Y, point.y))
+		land_count += 1
+		triangle_count += indices.size() / 3
+		if land_count % 400 == 0:
+			_advance("land")
+	return areas.size()
+
+
+## Water lines: a ribbon along each centreline at CANAL_Y, width by waterway
+## kind, clipped to the section like a road so a canal crossing a tile boundary
+## is drawn once on each side and meets exactly at the seam.
+func _build_canals(canals: Array, start: int = 0) -> int:
+	var tool := _tool("water")
+	var cursor := start - 1
+	for canal in canals:
+		cursor += 1
+		if cursor < start:
+			continue
+		if _out_of_budget():
+			return cursor
+		var points: Array = canal.get("centreline", [])
+		if points.size() < 2:
+			continue
+		var width := float(CANAL_WIDTH.get(String(canal.get("kind", "canal")), 4.0))
+		var half := width * 0.5
+		for i in range(points.size() - 1):
+			var a := Vector2(float(points[i][0]), float(points[i][1]))
+			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
+			if section_enabled:
+				var clipped := _clip_to_section(a, b)
+				if clipped.is_empty():
+					continue
+				a = clipped[0]
+				b = clipped[1]
+			var direction := b - a
+			if direction.length() < 0.01:
+				continue
+			var normal := Vector2(-direction.y, direction.x).normalized() * half
+			var p0 := Vector3(a.x + normal.x, CANAL_Y, a.y + normal.y)
+			var p1 := Vector3(b.x + normal.x, CANAL_Y, b.y + normal.y)
+			var p2 := Vector3(b.x - normal.x, CANAL_Y, b.y - normal.y)
+			var p3 := Vector3(a.x - normal.x, CANAL_Y, a.y - normal.y)
+			for vertex in [p0, p2, p1, p0, p3, p2]:
+				tool.set_normal(Vector3.UP)
+				tool.set_uv(Vector2(vertex.x * 0.05, vertex.z * 0.05))
+				tool.add_vertex(vertex)
+			canal_count += 1
+			triangle_count += 2
+			if canal_count % ROADS_PER_CHUNK == 0:
+				_advance("water")
+	return canals.size()
 
 
 ## A ribbon of quads along each centreline, width from the road class. Segments
@@ -646,7 +897,17 @@ func _commit() -> void:
 		var mesh: ArrayMesh = tool.commit()
 		if mesh == null or mesh.get_surface_count() == 0:
 			continue
-		mesh.surface_set_material(0, _materials[String(_tool_material[key])])
+		var material_name := String(_tool_material[key])
+		if not _materials.has(material_name):
+			# Named, counted, and not drawn. The alternative is the default white
+			# material, which is a silent fallback: the frame looks like a design
+			# choice instead of a bug, and every building that picked this key is
+			# wrong for as long as nobody notices.
+			push_error("[osm] missing material '%s' for mesh %s in district %s" % [
+				material_name, key, String(_data.get("id", "?"))])
+			missing_materials += 1
+			continue
+		mesh.surface_set_material(0, _materials[material_name])
 		var node := MeshInstance3D.new()
 		node.name = "Osm_%s" % key
 		node.mesh = mesh

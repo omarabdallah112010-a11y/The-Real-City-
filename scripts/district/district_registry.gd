@@ -190,11 +190,15 @@ func load_district(district_id: String) -> Dictionary:
 	var path_to_file := String(meta.get("file", ""))
 	if path_to_file.is_empty() or not FileAccess.file_exists(path_to_file):
 		return {}
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path_to_file))
+	# Read once. The file used to be read a second time only to ask its length,
+	# which on a network volume is a whole round trip per district for a number
+	# that is already in hand.
+	var text := FileAccess.get_file_as_string(path_to_file)
+	var parsed: Variant = JSON.parse_string(text)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return {}
 	_loaded[district_id] = parsed
-	_bytes_loaded[district_id] = FileAccess.get_file_as_string(path_to_file).length()
+	_bytes_loaded[district_id] = text.length()
 	return parsed
 
 

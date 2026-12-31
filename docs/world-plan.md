@@ -518,3 +518,70 @@ To regenerate one area and see what changed, run steps 2 to 4 for that area
 alone and diff `world/districts/<area>_t*.json` against the committed files. If
 the manifest's SHA256 does not match the extract you are holding, the diff is
 telling you the map moved, not the converter.
+
+## Silent fallbacks, and the check that could not fail
+
+Four faults in one evening had the same shape: something asked for a value, did
+not get it, and carried on looking plausible.
+
+- The splitter kept a way only when its centroid was inside a city's circle, so
+  a road crossing mostly from outside was dropped whole - and the pass still
+  exited 0.
+- A world-clock test compared 6:00 with 18:00, mirror images about noon, so the
+  check could never pass and never said so.
+- Land rings were written in world metres instead of the district's local
+  metres. The section clip discarded every one of them, the layer drew nothing,
+  and one frame paid 1,041 ms for the privilege. The district still validated.
+- `Content.surface_material` loads albedo, normal and roughness with
+  `load(path)` and checks none of the three. A failed load leaves a material
+  with a bare tint, which reads as a pale design choice rather than a bug.
+
+The rule for this path, from now on: every load, every lookup and every map
+access either succeeds loudly or fails loudly. `osm_district._commit` now
+refuses a mesh whose material is missing, names the key and the district, and
+does not draw it - the alternative is the engine's default white, which is
+plausible enough to survive a review. `surface_material` still needs the same
+treatment for a null albedo texture.
+
+### The inspector that reported zero
+
+A dev shot (`scenes/corridor_shot.tscn`) walks the scene tree and prints every
+mesh near the camera. Three variants - `MeshInstance3D` by node position, plus
+`MultiMeshInstance3D`, plus transformed mesh bounds walking from the scene root
+- all reported "0 meshes within 1200 m" at cameras whose frames are visibly full
+of geometry. The reading was believed for two runs and produced one wrong
+conclusion (that a frame's white boxes were not district meshes at all).
+
+The fix that exposed it was not another variant, it was a control: run the same
+inspector against a frame whose contents are not in question, and print the
+total number of mesh nodes in the tree beside the near count. The control frame
+returned 0 mesh nodes in the whole tree, so the walk is broken and every earlier
+zero was meaningless.
+
+A check that can report zero without saying what it looked at is not a check.
+Print the total beside the count, print the camera's own position, and make a
+zero total print `BROKEN` rather than a number. Unresolved as of this writing:
+why the walk finds no mesh nodes at all. Do not build a cull on top of it until
+it can name a box.
+
+### Where the proxy question stands
+
+A Delta frame at 31.06E 30.89N shows untextured white boxes about 260 m from the
+camera. Every district within 1.2 km of that point has zero buildings in its own
+JSON (`corridor_t12_-223` 0 buildings / 205 road ways, `t13_-223` 0/67,
+`t12_-222` 0/63, `t13_-224` 0/102), which is a fact about the files and does not
+depend on the inspector. What draws the boxes is therefore still unknown, and
+the theory that they are a per-chunk proxy is unproven rather than disproven.
+The intended cull, when the box can be named: a proxy is never drawn inside a
+near radius whatever is loaded or loading, and the loaded-district rule only
+extends that to further distances - the near radius owns the case of a district
+that is still building, because a rule that does not consult load state cannot
+fall through to whichever check happens to run first.
+
+Next step for the inspector, so nobody re-derives it: the first line to print is
+not a count. Print the path of the root the walk started from, that root's child
+count, and `get_tree().current_scene`. A walk that reports zero mesh nodes in a
+tree that is rendering 25 chunks is almost certainly walking a different tree -
+started before the world root was added, or from a root that does not hold it -
+and one line of root identity says which. Until then, treat any count it prints
+as unverified.

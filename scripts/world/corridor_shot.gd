@@ -1,0 +1,132 @@
+extends Node3D
+
+## Dev tool: one frame of the streamed world from a given point, at a fixed
+## camera height, so two places can be compared without the camera being the
+## difference between them.
+##
+##   SHOT_X=67072 SHOT_Z=2560 SHOT_NAME=corridor_road xvfb-run -a \
+##     -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 \
+##     res://scenes/corridor_shot.tscn
+
+const RootScript := preload("res://scripts/world/world_root.gd")
+const OUT_DIR := "/downloads"
+const EYE_HEIGHT := 8.0
+const LOOK_AHEAD := 1400.0
+
+## Which node does a visible box belong to? Prints every mesh near the camera
+## with its path, its size and whether its material carries an albedo texture, so
+## "white building" can be traced to a district or to something that is not one.
+func _inspect(world, near: Vector3) -> void:
+	var found: Array = []
+	# From the scene root, not from the world node: a streamer that parents its
+	# chunks somewhere else would otherwise read as "0 meshes", which is exactly
+	# how this check lied the first time.
+	_walk(get_tree().root, near, found)
+	found.sort_custom(func(a, b): return a["dist"] < b["dist"])
+	# Written as it happens, not printed: a killed run has to leave its evidence
+	# behind. Every line is flushed, so a timeout costs nothing.
+	var log := FileAccess.open("/downloads/inspect.log", FileAccess.WRITE)
+	# The three numbers that make "0 within 1200 m" mean something: where the
+	# camera is, how many meshes exist at all, and how far the nearest one is.
+	# A check that can report zero without saying what it looked at is not a
+	# check, it is a coincidence.
+	var total := found.size()
+	print("[inspect] camera point %s, %d mesh nodes in the tree, %d within 1200 m" % [
+		str(near), total, _near_count(found, 1200.0)])
+	if log != null:
+		log.store_line("[inspect] camera point %s" % str(near))
+		log.store_line("[inspect] %d mesh nodes in the tree, %d within 1200 m" % [total, _near_count(found, 1200.0)])
+		for i in range(mini(5, total)):
+			log.store_line("[inspect] nearest %d: %6.0f m  %s  at %s" % [i + 1, found[i]["dist"],
+				found[i]["path"], str(found[i]["at"])])
+		log.flush()
+	if total == 0:
+		print("[inspect] BROKEN: the walk found no mesh nodes at all, so this check cannot say where the boxes come from")
+		if log != null:
+			log.store_line("[inspect] BROKEN: the walk found no mesh nodes at all")
+			log.flush()
+	for i in range(mini(14, found.size())):
+		var item: Dictionary = found[i]
+		var line := "%6.0f m  %-52s size %5.1f x %5.1f x %5.1f  tex %s  mat %s" % [
+			item["dist"], item["path"], item["size"].x, item["size"].y, item["size"].z,
+			str(item["texture"]), item["material"]]
+		print("[inspect] " + line)
+		if log != null:
+			log.store_line(line)
+			log.flush()
+
+
+func _near_count(found: Array, limit: float) -> int:
+	var count := 0
+	for item in found:
+		if float(item["dist"]) <= limit:
+			count += 1
+	return count
+
+
+func _walk(node: Node, near: Vector3, found: Array) -> void:
+	for child in node.get_children():
+		if child is MultiMeshInstance3D:
+			var multi := child as MultiMeshInstance3D
+			var mdist := multi.global_position.distance_to(near)
+			if multi.is_visible_in_tree():
+				var count := 0
+				if multi.multimesh != null:
+					count = multi.multimesh.instance_count
+				found.append({"dist": mdist, "path": str(multi.get_path()) + " [MultiMesh x%d]" % count,
+					"size": Vector3.ZERO, "texture": "multimesh", "material": "n/a", "at": multi.global_position})
+		if child is MeshInstance3D:
+			var instance := child as MeshInstance3D
+			if instance.mesh != null and instance.is_visible_in_tree():
+				# The node's position is not where its geometry is: a far-land mesh
+				# or a baked city proxy sits at the world origin and draws a box two
+				# hundred metres from the camera. Measure the transformed bounds.
+				var bounds: AABB = instance.global_transform * instance.mesh.get_aabb()
+				var dist := 0.0 if bounds.has_point(near) else bounds.get_center().distance_to(near)
+				var material: Material = instance.get_surface_material(0)
+				if material == null:
+					material = instance.material_override
+				var texture := "none"
+				var material_name := "null"
+				if material is StandardMaterial3D:
+					var standard := material as StandardMaterial3D
+					texture = "yes" if standard.albedo_texture != null else "NO"
+					material_name = "#%s" % standard.albedo_color.to_html(false)
+				found.append({"dist": dist, "path": str(instance.get_path()), "size": instance.mesh.get_aabb().size,
+					"texture": texture, "material": material_name})
+		_walk(child, near, found)
+
+
+func _ready() -> void:
+	var x := float(OS.get_environment("SHOT_X"))
+	var z := float(OS.get_environment("SHOT_Z"))
+	var name := OS.get_environment("SHOT_NAME")
+	var world = RootScript.new()
+	world.name = "WorldRoot"
+	add_child(world)
+	var player := Node3D.new()
+	player.name = "ShotPlayer"
+	add_child(player)
+	player.global_position = Vector3(x, 0.0, z)
+	world.attach_player(player)
+	var camera := Camera3D.new()
+	camera.fov = 65.0
+	camera.near = 0.5
+	camera.far = 20000.0
+	camera.current = true
+	add_child(camera)
+	for i in range(int(OS.get_environment("SHOT_SETTLE")) if OS.has_environment("SHOT_SETTLE") else 90):
+		await get_tree().process_frame
+	if OS.has_environment("SHOT_INSPECT"):
+		_inspect(world, Vector3(x, EYE_HEIGHT, z))
+	camera.global_position = Vector3(x - 260.0, EYE_HEIGHT, z)
+	camera.look_at(Vector3(x - 260.0 + LOOK_AHEAD, 2.0, z), Vector3.UP)
+	for i in range(4):
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	var path := "%s/%s.png" % [OUT_DIR, name]
+	image.save_png(path)
+	print("[shot] %s at %.0f, %.0f saved %s %dx%d, chunks=%d" % [name, x, z, path,
+		image.get_width(), image.get_height(), world.streamer.chunks.size()])
+	get_tree().quit(0)

@@ -59,6 +59,10 @@ M_PER_DEG_LAT = EARTH_RADIUS_M * DEG_TO_RAD
 # than it can place. Dropping it here instead, with a count printed, keeps
 # "declared" meaning "buildable" - which is what the sum guard asserts.
 MIN_FOOTPRINT_M2 = 0.25
+# The same argument for land, at a larger scale: a clipped field corner smaller
+# than this is clip debris, and a ring that small triangulates to a sliver the
+# eye reads as noise on the ground.
+MIN_GROUND_M2 = 400.0
 
 # Default storey height when a building says nothing. OSM rarely carries height
 # in this area, so this is a stated assumption, not a measurement.
@@ -254,7 +258,7 @@ def main():
     # recorded values if a copy has been stripped of the header.
     header = data.get("the_real_city", {})
     box = header.get("bounding_box_wgs84", {})
-    buildings, roads = [], []
+    buildings, roads, ground, canals = [], [], [], []
     skipped_rings = [0]
     slivers = [0]
     xs, zs = [], []
@@ -281,6 +285,27 @@ def main():
                 "levels": levels_of(tags),
                 "height_m": round(height_of(tags), 2),
                 "outline": [[round(x, 2), round(z, 2)] for x, z in points],
+            })
+        elif "landuse" in tags or "natural" in tags:
+            # Land, kept as the ring the map gives: fields, orchards, canals and
+            # the water. The renderer decides what a kind looks like; this only
+            # says where it is and what the map calls it.
+            points = repair_ring(points)
+            if len(points) < 3 or ring_area(points) < MIN_GROUND_M2:
+                continue
+            ground.append({
+                "id": "way/%d" % element["id"],
+                "kind": tags.get("landuse") or tags.get("natural"),
+                "outline": [[round(x, 2), round(z, 2)] for x, z in points],
+            })
+        elif "waterway" in tags:
+            # A canal, a drain, a river: the map draws them as lines and so does
+            # this. The renderer gives each kind its width; the converter only
+            # says where the line runs.
+            canals.append({
+                "id": "way/%d" % element["id"],
+                "kind": tags["waterway"],
+                "centreline": [[round(x, 2), round(z, 2)] for x, z in points],
             })
         elif "highway" in tags:
             road = {
@@ -377,6 +402,29 @@ def main():
             building["outline"] = [[round(x, 2), round(z, 2)] for x, z in clipped]
             kept_buildings.append(building)
         buildings = kept_buildings
+        trimmed_ground = 0
+        kept_ground = []
+        for area in ground:
+            clipped = clip_ring([tuple(p) for p in area["outline"]], rect)
+            clipped = repair_ring([[round(x, 2), round(z, 2)] for x, z in clipped])
+            if len(clipped) < 3 or ring_area(clipped) < MIN_GROUND_M2:
+                trimmed_ground += 1
+                continue
+            area["outline"] = [[round(x, 2), round(z, 2)] for x, z in clipped]
+            kept_ground.append(area)
+        ground = kept_ground
+        trimmed_canals = 0
+        kept_canals = []
+        for canal in canals:
+            pieces = clip_line([tuple(p) for p in canal["centreline"]], rect)
+            if not pieces:
+                trimmed_canals += 1
+                continue
+            for piece in pieces:
+                copy = dict(canal)
+                copy["centreline"] = [[round(x, 2), round(z, 2)] for x, z in piece]
+                kept_canals.append(copy)
+        canals = kept_canals
         trimmed_roads = 0
         kept_roads = []
         for road in roads:
@@ -391,9 +439,9 @@ def main():
                 copy["centreline"] = [[round(x, 2), round(z, 2)] for x, z in piece]
                 kept_roads.append(copy)
         roads = kept_roads
-        if trimmed_buildings or trimmed_roads:
-            print("[convert] clipped to the tile: %d buildings and %d road pieces touched the boundary" % (
-                trimmed_buildings, trimmed_roads))
+        if trimmed_buildings or trimmed_roads or trimmed_ground:
+            print("[convert] clipped to the tile: %d buildings, %d road pieces and %d land polygons touched the boundary" % (
+                trimmed_buildings, trimmed_roads, trimmed_ground))
         origin_x = (tx0 + tx1 + 1) * 0.5 * TILE_M
         origin_z = (tz0 + tz1 + 1) * 0.5 * TILE_M
         world_centre_x = round(origin_x, 6)
@@ -417,6 +465,13 @@ def main():
         b["outline"] = [[round(x - origin_x, 2), round(z - origin_z, 2)] for x, z in b["outline"]]
     for r in roads:
         r["centreline"] = [[round(x - origin_x, 2), round(z - origin_z, 2)] for x, z in r["centreline"]]
+    # Land makes the same move as the footprints. A ring left in world metres is
+    # 490 km from the origin, and the section clip then throws all of it away: the
+    # layer was built and drew nothing.
+    for g in ground:
+        g["outline"] = [[round(x - origin_x, 2), round(z - origin_z, 2)] for x, z in g["outline"]]
+    for c in canals:
+        c["centreline"] = [[round(x - origin_x, 2), round(z - origin_z, 2)] for x, z in c["centreline"]]
     if ORIGIN_MODE == "content":
         # The content anchor is the centre of the box, so re-centring once after
         # the first shift is a no-op apart from the centimetre rounding. It is
@@ -430,6 +485,10 @@ def main():
             b["outline"] = [[round(x - again_x, 2), round(z - again_z, 2)] for x, z in b["outline"]]
         for r in roads:
             r["centreline"] = [[round(x - again_x, 2), round(z - again_z, 2)] for x, z in r["centreline"]]
+        for g in ground:
+            g["outline"] = [[round(x - again_x, 2), round(z - again_z, 2)] for x, z in g["outline"]]
+        for c in canals:
+            c["centreline"] = [[round(x - again_x, 2), round(z - again_z, 2)] for x, z in c["centreline"]]
     xs = [p[0] for b in buildings for p in b["outline"]]
     zs = [p[1] for b in buildings for p in b["outline"]]
     if ORIGIN_MODE == "tile":
@@ -492,6 +551,8 @@ def main():
         "road_class_counts": classes,
         "roads": roads,
         "buildings": buildings,
+        "ground": ground,
+        "canals": canals,
     }
     if PRIORITY != "":
         district["priority"] = int(PRIORITY)

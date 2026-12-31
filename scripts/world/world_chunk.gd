@@ -47,14 +47,30 @@ var district_step_usec: int = 0
 ## pending_district until the last piece is committed, and the builder is only
 ## attached then, so nothing pops in half-built.
 var pending_district: bool = false
+## A section can be prepared without being started: the streamer allows one
+## section start per frame, because the setup (materials, ground plate, and the
+## bucket pass over every footprint and road segment) is not inside the slice
+## budget. Prepared sections wait in the streamer's incomplete queue and are
+## started one per frame, so the frame that first asks for a district pays for one
+## district and never for twenty-five.
+var _pending_started: bool = true
+var _pending_font: Font = null
 var _pending_builder = null
 var _pending_section_id := ""
 var _pending_data: Dictionary = {}
 
 
+## True when this chunk holds a prepared section that has not paid its setup yet.
+func needs_section_start() -> bool:
+	return _pending_builder != null and not _pending_started
+
+
 func step_district(budget_usec: int) -> bool:
 	if _pending_builder == null:
 		return true
+	if not _pending_started:
+		_pending_started = true
+		_pending_builder.begin_build(_pending_data, GROUND_OFFSET + FOOT_STAND_OFFSET, _pending_font)
 	if _pending_builder.step_build(budget_usec):
 		_finish_district()
 		return true
@@ -88,12 +104,14 @@ var district_batches: int = 0
 var district_buildings: int = 0
 var district_landmarks: int = 0
 var district_has_font: bool = false
+## Which part of build() the time went to, so the worst chunk can be named.
+var build_part: String = ""
 
 var _building_near: MultiMeshInstance3D = null
 var _building_far: MultiMeshInstance3D = null
 
 
-func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level: int) -> void:
+func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level: int, start_section: bool = true) -> void:
 	var started := Time.get_ticks_usec()
 	coords = p_coords
 	world_seed = p_world_seed
@@ -101,8 +119,9 @@ func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level:
 	# single-tile districts in the tree the section is the whole district at
 	# offset zero, so nothing about them changes.
 	if districts != null and districts.has_section(p_coords):
-		_build_district(p_coords, p_world_seed, districts.section_for(p_coords))
+		_build_district(p_coords, p_world_seed, districts.section_for(p_coords), start_section)
 		build_usec = Time.get_ticks_usec() - started
+		build_part = "district"
 		return
 	lod = lod_level
 	region_id = String(region.get("id", "unknown"))
@@ -117,10 +136,13 @@ func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level:
 	match lod:
 		Lod.DETAIL:
 			_build_detail(rng, amplitude, density)
+			build_part = "detail"
 		Lod.COARSE:
 			_build_coarse(rng, amplitude, density)
+			build_part = "coarse"
 		_:
 			_build_standin(amplitude)
+			build_part = "standin"
 	build_usec = Time.get_ticks_usec() - started
 
 
@@ -135,7 +157,7 @@ func set_building_lod(level: int) -> void:
 		_building_far.visible = level == 1
 
 
-func _build_district(p_coords: Vector2i, p_world_seed: int, section: Dictionary) -> void:
+func _build_district(p_coords: Vector2i, p_world_seed: int, section: Dictionary, start_section: bool = true) -> void:
 	# The payload is loaded on demand and released when the last section using it
 	# is freed, so a city does not hold every district's JSON in memory.
 	var district_data: Dictionary = districts.load_district(String(section.get("id", ""))) if districts.has_method("load_district") else section.get("district", {})
@@ -182,10 +204,15 @@ func _build_district(p_coords: Vector2i, p_world_seed: int, section: Dictionary)
 	elif offset != Vector2.ZERO:
 		push_error("district %s has a non-zero section offset but builder %s cannot build sections" % [
 			district_id, String(district_data.get("builder", "?"))])
-	builder.begin_build(district_data, GROUND_OFFSET + FOOT_STAND_OFFSET, font)
 	_pending_builder = builder
 	_pending_section_id = String(section.get("id", ""))
 	_pending_data = district_data
+	_pending_font = font
+	_pending_started = start_section
+	if not start_section:
+		pending_district = true
+		return
+	builder.begin_build(district_data, GROUND_OFFSET + FOOT_STAND_OFFSET, font)
 	# One step here pays for the setup and the first slice; the rest lands in the
 	# next frames through step_district. With a budget of 0 it finishes now, which
 	# is what the probes and the tests get.

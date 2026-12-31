@@ -34,6 +34,12 @@ const WorldChunkScript := preload("res://scripts/world/world_chunk.gd")
 
 const TILE := WorldChunkScript.TILE_SIZE
 const SETTLE_FRAMES := 30
+## A load is measured, not waited out. The settle is a number a player never
+## experiences - they experience the load - so the first bubble is timed frame by
+## frame until the streamer has been quiet for ten frames, with a cap so a world
+## that never settles still reports instead of hanging.
+const LOAD_CAP_FRAMES := 900
+const QUIET_FRAMES := 10
 const STEP_M := 0.5            ## metres advanced per simulated frame
 const SPEED_MPS := 30.0        ## a car, not a walk: 2 km of street is the point
 const FRAME_BUDGET_MS := 16.7  ## one frame at 60 Hz
@@ -46,6 +52,25 @@ var failures: PackedStringArray = PackedStringArray()
 var samples: Array = []
 var boundary_frames: Array = []
 var _walk_direction := Vector3(1.0, 0.0, 0.0)
+var _peak_memory := 0
+## Every perf line goes to a file as well as to stdout, flushed as it is written.
+## Redirecting stdout to a file makes the engine block-buffer it, so a run that is
+## killed leaves nothing behind and "no output" cannot be told apart from "never
+## started". That cost three runs before this existed.
+const LOG_PATH := "/downloads/walk.log"
+var _log_file: FileAccess = null
+var load_worst_ms := 0.0
+var load_frames := 0
+var load_over_budget := 0
+
+
+func _perf(line: String) -> void:
+	print(line)
+	if _log_file == null:
+		_log_file = FileAccess.open(LOG_PATH, FileAccess.WRITE)
+	if _log_file != null:
+		_log_file.store_line(line)
+		_log_file.flush()
 
 
 func _ready() -> void:
@@ -79,9 +104,9 @@ func _ready() -> void:
 		player.global_position = world.spawn_point
 	var load_started := Time.get_ticks_usec()
 	world.attach_player(player)
-	await _settle(SETTLE_FRAMES)
+	await _load_until_quiet()
 	var initial_ms := float(Time.get_ticks_usec() - load_started) / 1000.0
-	print("[perf] the first bubble cost %.1f ms of wall clock across %d frames, worst single tick %.1f ms" % [
+	_perf("[perf] the first bubble cost %.1f ms of wall clock across %d frames, worst single tick %.1f ms" % [
 		initial_ms, SETTLE_FRAMES, float(world.streamer.max_tick_usec) / 1000.0])
 
 	var start_tile := _tile_of(player.global_position)
@@ -96,6 +121,8 @@ func _ready() -> void:
 	var loads_before: int = world.streamer.loads_total
 	var unloads_before: int = world.streamer.unloads_total
 	var distance := TILE * 2.2
+	if OS.has_environment("OSM_WALK_METRES"):
+		distance = float(OS.get_environment("OSM_WALK_METRES"))
 	if seam_walk:
 		distance = 1200.0
 	var crossings := await _walk(distance)
@@ -104,7 +131,7 @@ func _ready() -> void:
 
 	print("[walk] frames=%d distance=%.0f m tile crossings=%d" % [samples.size(), STEP_M * samples.size(), crossings])
 	print("[walk] chunk loads=%d unloads=%d during the walk" % [loads_after - loads_before, unloads_after - unloads_before])
-	print("[perf] worst frame %.2f ms | p99 %.2f ms | median %.2f ms | mean %.2f ms | frames over %.1f ms: %d of %d" % [
+	_perf("[perf] worst frame %.2f ms | p99 %.2f ms | median %.2f ms | mean %.2f ms | frames over %.1f ms: %d of %d" % [
 		_worst(), _percentile(0.99), _percentile(0.5), _mean(), FRAME_BUDGET_MS, _over(FRAME_BUDGET_MS), samples.size()])
 	# Where the worst frame happened, not just how bad it was: a cold first
 	# bubble and a recurring load cost are different problems, and the index is
@@ -113,17 +140,22 @@ func _ready() -> void:
 	for i in range(samples.size()):
 		if float(samples[i]) > float(samples[worst_index]):
 			worst_index = i
-	print("[perf] the worst frame was number %d of %d, %.1f m into the walk" % [
+	_perf("[perf] the worst frame was number %d of %d, %.1f m into the walk" % [
 		worst_index, samples.size(), float(worst_index) * STEP_M])
-	print("[perf] frames over %.1f ms: %d | over %.1f ms: %d | over %.1f ms: %d" % [
+	# Peak memory, because the failure that matters most is invisible in a frame
+	# time: four copies of one district's payload per block is a fast frame and a
+	# dead process two kilometres later.
+	_perf("[perf] peak static memory %.1f MB, static memory now %.1f MB" % [
+		float(_peak_memory) / 1048576.0, float(Performance.get_monitor(Performance.MEMORY_STATIC)) / 1048576.0])
+	_perf("[perf] frames over %.1f ms: %d | over %.1f ms: %d | over %.1f ms: %d" % [
 		FRAME_BUDGET_MS, _over(FRAME_BUDGET_MS), HITCH_MS, _over(HITCH_MS), 50.0, _over(50.0)])
 	if not boundary_frames.is_empty():
 		var worst_boundary := 0.0
 		for value in boundary_frames:
 			worst_boundary = maxf(worst_boundary, float(value))
-		print("[perf] the %d frames that loaded a new tile column: worst %.2f ms, mean %.2f ms" % [
+		_perf("[perf] the %d frames that loaded a new tile column: worst %.2f ms, mean %.2f ms" % [
 			boundary_frames.size(), worst_boundary, _mean_of(boundary_frames)])
-	print("[perf] streamer's own worst tick %.2f ms, total build %.1f ms" % [
+	_perf("[perf] streamer's own worst tick %.2f ms, total build %.1f ms" % [
 		float(world.streamer.max_tick_usec) / 1000.0, float(world.streamer.total_build_usec) / 1000.0])
 
 	_check("the walk crossed at least two tile boundaries", crossings >= 2, "(%d crossings)" % crossings)
@@ -159,14 +191,14 @@ func _ready() -> void:
 			_percentile(0.99), FRAME_BUDGET_MS, _worst(), _over(FRAME_BUDGET_MS)])
 
 	print("")
-	print("checks=%d failures=%d" % [checks, failures.size()])
+	_perf("checks=%d failures=%d" % [checks, failures.size()])
 	if failures.is_empty():
-		print("RESULT: PASS")
+		_perf("RESULT: PASS")
 		get_tree().quit(0)
 	else:
 		for failure in failures:
 			print("FAILED: %s" % failure)
-		print("RESULT: FAIL")
+		_perf("RESULT: FAIL")
 		get_tree().quit(1)
 
 
@@ -192,7 +224,40 @@ func _walk(distance_m: float) -> int:
 				tile, STEP_M * float(i), frame_ms])
 			last_tile = tile
 		samples.append(frame_ms)
+		_peak_memory = maxi(_peak_memory, int(Performance.get_monitor(Performance.MEMORY_STATIC)))
 	return crossings
+
+
+## Time the load frame by frame until the streamer has been quiet for
+## QUIET_FRAMES frames. Reports the worst frame, how many frames the load took,
+## how long it took in wall clock and how many frames went over budget - the four
+## numbers that say whether a dense crossing streams acceptably.
+func _load_until_quiet() -> void:
+	var started := Time.get_ticks_usec()
+	var quiet := 0
+	var previous_loads: int = world.streamer.loads_total
+	while load_frames < LOAD_CAP_FRAMES:
+		var before := Time.get_ticks_usec()
+		await get_tree().process_frame
+		var frame_ms := float(Time.get_ticks_usec() - before) / 1000.0
+		load_frames += 1
+		load_worst_ms = maxf(load_worst_ms, frame_ms)
+		if frame_ms > FRAME_BUDGET_MS:
+			load_over_budget += 1
+		var loads_now: int = world.streamer.loads_total
+		if frame_ms <= FRAME_BUDGET_MS and loads_now == previous_loads:
+			quiet += 1
+		else:
+			quiet = 0
+		previous_loads = loads_now
+		if quiet >= QUIET_FRAMES:
+			break
+	var total_ms := float(Time.get_ticks_usec() - started) / 1000.0
+	_perf("[load] %d frames to quiet, %.1f ms of wall clock, worst frame %.1f ms, %d frames over %.1f ms, chunks %d" % [
+		load_frames, total_ms, load_worst_ms, load_over_budget, FRAME_BUDGET_MS, world.streamer.chunks.size()])
+	_perf("[load] worst single chunk build %.1f ms in part '%s' at tile %s, section starts allowed per frame %d" % [
+		float(world.streamer.max_chunk_build_usec) / 1000.0, String(world.streamer.max_chunk_build_part),
+		str(world.streamer.max_chunk_build_coords), int(world.streamer.MAX_SECTION_STARTS)])
 
 
 func _settle(frames: int) -> void:

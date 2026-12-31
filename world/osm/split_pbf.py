@@ -163,7 +163,15 @@ class Splitter(osmium.SimpleHandler):
 
     def way(self, w):
         tags = w.tags
-        if "building" not in tags and "highway" not in tags:
+        # Land is what the corridor is mostly made of: fields, orchards, canals
+        # and the Nile's green edge. Without these ways a tile outside a city is
+        # a road across nothing, which is exactly what the world looked like.
+        # Water is a line in this extract: the Delta's irrigation network is
+        # mapped as waterway=canal, not as natural=water areas. Without these
+        # ways the single most Egyptian thing in the file is invisible.
+        if ("building" not in tags and "highway" not in tags
+                and "landuse" not in tags and "natural" not in tags
+                and "waterway" not in tags):
             return
         try:
             geometry = [[n.lon, n.lat] for n in w.nodes]
