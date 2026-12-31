@@ -133,17 +133,18 @@ func _build_district(p_coords: Vector2i, p_world_seed: int, section: Dictionary)
 	if ResourceLoader.exists(DISTRICT_FONT_PATH):
 		font = load(DISTRICT_FONT_PATH)
 	district_has_font = font != null
-	# A builder that can emit one tile's worth of a district does so; the node is
-	# then offset back so the section lands in its own tile. A builder that cannot
-	# is only ever asked for the home section, where the offset is zero, and the
-	# whole district is the section.
+	# Section-capable builders must be sectioned even when a district occupies
+	# only one tile: its exact geographic anchor is generally not the tile
+	# centre, so the one section still needs a non-zero offset. The builder is
+	# translated back by that offset so local (0, 0) lands on its real anchor.
+	# Non-section builders (the authored Corniche blockout) keep their existing
+	# zero-offset, home-tile behaviour.
 	var section_capable: bool = builder.has_method("supports_sections") and builder.supports_sections()
-	var multi_tile: bool = int(section.get("tile_count", 1)) > 1
-	if section_capable and multi_tile:
+	if section_capable:
 		builder.set_section(offset, TILE_SIZE)
 		builder.position = Vector3(-offset.x, 0.0, -offset.y)
 	elif offset != Vector2.ZERO:
-		push_error("district %s spans tiles but its builder %s cannot build a section" % [
+		push_error("district %s has a non-zero section offset but builder %s cannot build sections" % [
 			district_id, String(district_data.get("builder", "?"))])
 	builder.build(district_data, GROUND_OFFSET + FOOT_STAND_OFFSET, font)
 	add_child(builder)
