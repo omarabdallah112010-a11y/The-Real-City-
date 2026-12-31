@@ -56,6 +56,10 @@ def height_of(tags):
 
 def main():
     data = json.load(open(SRC))
+    # The credit and the extent travel with the data itself; fall back to the
+    # recorded values if a copy has been stripped of the header.
+    header = data.get("the_real_city", {})
+    box = header.get("bounding_box_wgs84", {})
     buildings, roads = [], []
     xs, zs = [], []
     for element in data.get("elements", []):
@@ -113,7 +117,8 @@ def main():
             "query": QUERY,
             "extract_timestamp": EXTRACT_TS,
             "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
-            "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+            "attribution": header.get("attribution", "© OpenStreetMap contributors, available under the Open Database License (ODbL)."),
+            "bounding_box_wgs84": box,
             "converted_by": "world/osm/build_district.py",
         },
         "extent_m": {"x": round(max_x - min_x, 1), "z": round(max_z - min_z, 1)},
