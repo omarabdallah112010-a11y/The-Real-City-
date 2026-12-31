@@ -123,3 +123,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: only one surface is real PBR so far; pavement, stone, walls, buildings, cars and palms are still procedural. Texture memory on a phone has not been measured. Poly Haven's licence is CC0 for the files themselves; the `SOURCE.md` records that, but no separate licence file ships inside the pack, so `SOURCE.md` is the licence record.
 - Next: pavement and stone PBR sets from the same source, then CC0 building/car/palm models (glTF), then the small detail pass.
 - Coordination needed: none.
+
+### 2026-12-31 — Instinct — Stage 2, second slice: CC0 concrete pavement
+
+- Status: committed
+- Work: added `assets/textures/concrete_pavement/` — Poly Haven `concrete_pavement`, 1k albedo + OpenGL normal + roughness, with `SOURCE.md` recording the asset page, download URLs and the CC0 1.0 licence. The pavement and kerb surface in `scripts/district/asset_street.gd` now uses the real set (uv 43 x 2, normal scale 0.8) instead of the procedural grain. Road was already converted in the previous commit; the procedural material remains as the fallback for surfaces with no real set.
+- Commit: see the commit carrying this entry
+- Checks: `--import` clean; `res://scenes/street_demo.tscn` → 9/9 checks, exit 0, 24 buildings, 33,506 triangles, 69 draw calls, 9 merged surfaces. Pavement joints and slab variation visible in `docs/screenshots/street_level.png` from the same camera as every earlier comparison shot.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes. Android hardware — **no**.
+- Limitations: stone/wall surfaces are still procedural; the pavement texture is 1k stretched over a 12 m wide strip, so it repeats about every 6 m and will need a larger tile or a second detail texture. Poly Haven has no separate licence file inside the download, so `SOURCE.md` is the licence record.
+- Next: stone/wall PBR set, then CC0 glTF models (buildings, car, palm) from Quaternius/ambientCG with per-pack licence files.
+- Coordination needed: none.

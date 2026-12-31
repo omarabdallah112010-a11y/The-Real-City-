@@ -241,7 +241,11 @@ func _build_road() -> void:
 		slab.size = Vector2(LENGTH, PAVEMENT + BUILDING_SETBACK + 3.0)
 		pavement.mesh = slab
 		pavement.position = Vector3(0.0, base_y + 0.11, side * (ROAD_HALF + (PAVEMENT + BUILDING_SETBACK + 3.0) * 0.5))
-		pavement.material_override = _surface_material(Color("#d8cfba"), 1.0, 0.0, 57, 2.5, 6)
+		pavement.material_override = _pbr_surface_material(
+			"res://assets/textures/concrete_pavement/concrete_pavement_diff_1k.jpg",
+			"res://assets/textures/concrete_pavement/concrete_pavement_nor_gl_1k.jpg",
+			"res://assets/textures/concrete_pavement/concrete_pavement_rough_1k.jpg",
+			Vector2(43.0, 2.0), 0.8)
 		add_child(pavement)
 		draw_calls += 1
 		triangle_count += 2
