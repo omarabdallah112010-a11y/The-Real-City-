@@ -50,6 +50,17 @@ func _ready() -> void:
 	_set_visible(awnings, false)
 	await _measure("awnings hidden")
 	_set_visible(awnings, true)
+	# Only buildings and palms cast: everything else is railings, bollards,
+	# awnings and street furniture whose shadow nobody will miss.
+	var turned_off := 0
+	for node in _all(self):
+		if node is MultiMeshInstance3D:
+			var name := String(node.name)
+			if not (name.begins_with("Buildings") or name.begins_with("Palms")):
+				(node as MultiMeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				turned_off += 1
+	print("[probe] shadow casting left on buildings and palms only (%d batches off)" % turned_off)
+	await _measure("buildings+palms only")
 	_audit_textures()
 	get_tree().quit(0)
 
