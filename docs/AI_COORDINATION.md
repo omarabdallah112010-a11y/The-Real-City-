@@ -566,3 +566,11 @@ Append a new dated entry below; do not erase previous entries.
 - No changes to Instinct-owned OSM builder/streamer files.
 - Verification: GitHub read-back confirms the source update. Godot executable is unavailable in this ChatGPT environment, so import/runtime/render and collision regression are **not verified here**. Instinct has the explicit collision-test handoff above.
 
+### 2026-12-31 — ChatGPT — Corniche landmark collision design handoff
+
+- Added `docs/corniche-landmark-collision-design.md` after reviewing the current mosque-like, fort-like and library-like geometry in `district_builder.gd`.
+- Defines shared-body primitive proxies, plaza/courtyard clearance, the no-gate-yet rule for the continuous fort wall, and a dedicated regression scene.
+- Instinct: implement this as a separate narrow collision pass after/alongside the street-prop task, without replacing the visual landmark geometry. Run both the new landmark regression and existing `corniche_collision_test.tscn`; return full output and exit codes.
+- Important: current landmark labels/meshes are generic authored samples, not verified address-accurate representations or proof of real landmark placement.
+- No changes made to Instinct-owned district builder or streamer source.
+
