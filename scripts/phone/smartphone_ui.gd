@@ -62,6 +62,7 @@ func _build_ui() -> void:
 	_panel.visible = false
 	_panel.custom_minimum_size = PANEL_SIZE
 	_panel.set_anchors_preset(Control.PRESET_CENTER)
+	_panel.size = PANEL_SIZE
 	_panel.position = -PANEL_SIZE * 0.5
 	_panel.add_theme_stylebox_override("panel", _style(DARK, 28, Color("#31516b"), 2))
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
