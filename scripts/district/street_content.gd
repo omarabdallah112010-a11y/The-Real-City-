@@ -91,7 +91,8 @@ class MeshBuilder:
 # --- materials -------------------------------------------------------------
 
 ## A real CC0 PBR surface set. `uv` is the tile count across the surface.
-static func surface_material(set_name: String, uv: Vector2, normal_strength: float = 0.8) -> StandardMaterial3D:
+static func surface_material(set_name: String, uv: Vector2, normal_strength: float = 0.8,
+		anisotropic: bool = true) -> StandardMaterial3D:
 	var set_data: Dictionary = SURFACES.get(set_name, SURFACES["asphalt"])
 	var material := StandardMaterial3D.new()
 	material.albedo_texture = load(String(set_data["albedo"]))
@@ -102,14 +103,19 @@ static func surface_material(set_name: String, uv: Vector2, normal_strength: flo
 	material.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GRAYSCALE
 	material.roughness = 1.0
 	material.uv1_scale = Vector3(uv.x, uv.y, 1.0)
-	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	# Anisotropic sampling across a large ground plate is a software-rasteriser
+	# killer: a 1.5 km plate at a 60x uv scale stalls the frame indefinitely with
+	# it on and renders immediately with it off. It buys nothing on a surface seen
+	# from above, so ground plates ask for it off.
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC \
+		if anisotropic else BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	return material
 
 
 ## Plaster for building walls: one CC0 set, tinted per building so a street
 ## keeps several tones without several texture sets.
-static func wall_material(tint: Color, uv: float = 3.0) -> StandardMaterial3D:
-	var material := surface_material("plaster", Vector2(uv, uv), 0.5)
+static func wall_material(tint: Color, uv: float = 3.0, anisotropic: bool = true) -> StandardMaterial3D:
+	var material := surface_material("plaster", Vector2(uv, uv), 0.5, anisotropic)
 	material.albedo_color = tint
 	material.roughness = 1.0
 	return material

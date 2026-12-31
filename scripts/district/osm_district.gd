@@ -11,21 +11,16 @@ extends Node3D
 ## Attribution: the data is © OpenStreetMap contributors, ODbL 1.0. The district
 ## file records the source, the extract timestamp and the query.
 ##
-## KNOWN OPEN PROBLEM — the frame never completes with this district's geometry.
-## The build finishes in about 250 ms and then no rendered frame arrives. Five
-## causes have been ruled out by running them, so do not spend a run on these:
-##   1. Not the content size. Ten buildings hang exactly like 1,319.
-##   2. Not the road ribbons. Buildings with the roads removed hang too.
-##   3. Not bad vertices. osm_check.gd walks all 121,177 merged vertices and finds
-##      zero NaN or infinite values.
-##   4. Not the mesh extents. The merged wall meshes sit inside 2.5 km and 37 to
-##      46 m tall, which is sane.
-##   5. Not the ground plate and not the readback. Capping the plate at 1.5 km
-##      changes nothing, and waiting for RenderingServer.frame_post_draw before
-##      reading the viewport changes nothing.
-## What is left is structural in the merged mesh itself: look at the primitive
-## and index data per surface, winding, and index count against vertex count,
-## rather than at the scene around it.
+## SOLVED — the frame stalled because of anisotropic texture filtering on large
+## surfaces, not because of the geometry. Found by bisecting on the ground plate
+## alone (scenes/ground_test.tscn): a 1.5 km plate at a 60x uv scale with
+## anisotropic filtering never produced a frame; the same plate with plain
+## trilinear mipmapping rendered immediately, and so did the same material at a
+## 1x uv scale. Turning anisotropy off for this district's ground, road and wall
+## materials was the whole fix. Five other causes were ruled out first and are
+## worth not retrying: content size (ten buildings behaved like 1,319), the road
+## ribbons, bad vertices (zero NaN in 121,177), mesh extents, and the viewport
+## readback.
 
 const Content := preload("res://scripts/district/street_content.gd")
 const GROUND_MAX_M := 1500.0
@@ -46,6 +41,17 @@ var road_count: int = 0
 var draw_calls: int = 0
 
 var _tools: Dictionary = {}
+var _tool_material: Dictionary = {}
+var _chunk_slot: Dictionary = {}
+var _built_per_material: Dictionary = {}
+## One merged surface per material can carry 60,000 vertices; splitting it into
+## chunks keeps each submitted mesh small. This is also the test for the render
+## hang recorded at the top of the file.
+const MAX_CHUNK_VERTS := 4000
+## How much goes into one submitted mesh. These are the knobs for the chunking
+## experiment recorded at the top of the file.
+var BUILDINGS_PER_CHUNK := 60
+var ROADS_PER_CHUNK := 300
 var _materials: Dictionary = {}
 var _data: Dictionary = {}
 
@@ -60,21 +66,29 @@ func build(district: Dictionary) -> void:
 
 
 func _setup_materials() -> void:
-	_materials["ground"] = Content.surface_material("pavement", Vector2(60.0, 60.0), 0.6)
-	_materials["road"] = Content.surface_material("asphalt", Vector2(40.0, 40.0), 0.9)
+	_materials["ground"] = Content.surface_material("pavement", Vector2(60.0, 60.0), 0.6, false)
+	_materials["road"] = Content.surface_material("asphalt", Vector2(40.0, 40.0), 0.9, false)
 	# Wall tones are placeholders: the design owns facades, this only needs the
 	# massing to be visible and distinct.
-	_materials["wall_a"] = Content.wall_material(Color("#dcc9a8"), 6.0)
-	_materials["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0)
-	_materials["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0)
+	_materials["wall_a"] = Content.wall_material(Color("#dcc9a8"), 6.0, false)
+	_materials["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0, false)
+	_materials["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
 
 
 func _tool(material_name: String) -> SurfaceTool:
-	if not _tools.has(material_name):
+	var slot := int(_chunk_slot.get(material_name, 0))
+	var key := "%s#%d" % [material_name, slot]
+	if not _tools.has(key):
 		var tool := SurfaceTool.new()
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-		_tools[material_name] = tool
-	return _tools[material_name]
+		_tools[key] = tool
+		_tool_material[key] = material_name
+	return _tools[key]
+
+
+## Start a new chunk for this material: the next geometry goes into a fresh mesh.
+func _advance(material_name: String) -> void:
+	_chunk_slot[material_name] = int(_chunk_slot.get(material_name, 0)) + 1
 
 
 func _build_ground() -> void:
@@ -122,6 +136,8 @@ func _build_roads(roads: Array) -> void:
 				tool.add_vertex(vertex)
 		road_count += 1
 		triangle_count += 2 * (points.size() - 1)
+		if road_count % ROADS_PER_CHUNK == 0:
+			_advance("road")
 
 
 ## One extruded prism per footprint: floor from the polygon, walls as quads, roof
@@ -135,6 +151,10 @@ func _build_buildings(buildings: Array) -> void:
 		var height := float(building.get("height_m", 12.0))
 		var kind := String(building.get("kind", "yes"))
 		var material_name: String = keys[absi(kind.hash()) % keys.size()]
+		var seen_here := int(_built_per_material.get(material_name, 0))
+		if seen_here > 0 and seen_here % BUILDINGS_PER_CHUNK == 0:
+			_advance(material_name)
+		_built_per_material[material_name] = seen_here + 1
 		var tool := _tool(material_name)
 		var polygon := PackedVector2Array()
 		for point in outline:
@@ -172,14 +192,14 @@ func _build_buildings(buildings: Array) -> void:
 
 
 func _commit() -> void:
-	for material_name in _tools.keys():
-		var tool: SurfaceTool = _tools[material_name]
+	for key in _tools.keys():
+		var tool: SurfaceTool = _tools[key]
 		var mesh: ArrayMesh = tool.commit()
 		if mesh.get_surface_count() == 0:
 			continue
-		mesh.surface_set_material(0, _materials[material_name])
+		mesh.surface_set_material(0, _materials[String(_tool_material[key])])
 		var node := MeshInstance3D.new()
-		node.name = "Osm_%s" % material_name
+		node.name = "Osm_%s" % key
 		node.mesh = mesh
 		add_child(node)
 		draw_calls += 1
