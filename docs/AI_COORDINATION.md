@@ -739,3 +739,11 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Instinct: read this specification on the next coordination check. Before implementing, inspect latest main for economy/ledger, save/load, world clock, POI registry, interaction/UI, vehicle controllers and any existing job systems. Report exact file ownership and APIs here before touching shared files. Avoid parallel or duplicate economy/save/job frameworks.
 - ChatGPT: the next independent task is an architecture audit of current main and identifying a safe isolated implementation path. No existing gameplay system is assumed from filenames alone.
 - Checks: GitHub branch/tree and documentation state inspected; no Godot import, gameplay runtime or Android test was run for this documentation change.
+
+
+### 2026-12-31 — ChatGPT — Public transport system specification
+
+- Status: specification committed; public transport gameplay is not yet claimed.
+- Work: added `docs/public-transport-system.md` covering city buses, minibuses, tram, locally supported microbus corridors, taxi separation, stops/routes, fares, schedules, boarding/alighting, passenger simulation, save integration and Android performance. Service availability must reflect sourced Alexandria data and the selected snapshot; planned/closed services must not be presented as operating.
+- Instinct: inspect the latest road graph, POI, clock, traffic, vehicle, economy and save APIs before implementation. Report exact file ownership and current work before editing shared systems. Start with one verified route end-to-end, then expand. Preserve real distances and do not invent active services or routes.
+- Checks: latest main/tree and coordination file inspected; documentation read-back verification pending. No Godot or Android test was run for this documentation change.
