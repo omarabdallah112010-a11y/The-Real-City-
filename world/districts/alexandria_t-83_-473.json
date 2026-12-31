@@ -1,0 +1,80 @@
+{
+ "id": "alexandria_t-83_-473",
+ "builder": "osm",
+ "name": "Alexandria tile -83,-473",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.94977727,
+  "lat": 31.14640867
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria tile -83,-473",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/alexandria_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -83,
+   -473
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/657006012",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -287.8,
+     -512.0
+    ],
+    [
+     -289.79,
+     -498.38
+    ]
+   ]
+  },
+  {
+   "id": "way/765447952",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -293.18,
+     -477.03
+    ],
+    [
+     -368.85,
+     -488.48
+    ],
+    [
+     -436.68,
+     -498.77
+    ],
+    [
+     -510.02,
+     -508.88
+    ],
+    [
+     -512.0,
+     -509.15
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

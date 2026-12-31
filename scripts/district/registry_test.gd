@@ -47,12 +47,20 @@ func _check_real_index() -> void:
 	var registry = Registry.new()
 	_ok(registry.load_all(), "the committed index loads")
 	_ok(registry.load_errors.is_empty(), "the committed index loads without errors: %s" % str(registry.load_errors))
-	_ok(registry.ids().size() == 3, "three districts are indexed: %s" % str(registry.ids()))
-	# The corniche is authored and single-tile; the two OSM districts are real
-	# geography and cover many tiles. Both kinds have to resolve here.
-	var corniche_sections := registry.tiles_of("alexandria_corniche").size()
-	_ok(corniche_sections == 1, "the authored corniche is one tile (%d)" % corniche_sections)
-	_ok(registry.tiles_of("alexandria_central").size() > 1, "the real district covers many tiles (%d)" % registry.tiles_of("alexandria_central").size())
+	# The world is a city of 1 km tile districts. Alexandria is 104 of them, the
+	# two hand-run districts keep the ground the city does not reach, and the
+	# authored corniche blockout is fully superseded by the city: its tiles are
+	# real OSM data now, so it is deliberately not indexed.
+	var city := 0
+	for district_id in registry.ids():
+		if String(district_id).begins_with("alexandria_t"):
+			city += 1
+	_ok(city >= 100, "the city's tile districts are indexed (%d)" % city)
+	_ok(registry.ids().size() == city + 2, "the city plus the two hand-run districts, and nothing else: %d" % registry.ids().size())
+	_ok(registry.tiles_of("alexandria_corniche").is_empty(),
+		"the authored corniche yields its tile to the city rather than drawing over it (%d)" % registry.tiles_of("alexandria_corniche").size())
+	_ok(registry.tiles_of("alexandria_central").size() > 1, "the hand-run district keeps the ground the city does not cover (%d tiles)" % registry.tiles_of("alexandria_central").size())
+	_ok(registry.tiles_of("alexandria_sidigaber").size() > 0, "Sidi Gaber keeps its ground (%d tiles)" % registry.tiles_of("alexandria_sidigaber").size())
 	for coords in registry.by_tile.keys():
 		var section: Dictionary = registry.section_for(coords)
 		_ok(not section.is_empty(), "the home tile %s resolves to a section" % str(coords))

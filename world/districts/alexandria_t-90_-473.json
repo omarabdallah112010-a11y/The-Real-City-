@@ -1,0 +1,53 @@
+{
+ "id": "alexandria_t-90_-473",
+ "builder": "osm",
+ "name": "Alexandria tile -90,-473",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.87763716,
+  "lat": 31.14640867
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria tile -90,-473",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/alexandria_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -90,
+   -473
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 1
+ },
+ "roads": [
+  {
+   "id": "way/437566587",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     -193.61,
+     -512.0
+    ],
+    [
+     -301.82,
+     -420.7
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

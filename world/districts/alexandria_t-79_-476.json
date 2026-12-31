@@ -1,0 +1,195 @@
+{
+ "id": "alexandria_t-79_-476",
+ "builder": "osm",
+ "name": "Alexandria tile -79,-476",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.99100019,
+  "lat": 31.17400492
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria tile -79,-476",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/alexandria_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -79,
+   -476
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2,
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/219020932",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -292.48,
+     -512.0
+    ],
+    [
+     -303.77,
+     -489.35
+    ],
+    [
+     -316.16,
+     -471.08
+    ],
+    [
+     -328.15,
+     -456.52
+    ]
+   ]
+  },
+  {
+   "id": "way/558993279",
+   "class": "primary",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     -178.48,
+     -512.0
+    ],
+    [
+     -262.72,
+     -430.31
+    ],
+    [
+     -297.5,
+     -401.34
+    ],
+    [
+     -327.82,
+     -378.17
+    ],
+    [
+     -359.06,
+     -356.38
+    ],
+    [
+     -387.28,
+     -340.06
+    ],
+    [
+     -411.57,
+     -328.02
+    ],
+    [
+     -504.84,
+     -284.09
+    ],
+    [
+     -512.0,
+     -280.69
+    ]
+   ]
+  },
+  {
+   "id": "way/558993289",
+   "class": "primary",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     -512.0,
+     -261.55
+    ],
+    [
+     -493.77,
+     -270.01
+    ],
+    [
+     -405.11,
+     -311.99
+    ],
+    [
+     -372.04,
+     -329.66
+    ],
+    [
+     -348.14,
+     -344.38
+    ],
+    [
+     -319.3,
+     -364.38
+    ],
+    [
+     -267.38,
+     -403.11
+    ],
+    [
+     -225.15,
+     -444.25
+    ],
+    [
+     -180.07,
+     -488.16
+    ],
+    [
+     -155.91,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/658733526",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -338.09
+    ],
+    [
+     -510.18,
+     -338.75
+    ],
+    [
+     -503.52,
+     -338.75
+    ],
+    [
+     -496.85,
+     -336.96
+    ],
+    [
+     -492.86,
+     -334.67
+    ],
+    [
+     -489.39,
+     -329.82
+    ],
+    [
+     -485.12,
+     -319.08
+    ],
+    [
+     -482.46,
+     -315.0
+    ],
+    [
+     -478.99,
+     -312.44
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

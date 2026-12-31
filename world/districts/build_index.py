@@ -70,7 +70,12 @@ def coverage(anchor, extent, authored_tile_origin=False):
 
     A box edge sitting exactly on a tile boundary must not claim the tile beyond
     it, hence the epsilon: without it a 1024 m district reports two tiles along
-    each axis it fills exactly.
+    each axis it fills exactly. The epsilon is a centimetre rather than a
+    micrometre because the anchor it works from is a lon/lat rounded to 8
+    decimals, which is worth about a millimetre on the ground: a tile district
+    anchored on its own tile centre comes back a millimetre off that centre, and
+    a box whose edge is a millimetre past a boundary is on the boundary. No
+    district legitimately ends a centimetre inside its neighbour's tile.
     """
     x, z = world_of(float(anchor["lon"]), float(anchor["lat"]))
     # The lon/lat anchor is commonly rounded to 6 decimals. Quantise the
@@ -84,10 +89,10 @@ def coverage(anchor, extent, authored_tile_origin=False):
     # centre. The authored Corniche blockout was laid out around its tile
     # centre, so preserve that origin until its geometry is geographically reset.
     origin = ((home[0] + 0.5) * TILE, (home[1] + 0.5) * TILE) if authored_tile_origin else (x, z)
-    eps = 1e-6
-    tx0 = math.floor((origin[0] - width * 0.5) / TILE)
+    eps = 0.01
+    tx0 = math.floor((origin[0] - width * 0.5 + eps) / TILE)
     tx1 = math.floor((origin[0] + width * 0.5 - eps) / TILE)
-    tz0 = math.floor((origin[1] - depth * 0.5) / TILE)
+    tz0 = math.floor((origin[1] - depth * 0.5 + eps) / TILE)
     tz1 = math.floor((origin[1] + depth * 0.5 - eps) / TILE)
     tiles = [[tx, tz] for tz in range(tz0, tz1 + 1) for tx in range(tx0, tx1 + 1)]
     sections = []

@@ -1,0 +1,223 @@
+{
+ "id": "alexandria_t-92_-475",
+ "builder": "osm",
+ "name": "Alexandria tile -92,-475",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.8570257,
+  "lat": 31.16480617
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria tile -92,-475",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/alexandria_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -92,
+   -475
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2,
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/30660653",
+   "class": "service",
+   "name": "شارع البيطاش",
+   "centreline": [
+    [
+     512.0,
+     -289.12
+    ],
+    [
+     506.95,
+     -277.4
+    ],
+    [
+     491.01,
+     -239.41
+    ],
+    [
+     486.61,
+     -228.91
+    ],
+    [
+     452.57,
+     -147.74
+    ],
+    [
+     442.89,
+     -124.65
+    ],
+    [
+     433.29,
+     -103.94
+    ],
+    [
+     421.29,
+     -84.42
+    ],
+    [
+     407.05,
+     -66.33
+    ],
+    [
+     390.75,
+     -49.92
+    ],
+    [
+     372.62,
+     -35.39
+    ],
+    [
+     352.87,
+     -22.94
+    ],
+    [
+     331.77,
+     -12.72
+    ]
+   ]
+  },
+  {
+   "id": "way/42221051",
+   "class": "service",
+   "name": "شارع البيطاش",
+   "centreline": [
+    [
+     342.09,
+     12.53
+    ],
+    [
+     366.07,
+     1.61
+    ],
+    [
+     382.07,
+     -7.86
+    ],
+    [
+     397.09,
+     -18.69
+    ],
+    [
+     411.03,
+     -30.78
+    ],
+    [
+     423.76,
+     -44.04
+    ],
+    [
+     435.19,
+     -58.37
+    ],
+    [
+     445.2,
+     -73.62
+    ],
+    [
+     463.92,
+     -116.17
+    ],
+    [
+     467.71,
+     -125.51
+    ],
+    [
+     473.8,
+     -140.54
+    ],
+    [
+     490.16,
+     -180.93
+    ],
+    [
+     506.62,
+     -221.15
+    ],
+    [
+     512.0,
+     -234.54
+    ]
+   ]
+  },
+  {
+   "id": "way/42221059",
+   "class": "primary",
+   "name": "شارع المكس",
+   "centreline": [
+    [
+     512.0,
+     148.83
+    ],
+    [
+     504.51,
+     152.35
+    ],
+    [
+     487.53,
+     160.59
+    ],
+    [
+     461.49,
+     173.71
+    ],
+    [
+     445.64,
+     180.9
+    ],
+    [
+     434.21,
+     186.1
+    ]
+   ]
+  },
+  {
+   "id": "way/305250789",
+   "class": "primary",
+   "name": "شارع المكس",
+   "centreline": [
+    [
+     441.76,
+     199.27
+    ],
+    [
+     452.14,
+     194.14
+    ],
+    [
+     470.3,
+     185.83
+    ],
+    [
+     488.03,
+     176.58
+    ],
+    [
+     511.36,
+     165.35
+    ],
+    [
+     512.0,
+     165.05
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

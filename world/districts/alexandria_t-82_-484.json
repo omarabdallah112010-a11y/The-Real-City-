@@ -1,0 +1,77 @@
+{
+ "id": "alexandria_t-82_-484",
+ "builder": "osm",
+ "name": "Alexandria tile -82,-484",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.960083,
+  "lat": 31.2475949
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria tile -82,-484",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/alexandria_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -82,
+   -484
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/561030566",
+   "class": "trunk",
+   "name": "طريق الجيش",
+   "centreline": [
+    [
+     285.71,
+     512.0
+    ],
+    [
+     294.14,
+     505.42
+    ],
+    [
+     306.83,
+     494.33
+    ],
+    [
+     315.51,
+     485.93
+    ],
+    [
+     323.82,
+     477.22
+    ],
+    [
+     331.75,
+     468.18
+    ],
+    [
+     343.26,
+     453.05
+    ],
+    [
+     355.05,
+     435.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

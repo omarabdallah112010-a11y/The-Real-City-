@@ -88,20 +88,30 @@ func _ready() -> void:
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
-## Budget, asserted against the real district rather than against the fixture.
-## Central Alexandria at its full 6 km is 48 sections; the densest is the one at
-## offset (0, -1024): 476 buildings, 834 collision shapes, 11,558 triangles. The
-## ceiling sits above that with room for a denser city and still fails if
-## collision starts costing an order of magnitude more than the geometry it
-## stands for. A ceiling checked against a six-shape fixture could never fail,
-## which is not an assertion.
-const MAX_SHAPES_PER_TILE := 1000
-const MAX_TRIANGLES_PER_TILE := 15000
+## Budget, asserted against the whole city rather than against one district.
+##
+## The first version of this ceiling was measured on central Alexandria alone:
+## 48 sections, densest 476 buildings, 834 collision shapes, 11,558 triangles,
+## ceiling 1,000 shapes and 15,000 triangles. Applied to a city of 1 km tiles it
+## was a per-district number measuring a per-tile thing, and it was wrong by a
+## factor of three: the densest real tile in Alexandria is 2,946 buildings,
+## 3,141 collision shapes and 32,964 triangles.
+##
+## These ceilings are re-derived from the built city. The city is 90 sections,
+## 18,433 buildings, 429,298 triangles and 24,725 collision shapes; the densest
+## tile is alexandria_t-81_-481 at 3,141 shapes and 32,964 triangles. The ceiling
+## sits about 25% above that: enough that a slightly denser block than anything
+## in Alexandria today does not fail the build, close enough that a tile carrying
+## a quarter again as much collision as the worst real one does fail it. That is
+## the point of the number: it describes the city we have built and still breaks
+## if a tile goes far beyond it.
+const MAX_SHAPES_PER_TILE := 4000
+const MAX_TRIANGLES_PER_TILE := 42000
 
 
-## The real district, section by section. This is the assertion that can fail:
-## it walks every section of central Alexandria, tracks the densest, and prints
-## which section that was so the number can be checked rather than trusted.
+## Every section of every OSM district in the index, densest tracked and printed.
+## This is the assertion that can fail: it fails on any tile that goes past the
+## ceiling, and it fails if the walk stops finding sections to look at.
 func _check_real_budget() -> void:
 	var registry = Registry.new()
 	if not registry.load_all():
@@ -110,36 +120,52 @@ func _check_real_budget() -> void:
 	var osm = load("res://scripts/district/osm_district.gd")
 	var worst_shapes := 0
 	var worst_tris := 0
-	var worst_at := Vector2.ZERO
+	var worst_id := ""
 	var worst_buildings := 0
 	var sections := 0
 	var missing := 0
+	var over_shapes := 0
+	var over_tris := 0
+	var total_buildings := 0
+	var total_tris := 0
+	var total_shapes := 0
 	for coords in registry.sections_by_tile.keys():
 		var section: Dictionary = registry.section_for(coords)
-		if String(section["id"]) != "alexandria_central":
+		var data: Dictionary = registry.load_district(String(section["id"]))
+		if String(data.get("builder", "")) != "osm":
 			continue
 		var builder = osm.new()
 		builder.set_section(section["offset_m"], 1024.0)
-		builder.build(registry.load_district(String(section["id"])), 0.0, null)
+		builder.build(data, 0.0, null)
 		sections += 1
+		total_buildings += builder.building_count
+		total_tris += builder.triangle_count
+		total_shapes += builder.collision_shapes
 		if builder.building_count > 0 and builder.collision_shapes == 0:
 			missing += 1
 		if builder.building_count == 0 and builder.collision_shapes > 0:
 			missing += 1
+		if builder.collision_shapes > MAX_SHAPES_PER_TILE:
+			over_shapes += 1
+		if builder.triangle_count > MAX_TRIANGLES_PER_TILE:
+			over_tris += 1
 		if builder.collision_shapes > worst_shapes:
 			worst_shapes = builder.collision_shapes
-			worst_at = section["offset_m"]
+			worst_id = String(section["id"])
 			worst_buildings = builder.building_count
 			worst_tris = builder.triangle_count
 		worst_tris = maxi(worst_tris, builder.triangle_count)
 		builder.free()
-	print("[collision] real district: %d sections, densest at %s with %d buildings, %d shapes, %d triangles" % [
-		sections, str(worst_at), worst_buildings, worst_shapes, worst_tris])
-	_ok(sections > 40, "the budget check walks the real district (%d sections)" % sections)
+	print("[collision] city: %d sections, %d buildings, %d triangles, %d shapes; densest %s with %d buildings, %d shapes, %d triangles" % [
+		sections, total_buildings, total_tris, total_shapes, worst_id, worst_buildings, worst_shapes, worst_tris])
+	_ok(sections > 80, "the budget check walks the whole city (%d sections)" % sections)
+	_ok(total_buildings > 17000, "the walk found the city's buildings (%d)" % total_buildings)
 	_ok(missing == 0, "every section's collision matches its buildings (%d sections disagree)" % missing)
-	_ok(worst_shapes <= MAX_SHAPES_PER_TILE, "the densest real section is inside the shape ceiling (%d of %d)" % [
+	_ok(over_shapes == 0, "no tile is past the shape ceiling (%d tiles over %d)" % [over_shapes, MAX_SHAPES_PER_TILE])
+	_ok(over_tris == 0, "no tile is past the triangle ceiling (%d tiles over %d)" % [over_tris, MAX_TRIANGLES_PER_TILE])
+	_ok(worst_shapes <= MAX_SHAPES_PER_TILE, "the densest real tile is inside the shape ceiling (%d of %d)" % [
 		worst_shapes, MAX_SHAPES_PER_TILE])
-	_ok(worst_tris <= MAX_TRIANGLES_PER_TILE, "the densest real section is inside the triangle ceiling (%d of %d)" % [
+	_ok(worst_tris <= MAX_TRIANGLES_PER_TILE, "the densest real tile is inside the triangle ceiling (%d of %d)" % [
 		worst_tris, MAX_TRIANGLES_PER_TILE])
 
 

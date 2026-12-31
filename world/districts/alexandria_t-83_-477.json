@@ -1,0 +1,330 @@
+{
+ "id": "alexandria_t-83_-477",
+ "builder": "osm",
+ "name": "Alexandria tile -83,-477",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.94977727,
+  "lat": 31.18320366
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria tile -83,-477",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/alexandria_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -83,
+   -477
+  ]
+ ],
+ "road_class_counts": {
+  "service": 5,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/24887620",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     157.96
+    ],
+    [
+     -395.53,
+     50.18
+    ],
+    [
+     -138.72,
+     -195.75
+    ],
+    [
+     -97.32,
+     -237.16
+    ],
+    [
+     -87.34,
+     -247.7
+    ],
+    [
+     -68.34,
+     -264.14
+    ],
+    [
+     61.12,
+     -385.88
+    ],
+    [
+     192.45,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/251578505",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     506.28
+    ],
+    [
+     -417.54,
+     415.22
+    ],
+    [
+     -358.27,
+     357.81
+    ],
+    [
+     -353.65,
+     353.34
+    ],
+    [
+     -295.17,
+     297.29
+    ],
+    [
+     -198.14,
+     204.49
+    ],
+    [
+     -105.12,
+     115.35
+    ],
+    [
+     -85.2,
+     93.01
+    ],
+    [
+     -31.17,
+     44.03
+    ],
+    [
+     7.16,
+     6.52
+    ],
+    [
+     130.02,
+     -112.0
+    ],
+    [
+     234.22,
+     -209.84
+    ],
+    [
+     336.29,
+     -307.41
+    ],
+    [
+     412.52,
+     -384.05
+    ],
+    [
+     433.17,
+     -403.19
+    ],
+    [
+     512.0,
+     -479.3
+    ]
+   ]
+  },
+  {
+   "id": "way/251578695",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     414.77,
+     512.0
+    ],
+    [
+     507.5,
+     467.22
+    ],
+    [
+     512.0,
+     465.0
+    ]
+   ]
+  },
+  {
+   "id": "way/251849393",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     350.69,
+     -443.3
+    ],
+    [
+     412.52,
+     -384.05
+    ],
+    [
+     414.65,
+     -382.0
+    ],
+    [
+     427.59,
+     -370.14
+    ],
+    [
+     511.39,
+     -293.36
+    ],
+    [
+     512.0,
+     -292.77
+    ]
+   ]
+  },
+  {
+   "id": "way/251885193",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     93.42,
+     -512.0
+    ],
+    [
+     69.87,
+     -459.24
+    ],
+    [
+     52.82,
+     -424.41
+    ],
+    [
+     46.44,
+     -417.0
+    ],
+    [
+     38.04,
+     -413.81
+    ],
+    [
+     -87.5,
+     -411.01
+    ]
+   ]
+  },
+  {
+   "id": "way/603856981",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     427.59,
+     -370.14
+    ],
+    [
+     437.8,
+     -87.23
+    ],
+    [
+     428.2,
+     4.98
+    ],
+    [
+     405.57,
+     80.0
+    ],
+    [
+     374.03,
+     156.33
+    ],
+    [
+     333.55,
+     221.58
+    ],
+    [
+     279.26,
+     283.96
+    ],
+    [
+     215.28,
+     336.86
+    ],
+    [
+     144.85,
+     378.25
+    ],
+    [
+     67.67,
+     408.62
+    ],
+    [
+     -14.67,
+     426.83
+    ],
+    [
+     -84.5,
+     431.33
+    ],
+    [
+     -95.18,
+     432.02
+    ],
+    [
+     -178.96,
+     424.57
+    ],
+    [
+     -257.28,
+     405.22
+    ],
+    [
+     -331.94,
+     374.19
+    ],
+    [
+     -358.27,
+     357.81
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/251578056",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     508.83,
+     474.24
+    ],
+    [
+     512.0,
+     473.26
+    ],
+    [
+     512.0,
+     477.23
+    ],
+    [
+     510.04,
+     477.83
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

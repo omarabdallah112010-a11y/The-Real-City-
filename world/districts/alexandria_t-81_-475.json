@@ -1,0 +1,119 @@
+{
+ "id": "alexandria_t-81_-475",
+ "builder": "osm",
+ "name": "Alexandria tile -81,-475",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.97038873,
+  "lat": 31.16480617
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria tile -81,-475",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/alexandria_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -81,
+   -475
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/656657868",
+   "class": "residential",
+   "name": "شارع مديريه التربيه و التعليم",
+   "centreline": [
+    [
+     -512.0,
+     -409.83
+    ],
+    [
+     -476.86,
+     -425.82
+    ],
+    [
+     -438.22,
+     -446.38
+    ],
+    [
+     -390.3,
+     -470.23
+    ],
+    [
+     -327.75,
+     -500.3
+    ],
+    [
+     -304.84,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/658573096",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -476.86,
+     -425.82
+    ],
+    [
+     -510.71,
+     -479.98
+    ],
+    [
+     -512.0,
+     -482.23
+    ]
+   ]
+  },
+  {
+   "id": "way/689644066",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -416.54,
+     -512.0
+    ],
+    [
+     -390.3,
+     -470.23
+    ]
+   ]
+  },
+  {
+   "id": "way/765363474",
+   "class": "residential",
+   "name": "شارع السلام",
+   "centreline": [
+    [
+     -195.74,
+     -512.0
+    ],
+    [
+     -512.0,
+     -357.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,128 @@
+{
+ "id": "alexandria_t-86_-473",
+ "builder": "osm",
+ "name": "Alexandria tile -86,-473",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.91886008,
+  "lat": 31.14640867
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria tile -86,-473",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/alexandria_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -86,
+   -473
+  ]
+ ],
+ "road_class_counts": {
+  "motorway_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/659900593",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     39.18,
+     -406.92
+    ],
+    [
+     40.22,
+     -396.53
+    ],
+    [
+     40.88,
+     -393.18
+    ],
+    [
+     43.81,
+     -388.51
+    ],
+    [
+     46.59,
+     -385.11
+    ],
+    [
+     50.42,
+     -382.84
+    ],
+    [
+     54.83,
+     -381.97
+    ],
+    [
+     59.28,
+     -382.6
+    ],
+    [
+     64.29,
+     -384.03
+    ],
+    [
+     70.46,
+     -386.92
+    ]
+   ]
+  },
+  {
+   "id": "way/659900594",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     31.12,
+     -348.47
+    ],
+    [
+     31.48,
+     -352.15
+    ],
+    [
+     30.63,
+     -356.24
+    ],
+    [
+     28.61,
+     -359.61
+    ],
+    [
+     25.42,
+     -361.7
+    ],
+    [
+     20.27,
+     -363.68
+    ],
+    [
+     14.87,
+     -364.32
+    ],
+    [
+     10.35,
+     -363.75
+    ],
+    [
+     2.33,
+     -362.35
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

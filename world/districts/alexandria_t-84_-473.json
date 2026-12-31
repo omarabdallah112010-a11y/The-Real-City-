@@ -1,0 +1,126 @@
+{
+ "id": "alexandria_t-84_-473",
+ "builder": "osm",
+ "name": "Alexandria tile -84,-473",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.93947154,
+  "lat": 31.14640867
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria tile -84,-473",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/alexandria_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -84,
+   -473
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/657026570",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     503.58,
+     -512.0
+    ],
+    [
+     503.37,
+     -510.34
+    ]
+   ]
+  },
+  {
+   "id": "way/765447952",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -509.15
+    ],
+    [
+     503.37,
+     -510.34
+    ],
+    [
+     492.99,
+     -511.76
+    ],
+    [
+     491.26,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/657026568",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     476.4,
+     -499.03
+    ],
+    [
+     495.9,
+     -496.68
+    ],
+    [
+     495.02,
+     -489.94
+    ],
+    [
+     475.51,
+     -492.29
+    ]
+   ]
+  },
+  {
+   "id": "way/657026569",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     406.68,
+     -504.4
+    ],
+    [
+     422.14,
+     -502.33
+    ],
+    [
+     421.09,
+     -495.17
+    ],
+    [
+     405.63,
+     -497.25
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

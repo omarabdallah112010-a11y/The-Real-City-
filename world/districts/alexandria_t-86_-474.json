@@ -1,0 +1,162 @@
+{
+ "id": "alexandria_t-86_-474",
+ "builder": "osm",
+ "name": "Alexandria tile -86,-474",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.91886008,
+  "lat": 31.15560742
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria tile -86,-474",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "world/osm/areas/alexandria_city (PBF split)",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -86,
+   -474
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "footway": 3,
+  "steps": 2
+ },
+ "roads": [
+  {
+   "id": "way/555722800",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     431.88,
+     232.15
+    ],
+    [
+     457.99,
+     220.14
+    ],
+    [
+     468.26,
+     217.84
+    ],
+    [
+     475.05,
+     216.56
+    ],
+    [
+     481.45,
+     216.31
+    ],
+    [
+     484.88,
+     216.44
+    ],
+    [
+     490.91,
+     216.69
+    ],
+    [
+     501.83,
+     217.2
+    ],
+    [
+     512.0,
+     216.96
+    ]
+   ]
+  },
+  {
+   "id": "way/849720857",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     439.15,
+     159.73
+    ],
+    [
+     448.92,
+     172.98
+    ]
+   ]
+  },
+  {
+   "id": "way/849720858",
+   "class": "steps",
+   "name": "",
+   "centreline": [
+    [
+     452.5,
+     137.21
+    ],
+    [
+     435.77,
+     155.15
+    ],
+    [
+     439.15,
+     159.73
+    ]
+   ]
+  },
+  {
+   "id": "way/849720859",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     452.5,
+     137.21
+    ],
+    [
+     506.57,
+     183.37
+    ]
+   ]
+  },
+  {
+   "id": "way/849720860",
+   "class": "steps",
+   "name": "",
+   "centreline": [
+    [
+     488.09,
+     202.73
+    ],
+    [
+     506.57,
+     183.37
+    ]
+   ]
+  },
+  {
+   "id": "way/849720861",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     484.88,
+     216.44
+    ],
+    [
+     488.09,
+     202.73
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

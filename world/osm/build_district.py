@@ -23,9 +23,33 @@ EXTRACT_TS = os.environ.get("EXTRACT_TS", "2026-12-31T15:45:38Z")
 QUERY = os.environ.get("QUERY", "world/osm/alexandria_central_6km_query.overpassql")
 DISTRICT_ID = os.environ.get("DISTRICT_ID", "alexandria_central")
 DISTRICT_NAME = os.environ.get("DISTRICT_NAME", "Central Alexandria - Raml Station, Nabi Daniel, Fouad Street")
+# Where the district's local (0, 0) sits in the world.
+#
+# "content" is for a district someone chose by hand: the anchor is the centre of
+# what is in the extract, which is a meaningful place (Raml Station, Sidi Gaber).
+# "tile" is for a tile the splitter produced: the anchor is the centre of the
+# 1024 m tile itself. That is the difference that makes a city of tiles indexable.
+# With a content anchor, a tile whose buildings sit off-centre claims its
+# neighbour's tile and the index refuses it - a district must cover exactly the
+# ground it draws. The tile centre is an exact world coordinate, so placement is
+# no less accurate for it; it is a fact about the tile rather than a guess from
+# the buildings inside it.
+ORIGIN_MODE = os.environ.get("ORIGIN_MODE", "content").strip().lower()
+# Index priority: a higher number claims its tiles first. The city tiles carry a
+# priority above the hand-made districts so the city supersedes them on the
+# ground they share, instead of the two fighting over it or one being deleted.
+PRIORITY = os.environ.get("PRIORITY", "").strip()
+TILE_M = 1024.0
 
 M_PER_DEG_LON = EARTH_RADIUS_M * DEG_TO_RAD * math.cos(math.radians(ORIGIN_LAT))
 M_PER_DEG_LAT = EARTH_RADIUS_M * DEG_TO_RAD
+
+# A footprint this small is clip debris, not a building. Clipping a way to a tile
+# can leave a sliver along the edge, and a sliver has no area to triangulate, so
+# the builder silently drops it and the district then declares one more building
+# than it can place. Dropping it here instead, with a count printed, keeps
+# "declared" meaning "buildable" - which is what the sum guard asserts.
+MIN_FOOTPRINT_M2 = 0.25
 
 # Default storey height when a building says nothing. OSM rarely carries height
 # in this area, so this is a stated assumption, not a measurement.
@@ -80,6 +104,15 @@ def levels_of(tags):
     return DEFAULT_LEVELS
 
 
+def ring_area(points):
+    total = 0.0
+    for i in range(len(points)):
+        x1, z1 = points[i]
+        x2, z2 = points[(i + 1) % len(points)]
+        total += x1 * z2 - x2 * z1
+    return abs(total) * 0.5
+
+
 def height_of(tags):
     if "height" in tags:
         try:
@@ -105,10 +138,12 @@ def coverage_tiles(world_centre_x, world_centre_z, width, depth):
     # the extent to the home tile centre shifts the district geographically.
     origin_x = world_centre_x
     origin_z = world_centre_z
-    eps = 1e-6
-    tx0 = math.floor((origin_x - width * 0.5) / 1024.0)
+    # Same epsilon as build_index.coverage: the anchor is a lon/lat rounded to
+    # 8 decimals, worth about a millimetre on the ground.
+    eps = 0.01
+    tx0 = math.floor((origin_x - width * 0.5 + eps) / 1024.0)
     tx1 = math.floor((origin_x + width * 0.5 - eps) / 1024.0)
-    tz0 = math.floor((origin_z - depth * 0.5) / 1024.0)
+    tz0 = math.floor((origin_z - depth * 0.5 + eps) / 1024.0)
     tz1 = math.floor((origin_z + depth * 0.5 - eps) / 1024.0)
     return [[tx, tz] for tz in range(tz0, tz1 + 1) for tx in range(tx0, tx1 + 1)]
 
@@ -121,6 +156,7 @@ def main():
     box = header.get("bounding_box_wgs84", {})
     buildings, roads = [], []
     skipped_rings = [0]
+    slivers = [0]
     xs, zs = [], []
     for element in data.get("elements", []):
         tags = element.get("tags", {})
@@ -136,6 +172,9 @@ def main():
             if len(points) < 3:
                 skipped_rings[0] += 1
                 continue
+            if ring_area(points) < MIN_FOOTPRINT_M2:
+                slivers[0] += 1
+                continue
             buildings.append({
                 "id": "way/%d" % element["id"],
                 "kind": tags.get("building", "yes"),
@@ -150,10 +189,20 @@ def main():
                 "name": tags.get("name", ""),
                 "centreline": [[round(x, 2), round(z, 2)] for x, z in points],
             })
-    if not buildings:
+    # A tile with roads but no buildings is still a real place: the corniche at
+    # the edge of the clip, the desert road out of town, the port apron. Dropping
+    # it does not leave a hole, it hands the tile to the generated fallback,
+    # which invents buildings where OSM has real roads. So a tile district keeps
+    # its ground and its roads even with nothing built on them. A hand-made
+    # district still needs buildings: it exists to be a place, not a road.
+    if not buildings and ORIGIN_MODE != "tile":
         sys.exit("no buildings in the extract")
+    if ORIGIN_MODE not in ("content", "tile"):
+        sys.exit("ORIGIN_MODE must be 'content' or 'tile', not %r" % ORIGIN_MODE)
     crop_raw = os.environ.get("CROP_METRES", "")
-    if crop_raw == "" and "--full" not in sys.argv:
+    # A tile extract is already clipped to its tile by the splitter, so it needs
+    # no crop; a whole-extract source still does.
+    if crop_raw == "" and ORIGIN_MODE == "content" and "--full" not in sys.argv:
         sys.exit("refusing to run: this would rewrite the registered district with the whole "
                  "extract. Pass CROP_METRES=<metres> to crop it to a district-sized box, or "
                  "--full if you really mean the full extract (which the generator will then "
@@ -184,33 +233,70 @@ def main():
     # anchor belongs to the cropped district, not to the whole extract.
     xs = [p[0] for b in buildings for p in b["outline"]]
     zs = [p[1] for b in buildings for p in b["outline"]]
-    world_centre_x = round((min(xs) + max(xs)) * 0.5, 6)
-    world_centre_z = round((min(zs) + max(zs)) * 0.5, 6)
-    # Everything below happens in the district's own local frame. This matters
-    # more than it looks: world coordinates here are around 490,000 m from the
-    # projection origin, and a float32 loses enough precision at that magnitude
-    # that Godot's triangulator rejects perfectly good footprints - 99 of 194
-    # buildings went missing for exactly that reason before this shift existed.
-    xs = [p[0] for b in buildings for p in b["outline"]]
-    zs = [p[1] for b in buildings for p in b["outline"]]
-    centre_x = (min(xs) + max(xs)) * 0.5
-    centre_z = (min(zs) + max(zs)) * 0.5
+    if ORIGIN_MODE == "tile":
+        # The tile's extent comes from everything it draws, roads included.
+        xs += [p[0] for r in roads for p in r["centreline"]]
+        zs += [p[1] for r in roads for p in r["centreline"]]
+        # Every point is inside one tile because the splitter clipped it there;
+        # check that rather than trust it, then anchor on that tile's centre.
+        eps = 1e-6
+        tx0, tx1 = math.floor((min(xs) + eps) / TILE_M), math.floor((max(xs) - eps) / TILE_M)
+        tz0, tz1 = math.floor((min(zs) + eps) / TILE_M), math.floor((max(zs) - eps) / TILE_M)
+        if tx0 != tx1 or tz0 != tz1:
+            sys.exit("tile extract spans more than one tile (x %d..%d, z %d..%d); "
+                     "a tile district must cover exactly one tile" % (tx0, tx1, tz0, tz1))
+        origin_x = (tx0 + 0.5) * TILE_M
+        origin_z = (tz0 + 0.5) * TILE_M
+        world_centre_x = round(origin_x, 6)
+        world_centre_z = round(origin_z, 6)
+        extent_x = extent_z = TILE_M
+    else:
+        # Full precision for the shift itself: rounding the origin first flips
+        # ties in the per-point rounding below, and one flipped tie moves the
+        # whole district by a centimetre.
+        origin_x = (min(xs) + max(xs)) * 0.5
+        origin_z = (min(zs) + max(zs)) * 0.5
+        world_centre_x = round(origin_x, 6)
+        world_centre_z = round(origin_z, 6)
+    # Shift to a local frame around the chosen origin; the anchor keeps the tie
+    # back to real coordinates. This matters more than it looks: world
+    # coordinates here are around 490,000 m from the projection origin, and a
+    # float32 loses enough precision at that magnitude that Godot's triangulator
+    # rejects perfectly good footprints - 99 of 194 buildings went missing for
+    # exactly that reason before this shift existed.
     for b in buildings:
-        b["outline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in b["outline"]]
+        b["outline"] = [[round(x - origin_x, 2), round(z - origin_z, 2)] for x, z in b["outline"]]
     for r in roads:
-        r["centreline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in r["centreline"]]
+        r["centreline"] = [[round(x - origin_x, 2), round(z - origin_z, 2)] for x, z in r["centreline"]]
+    if ORIGIN_MODE == "content":
+        # The content anchor is the centre of the box, so re-centring once after
+        # the first shift is a no-op apart from the centimetre rounding. It is
+        # kept because it is what the committed hand-made districts were built
+        # with, and regenerating them should not move a wall by a centimetre.
+        xs = [p[0] for b in buildings for p in b["outline"]]
+        zs = [p[1] for b in buildings for p in b["outline"]]
+        again_x = (min(xs) + max(xs)) * 0.5
+        again_z = (min(zs) + max(zs)) * 0.5
+        for b in buildings:
+            b["outline"] = [[round(x - again_x, 2), round(z - again_z, 2)] for x, z in b["outline"]]
+        for r in roads:
+            r["centreline"] = [[round(x - again_x, 2), round(z - again_z, 2)] for x, z in r["centreline"]]
     xs = [p[0] for b in buildings for p in b["outline"]]
     zs = [p[1] for b in buildings for p in b["outline"]]
+    if ORIGIN_MODE == "tile":
+        xs += [p[0] for r in roads for p in r["centreline"]]
+        zs += [p[1] for r in roads for p in r["centreline"]]
     min_x, max_x = min(xs), max(xs)
     min_z, max_z = min(zs), max(zs)
-    centre_x, centre_z = (min_x + max_x) * 0.5, (min_z + max_z) * 0.5
-    # Shift to a local frame centred on the extract, which is what a district
-    # tile is built in; the anchor keeps the tie back to real coordinates.
-    for b in buildings:
-        b["outline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in b["outline"]]
-    for r in roads:
-        r["centreline"] = [[round(x - centre_x, 2), round(z - centre_z, 2)] for x, z in r["centreline"]]
-    size = max(max_x - min_x, max_z - min_z)
+    if ORIGIN_MODE == "tile":
+        # The tile is the extent, not the buildings: that is what makes coverage
+        # exactly one tile. Geometry that reached past the edge would mean the
+        # splitter's clip leaked, so it is an error, not something to absorb.
+        assert max(abs(min_x), abs(max_x)) <= TILE_M * 0.5 + 0.01, "tile district leaks past its tile in x"
+        assert max(abs(min_z), abs(max_z)) <= TILE_M * 0.5 + 0.01, "tile district leaks past its tile in z"
+    else:
+        extent_x, extent_z = max_x - min_x, max_z - min_z
+    size = max(extent_x, extent_z)
     lon = ORIGIN_LON + world_centre_x / M_PER_DEG_LON
     lat = ORIGIN_LAT - world_centre_z / M_PER_DEG_LAT
     assert max(abs(min_x), abs(max_x)) < 5000.0, "district must be in local metres"
@@ -235,21 +321,26 @@ def main():
             "bounding_box_wgs84": box,
             "converted_by": "world/osm/build_district.py",
         },
-        "extent_m": {"x": round(max_x - min_x, 1), "z": round(max_z - min_z, 1)},
+        "extent_m": {"x": round(extent_x, 1), "z": round(extent_z, 1)},
         # Written here as well as computed by build_index.py, so a regenerated
         # district file is identical to the committed one. The generator
         # validates these against the anchor and fails if they disagree.
         "tiles": coverage_tiles(world_centre_x, world_centre_z,
-                                round(max_x - min_x, 1), round(max_z - min_z, 1)),
+                                round(extent_x, 1), round(extent_z, 1)),
         "road_class_counts": classes,
         "roads": roads,
         "buildings": buildings,
     }
+    if PRIORITY != "":
+        district["priority"] = int(PRIORITY)
     json.dump(district, open(OUT, "w"), indent=1, ensure_ascii=False)
     if skipped_rings[0]:
         print("[convert] %d rings were too degenerate to repair and were dropped" % skipped_rings[0])
+    if slivers[0]:
+        print("[convert] %d footprints were under %.2f m2 after clipping and were dropped" % (
+            slivers[0], MIN_FOOTPRINT_M2))
     print("[convert] %d buildings, %d road ways, extent %.0f x %.0f m, anchor %.6f/%.6f" % (
-        len(buildings), len(roads), max_x - min_x, max_z - min_z, lon, lat))
+        len(buildings), len(roads), extent_x, extent_z, lon, lat))
     print("[convert] road classes: %s" % ", ".join("%s=%d" % kv for kv in sorted(classes.items())))
     print("[convert] wrote %s (%.1f MB)" % (OUT, os.path.getsize(OUT) / 1048576.0))
 
