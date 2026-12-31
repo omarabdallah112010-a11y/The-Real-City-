@@ -89,8 +89,10 @@ func get_sun_elevation_degrees() -> float:
 	return asin(clampf(sin_elevation, -1.0, 1.0)) / DEG_TO_RAD
 
 func _solar_declination() -> float:
+	# Advance the seasonal sun through the year as the simulation day advances.
 	# Cooper approximation; sufficient for a stylised game sun, not navigation.
-	return 23.44 * DEG_TO_RAD * sin((360.0 / 365.0) * (float(day_of_year) - 81.0) * DEG_TO_RAD)
+	var current_day := int(fposmod(float(day_of_year - 1 + _day_index), 365.0)) + 1
+	return 23.44 * DEG_TO_RAD * sin((360.0 / 365.0) * (float(current_day) - 81.0) * DEG_TO_RAD)
 
 func _update_environment() -> void:
 	var latitude := latitude_degrees * DEG_TO_RAD
