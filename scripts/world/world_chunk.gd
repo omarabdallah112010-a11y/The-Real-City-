@@ -1,0 +1,299 @@
+class_name WorldChunk
+extends Node3D
+
+## One 1024 m x 1024 m piece of Egypt.
+##
+## A chunk is generated from its integer coordinates and the world seed, so it
+## is identical every time it is built and can be thrown away and rebuilt
+## without any saved state. Three detail tiers exist:
+##
+##   DETAIL  - real heightfield terrain, a road cross, and buildings drawn with
+##             MultiMesh (near mesh + flat far mesh, switched by distance).
+##   COARSE  - one flat quad plus a handful of flat building slabs. No roads.
+##   STANDIN - one flat quad. The cheapest thing that still reads as ground.
+##
+## Buildings are never individual nodes: each tier draws all of its buildings
+## through a MultiMesh, so a chunk costs a couple of draw calls, not dozens.
+
+enum Lod { DETAIL = 0, COARSE = 1, STANDIN = 2 }
+
+const Geo := preload("res://scripts/world/geo_project.gd")
+const TileNoiseLib := preload("res://scripts/world/tile_noise.gd")
+
+const TILE_SIZE := 1024.0
+const DETAIL_CELLS := 24
+const ROAD_HALF_WIDTH := 14.0
+## Terrain sits above the far-land plate and well above the sea plane, which
+## keeps the three ground layers from z-fighting at long range.
+const GROUND_OFFSET := 45.0
+
+static var _material_cache: Dictionary = {}
+
+var coords := Vector2i.ZERO
+var lod: int = Lod.STANDIN
+var building_lod: int = -1
+var triangle_count: int = 0
+var building_count: int = 0
+var build_usec: int = 0
+var region_id: String = ""
+var biome: String = "desert"
+var ground_color := Color("#c9b98f")
+var world_seed: int = 0
+
+var _building_near: MultiMeshInstance3D = null
+var _building_far: MultiMeshInstance3D = null
+
+
+func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level: int) -> void:
+	var started := Time.get_ticks_usec()
+	coords = p_coords
+	world_seed = p_world_seed
+	lod = lod_level
+	region_id = String(region.get("id", "unknown"))
+	biome = String(region.get("biome", "desert"))
+	ground_color = Color(String(region.get("color", "#c9b98f")))
+	var amplitude := float(region.get("terrain_amplitude_m", 6.0))
+	var density := float(region.get("building_density", 0.2))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = TileNoiseLib.hash_int(p_world_seed, p_coords.x, p_coords.y) & 0x7FFFFFFF
+	triangle_count = 0
+	building_count = 0
+	match lod:
+		Lod.DETAIL:
+			_build_detail(rng, amplitude, density)
+		Lod.COARSE:
+			_build_coarse(rng, amplitude, density)
+		_:
+			_build_standin(amplitude)
+	build_usec = Time.get_ticks_usec() - started
+
+
+## Distance-based building LOD. 0 = full box mesh, 1 = flat slab.
+func set_building_lod(level: int) -> void:
+	if level == building_lod:
+		return
+	building_lod = level
+	if is_instance_valid(_building_near):
+		_building_near.visible = level == 0
+	if is_instance_valid(_building_far):
+		_building_far.visible = level == 1
+
+
+func lod_name() -> String:
+	match lod:
+		Lod.DETAIL:
+			return "DETAIL"
+		Lod.COARSE:
+			return "COARSE"
+		_:
+			return "STANDIN"
+
+
+# --- generation -------------------------------------------------------------
+
+func _build_detail(rng: RandomNumberGenerator, amplitude: float, density: float) -> void:
+	_add_terrain_surface(DETAIL_CELLS, amplitude)
+	_add_roads(amplitude)
+
+	var target := int(round(lerpf(8.0, 34.0, clampf(density, 0.0, 1.0))))
+	var near: Array = []
+	var far: Array = []
+	var cell := TILE_SIZE / 4.0
+	for gx in range(4):
+		if near.size() >= target:
+			break
+		for gz in range(4):
+			if near.size() >= target:
+				break
+			var cx := -TILE_SIZE * 0.5 + cell * (float(gx) + 0.5)
+			var cz := -TILE_SIZE * 0.5 + cell * (float(gz) + 0.5)
+			# Keep the road cross clear.
+			if absf(cx) < ROAD_HALF_WIDTH + 30.0 or absf(cz) < ROAD_HALF_WIDTH + 30.0:
+				continue
+			if rng.randf() > clampf(density, 0.05, 1.0):
+				continue
+			var width := rng.randf_range(38.0, 88.0)
+			var depth := rng.randf_range(38.0, 88.0)
+			var height := rng.randf_range(12.0, 74.0) * lerpf(0.6, 1.4, density)
+			var jitter_x := rng.randf_range(-cell * 0.22, cell * 0.22)
+			var jitter_z := rng.randf_range(-cell * 0.22, cell * 0.22)
+			var px := cx + jitter_x
+			var pz := cz + jitter_z
+			var ground := _height_at(px, pz, amplitude)
+			near.append(Transform3D(
+				Basis.from_scale(Vector3(width, height, depth)),
+				Vector3(px, ground + height * 0.5, pz)
+			))
+			far.append(Transform3D(
+				Basis.from_scale(Vector3(width, 7.0, depth)),
+				Vector3(px, ground + 3.5, pz)
+			))
+	building_count = near.size()
+	if building_count > 0:
+		var box := BoxMesh.new()
+		box.size = Vector3.ONE
+		_building_near = _make_multimesh(box, near, Color("#cfc6b6"))
+		_building_near.name = "BuildingsNear"
+		add_child(_building_near)
+		_building_far = _make_multimesh(box, far, Color("#b6ab98"))
+		_building_far.name = "BuildingsFar"
+		_building_far.visible = false
+		add_child(_building_far)
+		building_lod = 0
+		triangle_count += building_count * 12
+
+
+func _build_coarse(rng: RandomNumberGenerator, amplitude: float, density: float) -> void:
+	_add_flat_ground_patch(amplitude)
+	var slabs: Array = []
+	var target := int(round(lerpf(2.0, 10.0, clampf(density, 0.0, 1.0))))
+	for i in range(target):
+		var px := rng.randf_range(-TILE_SIZE * 0.42, TILE_SIZE * 0.42)
+		var pz := rng.randf_range(-TILE_SIZE * 0.42, TILE_SIZE * 0.42)
+		var ground := _height_at(px, pz, amplitude)
+		slabs.append(Transform3D(
+			Basis.from_scale(Vector3(rng.randf_range(60.0, 120.0), 7.0, rng.randf_range(60.0, 120.0))),
+			Vector3(px, ground + 3.5, pz)
+		))
+	building_count = slabs.size()
+	if building_count > 0:
+		var box := BoxMesh.new()
+		box.size = Vector3.ONE
+		_building_far = _make_multimesh(box, slabs, Color("#b6ab98"))
+		_building_far.name = "BuildingsFar"
+		add_child(_building_far)
+		building_lod = 1
+		triangle_count += building_count * 12
+
+
+func _build_standin(amplitude: float) -> void:
+	_add_flat_ground_patch(amplitude)
+
+
+# --- mesh helpers -----------------------------------------------------------
+
+func _add_terrain_surface(cells: int, amplitude: float) -> void:
+	var side := cells + 1
+	var step := TILE_SIZE / float(cells)
+	var half := TILE_SIZE * 0.5
+	var heights := PackedFloat32Array()
+	heights.resize(side * side)
+	var vertices := PackedVector3Array()
+	vertices.resize(side * side)
+	for iz in range(side):
+		for ix in range(side):
+			var lx := -half + float(ix) * step
+			var lz := -half + float(iz) * step
+			var h := _height_at(lx, lz, amplitude)
+			heights[iz * side + ix] = h
+			vertices[iz * side + ix] = Vector3(lx, h, lz)
+
+	var normals := PackedVector3Array()
+	normals.resize(side * side)
+	for iz in range(side):
+		for ix in range(side):
+			var h_left := heights[iz * side + maxi(ix - 1, 0)]
+			var h_right := heights[iz * side + mini(ix + 1, cells)]
+			var h_back := heights[maxi(iz - 1, 0) * side + ix]
+			var h_front := heights[mini(iz + 1, cells) * side + ix]
+			normals[iz * side + ix] = Vector3(h_left - h_right, 2.0 * step, h_back - h_front).normalized()
+
+	var indices := PackedInt32Array()
+	for iz in range(cells):
+		for ix in range(cells):
+			var a := iz * side + ix
+			var b := a + 1
+			var c := a + side
+			var d := c + 1
+			indices.append_array([a, b, c, b, d, c])
+
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+
+	var node := MeshInstance3D.new()
+	node.name = "Terrain"
+	node.mesh = mesh
+	node.material_override = _ground_material(ground_color, false)
+	add_child(node)
+	triangle_count += cells * cells * 2
+
+
+func _add_flat_ground_patch(amplitude: float = 0.0) -> void:
+	var mesh := PlaneMesh.new()
+	mesh.size = Vector2(TILE_SIZE, TILE_SIZE)
+	var node := MeshInstance3D.new()
+	node.name = "Ground"
+	node.mesh = mesh
+	node.position = Vector3(0.0, _tile_mean_height(amplitude), 0.0)
+	node.material_override = _ground_material(ground_color, false)
+	add_child(node)
+	triangle_count += 2
+
+
+func _add_roads(amplitude: float) -> void:
+	var asphalt := _ground_material(Color("#2a2f36"), false)
+	for axis in range(2):
+		var box := BoxMesh.new()
+		box.size = Vector3(ROAD_HALF_WIDTH * 2.0, 0.6, TILE_SIZE) if axis == 0 else Vector3(TILE_SIZE, 0.6, ROAD_HALF_WIDTH * 2.0)
+		var node := MeshInstance3D.new()
+		node.name = "RoadNS" if axis == 0 else "RoadEW"
+		node.mesh = box
+		node.material_override = asphalt
+		node.position = Vector3(0.0, _tile_mean_height(amplitude) + 0.4, 0.0)
+		add_child(node)
+		triangle_count += 12
+
+
+func _make_multimesh(mesh: Mesh, transforms: Array, color: Color) -> MultiMeshInstance3D:
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = mesh
+	multimesh.instance_count = transforms.size()
+	for i in range(transforms.size()):
+		multimesh.set_instance_transform(i, transforms[i])
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = multimesh
+	node.material_override = _ground_material(color, true)
+	return node
+
+
+static func _ground_material(color: Color, cull_disabled: bool) -> StandardMaterial3D:
+	var key := "%s|%s" % [color.to_html(), str(cull_disabled)]
+	if _material_cache.has(key):
+		return _material_cache[key]
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.92
+	if not cull_disabled:
+		material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_material_cache[key] = material
+	return material
+
+
+# --- geometry ---------------------------------------------------------------
+
+func world_origin() -> Vector3:
+	return Vector3((float(coords.x) + 0.5) * TILE_SIZE, 0.0, (float(coords.y) + 0.5) * TILE_SIZE)
+
+
+func _height_at(local_x: float, local_z: float, amplitude: float) -> float:
+	var origin := world_origin()
+	var wx := origin.x + local_x
+	var wz := origin.z + local_z
+	var broad := (TileNoiseLib.fbm(world_seed, wx / 9000.0, wz / 9000.0, 2) - 0.5) * 70.0
+	var fine := (TileNoiseLib.fbm(world_seed + 7717, wx / 700.0, wz / 700.0, 3) - 0.5) * amplitude * 2.0
+	return broad + fine + GROUND_OFFSET
+
+
+func _tile_mean_height(amplitude: float) -> float:
+	var half := TILE_SIZE * 0.5
+	var total := 0.0
+	for sx in [-1.0, 1.0]:
+		for sz in [-1.0, 1.0]:
+			total += _height_at(sx * half, sz * half, amplitude)
+	return total / 4.0

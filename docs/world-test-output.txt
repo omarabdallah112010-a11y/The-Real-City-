@@ -1,0 +1,159 @@
+# Verbatim output of: godot --headless --path . res://scenes/world_test.tscn
+# Godot 4.3.stable.official.77dcf97d8, on c54693c, run 2026-12-31 12:59 UTC
+# Exit code: 0
+
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+=== The Real City :: world streaming test ===
+engine: 4.3-stable (official)
+renderer: gl_compatibility | headless: true
+[data] boundary: rings=2 points=465 size=1212km x 1077km area=1004026 km2 source=geoBoundaries gbOpen EGY ADM0 (simplified)
+[data] regions: 9 loaded (greater_cairo, alexandria, nile_delta, canal_sinai, nile_valley, upper_egypt, red_sea_coast, eastern_desert, western_desert)
+[data] spawn lon/lat 31.2357/30.0444 -> world 43292, -361165
+[data] border wall triangles: 926
+[data] far-land plate: 15690 cells / 31380 triangles (8000 m cells)
+
+--- boundary shape ---
+[point] Cairo (Tahrir)               expected=true got=true
+[point] Alexandria                   expected=true got=true
+[point] Luxor                        expected=true got=true
+[point] Aswan                        expected=true got=true
+[point] Sharm El-Sheikh (Sinai)      expected=true got=true
+[point] Saint Catherine (Sinai)      expected=true got=true
+[point] Farafra (Western Desert)     expected=true got=true
+[point] Mediterranean water          expected=false got=false
+[point] Libya                        expected=false got=false
+[point] Sudan                        expected=false got=false
+[point] Red Sea water                expected=false got=false
+[point] Israel (Negev)               expected=false got=false
+[point] Saudi Arabia                 expected=false got=false
+[PASS] every land/sea sample matches the expected side (0 mismatches)
+[PASS] Geometry2D and manual point-in-polygon agree (0/400 disagreements)
+[data] spawn lon/lat back-conversion: 31.2357/30.0444
+[PASS] boundary is country sized, not a rectangle (1212 km x 1077 km)
+
+--- regions ---
+[region] Cairo            -> greater_cairo  biome=urban
+[region] Aswan            -> upper_egypt    biome=desert_valley
+[region] Sharm El-Sheikh  -> canal_sinai    biome=desert_coast
+[region] Farafra          -> western_desert biome=desert
+[PASS] Cairo maps to the greater_cairo region (got greater_cairo)
+
+--- phase 1: spawn at Cairo, 40 frames ---
+[stream] tile=(42, -353) loaded=25 (detail=8 coarse=5 standin=12)
+[stream] triangles=11578 buildings=178 building_lod_near=3 building_lod_far=22
+[stream] loads=25 unloads=0 peak=25 off_land_tiles_skipped=0
+[perf] 40 frames in 297.1 ms (7.43 ms/frame incl. chunk builds); avg chunk build 1.68 ms, worst frame 21.11 ms
+[chunks] 25 loaded
+  tile=(  40,-355) 2.59 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  41,-355) 2.01 km  COARSE  tris=  122 buildings=10 blod=1 region=greater_cairo
+  tile=(  42,-355) 1.86 km  COARSE  tris=  122 buildings=10 blod=1 region=greater_cairo
+  tile=(  43,-355) 2.23 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  44,-355) 2.93 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  40,-354) 2.00 km  COARSE  tris=  122 buildings=10 blod=1 region=greater_cairo
+  tile=(  41,-354) 1.14 km  DETAIL  tris= 1368 buildings=16 blod=1 region=greater_cairo
+  tile=(  42,-354) 0.85 km  DETAIL  tris= 1368 buildings=16 blod=0 region=greater_cairo
+  tile=(  43,-354) 1.50 km  DETAIL  tris= 1368 buildings=16 blod=1 region=greater_cairo
+  tile=(  44,-354) 2.42 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  40,-353) 1.83 km  COARSE  tris=  122 buildings=10 blod=1 region=greater_cairo
+  tile=(  41,-353) 0.82 km  DETAIL  tris= 1368 buildings=16 blod=0 region=greater_cairo
+  tile=(  42,-353) 0.31 km  DETAIL  tris= 1368 buildings=16 blod=0 region=greater_cairo
+  tile=(  43,-353) 1.27 km  DETAIL  tris= 1368 buildings=16 blod=1 region=greater_cairo
+  tile=(  44,-353) 2.29 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  40,-352) 2.20 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  41,-352) 1.46 km  DETAIL  tris= 1368 buildings=16 blod=1 region=greater_cairo
+  tile=(  42,-352) 1.25 km  DETAIL  tris= 1368 buildings=16 blod=1 region=greater_cairo
+  tile=(  43,-352) 1.75 km  COARSE  tris=  122 buildings=10 blod=1 region=greater_cairo
+  tile=(  44,-352) 2.59 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  40,-351) 2.90 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  41,-351) 2.39 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  42,-351) 2.26 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  43,-351) 2.58 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+  tile=(  44,-351) 3.20 km  STANDIN tris=    2 buildings= 0 blod=1 region=greater_cairo
+[PASS] spawn loads a full 5x5 tile bubble (loaded 25, expected 25)
+[PASS] at least one full-detail tile at the player (detail 8)
+[PASS] far tiles fall back to stand-ins (standin 12)
+[PASS] detail tiles cost more triangles than stand-in tiles (detail 1368 vs standin 2 per tile)
+[PASS] buildings are drawn through MultiMesh (178 instances across 25 chunks)
+
+--- phase 2: hysteresis (small move, then one tile) ---
+[stream] after +300 m in X: tile=(42, -353) loaded=25 loads=25 unloads=0
+[PASS] a 300 m move inside a tile loads nothing new (25 -> 25)
+[stream] after +1024 m in X: tile=(43, -353) loaded=30 loads=30 unloads=0
+[PASS] crossing one tile loads the new edge column (25 -> 30)
+[PASS] crossing one tile frees nothing (hysteresis holds the far column) (unloads 0 -> 0)
+
+--- phase 3: teleport 340 km to the Western Desert ---
+[stream] player now at world -281195, -28943 (Farafra)
+[stream] tile=(-275, -29) loaded=25 loads=55 unloads=30 freed_this_phase=30
+[chunks] 25 loaded
+  tile=(-277, -31) 3.00 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-276, -31) 2.47 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-275, -31) 2.29 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-274, -31) 2.55 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-273, -31) 3.14 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-277, -30) 2.32 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-276, -30) 1.56 km  DETAIL  tris= 1188 buildings= 1 blod=1 region=western_desert
+  tile=(-275, -30) 1.27 km  DETAIL  tris= 1188 buildings= 1 blod=1 region=western_desert
+  tile=(-274, -30) 1.70 km  DETAIL  tris= 1176 buildings= 0 blod=1 region=western_desert
+  tile=(-273, -30) 2.50 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-277, -29) 1.96 km  COARSE  tris=   26 buildings= 2 blod=1 region=western_desert
+  tile=(-276, -29) 0.95 km  DETAIL  tris= 1176 buildings= 0 blod=1 region=western_desert
+  tile=(-275, -29) 0.26 km  DETAIL  tris= 1200 buildings= 2 blod=0 region=western_desert
+  tile=(-274, -29) 1.16 km  DETAIL  tris= 1188 buildings= 1 blod=1 region=western_desert
+  tile=(-273, -29) 2.17 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-277, -28) 2.09 km  COARSE  tris=   26 buildings= 2 blod=1 region=western_desert
+  tile=(-276, -28) 1.21 km  DETAIL  tris= 1176 buildings= 0 blod=1 region=western_desert
+  tile=(-275, -28) 0.79 km  DETAIL  tris= 1176 buildings= 0 blod=0 region=western_desert
+  tile=(-274, -28) 1.38 km  DETAIL  tris= 1200 buildings= 2 blod=1 region=western_desert
+  tile=(-273, -28) 2.29 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-277, -27) 2.65 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-276, -27) 2.03 km  COARSE  tris=   26 buildings= 2 blod=1 region=western_desert
+  tile=(-275, -27) 1.81 km  COARSE  tris=   26 buildings= 2 blod=1 region=western_desert
+  tile=(-274, -27) 2.13 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+  tile=(-273, -27) 2.81 km  STANDIN tris=    2 buildings= 0 blod=1 region=western_desert
+[PASS] every tile from the old position was freed (0 of 30 still loaded)
+[PASS] the new position has its own bubble (loaded 25)
+
+--- phase 4: teleport into the Mediterranean ---
+[stream] tile=(19, -620) loaded=0 off_land_tiles_skipped_total=25
+[PASS] open water loads no tiles at all (loaded 0)
+
+--- phase 5: coastal position, Alexandria ---
+[stream] tile=(-86, -479) loaded=22 off_land_skipped_this_phase=3
+[chunks] 22 loaded
+  tile=( -86,-481) 2.22 km  STANDIN tris=    2 buildings= 0 blod=1 region=alexandria
+  tile=( -85,-481) 2.45 km  STANDIN tris=    2 buildings= 0 blod=1 region=alexandria
+  tile=( -84,-481) 3.03 km  STANDIN tris=    2 buildings= 0 blod=1 region=alexandria
+  tile=( -87,-480) 1.56 km  DETAIL  tris= 1344 buildings=14 blod=1 region=alexandria
+  tile=( -86,-480) 1.19 km  DETAIL  tris= 1332 buildings=13 blod=1 region=alexandria
+  tile=( -85,-480) 1.58 km  DETAIL  tris= 1296 buildings=10 blod=1 region=alexandria
+  tile=( -84,-480) 2.38 km  STANDIN tris=    2 buildings= 0 blod=1 region=alexandria
+  tile=( -88,-479) 2.04 km  COARSE  tris=   98 buildings= 8 blod=1 region=alexandria
+  tile=( -87,-479) 1.02 km  DETAIL  tris= 1308 buildings=11 blod=1 region=alexandria
+  tile=( -86,-479) 0.17 km  DETAIL  tris= 1320 buildings=12 blod=0 region=alexandria
+  tile=( -85,-479) 1.05 km  DETAIL  tris= 1344 buildings=14 blod=1 region=alexandria
+  tile=( -84,-479) 2.07 km  COARSE  tris=   98 buildings= 8 blod=1 region=alexandria
+  tile=( -88,-478) 2.21 km  STANDIN tris=    2 buildings= 0 blod=1 region=alexandria
+  tile=( -87,-478) 1.32 km  DETAIL  tris= 1344 buildings=14 blod=1 region=alexandria
+  tile=( -86,-478) 0.86 km  DETAIL  tris= 1320 buildings=12 blod=0 region=alexandria
+  tile=( -85,-478) 1.35 km  DETAIL  tris= 1344 buildings=14 blod=1 region=alexandria
+  tile=( -84,-478) 2.23 km  STANDIN tris=    2 buildings= 0 blod=1 region=alexandria
+  tile=( -88,-477) 2.77 km  STANDIN tris=    2 buildings= 0 blod=1 region=alexandria
+  tile=( -87,-477) 2.13 km  STANDIN tris=    2 buildings= 0 blod=1 region=alexandria
+  tile=( -86,-477) 1.88 km  COARSE  tris=   98 buildings= 8 blod=1 region=alexandria
+  tile=( -85,-477) 2.15 km  STANDIN tris=    2 buildings= 0 blod=1 region=alexandria
+  tile=( -84,-477) 2.79 km  STANDIN tris=    2 buildings= 0 blod=1 region=alexandria
+[PASS] the sea is culled from a coastal bubble (loaded 22 of 25 candidate tiles)
+
+[totals] loads=77 unloads=55 lod_rebuilds=10 peak=30 avg_build_ms=1.72
+
+=== summary ===
+checks=16 failures=0
+RESULT: PASS
+
+# 148 identical lines removed above, all of them:
+# ERROR: Parameter "m" is null.
+#    at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+# They come from the headless dummy renderer when a chunk mesh is freed and do not
+# appear with a real renderer (0 occurrences in the GL Compatibility run).

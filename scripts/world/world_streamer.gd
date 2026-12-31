@@ -1,0 +1,266 @@
+class_name WorldStreamer
+extends Node3D
+
+## Loads chunks in a square radius around the player and frees the ones that
+## fall behind, with hysteresis so a player walking along a tile seam does not
+## make tiles thrash.
+##
+## Rules:
+##   * a tile is a candidate only if part of it is inside Egypt's outline;
+##   * tiles within `load_radius_tiles` (Chebyshev distance) are wanted;
+##   * loaded tiles are only freed past `load_radius_tiles + hysteresis_tiles`,
+##     so moving one tile never frees anything;
+##   * chunk builds are budgeted per frame to avoid a hitch when crossing a seam;
+##   * chunk detail tier follows distance from the player, with widened
+##     thresholds while a chunk already sits at that tier (LOD hysteresis).
+
+const Geo := preload("res://scripts/world/geo_project.gd")
+const ChunkScript := preload("res://scripts/world/world_chunk.gd")
+const BoundaryScript := preload("res://scripts/world/egypt_boundary.gd")
+const RegionScript := preload("res://scripts/world/region_data.gd")
+
+const TILE_SIZE := WorldChunk.TILE_SIZE
+
+@export var load_radius_tiles: int = 2
+@export var hysteresis_tiles: int = 1
+@export var detail_radius_m: float = 1700.0
+@export var coarse_radius_m: float = 2100.0
+@export var building_lod_distance_m: float = 950.0
+@export var max_chunk_builds_per_frame: int = 4
+@export var world_seed: int = 20261231
+@export var stream_enabled: bool = true
+
+var player: Node3D = null
+var boundary = null
+var regions = null
+
+var chunks: Dictionary = {}            ## Vector2i -> WorldChunk
+var loads_total: int = 0
+var unloads_total: int = 0
+var lod_rebuilds_total: int = 0
+var off_land_tiles_seen: int = 0
+var peak_loaded: int = 0
+var last_tick_usec: int = 0
+var max_tick_usec: int = 0
+var total_build_usec: int = 0
+var last_lod_counts := {0: 0, 1: 0, 2: 0}
+
+var _pending_load: Array = []
+var _pending_free: Array = []
+var _pending_rebuild: Array = []
+var _center_tile := Vector2i.ZERO
+var _have_center := false
+
+
+func setup(p_player: Node3D, p_boundary, p_regions) -> void:
+	player = p_player
+	boundary = p_boundary
+	regions = p_regions
+	_have_center = false
+
+
+func world_to_tile(pos: Vector3) -> Vector2i:
+	return Vector2i(floori(pos.x / TILE_SIZE), floori(pos.z / TILE_SIZE))
+
+
+func tile_center(coords: Vector2i) -> Vector3:
+	return Vector3((float(coords.x) + 0.5) * TILE_SIZE, 0.0, (float(coords.y) + 0.5) * TILE_SIZE)
+
+
+func center_tile() -> Vector2i:
+	return _center_tile
+
+
+func _process(_delta: float) -> void:
+	if not stream_enabled or player == null:
+		return
+	var started := Time.get_ticks_usec()
+	var tile := world_to_tile(player.global_position)
+	if not _have_center or tile != _center_tile:
+		_center_tile = tile
+		_have_center = true
+		_recompute_targets()
+	_queue_lod_changes()
+	_process_queues()
+	_update_building_lods()
+	last_tick_usec = Time.get_ticks_usec() - started
+	max_tick_usec = maxi(max_tick_usec, last_tick_usec)
+
+
+func _recompute_targets() -> void:
+	var wanted: Array = []
+	for dz in range(-load_radius_tiles, load_radius_tiles + 1):
+		for dx in range(-load_radius_tiles, load_radius_tiles + 1):
+			var coords := Vector2i(_center_tile.x + dx, _center_tile.y + dz)
+			if chunks.has(coords):
+				continue
+			if not _tile_touches_land(coords):
+				off_land_tiles_seen += 1
+				continue
+			wanted.append(coords)
+	var here := player.global_position
+	wanted.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		return tile_center(a).distance_squared_to(here) < tile_center(b).distance_squared_to(here)
+	)
+	_pending_load = wanted
+
+	_pending_free.clear()
+	for coords in chunks.keys():
+		var distance: int = maxi(absi(coords.x - _center_tile.x), absi(coords.y - _center_tile.y))
+		if distance > load_radius_tiles + hysteresis_tiles:
+			_pending_free.append(coords)
+
+
+func _queue_lod_changes() -> void:
+	_pending_rebuild.clear()
+	for coords in chunks.keys():
+		var chunk = chunks[coords]
+		var target := _lod_for_distance(player.global_position.distance_to(tile_center(coords)), chunk.lod)
+		if target != chunk.lod:
+			_pending_rebuild.append(coords)
+
+
+func _process_queues() -> void:
+	for coords in _pending_free:
+		if chunks.has(coords):
+			_free_chunk(coords)
+	_pending_free.clear()
+
+	var budget := max_chunk_builds_per_frame
+	for coords in _pending_rebuild:
+		if budget <= 0:
+			break
+		if not chunks.has(coords):
+			continue
+		_free_chunk(coords, false)
+		_build_chunk(coords, false)
+		lod_rebuilds_total += 1
+		budget -= 1
+
+	while budget > 0 and not _pending_load.is_empty():
+		var coords: Vector2i = _pending_load.pop_front()
+		if chunks.has(coords):
+			continue
+		_build_chunk(coords)
+		budget -= 1
+
+
+func _build_chunk(coords: Vector2i, count_as_load: bool = true) -> void:
+	var chunk = ChunkScript.new()
+	chunk.name = "Chunk_%d_%d" % [coords.x, coords.y]
+	chunk.position = tile_center(coords)
+	var region: Dictionary = regions.region_for_world(tile_center(coords)) if regions != null else {}
+	var level := _lod_for_distance(player.global_position.distance_to(tile_center(coords)), -1)
+	chunk.build(coords, world_seed, region, level)
+	add_child(chunk)
+	chunks[coords] = chunk
+	if count_as_load:
+		loads_total += 1
+	total_build_usec += chunk.build_usec
+	peak_loaded = maxi(peak_loaded, chunks.size())
+
+
+func _free_chunk(coords: Vector2i, count_as_unload: bool = true) -> void:
+	var chunk = chunks.get(coords)
+	if chunk == null:
+		return
+	chunks.erase(coords)
+	remove_child(chunk)
+	chunk.queue_free()
+	if count_as_unload:
+		unloads_total += 1
+
+
+func _lod_for_distance(distance: float, current: int) -> int:
+	var detail_limit := detail_radius_m
+	var coarse_limit := coarse_radius_m
+	if current == WorldChunk.Lod.DETAIL:
+		detail_limit *= 1.2
+	elif current == WorldChunk.Lod.COARSE:
+		coarse_limit *= 1.2
+	if distance <= detail_limit:
+		return WorldChunk.Lod.DETAIL
+	if distance <= coarse_limit:
+		return WorldChunk.Lod.COARSE
+	return WorldChunk.Lod.STANDIN
+
+
+func _update_building_lods() -> void:
+	var counts := {0: 0, 1: 0, 2: 0}
+	for coords in chunks.keys():
+		var chunk = chunks[coords]
+		var distance := player.global_position.distance_to(tile_center(coords))
+		var target := 1
+		if chunk.lod == WorldChunk.Lod.DETAIL:
+			if chunk.building_lod == 0:
+				target = 0 if distance <= building_lod_distance_m else 1
+			else:
+				target = 0 if distance < building_lod_distance_m * 0.85 else 1
+		chunk.set_building_lod(target)
+		counts[chunk.lod] += 1
+	last_lod_counts = counts
+
+
+## True when any of nine sample points in the tile is inside Egypt.
+func _tile_touches_land(coords: Vector2i) -> bool:
+	if boundary == null:
+		return true
+	var centre := tile_center(coords)
+	var offset := TILE_SIZE * 0.5
+	for sx in [-1.0, 0.0, 1.0]:
+		for sz in [-1.0, 0.0, 1.0]:
+			if boundary.contains_world(Vector3(centre.x + sx * offset, 0.0, centre.z + sz * offset)):
+				return true
+	return false
+
+
+func get_stats() -> Dictionary:
+	var triangles := 0
+	var buildings := 0
+	var building_lod_near := 0
+	var building_lod_far := 0
+	var lod_detail := 0
+	var lod_coarse := 0
+	var lod_standin := 0
+	for coords in chunks.keys():
+		var chunk = chunks[coords]
+		triangles += chunk.triangle_count
+		buildings += chunk.building_count
+		if chunk.building_lod == 0:
+			building_lod_near += 1
+		else:
+			building_lod_far += 1
+		match chunk.lod:
+			WorldChunk.Lod.DETAIL:
+				lod_detail += 1
+			WorldChunk.Lod.COARSE:
+				lod_coarse += 1
+			_:
+				lod_standin += 1
+	return {
+		"loaded": chunks.size(),
+		"loads_total": loads_total,
+		"unloads_total": unloads_total,
+		"lod_rebuilds_total": lod_rebuilds_total,
+		"peak_loaded": peak_loaded,
+		"off_land_tiles_seen": off_land_tiles_seen,
+		"lod_detail": lod_detail,
+		"lod_coarse": lod_coarse,
+		"lod_standin": lod_standin,
+		"triangles": triangles,
+		"buildings": buildings,
+		"building_lod_near": building_lod_near,
+		"building_lod_far": building_lod_far,
+		"max_tick_ms": float(max_tick_usec) / 1000.0,
+		"avg_build_ms": (float(total_build_usec) / float(maxi(loads_total + lod_rebuilds_total, 1))) / 1000.0,
+	}
+
+
+func loaded_coords() -> Array:
+	var out: Array = chunks.keys()
+	out.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		if a.y == b.y:
+			return a.x < b.x
+		return a.y < b.y
+	)
+	return out
