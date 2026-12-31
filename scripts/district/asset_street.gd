@@ -10,10 +10,26 @@ extends Node3D
 ## shutters, balcony rails, cornices, roof tanks, shopfront frames, kerbs,
 ## crossings, bollards and bins.
 
+## Defaults for the demo street. A district passed to build() can override any
+## of them, so the demo harness and the streamed district read the same schema
+## and the same values reach both. Absent fields keep these numbers, which is
+## why an existing district JSON with no street section builds exactly as before.
 const LENGTH := 260.0
 const ROAD_HALF := 7.0
 const PAVEMENT := 6.0
 const BUILDING_SETBACK := 3.0
+
+var street_length: float = LENGTH
+var road_half: float = ROAD_HALF
+var pavement_width: float = PAVEMENT
+var setback: float = BUILDING_SETBACK
+var residential_floors: Vector2i = Vector2i(4, 6)
+var commercial_floors: int = 3
+var residential_floor_height: float = 3.2
+var commercial_floor_height: float = 3.4
+var building_width: Vector2 = Vector2(15.0, 22.0)
+var residential_bay: float = 4.2
+var commercial_bay: float = 5.5
 
 var base_y: float = 0.12
 var triangle_count: int = 0
@@ -40,9 +56,10 @@ var _content = Content.new()
 const Content := preload("res://scripts/district/street_content.gd")
 
 
-func build(font: Font, shop_names: Array) -> void:
+func build(font: Font, shop_names: Array, district: Dictionary = {}) -> void:
 	_font = font
 	_shop_names = shop_names
+	_read_district(district)
 	_rng.seed = 99117
 	_clutter.seed = 7717
 	if _box == null:
@@ -60,6 +77,28 @@ func build(font: Font, shop_names: Array) -> void:
 	_build_furniture()
 	_build_props()
 	_commit()
+
+
+## Street section and typology from a district dictionary, using the same field
+## names as world/districts/*.json. Anything absent keeps the demo defaults.
+func _read_district(district: Dictionary) -> void:
+	var section: Dictionary = district.get("street_section", {})
+	street_length = float(section.get("street_length_m", LENGTH))
+	road_half = float(section.get("road_half_width_m", ROAD_HALF))
+	pavement_width = float(section.get("pavement_width_m", PAVEMENT))
+	setback = float(section.get("setback_m", BUILDING_SETBACK))
+	var typology: Dictionary = district.get("typology", {})
+	var res_floors: Array = typology.get("residential_floors", [residential_floors.x, residential_floors.y])
+	if res_floors.size() == 2:
+		residential_floors = Vector2i(int(res_floors[0]), int(res_floors[1]))
+	commercial_floors = int(typology.get("commercial_floors", commercial_floors))
+	residential_floor_height = float(typology.get("residential_floor_height_m", residential_floor_height))
+	commercial_floor_height = float(typology.get("commercial_floor_height_m", commercial_floor_height))
+	var widths: Array = typology.get("building_width_m", [building_width.x, building_width.y])
+	if widths.size() == 2:
+		building_width = Vector2(float(widths[0]), float(widths[1]))
+	residential_bay = float(typology.get("residential_bay_m", residential_bay))
+	commercial_bay = float(typology.get("commercial_bay_m", commercial_bay))
 
 
 # ---------------------------------------------------------------- materials
@@ -109,59 +148,6 @@ func _glass_material() -> StandardMaterial3D:
 
 
 ## Tileable grain, used as a cheap albedo detail everywhere.
-func _grain_texture(base: Color, strength: float, seed_value: int, size: int = 128) -> ImageTexture:
-	var image := Image.create(size, size, false, Image.FORMAT_RGB8)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_value
-	var blotches: Array = []
-	for i in range(18):
-		blotches.append(Vector3(rng.randf() * float(size), rng.randf() * float(size), rng.randf_range(6.0, 26.0)))
-	for y in range(size):
-		for x in range(size):
-			var value := 1.0
-			for blotch in blotches:
-				var dx: float = fposmod(float(x) - blotch.x + float(size) * 0.5, float(size)) - float(size) * 0.5
-				var dy: float = fposmod(float(y) - blotch.y + float(size) * 0.5, float(size)) - float(size) * 0.5
-				var d := sqrt(dx * dx + dy * dy)
-				if d < blotch.z:
-					value -= (1.0 - d / blotch.z) * 0.09 * strength
-			value += rng.randf_range(-0.04, 0.04) * strength
-			image.set_pixel(x, y, Color(base.r * value, base.g * value, base.b * value))
-	return ImageTexture.create_from_image(image)
-
-
-## Normal map from the same grain, so surfaces catch the low sun.
-func _normal_texture(seed_value: int, strength: float, size: int = 128) -> ImageTexture:
-	var height := Image.create(size, size, false, Image.FORMAT_L8)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_value + 977
-	var blotches: Array = []
-	for i in range(14):
-		blotches.append(Vector3(rng.randf() * float(size), rng.randf() * float(size), rng.randf_range(4.0, 18.0)))
-	for y in range(size):
-		for x in range(size):
-			var value := 0.5
-			for blotch in blotches:
-				var dx: float = fposmod(float(x) - blotch.x + float(size) * 0.5, float(size)) - float(size) * 0.5
-				var dy: float = fposmod(float(y) - blotch.y + float(size) * 0.5, float(size)) - float(size) * 0.5
-				var d := sqrt(dx * dx + dy * dy)
-				if d < blotch.z:
-					value += (1.0 - d / blotch.z) * 0.28 * strength
-			height.set_pixel(x, y, Color(value, value, value))
-	var normal := Image.create(size, size, false, Image.FORMAT_RGB8)
-	for y in range(size):
-		for x in range(size):
-			var left := height.get_pixel((x - 1 + size) % size, y).r
-			var right := height.get_pixel((x + 1) % size, y).r
-			var up := height.get_pixel(x, (y - 1 + size) % size).r
-			var down := height.get_pixel(x, (y + 1) % size).r
-			var n := Vector3((left - right) * 2.0, (up - down) * 2.0, 1.0).normalized()
-			normal.set_pixel(x, y, Color(n.x * 0.5 + 0.5, n.y * 0.5 + 0.5, n.z * 0.5 + 0.5))
-	return ImageTexture.create_from_image(normal)
-
-
-# ---------------------------------------------------------------- geometry
-
 func _tool(material_name: String) -> SurfaceTool:
 	if not _tools.has(material_name):
 		var tool := SurfaceTool.new()
@@ -255,7 +241,7 @@ func _commit() -> void:
 func _build_road() -> void:
 	var asphalt := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(LENGTH, ROAD_HALF * 2.0)
+	plane.size = Vector2(street_length, road_half * 2.0)
 	asphalt.mesh = plane
 	asphalt.position = Vector3(0.0, base_y + 0.01, 0.0)
 	asphalt.material_override = _pbr_surface_material("asphalt", Vector2(64.0, 3.4), 0.9)
@@ -266,25 +252,25 @@ func _build_road() -> void:
 	for side in [-1.0, 1.0]:
 		var pavement := MeshInstance3D.new()
 		var slab := PlaneMesh.new()
-		slab.size = Vector2(LENGTH, PAVEMENT + BUILDING_SETBACK + 3.0)
+		slab.size = Vector2(street_length, pavement_width + setback + 3.0)
 		pavement.mesh = slab
-		pavement.position = Vector3(0.0, base_y + 0.11, side * (ROAD_HALF + (PAVEMENT + BUILDING_SETBACK + 3.0) * 0.5))
+		pavement.position = Vector3(0.0, base_y + 0.11, side * (road_half + (pavement_width + setback + 3.0) * 0.5))
 		pavement.material_override = _pbr_surface_material("pavement", Vector2(43.0, 2.0), 0.8)
 		add_child(pavement)
 		draw_calls += 1
 		triangle_count += 2
-		_add_collider(Vector3(0.0, -0.5, 0.0), Vector3(LENGTH, 1.0, ROAD_HALF * 2.0))
-		_add_collider(Vector3(0.0, -0.11, side * (ROAD_HALF + (PAVEMENT + BUILDING_SETBACK + 3.0) * 0.5)),
-			Vector3(LENGTH, 0.5, PAVEMENT + BUILDING_SETBACK + 3.0))
+		_add_collider(Vector3(0.0, -0.5, 0.0), Vector3(street_length, 1.0, road_half * 2.0))
+		_add_collider(Vector3(0.0, -0.11, side * (road_half + (pavement_width + setback + 3.0) * 0.5)),
+			Vector3(street_length, 0.5, pavement_width + setback + 3.0))
 		# Kerb along the road edge.
-		_add_box("trim", Vector3(0.0, 0.09, side * ROAD_HALF), Vector3(LENGTH, 0.34, 0.4))
-		_add_collider(Vector3(0.0, 0.09, side * ROAD_HALF), Vector3(LENGTH, 0.34, 0.4))
+		_add_box("trim", Vector3(0.0, 0.09, side * road_half), Vector3(street_length, 0.34, 0.4))
+		_add_collider(Vector3(0.0, 0.09, side * road_half), Vector3(street_length, 0.34, 0.4))
 		# Lane dashes.
-	for i in range(int(LENGTH / 9.0)):
-		_add_box("trim", Vector3(-LENGTH * 0.5 + 4.0 + float(i) * 9.0, 0.02, 0.0), Vector3(3.0, 0.02, 0.14))
+	for i in range(int(street_length / 9.0)):
+		_add_box("trim", Vector3(-street_length * 0.5 + 4.0 + float(i) * 9.0, 0.02, 0.0), Vector3(3.0, 0.02, 0.14))
 	# Zebra crossing near the middle.
 	for i in range(7):
-		_add_box("trim", Vector3(-4.0 + float(i) * 1.3, 0.02, 0.0), Vector3(0.6, 0.02, ROAD_HALF * 1.9))
+		_add_box("trim", Vector3(-4.0 + float(i) * 1.3, 0.02, 0.0), Vector3(0.6, 0.02, road_half * 1.9))
 
 
 ## Real PBR surface from a CC0 texture set (see assets/textures/*/SOURCE.md).
@@ -292,38 +278,26 @@ func _pbr_surface_material(set_name: String, uv: Vector2, normal_strength: float
 	return Content.surface_material(set_name, uv, normal_strength)
 
 
-func _surface_material(color: Color, roughness: float, metallic: float, seed_value: int, uv: float, lines: int = 0) -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.albedo_texture = _grain_texture(color, 1.2, seed_value, 256)
-	material.uv1_scale = Vector3(uv, uv * 0.35, 1.0)
-	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	material.roughness = roughness
-	material.metallic = metallic
-	material.normal_enabled = false
-	return material
-
-
 func _build_blocks() -> void:
 	var wall_keys := ["wall_ochre", "wall_cream", "wall_sand", "wall_grey"]
-	var x := -LENGTH * 0.5 + 14.0
+	var x := -street_length * 0.5 + 14.0
 	var index := 0
-	while x < LENGTH * 0.5 - 16.0:
-		var width := _rng.randf_range(15.0, 22.0)
+	while x < street_length * 0.5 - 16.0:
+		var width := _rng.randf_range(building_width.x, building_width.y)
 		var wall: String = wall_keys[index % wall_keys.size()]
 		# North side: commercial, facing the street (+Z).
-		_commercial(Vector3(x + width * 0.5, 0.0, -ROAD_HALF - PAVEMENT - BUILDING_SETBACK), width, 16.0, wall, 0.0)
+		_commercial(Vector3(x + width * 0.5, 0.0, -road_half - pavement_width - setback), width, 16.0, wall, 0.0)
 		# South side: residential, facing the street (-Z).
 		var wall2: String = wall_keys[(index + 2) % wall_keys.size()]
-		var floors := _rng.randi_range(4, 6)
-		_residential(Vector3(x + width * 0.5 + 2.0, 0.0, ROAD_HALF + PAVEMENT + BUILDING_SETBACK + 15.0),
+		var floors := _rng.randi_range(residential_floors.x, residential_floors.y)
+		_residential(Vector3(x + width * 0.5 + 2.0, 0.0, road_half + pavement_width + setback + 15.0),
 			width, 15.0, floors, PI, wall2)
 		x += width + _rng.randf_range(2.0, 4.0)
 		index += 1
 
 
 func _residential(origin: Vector3, width: float, depth: float, floors: int, yaw: float, wall: String) -> void:
-	var floor_height := 3.2
+	var floor_height := residential_floor_height
 	var height := float(floors) * floor_height + 1.2
 	_add_box(wall, origin + Vector3(0.0, height * 0.5, 0.0), Vector3(width, height, depth), yaw)
 	_add_collider(origin + Vector3(0.0, height * 0.5, 0.0), Vector3(width, height, depth), yaw)
@@ -352,7 +326,7 @@ func _residential(origin: Vector3, width: float, depth: float, floors: int, yaw:
 	var normal := Vector3(sin(yaw), 0.0, cos(yaw))
 	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
 	var facade := origin + normal * (depth * 0.5)
-	var bays := maxi(2, int(width / 4.2))
+	var bays := maxi(2, int(width / residential_bay))
 
 	for floor_index in range(floors):
 		var y := float(floor_index) * floor_height + 1.9
@@ -396,8 +370,8 @@ func _residential(origin: Vector3, width: float, depth: float, floors: int, yaw:
 
 
 func _commercial(origin: Vector3, width: float, depth: float, wall: String, yaw: float) -> void:
-	var floor_height := 3.4
-	var floors := 3
+	var floor_height := commercial_floor_height
+	var floors := commercial_floors
 	var height := float(floors) * floor_height + 1.4
 	_add_box(wall, origin + Vector3(0.0, height * 0.5, 0.0), Vector3(width, height, depth), yaw)
 	_add_collider(origin + Vector3(0.0, height * 0.5, 0.0), Vector3(width, height, depth), yaw)
@@ -409,7 +383,7 @@ func _commercial(origin: Vector3, width: float, depth: float, wall: String, yaw:
 	var normal := Vector3(sin(yaw), 0.0, cos(yaw))
 	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
 	var facade := origin + normal * (depth * 0.5)
-	var bays := maxi(2, int(width / 5.5))
+	var bays := maxi(2, int(width / commercial_bay))
 
 	# Ground floor: glazed shopfronts with a frame, a sign band and an awning.
 	for bay in range(bays):
@@ -465,13 +439,13 @@ func _build_furniture() -> void:
 	# Palms along both pavements.
 	var palm := _palm_mesh()
 	var palm_transforms: Array = []
-	var x := -LENGTH * 0.5 + 8.0
-	while x < LENGTH * 0.5:
+	var x := -street_length * 0.5 + 8.0
+	while x < street_length * 0.5:
 		for side in [-1.0, 1.0]:
 			var scale := _rng.randf_range(0.85, 1.2)
 			var basis := Basis(Vector3.UP, _rng.randf_range(-0.6, 0.6)).scaled(Vector3(scale, scale, scale))
 			palm_transforms.append(Transform3D(basis, Vector3(x + _rng.randf_range(-1.0, 1.0),
-				base_y + 0.15, side * (ROAD_HALF + 2.2))))
+				base_y + 0.15, side * (road_half + 2.2))))
 		x += 18.0
 	_add_multimesh("Palms", palm, palm_transforms, 260)
 
@@ -484,11 +458,11 @@ func _build_furniture() -> void:
 	var car_transforms: Dictionary = {}
 	for paint in paints:
 		car_transforms[paint[0]] = []
-	x = -LENGTH * 0.5 + 16.0
-	while x < LENGTH * 0.5 - 10.0:
+	x = -street_length * 0.5 + 16.0
+	while x < street_length * 0.5 - 10.0:
 		var side := 1.0 if _rng.randf() < 0.5 else -1.0
 		var basis := Basis(Vector3.UP, PI * 0.5 + _rng.randf_range(-0.02, 0.02))
-		var car_pos := Vector3(x, base_y + 0.05, side * (ROAD_HALF - 1.4))
+		var car_pos := Vector3(x, base_y + 0.05, side * (road_half - 1.4))
 		var roll := _rng.randf()
 		var key: String = "taxi" if roll > 0.72 else "car_light"
 		car_transforms[key].append(Transform3D(basis, car_pos))
@@ -499,12 +473,12 @@ func _build_furniture() -> void:
 
 	# Bollards are static merged geometry; lamp posts are real models, placed in
 	# _build_props().
-	x = -LENGTH * 0.5 + 6.0
-	while x < LENGTH * 0.5:
+	x = -street_length * 0.5 + 6.0
+	while x < street_length * 0.5:
 		for side in [-1.0, 1.0]:
-			_add_cylinder("metal", Vector3(x, 0.45, side * (ROAD_HALF + 0.6)), 0.12, 0.9)
+			_add_cylinder("metal", Vector3(x, 0.45, side * (road_half + 0.6)), 0.12, 0.9)
 			if int(x) % 3 == 0:
-				_add_box("metal", Vector3(x + 2.0, 0.55, side * (ROAD_HALF + PAVEMENT - 0.8)), Vector3(0.5, 0.9, 0.5))
+				_add_box("metal", Vector3(x + 2.0, 0.55, side * (road_half + pavement_width - 0.8)), Vector3(0.5, 0.9, 0.5))
 		x += 12.0
 
 
@@ -513,41 +487,41 @@ func _build_furniture() -> void:
 ## Roller shutters are placed on the shopfronts in _commercial().
 func _build_props() -> void:
 	var pavement_y := 0.14
-	var x := -LENGTH * 0.5 + 24.0
-	while x < LENGTH * 0.5 - 12.0:
+	var x := -street_length * 0.5 + 24.0
+	while x < street_length * 0.5 - 12.0:
 		for side in [-1.0, 1.0]:
 			var yaw := 0.0 if side > 0.0 else PI
 			# The two lamps nearest the comparison camera keep the full mesh; the
 			# rest use the derived low-detail one.
 			var cell := 0.0 if (x > -60.0 and x < 0.0) else 0.05
-			_add_model("lamp", Vector3(x, pavement_y, side * (ROAD_HALF + 0.85)), yaw, 1.55, true, cell)
-			_add_collider(Vector3(x, 3.2, side * (ROAD_HALF + 0.85)), Vector3(0.5, 6.4, 0.5))
+			_add_model("lamp", Vector3(x, pavement_y, side * (road_half + 0.85)), yaw, 1.55, true, cell)
+			_add_collider(Vector3(x, 3.2, side * (road_half + 0.85)), Vector3(0.5, 6.4, 0.5))
 		x += 78.0
 
 	# Benches on the residential pavement, facing the road.
-	x = -LENGTH * 0.5 + 44.0
-	while x < LENGTH * 0.5 - 30.0:
-		_add_model("bench", Vector3(x, pavement_y + 0.29, ROAD_HALF + 4.6), PI, 1.0)
-		_add_collider(Vector3(x, pavement_y + 0.35, ROAD_HALF + 4.6), Vector3(1.9, 0.7, 1.2), PI)
+	x = -street_length * 0.5 + 44.0
+	while x < street_length * 0.5 - 30.0:
+		_add_model("bench", Vector3(x, pavement_y + 0.29, road_half + 4.6), PI, 1.0)
+		_add_collider(Vector3(x, pavement_y + 0.35, road_half + 4.6), Vector3(1.9, 0.7, 1.2), PI)
 		x += 132.0
 
-	x = -LENGTH * 0.5 + 50.0
-	while x < LENGTH * 0.5 - 20.0:
+	x = -street_length * 0.5 + 50.0
+	while x < street_length * 0.5 - 20.0:
 		for side in [-1.0, 1.0]:
-			_add_model("bin", Vector3(x, pavement_y + 0.08, side * (ROAD_HALF + 1.7)), _rng.randf_range(0.0, TAU), 1.0)
-			_add_collider(Vector3(x, pavement_y + 0.5, side * (ROAD_HALF + 1.7)), Vector3(0.7, 1.0, 0.7))
+			_add_model("bin", Vector3(x, pavement_y + 0.08, side * (road_half + 1.7)), _rng.randf_range(0.0, TAU), 1.0)
+			_add_collider(Vector3(x, pavement_y + 0.5, side * (road_half + 1.7)), Vector3(0.7, 1.0, 0.7))
 		x += 104.0
 
-	x = -LENGTH * 0.5 + 34.0
-	while x < LENGTH * 0.5 - 20.0:
-		_add_model("planter", Vector3(x, pavement_y, -(ROAD_HALF + PAVEMENT + 0.4)), 0.0, 1.1)
-		_add_collider(Vector3(x, pavement_y + 0.25, -(ROAD_HALF + PAVEMENT + 0.4)), Vector3(1.4, 0.5, 0.6))
+	x = -street_length * 0.5 + 34.0
+	while x < street_length * 0.5 - 20.0:
+		_add_model("planter", Vector3(x, pavement_y, -(road_half + pavement_width + 0.4)), 0.0, 1.1)
+		_add_collider(Vector3(x, pavement_y + 0.25, -(road_half + pavement_width + 0.4)), Vector3(1.4, 0.5, 0.6))
 		x += 78.0
 
-	x = -LENGTH * 0.5 + 62.0
-	while x < LENGTH * 0.5 - 20.0:
-		_add_model("cafe_set", Vector3(x, pavement_y, ROAD_HALF + 5.4), _rng.randf_range(-0.4, 0.4), 1.0)
-		_add_collider(Vector3(x, pavement_y + 0.4, ROAD_HALF + 5.4), Vector3(1.0, 0.9, 1.8))
+	x = -street_length * 0.5 + 62.0
+	while x < street_length * 0.5 - 20.0:
+		_add_model("cafe_set", Vector3(x, pavement_y, road_half + 5.4), _rng.randf_range(-0.4, 0.4), 1.0)
+		_add_collider(Vector3(x, pavement_y + 0.4, road_half + 5.4), Vector3(1.0, 0.9, 1.8))
 		x += 120.0
 
 

@@ -1,5 +1,7 @@
 extends Node3D
 
+const Content := preload("res://scripts/district/street_content.gd")
+
 ## Small, fast visual check for the plastered wall material: one wall, one sun,
 ## one frame at 640x360. Exists so a material experiment can be looked at
 ## without the full street timing out on a software renderer.
@@ -31,16 +33,10 @@ func _ready() -> void:
 	var wall := MeshInstance3D.new()
 	wall.mesh = mesh
 	wall.position = Vector3(0.0, 7.0, 0.0)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("#d9b98a")
-	material.albedo_texture = load("res://assets/textures/plastered_wall/plastered_wall_diff_1k.jpg")
-	material.normal_enabled = true
-	material.normal_texture = load("res://assets/textures/plastered_wall/plastered_wall_nor_gl_1k.jpg")
+	# Through the shared module, so exactly one file in the tree knows where a
+	# CC0 texture lives.
+	var material := Content.wall_material(Color("#d9b98a"))
 	material.normal_scale = 0.55
-	material.roughness_texture = load("res://assets/textures/plastered_wall/plastered_wall_rough_1k.jpg")
-	material.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GRAYSCALE
-	material.roughness = 1.0
-	material.uv1_scale = Vector3(3.0, 3.0, 1.0)
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	wall.material_override = material
 	add_child(wall)

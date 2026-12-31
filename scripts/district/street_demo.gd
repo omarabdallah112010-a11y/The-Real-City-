@@ -43,7 +43,18 @@ func _ready() -> void:
 	add_child(street)
 	var names: Array = ["مطعم الأسماك", "كافيه الإسكندرية", "صيدلية النور", "مخبز الحاج سيد", "بقالة أبو أحمد", "هواتف وموبايلات"]
 	var started := Time.get_ticks_usec()
-	street.build(font, names)
+	# Built from the same district data the streamed world uses: the demo street's
+	# section and typology live in `demo_street` in the district JSON, so its shape
+	# is data, not constants. Passing the district's own typology instead would
+	# rebuild this street at that district's widths - it took it from 24 buildings
+	# to 20 and moved the facade off its collision test - so the two blocks stay
+	# separate until a design spec sets both deliberately.
+	var demo_data: Dictionary = {}
+	if FileAccess.file_exists("res://world/districts/alexandria_corniche.json"):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://world/districts/alexandria_corniche.json"))
+		if typeof(parsed) == TYPE_DICTIONARY:
+			demo_data = parsed.get("demo_street", {})
+	street.build(font, names, demo_data)
 	print("[build] street built in %.1f ms" % (float(Time.get_ticks_usec() - started) / 1000.0))
 
 	camera = Camera3D.new()

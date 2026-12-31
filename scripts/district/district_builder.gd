@@ -14,10 +14,26 @@ const TILE_SIZE := 1024.0
 ## The shared street content: the same CC0 PBR sets and prop catalogue the demo
 ## street uses, so the streamed district and the demo cannot drift apart.
 const Content := preload("res://scripts/district/street_content.gd")
-const SEA_EDGE := -455.0        ## where the water meets the quay
-const PROMENADE_SOUTH := -428.0
-const CORNICHE_ROAD_SOUTH := -402.0
-const PAVEMENT_SOUTH := -389.0
+## Today's values are the fallback: a district JSON that says nothing about its
+## street section builds exactly as it did before, and a district that does say
+## something gets that section instead. Same for the typology below.
+const DEFAULT_SEA_EDGE := -455.0        ## where the water meets the quay
+const DEFAULT_PROMENADE_SOUTH := -428.0
+const DEFAULT_CORNICHE_ROAD_SOUTH := -402.0
+const DEFAULT_PAVEMENT_SOUTH := -389.0
+const DEFAULT_FLOORS := Vector2i(4, 7)
+const DEFAULT_FLOOR_HEIGHT := 3.1
+const DEFAULT_WIDTH := Vector2(17.0, 26.0)
+const DEFAULT_SPACING := Vector2(16.0, 34.0)
+
+var sea_edge: float = DEFAULT_SEA_EDGE
+var promenade_south: float = DEFAULT_PROMENADE_SOUTH
+var corniche_road_south: float = DEFAULT_CORNICHE_ROAD_SOUTH
+var pavement_south: float = DEFAULT_PAVEMENT_SOUTH
+var floors_range: Vector2i = DEFAULT_FLOORS
+var floor_height: float = DEFAULT_FLOOR_HEIGHT
+var width_range: Vector2 = DEFAULT_WIDTH
+var spacing_range: Vector2 = DEFAULT_SPACING
 
 var data: Dictionary = {}
 var palette: Dictionary = {}
@@ -40,6 +56,7 @@ var _textures: Dictionary = {}
 func build(district_data: Dictionary, ground_y: float, font: Font) -> void:
 	data = district_data
 	palette = data.get("palette", {})
+	_read_section()
 	base_y = ground_y
 	_font = font
 	_rng.seed = 424242
@@ -105,6 +122,27 @@ func _slab_pbr(node_name: String, centre: Vector3, size: Vector3, set_name: Stri
 	node.material_override = Content.surface_material(set_name, uv_scale, normal_strength)
 	add_child(node)
 	triangle_count += 12
+
+
+## Street section and typology, from the district JSON when it has them and
+## from the constants above when it does not.
+func _read_section() -> void:
+	var section: Dictionary = data.get("street_section", {})
+	sea_edge = float(section.get("sea_edge_z", DEFAULT_SEA_EDGE))
+	promenade_south = float(section.get("promenade_south_z", DEFAULT_PROMENADE_SOUTH))
+	corniche_road_south = float(section.get("road_south_z", DEFAULT_CORNICHE_ROAD_SOUTH))
+	pavement_south = float(section.get("pavement_south_z", DEFAULT_PAVEMENT_SOUTH))
+	var typology: Dictionary = data.get("typology", {})
+	var floors: Array = typology.get("floors", [DEFAULT_FLOORS.x, DEFAULT_FLOORS.y])
+	if floors.size() == 2:
+		floors_range = Vector2i(int(floors[0]), int(floors[1]))
+	floor_height = float(typology.get("floor_height_m", DEFAULT_FLOOR_HEIGHT))
+	var widths: Array = typology.get("building_width_m", [DEFAULT_WIDTH.x, DEFAULT_WIDTH.y])
+	if widths.size() == 2:
+		width_range = Vector2(float(widths[0]), float(widths[1]))
+	var spacing: Array = typology.get("building_spacing_m", [DEFAULT_SPACING.x, DEFAULT_SPACING.y])
+	if spacing.size() == 2:
+		spacing_range = Vector2(float(spacing[0]), float(spacing[1]))
 
 
 func _flush() -> void:
@@ -218,7 +256,7 @@ func _build_sea() -> void:
 	var shallow_node := MeshInstance3D.new()
 	shallow_node.name = "Shallows"
 	shallow_node.mesh = shallow
-	shallow_node.position = Vector3(0.0, base_y - 2.05, SEA_EDGE - 13.0)
+	shallow_node.position = Vector3(0.0, base_y - 2.05, sea_edge - 13.0)
 	var shallow_material := StandardMaterial3D.new()
 	shallow_material.albedo_color = Color("#6fc0c8")
 	shallow_material.roughness = 0.08
@@ -236,11 +274,11 @@ func _build_ground() -> void:
 		_color("pavement", "#cdc5b4"))
 
 	# Quay wall along the water, with a wet dark band where the sea meets it.
-	_slab("QuayWall", Vector3(0.0, -3.0, SEA_EDGE), Vector3(TILE_SIZE, 6.0, 6.0),
+	_slab("QuayWall", Vector3(0.0, -3.0, sea_edge), Vector3(TILE_SIZE, 6.0, 6.0),
 		_noise_texture(_color("stone_dark", "#a8926f"), 1.4, 256, 11, 6), Vector2(48.0, 1.0),
 		_color("stone_dark", "#a8926f"), 0.9)
-	_slab("QuayWet", Vector3(0.0, -0.4, SEA_EDGE - 3.4), Vector3(TILE_SIZE, 1.6, 1.2), null, Vector2.ONE, Color("#2a3b3a"), 0.6)
-	_slab("QuayCap", Vector3(0.0, 0.15, SEA_EDGE), Vector3(TILE_SIZE, 0.5, 7.0),
+	_slab("QuayWet", Vector3(0.0, -0.4, sea_edge - 3.4), Vector3(TILE_SIZE, 1.6, 1.2), null, Vector2.ONE, Color("#2a3b3a"), 0.6)
+	_slab("QuayCap", Vector3(0.0, 0.15, sea_edge), Vector3(TILE_SIZE, 0.5, 7.0),
 		_noise_texture(_color("stone", "#c9b79a"), 1.0, 256, 3, 12), Vector2(64.0, 1.0),
 		_color("stone", "#c9b79a"))
 
@@ -250,28 +288,28 @@ func _build_ground() -> void:
 func _build_promenade() -> void:
 	var paving := _color("pavement", "#cdc5b4")
 	var concrete := _noise_texture(paving, 1.1, 256, 5, 10)
-	var length := PROMENADE_SOUTH - SEA_EDGE
-	_slab("Promenade", Vector3(0.0, 0.05, (SEA_EDGE + PROMENADE_SOUTH) * 0.5),
+	var length := promenade_south - sea_edge
+	_slab("Promenade", Vector3(0.0, 0.05, (sea_edge + promenade_south) * 0.5),
 		Vector3(TILE_SIZE, 0.3, length), concrete, Vector2(48.0, length / 21.0), paving)
 
 	# Sea railing: top rail, mid rail, posts and a kick plate.
 	var rail := _color("railing", "#1d3b46")
-	_box("SeaRailTop", Vector3(0.0, 1.12, SEA_EDGE + 1.2), Vector3(TILE_SIZE, 0.09, 0.09), rail)
-	_box("SeaRailMid", Vector3(0.0, 0.62, SEA_EDGE + 1.2), Vector3(TILE_SIZE, 0.07, 0.07), rail)
-	_box("SeaRailKick", Vector3(0.0, 0.22, SEA_EDGE + 1.2), Vector3(TILE_SIZE, 0.22, 0.05), rail)
+	_box("SeaRailTop", Vector3(0.0, 1.12, sea_edge + 1.2), Vector3(TILE_SIZE, 0.09, 0.09), rail)
+	_box("SeaRailMid", Vector3(0.0, 0.62, sea_edge + 1.2), Vector3(TILE_SIZE, 0.07, 0.07), rail)
+	_box("SeaRailKick", Vector3(0.0, 0.22, sea_edge + 1.2), Vector3(TILE_SIZE, 0.22, 0.05), rail)
 	for i in range(int(TILE_SIZE / 3.2)):
-		_box("SeaRailPosts", Vector3(-TILE_SIZE * 0.5 + 1.6 + float(i) * 3.2, 0.56, SEA_EDGE + 1.2),
+		_box("SeaRailPosts", Vector3(-TILE_SIZE * 0.5 + 1.6 + float(i) * 3.2, 0.56, sea_edge + 1.2),
 			Vector3(0.1, 1.12, 0.1), rail)
 
 	# Kerbs.
-	_slab("CurbNorth", Vector3(0.0, 0.2, PROMENADE_SOUTH), Vector3(TILE_SIZE, 0.42, 0.55),
+	_slab("CurbNorth", Vector3(0.0, 0.2, promenade_south), Vector3(TILE_SIZE, 0.42, 0.55),
 		_noise_texture(_color("curb", "#e4ddcd"), 0.7, 128, 9, 0), Vector2(120.0, 1.0),
 		_color("curb", "#e4ddcd"), 0.9)
-	_slab("CurbSouth", Vector3(0.0, 0.2, CORNICHE_ROAD_SOUTH), Vector3(TILE_SIZE, 0.42, 0.55),
+	_slab("CurbSouth", Vector3(0.0, 0.2, corniche_road_south), Vector3(TILE_SIZE, 0.42, 0.55),
 		_noise_texture(_color("curb", "#e4ddcd"), 0.7, 128, 13, 0), Vector2(120.0, 1.0),
 		_color("curb", "#e4ddcd"), 0.9)
-	_slab_pbr("Pavement", Vector3(0.0, 0.12, (CORNICHE_ROAD_SOUTH + PAVEMENT_SOUTH) * 0.5),
-		Vector3(TILE_SIZE, 0.36, PAVEMENT_SOUTH - CORNICHE_ROAD_SOUTH), "pavement",
+	_slab_pbr("Pavement", Vector3(0.0, 0.12, (corniche_road_south + pavement_south) * 0.5),
+		Vector3(TILE_SIZE, 0.36, pavement_south - corniche_road_south), "pavement",
 		Vector2(48.0, 1.6), 0.8)
 
 	# Palms.
@@ -280,7 +318,7 @@ func _build_promenade() -> void:
 	while x < 480.0:
 		var yaw := _rng.randf_range(-0.5, 0.5)
 		var size_scale := _rng.randf_range(0.9, 1.3)
-		var origin := Vector3(x + _rng.randf_range(-1.5, 1.5), 0.2, SEA_EDGE + 9.0 + _rng.randf_range(-1.0, 1.0))
+		var origin := Vector3(x + _rng.randf_range(-1.5, 1.5), 0.2, sea_edge + 9.0 + _rng.randf_range(-1.0, 1.0))
 		var basis := Basis(Vector3.UP, yaw).scaled(Vector3(size_scale, size_scale, size_scale))
 		_add("Palms", palm, Transform3D(basis, origin + Vector3(0.0, base_y, 0.0)),
 			Color(1.0, 1.0, 1.0), 108)
@@ -290,7 +328,7 @@ func _build_promenade() -> void:
 	var pole := _lamp_mesh()
 	x = -470.0
 	while x < 480.0:
-		var origin := Vector3(x, 0.2, PROMENADE_SOUTH + 2.4)
+		var origin := Vector3(x, 0.2, promenade_south + 2.4)
 		_add("Lamps", pole, Transform3D(Basis(), origin + Vector3(0.0, base_y, 0.0)), _color("lamp_pole", "#33393f"), 96)
 		_add("LampHeads", _static_box,
 			Transform3D(Basis().scaled(Vector3(0.95, 0.2, 0.55)), origin + Vector3(0.0, base_y + 6.5, 0.0)),
@@ -302,19 +340,19 @@ func _build_promenade() -> void:
 	# Bollards along the road edge, planters and bins along the promenade.
 	x = -480.0
 	while x < 480.0:
-		_box("Bollards", Vector3(x, 0.45, PROMENADE_SOUTH - 1.1), Vector3(0.22, 0.9, 0.22), Color("#2b3a3f"))
+		_box("Bollards", Vector3(x, 0.45, promenade_south - 1.1), Vector3(0.22, 0.9, 0.22), Color("#2b3a3f"))
 		x += 8.0
 	x = -460.0
 	while x < 470.0:
-		_box("Planters", Vector3(x, 0.45, SEA_EDGE + 15.0), Vector3(2.6, 0.8, 1.1), Color("#b9b1a0"))
-		_box("PlanterTops", Vector3(x, 0.92, SEA_EDGE + 15.0), Vector3(2.3, 0.35, 0.85), Color("#3f6f3a"))
-		_box("Bins", Vector3(x + 4.5, 0.55, SEA_EDGE + 15.0), Vector3(0.5, 0.9, 0.5), Color("#2f3a33"))
+		_box("Planters", Vector3(x, 0.45, sea_edge + 15.0), Vector3(2.6, 0.8, 1.1), Color("#b9b1a0"))
+		_box("PlanterTops", Vector3(x, 0.92, sea_edge + 15.0), Vector3(2.3, 0.35, 0.85), Color("#3f6f3a"))
+		_box("Bins", Vector3(x + 4.5, 0.55, sea_edge + 15.0), Vector3(0.5, 0.9, 0.5), Color("#2f3a33"))
 		x += 46.0
 
 	# Benches facing the sea.
 	x = -455.0
 	while x < 470.0:
-		var origin := Vector3(x, 0.2, SEA_EDGE + 20.0)
+		var origin := Vector3(x, 0.2, sea_edge + 20.0)
 		_box("BenchSeat", origin + Vector3(0.0, 0.45, 0.0), Vector3(2.0, 0.1, 0.5), _color("shutter", "#5f4630"))
 		_box("BenchBack", origin + Vector3(0.0, 0.75, 0.25), Vector3(2.0, 0.5, 0.08), _color("shutter", "#5f4630"))
 		_box("BenchLegs", origin + Vector3(0.0, 0.2, 0.0), Vector3(1.8, 0.4, 0.4), _color("lamp_pole", "#33393f"))
@@ -322,12 +360,11 @@ func _build_promenade() -> void:
 
 
 func _build_corniche_road() -> void:
-	var asphalt := _noise_texture(_color("road", "#3c3f45"), 1.5, 256, 17)
-	var length := CORNICHE_ROAD_SOUTH - PROMENADE_SOUTH
-	_slab_pbr("CornicheRoad", Vector3(0.0, 0.02, (PROMENADE_SOUTH + CORNICHE_ROAD_SOUTH) * 0.5),
+	var length := corniche_road_south - promenade_south
+	_slab_pbr("CornicheRoad", Vector3(0.0, 0.02, (promenade_south + corniche_road_south) * 0.5),
 		Vector3(TILE_SIZE, 0.25, length), "asphalt", Vector2(40.0, length / 12.0), 0.9)
 	# Lane dashes down the middle.
-	var z_mid := (PROMENADE_SOUTH + CORNICHE_ROAD_SOUTH) * 0.5
+	var z_mid := (promenade_south + corniche_road_south) * 0.5
 	var x := -490.0
 	while x < 490.0:
 		_box("LaneDashes", Vector3(x, 0.16, z_mid), Vector3(3.0, 0.02, 0.16), Color("#d9d2b8"))
@@ -337,19 +374,18 @@ func _build_corniche_road() -> void:
 	x = -440.0
 	while x < 440.0:
 		var yaw := PI * 0.5 + _rng.randf_range(-0.02, 0.02)
-		var origin := Vector3(x, 0.2, PROMENADE_SOUTH + 5.0)
+		var origin := Vector3(x, 0.2, promenade_south + 5.0)
 		var tint := Color(1, 1, 1).lerp(Color("#e8e2d6"), _rng.randf_range(0.0, 0.5))
 		_add("Cars", car, Transform3D(Basis(Vector3.UP, yaw), origin + Vector3(0.0, base_y, 0.0)), tint, 156)
-		x += _rng.randf_range(16.0, 34.0)
+		x += _rng.randf_range(spacing_range.x, spacing_range.y)
 
 
 # ---------------------------------------------------------------- city blocks
 
 func _build_blocks() -> void:
 	var columns := [Vector2(-480.0, -180.0), Vector2(-160.0, 140.0), Vector2(160.0, 480.0)]
-	var rows := [Vector2(PAVEMENT_SOUTH, -140.0), Vector2(-120.0, 120.0), Vector2(140.0, 470.0)]
+	var rows := [Vector2(pavement_south, -140.0), Vector2(-120.0, 120.0), Vector2(140.0, 470.0)]
 
-	var asphalt := _noise_texture(_color("road", "#3c3f45"), 1.5, 256, 19)
 	for column in columns:
 		_slab_pbr("StreetNS", Vector3((column.x + column.y) * 0.5, 0.01, 60.0),
 			Vector3(column.y - column.x, 0.2, 1000.0), "asphalt", Vector2(20.0, 60.0), 0.9)
@@ -364,7 +400,7 @@ func _build_blocks() -> void:
 	# Street name plates on a few corners, in Arabic.
 	var names: Array = data.get("street_names", [])
 	for i in range(mini(names.size(), 4)):
-		var label := _sign(String(names[i]), Vector3(-150.0 + float(i) * 200.0, 4.6, PAVEMENT_SOUTH + 0.35), PI, Color("#f6f1e6"), 0.75)
+		var label := _sign(String(names[i]), Vector3(-150.0 + float(i) * 200.0, 4.6, pavement_south + 0.35), PI, Color("#f6f1e6"), 0.75)
 		if label != null:
 			_box("SignBoards", label.position - Vector3(0.0, 0.0, 0.1) - Vector3(0.0, base_y, 0.0),
 				Vector3(6.4, 1.1, 0.12), Color("#1f4f8a"))
@@ -380,18 +416,18 @@ func _block(rect: Rect2) -> void:
 		var x := float(edge[0]) + 6.0
 		var end := float(edge[1]) - 6.0
 		while x < end - 12.0:
-			var width := _rng.randf_range(17.0, 26.0)
+			var width := _rng.randf_range(width_range.x, width_range.y)
 			if x + width > end:
 				width = end - x
 			if width < 11.0:
 				break
 			var centre_x := x + width * 0.5
 			var z := float(edge[2]) + float(edge[4]) * depth * 0.5
-			_building(Vector3(centre_x, 0.0, z), width, depth, float(edge[3]), float(edge[2]) < PAVEMENT_SOUTH + 1.0)
+			_building(Vector3(centre_x, 0.0, z), width, depth, float(edge[3]), float(edge[2]) < pavement_south + 1.0)
 			x += width + _rng.randf_range(0.4, 2.2)
 	var z := rect.position.y + 8.0
 	while z < rect.end.y - 10.0:
-		var width := _rng.randf_range(17.0, 24.0)
+		var width := _rng.randf_range(width_range.x, width_range.y - 2.0)
 		if z + width > rect.end.y:
 			width = rect.end.y - z
 		if width < 11.0:
@@ -401,8 +437,7 @@ func _block(rect: Rect2) -> void:
 
 
 func _building(origin: Vector3, width: float, depth: float, yaw: float, on_corniche: bool) -> void:
-	var floors := _rng.randi_range(4, 7)
-	var floor_height := 3.1
+	var floors := _rng.randi_range(floors_range.x, floors_range.y)
 	var height := float(floors) * floor_height + 1.4
 	var wall := _wall_color()
 	var variant := "Tall" if floors >= 6 else ("Mid" if floors >= 5 else "Short")
