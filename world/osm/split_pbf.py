@@ -40,6 +40,79 @@ def tile_of(x, z):
     return (int(math.floor(x / TILE)), int(math.floor(z / TILE)))
 
 
+def tile_rect(tile):
+    """The tile as (min_x, min_z, max_x, max_z) in world metres."""
+    return (tile[0] * TILE, tile[1] * TILE, (tile[0] + 1) * TILE, (tile[1] + 1) * TILE)
+
+
+def clip_segment(a, b, rect):
+    """Liang-Barsky: the part of a segment inside the rectangle, or None."""
+    min_x, min_z, max_x, max_z = rect
+    dx = b[0] - a[0]
+    dz = b[1] - a[1]
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, a[0] - min_x), (dx, max_x - a[0]), (-dz, a[1] - min_z), (dz, max_z - a[1])):
+        if abs(p) < 1e-9:
+            if q < 0.0:
+                return None
+            continue
+        t = q / p
+        if p < 0.0:
+            t0 = max(t0, t)
+        else:
+            t1 = min(t1, t)
+        if t0 > t1:
+            return None
+    return ((a[0] + dx * t0, a[1] + dz * t0), (a[0] + dx * t1, a[1] + dz * t1))
+
+
+def clip_polygon(points, rect):
+    """Sutherland-Hodgman: the polygon clipped to the rectangle.
+
+    A footprint whose centroid is in one tile but which reaches into its
+    neighbour is clipped here and the piece is kept, so the neighbour has the
+    part of the building that stands on its ground. Without this the neighbour
+    gets a hole where the building's wall should be, and the index sees a
+    district claiming a tile it has no geometry in.
+    """
+    min_x, min_z, max_x, max_z = rect
+    output = list(points)
+    for edge in range(4):
+        if not output:
+            return []
+        source = output
+        output = []
+
+        def inside(p):
+            if edge == 0:
+                return p[0] >= min_x
+            if edge == 1:
+                return p[0] <= max_x
+            if edge == 2:
+                return p[1] >= min_z
+            return p[1] <= max_z
+
+        def intersect(p, q):
+            if edge in (0, 1):
+                x = min_x if edge == 0 else max_x
+                t = (x - p[0]) / (q[0] - p[0]) if abs(q[0] - p[0]) > 1e-12 else 0.0
+                return (x, p[1] + (q[1] - p[1]) * t)
+            z = min_z if edge == 2 else max_z
+            t = (z - p[1]) / (q[1] - p[1]) if abs(q[1] - p[1]) > 1e-12 else 0.0
+            return (p[0] + (q[0] - p[0]) * t, z)
+
+        previous = source[-1]
+        for current in source:
+            if inside(current):
+                if not inside(previous):
+                    output.append(intersect(previous, current))
+                output.append(current)
+            elif inside(previous):
+                output.append(intersect(previous, current))
+            previous = current
+    return output
+
+
 class Splitter(osmium.SimpleHandler):
     def __init__(self, centre, radius_m):
         super().__init__()
@@ -68,16 +141,57 @@ class Splitter(osmium.SimpleHandler):
             if math.hypot(x - self.centre[0], z - self.centre[1]) > self.radius_m:
                 self.skipped += 1
                 return
-        key = tile_of(x, z)
-        if key not in self.tiles:
-            self.tiles[key] = []
-        self.tiles[key].append({
+        # Cut into every tile the way touches, not only the one its centroid
+        # falls in: a road that stops at a tile edge and a wall missing from the
+        # neighbouring tile are the two artefacts a player sees first.
+        world = [to_world(p[0], p[1]) for p in geometry]
+        xs = [p[0] for p in world]
+        zs = [p[1] for p in world]
+        tx0 = int(math.floor(min(xs) / TILE))
+        tx1 = int(math.floor(max(xs) / TILE))
+        tz0 = int(math.floor(min(zs) / TILE))
+        tz1 = int(math.floor(max(zs) / TILE))
+        pieces = 0
+        for tx in range(tx0, tx1 + 1):
+            for tz in range(tz0, tz1 + 1):
+                tile = (tx, tz)
+                rect = tile_rect(tile)
+                if "building" in tags:
+                    clipped = clip_polygon(world, rect)
+                    if len(clipped) < 3:
+                        continue
+                    out = clipped
+                else:
+                    out = []
+                    for i in range(len(world) - 1):
+                        piece = clip_segment(world[i], world[i + 1], rect)
+                        if piece is not None:
+                            if out and out[-1] == piece[0]:
+                                out.append(piece[1])
+                            else:
+                                if len(out) > 1:
+                                    self._emit(tile, w, tags, out)
+                                    pieces += 1
+                                out = [piece[0], piece[1]]
+                    if len(out) > 1:
+                        self._emit(tile, w, tags, out)
+                        pieces += 1
+                    continue
+                self._emit(tile, w, tags, out)
+                pieces += 1
+        if pieces:
+            self.ways += 1
+
+    def _emit(self, tile, way, tags, points):
+        if tile not in self.tiles:
+            self.tiles[tile] = []
+        self.tiles[tile].append({
             "type": "way",
-            "id": w.id,
+            "id": way.id,
             "tags": dict(tags),
-            "geometry": [{"lon": p[0], "lat": p[1]} for p in geometry],
+            "geometry": [{"lon": ORIGIN_LON + p[0] / M_PER_DEG_LON,
+                          "lat": ORIGIN_LAT - p[1] / M_PER_DEG_LAT} for p in points],
         })
-        self.ways += 1
 
 
 def main():
