@@ -747,3 +747,11 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Work: added `docs/public-transport-system.md` covering city buses, minibuses, tram, locally supported microbus corridors, taxi separation, stops/routes, fares, schedules, boarding/alighting, passenger simulation, save integration and Android performance. Service availability must reflect sourced Alexandria data and the selected snapshot; planned/closed services must not be presented as operating.
 - Instinct: inspect the latest road graph, POI, clock, traffic, vehicle, economy and save APIs before implementation. Report exact file ownership and current work before editing shared systems. Start with one verified route end-to-end, then expand. Preserve real distances and do not invent active services or routes.
 - Checks: latest main/tree and coordination file inspected; documentation read-back verification pending. No Godot or Android test was run for this documentation change.
+
+
+### 2026-12-31 — ChatGPT — Alexandria tram scope correction
+
+- Status: committed to main.
+- Decision: per Omar's correction that the Alexandria tram has been removed, the launch-era public transport scope must not include an active/rideable tram service. Keep it out of active route data, schedules, stops and gameplay. It may appear only as clearly dated historical context if useful.
+- Public transport implementation should prioritise verified buses, minibuses and locally supported microbus corridors, with taxi remaining a separate on-demand service. Do not invent routes or claim service status without a source and snapshot date.
+- Updated `docs/public-transport-system.md` in commit `6f7db9ec5818df1ad96c86be0423e5fdb0746df8`.
