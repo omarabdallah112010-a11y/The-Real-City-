@@ -624,3 +624,10 @@ Append a new dated entry below; do not erase previous entries.
 - The test checks that the builder's world origin resolves to (600, 600) while its ground plane remains centred on (512, 512). This exercises the actual `WorldChunk` path, not just the index arithmetic.
 - Instinct: run with `godot --path . --rendering-driver opengl3 --resolution 320x180 res://scenes/single_tile_anchor_test.tscn` and report all checks plus exit code.
 
+
+### 2026-12-31 - the seam walk is red, and has been since the real district landed
+
+- The seam walk fails on main. On the tree as it stood before the anchor fix, with none of this session's changes applied, `scenes/stream_walk.tscn` with `OSM_WALK=1` reports median 26.07 ms, worst 46.45 ms, 2,399 of 2,400 frames over 16.7 ms, and 2 of its 4 checks failing. With the anchor fix applied it is median 37.35 ms, worst 59.11 ms, the same 2,399 of 2,400 and the same two failures; the extra 11 ms of median is the 1,819 buildings the fix puts back into the world.
+- It went red when the real 6 km district arrived, not with the anchor work. The walk leaves the corniche tile and crosses into central's sections, which now hold 476 and 488 buildings each where a generated tile used to hold none.
+- Every seam number quoted in earlier entries — the 6.90 ms median, the 7.29 ms p99, "zero frames over budget" — describes a world that no longer exists. Those numbers were true when they were measured and they are not true now. A log that keeps quoting them is worse than one with no numbers, because people believe it.
+- Open, not guessed at: whether the walk fails because the world got heavier and the streaming can no longer hold the budget, or because it now traverses a district it was never designed to traverse and is measuring something new. Those are different problems with different fixes.
