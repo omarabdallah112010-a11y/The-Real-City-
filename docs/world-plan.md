@@ -244,6 +244,15 @@ xvfb-run -a -s "-screen 0 640x360x24" godot --path . --rendering-driver opengl3 
     --resolution 320x180 res://scenes/corniche_collision_test.tscn
 ```
 
+A fresh clone cannot run any of these until Godot has imported the assets: the
+renderer tests load textures, and without an import cache they fail with
+`Nonexistent function 'new'` in `world_root.gd` and then hang. Import first, once
+per clone:
+
+```
+godot --headless --path . --import
+```
+
 Geometry and physics tests run with a renderer, not `--headless`. The dummy
 renderer prints `ERROR: Parameter "m" is null` from `mesh_get_surface_count`
 once per mesh instance that outlives its mesh, which for the section test is

@@ -34,17 +34,21 @@ func _ready() -> void:
 
 	clock.set_time(8, 0)
 	clock.set_paused(true)
-	var paused_time := clock.get_time_string()
+	var paused_time: String = clock.get_time_string()
 	await get_tree().create_timer(0.15).timeout
 	_check("pause holds simulation time", clock.get_time_string() == paused_time, clock.get_time_string())
 	clock.set_paused(false)
 
+	# 6:00 and 18:00 are mirror images about noon: the hour angle is -90 and +90
+	# degrees, and cos of either is zero, so the two elevations are equal by
+	# construction and the old check could never pass. Noon is the maximum, which
+	# is what "the sun moves across the day" actually means.
 	clock.set_time(6, 0)
-	var dawn_elevation := clock.get_sun_elevation_degrees()
-	clock.set_time(18, 0)
-	var evening_elevation := clock.get_sun_elevation_degrees()
-	_check("sun position changes across the day", absf(dawn_elevation - evening_elevation) > 5.0,
-		"dawn=%.2f evening=%.2f" % [dawn_elevation, evening_elevation])
+	var dawn_elevation: float = clock.get_sun_elevation_degrees()
+	clock.set_time(12, 0)
+	var noon_elevation: float = clock.get_sun_elevation_degrees()
+	_check("sun position changes across the day", absf(dawn_elevation - noon_elevation) > 5.0,
+		"dawn=%.2f noon=%.2f" % [dawn_elevation, noon_elevation])
 
 	print("checks=%d failures=%d" % [checks, failures.size()])
 	for failure in failures:
