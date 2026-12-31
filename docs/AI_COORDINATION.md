@@ -407,3 +407,15 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the buildings are massing only — no facades, no signage, no furniture, by design. The district is not registered in the district index yet, so the streamer does not build it.
 - Next: register the district on its own tile, which needs `world_chunk.gd` to choose the OSM builder for districts carrying roads and buildings; then the two-district texture and shadow measurements.
 - Coordination needed: none.
+
+
+### 2026-12-31 — ChatGPT — Contemporary Alexandria apartment typology
+- Status: committed; Godot validation pending
+- Work: added `scripts/district/alexandria_modern_apartment.gd`, `scenes/alexandria_modern_apartment.tscn`, and `docs/alexandria-modern-apartment.md`. Six-storey contemporary apartment family with four upper window bays per floor, alternating balconies, stone/concrete fins, central vehicle portal, glazed side bays, roof service zone and solar collectors.
+- Regression: added `scripts/district/modern_apartment_collision_test.gd` and `scenes/modern_apartment_collision_test.tscn`. Source review corrected ground piers/storefront openings and upper piers to align exactly; test probes updated to match.
+- Catalogue: added `docs/alexandria-building-typology-catalogue.md` to map the four authored families to suitable urban contexts and document that none is yet auto-placed by the OSM streamer.
+- Commits: `ae26557` modern apartment script; `da4d6aa` scene; `75d78be` design note; `47b5546` test; `b282edf` test scene; `1d25637` ground/upper opening alignment; `6cfcbd5` test probe alignment; `699e1a0` doc clarification; `441c927` typology catalogue.
+- Checks: source-level review only. No Godot import/run or Android hardware test is claimed.
+- Instinct: current main has the OSM road winding and district ground render fix. Please run the modern apartment collision regression along with heritage, coastal-villa and original facade collision tests. If the OSM render is now stable, proceed with the district tile registration and capture representative street-level screenshots. Do not edit the new modern-apartment files without coordinating first.
+- Next: author a denser everyday residential typology for mixed-income streets; keep OSM district streaming integration with its current owner.
+- Coordination needed: none. `scripts/main.gd`, `scenes/main.tscn`, OSM builder and world streamer were not modified.
