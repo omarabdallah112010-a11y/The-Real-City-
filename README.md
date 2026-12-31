@@ -29,3 +29,19 @@ The large-city vision will be built as streamed districts, not one fully loaded 
 ## Project structure
 - `scenes/` — Godot scenes.
 - `scripts/` — gameplay and world logic.
+## Controls and code layout
+- `scripts/camera_orbit.gd` — third-person orbit camera. Drag on the touchscreen or hold the right mouse button and drag to orbit; pitch is clamped so the camera cannot flip under the ground.
+- `scripts/mobile_controls.gd` — the on-screen buttons (forward, back, left, right, jump), anchored and laid out with containers so they stay in place on any screen size.
+- `scripts/player.gd` — movement, gravity and jump. Movement is camera-relative: pushing forward always walks away from the camera.
+- Keyboard testing still works: arrows or WASD to move, space to jump.
+
+## Android export
+`export_presets.cfg` contains one preset named **Android** (arm64-v8a, GL Compatibility, APK output to `build/android/TheRealCity.apk`).
+
+The preset is deliberately **unsigned** (`package/signed=false`) and contains no signing key, keystore path, password or other secret. To produce an installable APK:
+
+1. Install the Godot 4.3 export templates (Editor > Manage Export Templates).
+2. Open Project > Export > Android and point the debug and release keystore fields at your own keystore, kept outside this repository.
+3. Set `package/signed=true`, then export.
+
+`.gitignore` excludes `*.keystore`, `*.jks`, `keystore.properties`, `build/` and the other export output, so keys and builds never land in git.

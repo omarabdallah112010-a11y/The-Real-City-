@@ -1,0 +1,17 @@
+# Godot 4 editor and import cache
+.godot/
+*.translation
+
+# Export output
+build/
+*.apk
+*.aab
+*.pck
+*.zip
+
+# Signing material - never commit keys, keystores or their passwords
+*.keystore
+*.jks
+keystore.properties
+release.keystore
+debug.keystore

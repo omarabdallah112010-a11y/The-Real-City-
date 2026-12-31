@@ -4,6 +4,11 @@ const SPEED := 7.0
 const JUMP_VELOCITY := 5.0
 const GRAVITY := 18.0
 
+const CameraOrbitScript := preload("res://scripts/camera_orbit.gd")
+const MobileControlsScript := preload("res://scripts/mobile_controls.gd")
+
+var _camera_orbit: Node3D
+
 func _ready() -> void:
 	_add_input_actions()
 	_build_player_visuals()
@@ -16,7 +21,9 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_just_pressed("jump"):
 		velocity.y = JUMP_VELOCITY
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var direction := Vector3(input_dir.x, 0, input_dir.y)
+	# Movement is relative to where the camera looks, not to the world axes.
+	var yaw := deg_to_rad(_camera_orbit.yaw_degrees if _camera_orbit else 0.0)
+	var direction := Basis(Vector3.UP, yaw) * Vector3(input_dir.x, 0, input_dir.y)
 	if direction.length() > 1.0:
 		direction = direction.normalized()
 	if direction.length() > 0.05:
@@ -68,39 +75,14 @@ func _build_player_visuals() -> void:
 	add_child(collider)
 
 func _build_camera() -> void:
-	var pivot := Node3D.new()
-	pivot.position = Vector3(0, 2.8, 0)
-	add_child(pivot)
-	var camera := Camera3D.new()
-	camera.position = Vector3(0, 3.2, 7.5)
-	camera.rotation_degrees = Vector3(-20, 0, 0)
-	camera.current = true
-	pivot.add_child(camera)
+	var orbit := Node3D.new()
+	orbit.name = "CameraOrbit"
+	orbit.set_script(CameraOrbitScript)
+	add_child(orbit)
+	_camera_orbit = orbit
 
 func _build_touch_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "MobileControls"
+	layer.set_script(MobileControlsScript)
 	add_child(layer)
-	var root := Control.new()
-	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(root)
-	_add_touch_button(root, "◀", Vector2(28, -112), Vector2(64, 64), "move_left")
-	_add_touch_button(root, "▶", Vector2(164, -112), Vector2(64, 64), "move_right")
-	_add_touch_button(root, "▲", Vector2(96, -180), Vector2(64, 64), "move_forward")
-	_add_touch_button(root, "▼", Vector2(96, -44), Vector2(64, 64), "move_back")
-	_add_touch_button(root, "JUMP", Vector2(-112, -92), Vector2(88, 72), "jump")
-
-func _add_touch_button(parent: Control, caption: String, offset: Vector2, button_size: Vector2, action: String) -> void:
-	var button := Button.new()
-	button.text = caption
-	button.size = button_size
-	button.add_theme_font_size_override("font_size", 20)
-	button.modulate = Color(1, 1, 1, 0.82)
-	if offset.x < 0:
-		button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	else:
-		button.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	button.position = offset
-	button.button_down.connect(func(): Input.action_press(action))
-	button.button_up.connect(func(): Input.action_release(action))
-	parent.add_child(button)
