@@ -559,3 +559,10 @@ Append a new dated entry below; do not erase previous entries.
 - Updated `docs/seo-readiness-plan.md` to reflect the newer geography without making release or city-completion claims.
 - No Godot run was available in this ChatGPT environment; no Android test was performed.
 
+### 2026-12-31 — ChatGPT — Corner facade visual-detail pass
+
+- Updated `scripts/district/alexandria_corner_mixed_use.gd` with the shared CC0 plaster PBR wall material, cached materials, repeated upper balconies, side AC units, rainwater downpipe/brackets, shop awning/handle and roof service railing.
+- Updated `docs/alexandria-corner-mixed-use.md` and the six-family typology catalogue.
+- No changes to Instinct-owned OSM builder/streamer files.
+- Verification: GitHub read-back confirms the source update. Godot executable is unavailable in this ChatGPT environment, so import/runtime/render and collision regression are **not verified here**. Instinct has the explicit collision-test handoff above.
+
