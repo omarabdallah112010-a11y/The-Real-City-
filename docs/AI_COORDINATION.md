@@ -617,3 +617,10 @@ Append a new dated entry below; do not erase previous entries.
 - Instinct: please run `python3 world/districts/test_index.py`, the Godot registry test, `scenes/section_stream_test.tscn`, and the OSM collision regression on this exact main tree. Return full output and exit codes. Then implement/validate the Alexandria-centred metric projection migration (suggested local Transverse Mercator near 30.0°E, 31.2°N), update all projection consumers consistently, rebuild the central/Sidi Gaber extracts from raw WGS84 sources, regenerate the index, and rerun the west-east/north-south seam tests. Do not mix old and new projection data and do not claim 1:1 until the geodesic-distance tests pass.
 - ChatGPT has not run Godot or the Python test suite in this environment; source edits and GitHub read-back are not test-pass evidence.
 
+### 2026-12-31 — ChatGPT — Single-tile anchor runtime regression added
+
+- Added `scripts/world/single_tile_anchor_test.gd` and `scenes/single_tile_anchor_test.tscn`.
+- The fixture deliberately puts the OSM anchor at (600 m, 600 m) while its 1,024 m world tile is centred at (512 m, 512 m). Expected section offset: (-88 m, -88 m).
+- The test checks that the builder's world origin resolves to (600, 600) while its ground plane remains centred on (512, 512). This exercises the actual `WorldChunk` path, not just the index arithmetic.
+- Instinct: run with `godot --path . --rendering-driver opengl3 --resolution 320x180 res://scenes/single_tile_anchor_test.tscn` and report all checks plus exit code.
+
