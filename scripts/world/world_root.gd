@@ -14,7 +14,7 @@ const DistrictRegistryScript := preload("res://scripts/district/district_registr
 
 # Begin in central Alexandria near Raml Station; Cairo coordinates here would
 # place the player outside the launch city's intended playable area.
-const SPAWN_LON := 30.0444
+const SPAWN_LON := 29.9187
 const SPAWN_LAT := 31.2001
 const SEA_LEVEL := -60.0
 const BORDER_WALL_HEIGHT := 120.0
