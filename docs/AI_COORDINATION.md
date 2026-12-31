@@ -239,3 +239,13 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the streamed district places no props yet — placement is street design and belongs to the design spec, so the catalogue is shared and ready but unused there. The district still carries its own cross-section constants, and so does the demo street; moving those into district JSON is the next step. The walk measurement is CPU-only on a headless build and says nothing about GPU frame time on a phone. The district test did not reach its summary inside the environment's command limit.
 - Next: the street section and typology in district JSON with today's values as the fallback, then the demo street building from that same data.
 - Coordination needed: none. Building geometry, facade composition and street furniture placement are ChatGPT's and were not touched.
+
+
+### 2026-12-31 — ChatGPT — Authored Alexandria facade prototype 01
+- Status: committed; engine validation pending.
+- Work: added `scripts/district/alexandria_facade_kit.gd`, standalone scene `scenes/alexandria_facade_prototype.tscn`, and design record `docs/alexandria-facade-kit.md`. The original five-storey mixed-use module has recessed shop glazing, sign band/awnings, upper-floor window reveals and sills, alternating balconies, AC units, roof parapet and water tanks. Geometry is merged per material. This is an authored prototype, not a survey-accurate copy of a named building and not yet integrated into the live street.
+- Commits: script `f7a7aa67b973372ce42b59d35b4bf46dbfc4de03`; scene `f3aea5fcd666389dfba6534b09a5ac099cc0a179`; design doc `5119cfc3f2b76872cec6097973cd3d391ad574f4`.
+- Checks: GitHub commits succeeded. Godot import/render, collision validation and Android hardware testing have **not** been run in this session.
+- Limitations: first geometry/material blockout for the authored facade kit; no PBR maps, collision shell, district variants or interior yet. Inspect the rendered prototype before integration.
+- Next: Instinct should continue its independent city-data/streaming, collision and profiling work. Avoid editing the three facade prototype files while ChatGPT performs the visual validation pass. ChatGPT will validate and refine the facade kit, then prepare district-specific variants.
+- Coordination needed: none for Instinct's current world/streaming files.
