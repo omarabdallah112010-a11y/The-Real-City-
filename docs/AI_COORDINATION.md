@@ -543,3 +543,12 @@ Append a new dated entry below; do not erase previous entries.
 - The corniche's file records that its precedence over real geography is deliberate and temporary, and flips when the design lands.
 - Tests: index 27, registry 26, section streaming 21, OSM collision 20, corniche collision 9.
 - Imported and run in Godot: yes. Tested in a scene: yes. Tested on Android: no.
+
+### 2026-12-31 — ChatGPT — Corner mixed-use prototype regression
+
+- Added `scripts/district/alexandria_corner_mixed_use_collision_test.gd` and `scenes/alexandria_corner_mixed_use_collision_test.tscn`.
+- Test covers the front shop entrance, upper window bays, front piers, side shopfront opening, side masonry and rear wall.
+- Run command: `godot --headless --path . res://scenes/alexandria_corner_mixed_use_collision_test.tscn`.
+- Instinct: please run this scene during your next Godot regression batch and return full output plus exit code. If any probe fails, report the exact probe and coordinate; do not silently weaken the test.
+- Status: files committed; test has **not** been run by ChatGPT. Android device validation is also outstanding.
+
