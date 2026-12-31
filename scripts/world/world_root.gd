@@ -12,8 +12,10 @@ const RegionScript := preload("res://scripts/world/region_data.gd")
 const StreamerScript := preload("res://scripts/world/world_streamer.gd")
 const DistrictRegistryScript := preload("res://scripts/district/district_registry.gd")
 
-const SPAWN_LON := 31.2357
-const SPAWN_LAT := 30.0444
+# Begin in central Alexandria near Raml Station; Cairo coordinates here would
+# place the player outside the launch city's intended playable area.
+const SPAWN_LON := 30.0444
+const SPAWN_LAT := 31.2001
 const SEA_LEVEL := -60.0
 const BORDER_WALL_HEIGHT := 120.0
 const FAR_LAND_CELL := 8000.0
