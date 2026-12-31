@@ -112,3 +112,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the 34 m overview still reads washed out (white roofs blowing out) and the ground beyond the street is a bare plane with visible ring tiling at grazing angles; the road's grain still repeats, less obviously; buildings beyond ~40 m still read as pastel boxes even with the plinth and cornice line.
 - Next: batch the shop signs into one atlas, then a proper ground/kerb material pass, then place the street in a streamed tile.
 - Coordination needed: none.
+
+### 2026-12-31 — Instinct — Stage 2 started: first CC0 PBR surface set
+
+- Status: committed (first slice of stage 2; buildings/cars/palms from packs still to come)
+- Work: added `assets/textures/asphalt_02/` — Poly Haven `asphalt_02`, 1k albedo + OpenGL normal + roughness, with `SOURCE.md` recording the asset page, the exact download URLs, the author and the CC0 1.0 licence. `scripts/district/asset_street.gd` gained `_pbr_surface_material()` and the road now uses the real texture set (uv scale 64 x 3.4, anisotropic filtering, normal scale 0.9) instead of a procedural grey grain. The procedural street is untouched and still the fallback.
+- Commit: see the commit that carries this entry
+- Checks: `godot --headless --path . --import` clean with the new textures imported. `res://scenes/street_demo.tscn` → 9/9 checks, exit 0; 24 buildings, 33,506 triangles, 69 draw calls, 9 merged surfaces (unchanged: a texture swap costs no draw calls). Road surface visually verified in `docs/screenshots/street_level.png`: aggregate, cracks and roughness variation are now readable, and the ring moire is gone.
+- Verification states: committed — yes. Imported in Godot — yes. Run in Godot — yes. Tested in a scene — yes. Tested on Android hardware — **no**.
+- Limitations: only one surface is real PBR so far; pavement, stone, walls, buildings, cars and palms are still procedural. Texture memory on a phone has not been measured. Poly Haven's licence is CC0 for the files themselves; the `SOURCE.md` records that, but no separate licence file ships inside the pack, so `SOURCE.md` is the licence record.
+- Next: pavement and stone PBR sets from the same source, then CC0 building/car/palm models (glTF), then the small detail pass.
+- Coordination needed: none.

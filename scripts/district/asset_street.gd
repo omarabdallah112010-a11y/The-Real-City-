@@ -226,7 +226,11 @@ func _build_road() -> void:
 	plane.size = Vector2(LENGTH, ROAD_HALF * 2.0)
 	asphalt.mesh = plane
 	asphalt.position = Vector3(0.0, base_y + 0.01, 0.0)
-	asphalt.material_override = _surface_material(Color("#6f7278"), 0.7, 0.0, 51, 1.2)
+	asphalt.material_override = _pbr_surface_material(
+		"res://assets/textures/asphalt_02/asphalt_02_diff_1k.jpg",
+		"res://assets/textures/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+		"res://assets/textures/asphalt_02/asphalt_02_rough_1k.jpg",
+		Vector2(64.0, 3.4), 0.9)
 	add_child(asphalt)
 	draw_calls += 1
 	triangle_count += 2
@@ -253,6 +257,22 @@ func _build_road() -> void:
 	# Zebra crossing near the middle.
 	for i in range(7):
 		_add_box("trim", Vector3(-4.0 + float(i) * 1.3, 0.02, 0.0), Vector3(0.6, 0.02, ROAD_HALF * 1.9))
+
+
+## Real PBR surface from a CC0 texture set (see assets/textures/*/SOURCE.md).
+func _pbr_surface_material(albedo_path: String, normal_path: String, roughness_path: String,
+		uv: Vector2, normal_strength: float) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = load(albedo_path)
+	material.normal_enabled = true
+	material.normal_texture = load(normal_path)
+	material.normal_scale = normal_strength
+	material.roughness_texture = load(roughness_path)
+	material.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GRAYSCALE
+	material.roughness = 1.0
+	material.uv1_scale = Vector3(uv.x, uv.y, 1.0)
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	return material
 
 
 func _surface_material(color: Color, roughness: float, metallic: float, seed_value: int, uv: float, lines: int = 0) -> StandardMaterial3D:
