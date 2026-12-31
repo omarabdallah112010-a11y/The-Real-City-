@@ -93,10 +93,8 @@ func _advance(material_name: String) -> void:
 
 func _build_ground() -> void:
 	var extent: Dictionary = _data.get("extent_m", {})
-	# A plate this large is a software-rasteriser killer with anisotropic
-	# filtering across it, so it is capped and the district sits on it.
-	var size_x := minf(float(extent.get("x", 2000.0)) + 200.0, GROUND_MAX_M)
-	var size_z := minf(float(extent.get("z", 2000.0)) + 200.0, GROUND_MAX_M)
+	var size_x := float(extent.get("x", 2000.0)) + 200.0
+	var size_z := float(extent.get("z", 2000.0)) + 200.0
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(size_x, size_z)
 	var node := MeshInstance3D.new()
@@ -130,7 +128,8 @@ func _build_roads(roads: Array) -> void:
 			var p1 := Vector3(b.x + normal.x, 0.02, b.y + normal.y)
 			var p2 := Vector3(b.x - normal.x, 0.02, b.y - normal.y)
 			var p3 := Vector3(a.x - normal.x, 0.02, a.y - normal.y)
-			for vertex in [p0, p1, p2, p0, p2, p3]:
+			# Counter-clockwise seen from above, or the quads are culled away.
+			for vertex in [p0, p2, p1, p0, p3, p2]:
 				tool.set_normal(Vector3.UP)
 				tool.set_uv(Vector2(vertex.x * 0.05, vertex.z * 0.05))
 				tool.add_vertex(vertex)
