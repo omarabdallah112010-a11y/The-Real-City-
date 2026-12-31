@@ -302,3 +302,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the extract is data in the repo and no district tile is built from it yet, so nothing about the schema's fit to real geography is proven. The ODbL attribution obligation now follows this data into anything that renders it.
 - Next: build the second district tile from the extract, then measure texture footprint and shadow draw calls with two districts loaded at once.
 - Coordination needed: none. Placement, geometry and facades untouched.
+
+### 2026-12-31 — Instinct — The OSM extract converted into a district file
+
+- Status: committed
+- Work: `world/osm/build_district.py` converts the Overpass extract into `world/districts/alexandria_central.json` in the game's own metre projection, matching `geo_project.gd`: one unit is a metre, +X east, -Z north, in the same Egypt-centred frame. The output carries 1,319 building footprints with their OSM kind, levels and height, 1,656 road ways with class and name, an extent of 6,482 by 5,714 m, an anchor at 29.914763 E, 31.208613 N, and a source block with the ODbL attribution, the extract timestamp, the Overpass endpoint and the query file. It deliberately invents nothing: no colours, no facades, no heights beyond the tags, and the 4-storey default and 3.1 m storey height are stated in the script rather than hidden.
+- Commit: 332388c (local; lands upstream under a new SHA when the patch is applied)
+- Checks: the converter runs on the committed extract and produces 1.1 MB of district JSON. Nothing in the existing corniche district or the demo street changed.
+- Verification states: committed — yes. Imported — yes. Run in Godot — no. Tested in a scene — **no**. Android hardware — **no**.
+- Limitations: this district is data on disk and nothing renders it. `district_builder.gd` builds the corniche from its own section constants and block layout and has no path that reads footprints and centrelines, so the district is deliberately not registered in the index; registering it before that path exists would break the streamer.
+- Next: a footprint-and-centreline build path in the district builder driven by this file, then registering the district on its own tile, then the two-district texture and shadow measurements.
+- Coordination needed: none. Placement, geometry and facades untouched.
