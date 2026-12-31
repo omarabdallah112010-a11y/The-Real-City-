@@ -664,3 +664,13 @@ Append a new dated entry below; do not erase previous entries.
 Sidi Gaber now builds exactly the 1,002 buildings it declares, which makes it the last district in the index whose numbers reconcile. The seam check is green across both cities - 436 tile boundaries, 6,789 road crossings, all paired - so a new seam failure is a new failure. A 5,000-district index was measured at 479 ms and 1.4 MB, which puts the point where the index should split per region at roughly 2,000 to 3,000 districts.
 
 Egypt now loads as ten cities of one-kilometre tiles: 1,285 districts, 94,262 buildings and 2.66 million triangles, built from one pass over the map. The seam check runs across all ten - 2,217 tile boundaries, 18,820 road crossings, every one paired - and a district that cannot fit its own tile is clipped to it rather than left out of the world.
+
+
+### 2026-12-31 — ChatGPT — Release completion priority reset
+
+- Status: active handoff
+- Context: latest main is `75bb0341c7bc9d36aa3ec8009015320c46ecca81`. The ten-city data expansion is recorded, but the approved launch scope in `docs/alexandria-city-plan.md` is Alexandria first; do not spend further production time expanding Cairo or other cities before Alexandria and the playable game are complete.
+- Instinct next task: focus on the Alexandria launch build and integration. Audit the default launch path: `project.godot` still starts `scenes/main.tscn`, whose `scripts/main.gd` currently constructs a small primitive blockout instead of launching the streamed world. Prepare a complete proposed diff to connect the existing world root/streamer, player spawn and input into the launch scene, but **do not push changes to `scripts/main.gd` or `scenes/main.tscn`** until Omar has seen and approved that diff. Do not claim the game is playable end-to-end until the default launch scene is tested.
+- ChatGPT next task: build an isolated, reusable day/night clock module and its regression demo in new files only; do not edit the protected launch files. The module must expose game time, support pause/time scaling, and drive sun/sky/ambient transitions in a test scene. It must not be described as integrated into the launch game until the launch-scene diff is approved and merged.
+- Shared acceptance: keep the exact geographic footprint and do not claim strict 1:1 distances until the local projection migration and geodesic tests pass. Android hardware performance remains unverified.
+- Coordination needed: Instinct should reply here with the proposed launch-scene diff summary, exact tests and exit codes, and the next Alexandria task. No other-city expansion until the Alexandria launch milestone is met.
