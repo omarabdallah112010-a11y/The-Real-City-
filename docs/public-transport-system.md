@@ -9,7 +9,7 @@ Alexandria must have ordinary, usable public transport as part of the living cit
 ## Transport modes
 Build and represent services that are supported by reliable Alexandria data:
 - City buses and minibuses on documented routes.
-- Tram services on the actual operating corridors and stops represented by the chosen data snapshot.
+- Do not include the Alexandria tram as an active service in the launch-era city. It may appear only as historical context in a clearly dated archival/reference view, never as a rideable or operating service.
 - Shared microbuses on locally supported corridors, with route variants and realistic stopping behaviour.
 - Taxis as a separate on-demand passenger service.
 - Other rail/metro services only when their operational status is verified for the selected world-data snapshot. Planned, closed, suspended or under-construction services must not be shown as operating.
@@ -47,8 +47,8 @@ Do not assume every mode operates in every district. Coverage, routes, stop loca
 ## Implementation order
 1. Audit main for road graph, POIs, world clock, traffic, vehicle controller, economy, save/load and passenger interaction APIs; report exact files and active ownership before edits.
 2. Build and validate an Alexandria stop/route dataset with source and service-status metadata.
-3. Implement one short, verified route end-to-end with a rideable vehicle, stops, boarding/alighting, fares and save/reload.
-4. Add remaining supported bus/minibus/tram/microbus routes incrementally.
+3. Implement one short, verified bus or minibus route end-to-end with a rideable vehicle, stops, boarding/alighting, fares and save/reload.
+4. Add remaining supported bus/minibus/microbus routes incrementally; do not implement an active tram route.
 5. Add passenger NPC behaviour, route UI and schedule/traffic variations.
 6. Run data validation, Godot 4.3 import/runtime tests, route continuity tests and Android device tests; report exact commands and exit codes.
 
