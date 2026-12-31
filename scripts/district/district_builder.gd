@@ -51,12 +51,20 @@ var _rng := RandomNumberGenerator.new()
 var _shop_index := 0
 var _static_box: BoxMesh = null
 var _textures: Dictionary = {}
+## Which batches cast a shadow. Data, not a hardcoded exclusion: a district JSON
+## can carry `shadow_policy.casting`, and the default below is the policy that
+## was measured to be worth it - buildings and palms cast, street furniture does
+## not. Shadows on furniture are a look, so the look's owner decides.
+const DEFAULT_SHADOW_CASTERS := ["Buildings", "Palms"]
+var shadow_casters: Array = DEFAULT_SHADOW_CASTERS
 
 
 func build(district_data: Dictionary, ground_y: float, font: Font) -> void:
 	data = district_data
 	palette = data.get("palette", {})
 	_read_section()
+	var policy: Dictionary = data.get("shadow_policy", {})
+	shadow_casters = policy.get("casting", DEFAULT_SHADOW_CASTERS)
 	base_y = ground_y
 	_font = font
 	_rng.seed = 424242
@@ -149,6 +157,14 @@ func _read_section() -> void:
 		spacing_range = Vector2(float(spacing[0]), float(spacing[1]))
 
 
+## True when this batch's name starts with one of the district's shadow casters.
+func _casts_shadow(batch_name: String) -> bool:
+	for prefix in shadow_casters:
+		if batch_name.begins_with(String(prefix)):
+			return true
+	return false
+
+
 func _flush() -> void:
 	for key in _batches.keys():
 		var batch: Dictionary = _batches[key]
@@ -168,6 +184,8 @@ func _flush() -> void:
 		node.name = key
 		node.multimesh = multimesh
 		node.material_override = _material_for(batch)
+		if not _casts_shadow(key):
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)
 		triangle_count += int(batch["tris"]) * xforms.size()
 		batch_count += 1
