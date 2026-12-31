@@ -78,8 +78,12 @@ def test_single_tile():
     check(index["format"] == "the-real-city/districts/4", "the index is format 4")
     check(len(entry["tiles"]) == 1, "a 1000 m district covers one tile")
     check(entry["home_tile"] == entry["tiles"][0], "its home tile is the tile it covers")
-    check(entry["origin_m"] == [512.0, 512.0], "OSM origin is the exact projected geographic anchor")
-    check(entry["sections"][0]["offset_m"] == [0.0, 0.0], "anchor at tile centre needs no section offset")
+    # The anchor is stored to six decimal degrees, so projecting it back and
+    # forth leaves float residue: compare to the millimetre, not to equality.
+    check(abs(entry["origin_m"][0] - 512.0) < 0.001 and abs(entry["origin_m"][1] - 512.0) < 0.001,
+          "OSM origin is the exact projected geographic anchor (%s)" % str(entry["origin_m"]))
+    check(abs(entry["sections"][0]["offset_m"][0]) < 0.001 and abs(entry["sections"][0]["offset_m"][1]) < 0.001,
+          "anchor at tile centre needs no section offset (%s)" % str(entry["sections"][0]["offset_m"]))
 
 
 
@@ -124,7 +128,8 @@ def test_multi_tile():
                   round((offsets[i][1] - offsets[j][1]) / TILE)) < 1e-9
               for i in range(len(offsets)) for j in range(len(offsets))),
           "neighbouring section offsets differ by exact 1024 m tile steps")
-    check(entry["origin_m"] == [512.0, 512.0], "multi-tile OSM origin remains at its geographic anchor")
+    check(abs(entry["origin_m"][0] - 512.0) < 0.001 and abs(entry["origin_m"][1] - 512.0) < 0.001,
+          "multi-tile OSM origin remains at its geographic anchor (%s)" % str(entry["origin_m"]))
     home = entry["home_tile"]
     check([home[0], home[1]] in entry["tiles"], "the home tile is one of the covered tiles")
 
@@ -180,7 +185,16 @@ def test_partial_yield_keeps_the_rest():
         entry = by_id(index).get("wide")
         check(entry is not None, "the yielding district survives")
         if entry:
-            check(len(entry["tiles"]) < 9, "it kept only the tiles nobody outranked (%d of 9)" % len(entry["tiles"]))
+            # Coverage is computed around the exact anchor now, so a box centred
+            # on an anchor near a tile edge spans an extra row and column: a
+            # 3x3 fixture is eleven tiles, not nine. What has to hold is that no
+            # tile is claimed twice: whatever the small district kept, the wide
+            # one must not have it as well.
+            small = by_id(index).get("small")
+            wide_tiles = {(t[0], t[1]) for t in entry["tiles"]}
+            small_tiles = {(t[0], t[1]) for t in (small or {}).get("tiles", [])}
+            check(not (wide_tiles & small_tiles),
+                  "the two districts claim no tile twice (%d and %d tiles)" % (len(wide_tiles), len(small_tiles)))
         check("yields 1 tile" in out, "the generator reports the single yielded tile")
 
 

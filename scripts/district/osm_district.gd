@@ -23,6 +23,7 @@ extends Node3D
 ## readback.
 
 const Content := preload("res://scripts/district/street_content.gd")
+const Geo := preload("res://scripts/world/geo_project.gd")
 const GROUND_MAX_M := 1500.0
 const DISTRICT_PATH := "res://world/districts/alexandria_central.json"
 
@@ -176,13 +177,36 @@ static func warm_buckets(district: Dictionary) -> void:
 	probe.free()
 
 
+## Which section a point in district-local metres belongs to, measured from the
+## exact anchor. Without an anchor the district's origin is its home tile centre,
+## which is the rule the authored corniche still uses.
+func _bucket_of(point: Vector2, anchor: Vector2, home: Vector2i, size: float, have_anchor: bool) -> Vector2i:
+	if not have_anchor:
+		return Vector2i(floori((point.x + size * 0.5) / size), floori((point.y + size * 0.5) / size))
+	return Vector2i(floori((anchor.x + point.x) / size) - home.x,
+		floori((anchor.y + point.y) / size) - home.y)
+
+
 func _buckets_for(district: Dictionary) -> Dictionary:
 	var key := "%s|%d|%d" % [String(district.get("id", "?")),
 		int(district.get("buildings", []).size()), int(district.get("roads", []).size())]
 	if _bucket_cache.has(key):
 		return _bucket_cache[key]
-	var half := section_size if section_size > 0.0 else 1024.0
-	half *= 0.5
+	var size := section_size if section_size > 0.0 else 1024.0
+	# Bucket keys are section offsets measured from the district's own origin,
+	# and since exact anchoring that origin is the projected anchor rather than
+	# the home tile centre. Bucketing from the tile centre put 1,819 of central
+	# Alexandria's 5,983 buildings into sections that were never asked for, so
+	# they were silently dropped.
+	var anchor := Vector2.ZERO
+	var have_anchor := false
+	if district.has("anchor_lonlat"):
+		var anchor_data: Dictionary = district["anchor_lonlat"]
+		if anchor_data.has("lon") and anchor_data.has("lat"):
+			anchor = Geo.lonlat_to_world(float(anchor_data["lon"]), float(anchor_data["lat"]))
+			have_anchor = true
+	var home := Vector2i(floori(anchor.x / size), floori(anchor.y / size)) if have_anchor else Vector2i.ZERO
+	var half := size * 0.5
 	var buckets: Dictionary = {}
 	var all_roads: Array = []
 	for building in district.get("buildings", []):
@@ -193,7 +217,7 @@ func _buckets_for(district: Dictionary) -> Dictionary:
 		for point in outline:
 			centroid += Vector2(float(point[0]), float(point[1]))
 		centroid /= float(outline.size())
-		var tile := Vector2i(floori((centroid.x + half) / (half * 2.0)), floori((centroid.y + half) / (half * 2.0)))
+		var tile := _bucket_of(centroid, anchor, home, size, have_anchor)
 		if not buckets.has(tile):
 			buckets[tile] = {"buildings": [], "roads": []}
 		buckets[tile]["buildings"].append(building)
@@ -203,7 +227,7 @@ func _buckets_for(district: Dictionary) -> Dictionary:
 			var a := Vector2(float(points[i][0]), float(points[i][1]))
 			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
 			var mid := (a + b) * 0.5
-			var tile := Vector2i(floori((mid.x + half) / (half * 2.0)), floori((mid.y + half) / (half * 2.0)))
+			var tile := _bucket_of(mid, anchor, home, size, have_anchor)
 			if not buckets.has(tile):
 				buckets[tile] = {"buildings": [], "roads": []}
 			var segment := {"class": String(road.get("class", "residential")), "a": a, "b": b}

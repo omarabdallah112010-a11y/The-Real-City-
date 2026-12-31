@@ -11,6 +11,7 @@ extends SceneTree
 ## which tile resolves to what, not about how many districts were read.
 
 const Registry := preload("res://scripts/district/district_registry.gd")
+const Geo := preload("res://scripts/world/geo_project.gd")
 
 const FIXTURE_INDEX := "user://fixture_index.json"
 const FIXTURE_DISTRICT := "user://fixture_district.json"
@@ -24,6 +25,7 @@ var failures: PackedStringArray = PackedStringArray()
 func _init() -> void:
 	_check_real_index()
 	_check_multi_tile_fixture()
+	_check_section_sums()
 	_check_cache()
 	_check_format_two_still_loads()
 	print("[registry] %d checks, %d failures" % [checks, failures.size()])
@@ -125,6 +127,65 @@ func _check_multi_tile_fixture() -> void:
 ## a section needs it, held while sections use it, and dropped when the last one
 ## goes. At a few hundred districts a leak here kills the game after ten minutes
 ## of walking and never shows up in a frame time.
+## Every district's sections must account for every building it declares.
+##
+## This is the check that catches a silent hole: with the origin moved to the
+## exact anchor and the bucketing still on the tile centre, central Alexandria
+## placed 4,164 of its 5,983 buildings and Sidi Gaber 967 of 1,016, with nothing
+## erroring. A spot check would have missed both. Buildings whose centroid falls
+## in a tile the district does not own - central yields one tile to the authored
+## corniche - are counted and must explain the difference exactly.
+func _check_section_sums() -> void:
+	var registry = Registry.new()
+	registry.load_all()
+	var osm = load("res://scripts/district/osm_district.gd")
+	for district_id in registry.ids():
+		var data: Dictionary = registry.load_district(String(district_id))
+		if String(data.get("builder", "")) != "osm":
+			continue
+		var placed := 0
+		var sections := 0
+		for coords in registry.sections_by_tile.keys():
+			var section: Dictionary = registry.section_for(coords)
+			if String(section["id"]) != String(district_id):
+				continue
+			var builder = osm.new()
+			builder.set_section(section["offset_m"], 1024.0)
+			builder.build(data, 0.0, null)
+			placed += builder.building_count
+			sections += 1
+			builder.free()
+		var declared: int = data["buildings"].size()
+		var outside := _buildings_outside(district_id, data, registry)
+		print("[registry] %s: %d sections placed %d of %d buildings (%d outside its tiles)" % [
+			String(district_id), sections, placed, declared, outside])
+		_ok(placed == declared - outside,
+			"%s accounts for every building: %d placed, %d declared, %d outside its tiles" % [
+				String(district_id), placed, declared, outside])
+
+
+## Buildings whose centroid lands in a tile this district does not build.
+func _buildings_outside(district_id: String, data: Dictionary, registry) -> int:
+	var anchor_data: Dictionary = data.get("anchor_lonlat", {})
+	if anchor_data.is_empty():
+		return 0
+	var anchor: Vector2 = Geo.lonlat_to_world(float(anchor_data["lon"]), float(anchor_data["lat"]))
+	var outside := 0
+	for building in data.get("buildings", []):
+		var outline: Array = building.get("outline", [])
+		if outline.is_empty():
+			continue
+		var centroid := Vector2.ZERO
+		for point in outline:
+			centroid += Vector2(float(point[0]), float(point[1]))
+		centroid /= float(outline.size())
+		var tile := Vector2i(floori((anchor.x + centroid.x) / 1024.0), floori((anchor.y + centroid.y) / 1024.0))
+		var section: Dictionary = registry.section_for(tile)
+		if section.is_empty() or String(section["id"]) != district_id:
+			outside += 1
+	return outside
+
+
 func _check_cache() -> void:
 	var registry = Registry.new()
 	registry.load_all()
