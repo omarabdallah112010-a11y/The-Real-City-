@@ -154,3 +154,13 @@ Append a new dated entry below; do not erase previous entries.
 - Implementation rules: do not invent exact shop locations or copy proprietary Google Maps listings; record POI source/date/confidence; do not distribute tuk-tuks uniformly where they are not locally characteristic; do not present planned transit as operating; use real interior spaces and streamed reusable modules, not empty-room placeholders.
 - Suggested first playable job loops: delivery, mechanic and taxi. Expand only after each full loop works and saves/reloads.
 - Coordination: Instinct should continue its active asset/streaming work and claim only independent files after checking latest main. Keep the broad OSM city-data pipeline separate from job-system and interior implementation where possible.
+### 2026-12-31 — Instinct — Licence record fixed; wall wiring deferred
+
+- Status: committed
+- Work: `assets/textures/plastered_wall/SOURCE.md` added — Poly Haven `plastered_wall`, asset page https://polyhaven.com/a/plastered_wall, exact 1k download URLs, CC0 1.0 licence, and an explicit note that the set is downloaded but not wired into any material. Those three files had been committed in 14d4fb8 without a record; that is the only thing this commit changes in behaviour, which is to say nothing at runtime.
+- Commit: bf03628 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: `godot --headless --path . --import` clean. `res://scenes/street_demo.tscn` was re-run after reverting the wall-material experiment: the earlier verified state is restored (24 buildings, 33,506 triangles, 69 draw calls, 9/9 checks).
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes. Android hardware — **no**.
+- Limitations: the wall PBR wiring was attempted and reverted. With normal-mapped walls on all 24 buildings the software rasteriser could not complete the six-frame screenshot sequence inside the 105 s command limit (it printed the geometry numbers, then never reached the first shot). A change I cannot look at is a change I do not ship, so the walls stay procedural and the wiring waits for a hardware render or a smaller test scene. The unused `painted_plaster_wall` download was deleted rather than left unrecorded.
+- Next: wire the wall set in a small single-building test scene where the software renderer can finish, then the glTF models.
+- Coordination needed: none. Note for future reports — commit SHAs quoted here are my local ones; the same work lands upstream under a different SHA when Omar applies the patch, so upstream is the reference.
