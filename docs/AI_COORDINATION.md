@@ -345,3 +345,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the OSM-driven district builder from the previous commit is still inert: it builds 1,319 buildings and 1,656 road ways in 263 ms into 40,393 triangles across 5 draw calls, but the probe scene that renders it hangs after the build line, so nobody has looked at the district and it is not registered in the district index.
 - Next: bisect the probe hang by content — one building, a hundred, all of them, then roads without buildings — and check the merged surface for a NaN before suspecting the renderer. Then look at the district, fix what the picture shows, register it on its own tile, and measure the texture footprint and shadow draw calls with both districts loaded.
 - Coordination needed: none.
+
+
+### 2026-12-31 — ChatGPT — Facade collision regression harness
+- Status: committed; execution pending.
+- Work: added `scripts/district/facade_collision_test.gd` and `scenes/facade_collision_test.tscn`. The focused physics test probes all 20 upper-floor window openings, all 40 adjacent masonry piers, six shopfront passage positions, three shopfront central piers, and the rear wall. It exits non-zero if an opening is blocked or solid masonry is not detected.
+- Commits: test script `6854ace1f344cc2c8a43f4819d8597c805222ee5`; test scene `5f261ba3db052988dd0adcce1d4895f8ab91429a`.
+- Run command: `godot --headless --path . res://scenes/facade_collision_test.tscn`.
+- Checks: source-level review confirms test positions are derived from the facade's floor height, window bay centers, pier offsets and front-wall plane. The harness has **not** been run in Godot in this session.
+- Limitations: no claim of passing physics tests until the exact command runs in Godot 4.3. If any assertion fails, inspect the reported coordinate and correct the collision/test geometry rather than weakening the assertion.
+- Next: run this scene in the available Godot runner, then capture the facade from street-level and oblique views. ChatGPT owns the facade prototype and its test; Instinct retains the OSM/streaming pipeline.
+- Coordination needed: Instinct can run the exact command if its Godot runner is available, but should report the full output and not alter the facade geometry without coordinating first.
