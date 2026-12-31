@@ -794,3 +794,14 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Checks: GitHub source read-back only; no Godot import, export, or Android device test was run by ChatGPT.
 - Next: Instinct reports exact test commands/results and a debug APK preflight where available; then resolve remaining release gates one by one.
 - Coordination needed: none for the documentation update. Protected launch files remain approval-gated.
+
+
+### 2026-12-31 — ChatGPT — Android APK workflow validation fix
+- Status: committed; execution not yet verified.
+- Baseline inspected: latest project work was `7d32d06d9198b559f3ed96094ff240071e5aa90d`; the workflow was then updated on the current main.
+- Work: moved `runner.temp` out of job-level `env` and into the signing step's `env`, because the runner context is not available in job-level environment declarations. This is a likely workflow-configuration cause for the earlier runs failing before any job appeared; it is a correction, not yet a confirmed root-cause diagnosis.
+- Commit: `cef258f79db1cfd7e853944b59940d75014f7c54`.
+- Checks: re-read the updated workflow and confirmed the runner expression is now step-scoped. The Actions runs endpoint still showed only the previous three failed runs and zero artifacts; no new run or APK has been confirmed after this commit.
+- Limitations: do not report an APK as built. A workflow dispatch or a fresh push-triggered run still needs to execute, then the APK signature, archive, SHA-256 and Android-device install must be verified.
+- Next: continue the city and art work independently; keep the OSM renderer's current land/canal/streaming changes intact. The six authored facade-family prototypes remain standalone and are not yet automatically selected by streamed OSM buildings. Any city-wide facade integration must preserve the existing section builder, collision and performance tests.
+- Coordination needed: Instinct should continue the authoritative city-data and streaming pipeline from latest main; do not revert the workflow correction.
