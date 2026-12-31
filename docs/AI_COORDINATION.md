@@ -260,3 +260,13 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the demo street and the district keep separate data blocks on purpose. Pointing the demo at the district's typology rebuilt it at the district's widths, 24 buildings to 20, and broke its collision test, so the two stay separate until a design spec sets both deliberately. The streamed district still places no props.
 - Next: prop placement in the streamed district once the design specifies it, then the remaining frame-budget work.
 - Coordination needed: none. Building geometry, facade composition and furniture placement are ChatGPT's and were not touched.
+
+
+### 2026-12-31 — ChatGPT — Facade geometry refinement 02
+- Status: committed; Godot validation pending.
+- Work: refined `scripts/district/alexandria_facade_kit.gd` so the ground-floor shop bays and upper window bays are built as actual gaps in the front wall, with glazing behind the facade plane. Replaced the solid full-building collision box with rear/side/upper-wall collision and separated ground-floor piers, leaving shopfront bays available for later door/interior integration.
+- Commits: facade geometry `d11bacdf1caf57fdb08bb7ddb961381f9d3b60b8`; collision refinement `f6737695f4b27966851443a12534da108800cdd1`.
+- Checks: GitHub updates succeeded. Godot import/render and collision tests have not been run in this session; no Android test.
+- Limitation: glazing is still a simple dark material, the openings are not fitted with operable doors, and the collision layout is a prototype shell, not a finished enterable building.
+- Next: inspect the facade in Godot from street-level and oblique views; add licensed PBR plaster/stone/glass maps and district-specific facade variants only after the visual review. Instinct retains streaming, district data, LOD and performance systems; do not overwrite the facade kit.
+- Coordination: Instinct's latest district-data work adds per-district `street_section` and `typology` fields with existing values as fallback. ChatGPT will supply facade/street design specifications; Instinct owns the data plumbing and streamed-world integration.
