@@ -48,9 +48,10 @@ func _build_front() -> void:
 	_add_box("ShopSignBand", Vector3(-6.0, 3.0, z - 0.05), Vector3(5.8, 0.7, 0.24), Color("#9b4e37"))
 	for floor in range(1, 4):
 		var y := float(floor) * FLOOR_H + 1.55
-		_add_box("FrontLeftPier%d" % floor, Vector3(-4.5, y, z), Vector3(2.0, 3.1, 0.28), WALL)
-		_add_box("FrontCentrePier%d" % floor, Vector3(2.5, y, z), Vector3(2.0, 3.1, 0.28), WALL)
-		_add_box("FrontRightPier%d" % floor, Vector3(8.0, y, z), Vector3(2.0, 3.1, 0.28), WALL)
+		_add_wall_panel("FrontLeftPier%d" % floor, Vector3(-4.5, y, z), Vector3(2.0, 3.1, 0.28))
+		_add_wall_panel("FrontCentrePier%d" % floor, Vector3(2.5, y, z), Vector3(2.0, 3.1, 0.28))
+		_add_wall_panel("FrontRightPier%d" % floor, Vector3(8.0, y, z), Vector3(2.0, 3.1, 0.28))
+		_add_wall_panel("FrontEndPier%d" % floor, Vector3(-8.0, y, z), Vector3(1.0, 3.1, 0.28))
 		for x in [-1.0, 5.5]:
 			_add_window("FrontWindow_%d_%s" % [floor, str(x)], Vector3(x, y, z), true)
 		_add_box("FrontBelt%d" % floor, Vector3(0, float(floor) * FLOOR_H, z - 0.05), Vector3(WIDTH, 0.16, 0.42), TRIM)
@@ -62,6 +63,10 @@ func _build_side() -> void:
 	_add_box("SideShopGlass", Vector3(x - 0.12, 1.55, 0.0), Vector3(0.08, 2.5, 3.6), GLASS)
 	for floor in range(1, 4):
 		var y := float(floor) * FLOOR_H + 1.55
+		_add_wall_panel("SidePierA_%d" % floor, Vector3(x, y, -6.9), Vector3(0.28, 1.1, 2.2))
+		_add_wall_panel("SidePierB_%d" % floor, Vector3(x, y, -1.8), Vector3(0.28, 3.0, 2.2))
+		_add_wall_panel("SidePierC_%d" % floor, Vector3(x, y, 3.5), Vector3(0.28, 2.0, 2.2))
+		_add_wall_panel("SidePierD_%d" % floor, Vector3(x, y, 7.5), Vector3(0.28, 1.0, 2.2))
 		for z in [-4.7, 1.0, 6.0]:
 			_add_window("SideWindow_%d_%s" % [floor, str(z)], Vector3(x, y, z), false)
 		_add_box("SideBelt%d" % floor, Vector3(x + 0.05, float(floor) * FLOOR_H, 0), Vector3(0.42, 0.16, DEPTH), TRIM)
