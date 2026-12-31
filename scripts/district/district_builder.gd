@@ -49,6 +49,7 @@ var details: Dictionary = {}
 ## whole answer here: there are no L-shaped footprints on this street, which is
 ## the case osm_district has to decompose for.
 var collision_shapes: int = 0
+var collision_landmark_shapes: int = 0
 var collision_triangles: int = 0
 var collision_bodies: int = 0
 ## The boxes the buildings were drawn as, in world space, so a test can compare
@@ -629,6 +630,45 @@ func _building_collision(centre: Vector3, size: Vector3, yaw: float) -> void:
 	building_boxes.append({"centre": centre, "size": size, "yaw": yaw})
 
 
+## Landmarks are composite: a hall, a minaret, four walls and a keep, a disc on
+## a plinth. They get one shape per solid mass rather than one box round the lot,
+## because a box round a courtyard fort walls off the courtyard and a box round
+## the mosque swallows the street beside the minaret.
+func _landmark_box(centre: Vector3, size: Vector3) -> void:
+	var body := _collision_body()
+	var key := "box|%.2f|%.2f|%.2f" % [size.x, size.y, size.z]
+	var box: BoxShape3D = _shape_cache.get(key)
+	if box == null:
+		box = BoxShape3D.new()
+		box.size = size
+		_shape_cache[key] = box
+	var node := CollisionShape3D.new()
+	node.shape = box
+	node.transform = Transform3D(Basis.IDENTITY, centre)
+	body.add_child(node)
+	collision_shapes += 1
+	collision_landmark_shapes += 1
+	collision_triangles += 12
+
+
+func _landmark_cylinder(centre: Vector3, radius: float, height: float, tilt: Basis = Basis.IDENTITY) -> void:
+	var body := _collision_body()
+	var key := "cyl|%.2f|%.2f" % [radius, height]
+	var cylinder: CylinderShape3D = _shape_cache.get(key)
+	if cylinder == null:
+		cylinder = CylinderShape3D.new()
+		cylinder.radius = radius
+		cylinder.height = height
+		_shape_cache[key] = cylinder
+	var node := CollisionShape3D.new()
+	node.shape = cylinder
+	node.transform = Transform3D(tilt, centre)
+	body.add_child(node)
+	collision_shapes += 1
+	collision_landmark_shapes += 1
+	collision_triangles += 64
+
+
 func _collision_body() -> StaticBody3D:
 	var existing := get_node_or_null("DistrictCollision") as StaticBody3D
 	if existing != null:
@@ -706,6 +746,10 @@ func _mosque(origin: Vector3) -> void:
 	_box("MinaretBalcony", origin + Vector3(12.0, 24.0, 6.0), Vector3(4.6, 0.6, 4.6), trim)
 	_box("MinaretTop", origin + Vector3(12.0, 31.0, 6.0), Vector3(2.2, 3.0, 2.2), _color("minaret", "#e2d9c6"))
 	_box("MinaretCap", origin + Vector3(12.0, 33.0, 6.0), Vector3(0.5, 2.2, 0.5), Color("#c9a227"))
+	# The hall and the minaret are solid; the dome, the arches and the balcony
+	# above head height are not worth shapes.
+	_landmark_box(origin + Vector3(0.0, base_y + 5.0, 0.0), Vector3(26.0, 10.0, 22.0))
+	_landmark_box(origin + Vector3(12.0, base_y + 15.0, 6.0), Vector3(3.2, 30.0, 3.2))
 	landmark_count += 1
 
 
@@ -738,6 +782,17 @@ func _fort(origin: Vector3) -> void:
 		x += 4.0
 	_box("FortKeep", origin + Vector3(0.0, 9.0, 6.0), Vector3(22.0, 18.0, 20.0), stone)
 	_box("FortKeepTrim", origin + Vector3(0.0, 18.4, 6.0), Vector3(23.0, 0.8, 21.0), _color("trim", "#f6f1e6"))
+	# Walls and towers block, the courtyard between them stays walkable, and the
+	# keep is a solid mass inside it.
+	for wall in [[Vector3(0.0, wall_height * 0.5, -side * 0.5), Vector3(side, wall_height, 6.0)],
+			[Vector3(0.0, wall_height * 0.5, side * 0.5), Vector3(side, wall_height, 6.0)],
+			[Vector3(side * 0.5, wall_height * 0.5, 0.0), Vector3(6.0, wall_height, side)],
+			[Vector3(-side * 0.5, wall_height * 0.5, 0.0), Vector3(6.0, wall_height, side)]]:
+		_landmark_box(origin + wall[0] + Vector3(0.0, base_y, 0.0), wall[1])
+	for sx in [-1.0, 1.0]:
+		for sz in [-1.0, 1.0]:
+			_landmark_cylinder(origin + Vector3(sx * side * 0.5, base_y + 8.0, sz * side * 0.5), 6.6, 16.0)
+	_landmark_box(origin + Vector3(0.0, base_y + 9.0, 6.0), Vector3(22.0, 18.0, 20.0))
 	landmark_count += 1
 
 
@@ -765,6 +820,10 @@ func _library(origin: Vector3) -> void:
 	for i in range(9):
 		var t := -1.0 + 2.0 * float(i) / 8.0
 		_box("LibraryRibs", origin + Vector3(t * 30.0, 20.0, 12.5), Vector3(1.2, 22.0, 0.6), Color("#8f979c"))
+	# The plinth is a solid base and the disc sits tilted on it; both get a shape,
+	# the ribs do not, being decoration on the disc's face.
+	_landmark_box(origin + Vector3(0.0, base_y + 0.8, 0.0), Vector3(96.0, 1.6, 78.0))
+	_landmark_cylinder(origin + Vector3(0.0, base_y + 12.0, 0.0), 34.0, 16.0, Basis(Vector3.RIGHT, deg_to_rad(24.0)))
 	landmark_count += 1
 
 

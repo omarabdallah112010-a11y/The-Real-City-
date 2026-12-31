@@ -71,7 +71,8 @@ func _ready() -> void:
 	_expect_blocked(space, seam + Vector3(-30.0, 1.2, -300.0), "seam: blocked from the home tile side")
 	_expect_blocked(space, seam + Vector3(30.0, 1.2, -300.0), "seam: blocked from the neighbour tile side")
 
-	_check_budget(chunks)
+	_check_fixture_budget(chunks)
+	_check_real_budget()
 
 	# Free the neighbour section and confirm its collision went with it.
 	chunks[Vector2i(1, 0)].free()
@@ -87,17 +88,62 @@ func _ready() -> void:
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
-## Budget, set from the real district rather than from the fixture. Central
-## Alexandria at its full 6 km is 48 sections; the densest holds 488 buildings,
-## 834 shapes and 11,558 triangles, and the whole district is 8,672 shapes. The
-## ceiling sits above the densest real section with room for a denser city, and
-## still fails if collision starts costing an order of magnitude more than the
-## geometry it stands for.
+## Budget, asserted against the real district rather than against the fixture.
+## Central Alexandria at its full 6 km is 48 sections; the densest is the one at
+## offset (0, -1024): 476 buildings, 834 collision shapes, 11,558 triangles. The
+## ceiling sits above that with room for a denser city and still fails if
+## collision starts costing an order of magnitude more than the geometry it
+## stands for. A ceiling checked against a six-shape fixture could never fail,
+## which is not an assertion.
 const MAX_SHAPES_PER_TILE := 1000
 const MAX_TRIANGLES_PER_TILE := 15000
 
 
-func _check_budget(chunks: Dictionary) -> void:
+## The real district, section by section. This is the assertion that can fail:
+## it walks every section of central Alexandria, tracks the densest, and prints
+## which section that was so the number can be checked rather than trusted.
+func _check_real_budget() -> void:
+	var registry = Registry.new()
+	if not registry.load_all():
+		_ok(false, "the real district index loads for the budget check")
+		return
+	var osm = load("res://scripts/district/osm_district.gd")
+	var worst_shapes := 0
+	var worst_tris := 0
+	var worst_at := Vector2.ZERO
+	var worst_buildings := 0
+	var sections := 0
+	var missing := 0
+	for coords in registry.sections_by_tile.keys():
+		var section: Dictionary = registry.section_for(coords)
+		if String(section["id"]) != "alexandria_central":
+			continue
+		var builder = osm.new()
+		builder.set_section(section["offset_m"], 1024.0)
+		builder.build(section["district"], 0.0, null)
+		sections += 1
+		if builder.building_count > 0 and builder.collision_shapes == 0:
+			missing += 1
+		if builder.building_count == 0 and builder.collision_shapes > 0:
+			missing += 1
+		if builder.collision_shapes > worst_shapes:
+			worst_shapes = builder.collision_shapes
+			worst_at = section["offset_m"]
+			worst_buildings = builder.building_count
+			worst_tris = builder.triangle_count
+		worst_tris = maxi(worst_tris, builder.triangle_count)
+		builder.free()
+	print("[collision] real district: %d sections, densest at %s with %d buildings, %d shapes, %d triangles" % [
+		sections, str(worst_at), worst_buildings, worst_shapes, worst_tris])
+	_ok(sections > 40, "the budget check walks the real district (%d sections)" % sections)
+	_ok(missing == 0, "every section's collision matches its buildings (%d sections disagree)" % missing)
+	_ok(worst_shapes <= MAX_SHAPES_PER_TILE, "the densest real section is inside the shape ceiling (%d of %d)" % [
+		worst_shapes, MAX_SHAPES_PER_TILE])
+	_ok(worst_tris <= MAX_TRIANGLES_PER_TILE, "the densest real section is inside the triangle ceiling (%d of %d)" % [
+		worst_tris, MAX_TRIANGLES_PER_TILE])
+
+
+func _check_fixture_budget(chunks: Dictionary) -> void:
 	for coords in chunks.keys():
 		var chunk = chunks[coords]
 		var builder: Node = chunk.get_node_or_null("District")

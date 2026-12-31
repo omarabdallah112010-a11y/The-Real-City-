@@ -48,6 +48,7 @@ func _ready() -> void:
 	_check_counts()
 	_check_boxes(space)
 	_check_street(space)
+	_check_landmarks(space, data)
 	print("[corniche] %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures:
 		print("[corniche] FAIL %s" % failure)
@@ -57,8 +58,10 @@ func _ready() -> void:
 
 func _check_counts() -> void:
 	_ok(builder.collision_bodies == 1, "one collision body for the district, not one per building (%d)" % builder.collision_bodies)
-	_ok(builder.collision_shapes == builder.building_count,
-		"every building has a shape (%d shapes for %d buildings)" % [builder.collision_shapes, builder.building_count])
+	_ok(builder.collision_shapes == builder.building_count + builder.collision_landmark_shapes,
+		"every building and every landmark has a shape (%d shapes for %d buildings and %d landmark parts)" % [
+			builder.collision_shapes, builder.building_count, builder.collision_landmark_shapes])
+	_ok(builder.collision_landmark_shapes > 0, "the landmarks contribute collision (%d shapes)" % builder.collision_landmark_shapes)
 	_ok(builder.building_boxes.size() == builder.building_count, "every building recorded the box it was drawn as")
 	_ok(builder.collision_shapes <= MAX_SHAPES, "shapes inside the budget (%d of %d)" % [builder.collision_shapes, MAX_SHAPES])
 	_ok(builder.collision_triangles <= MAX_TRIANGLES, "triangles inside the budget (%d of %d)" % [
@@ -156,6 +159,40 @@ func _inside_any_box(point: Vector3, boxes: Array) -> bool:
 		if absf(local.x) <= size.x * 0.5 and absf(local.z) <= size.z * 0.5:
 			return true
 	return false
+
+
+## Landmarks are composite, so each is probed where its parts are: the mosque's
+## hall and its minaret, the fort's wall and the courtyard inside it, the
+## library's plinth and disc. A single box round a courtyard fort would wall off
+## the courtyard, and this is the check that would catch it.
+func _check_landmarks(space: PhysicsDirectSpaceState3D, data: Dictionary) -> void:
+	var landmarks: Dictionary = data.get("landmarks", {})
+	if landmarks.has("mosque"):
+		var mosque: Dictionary = landmarks["mosque"]
+		var at := Vector3(float(mosque.get("x", 0.0)), 0.0, float(mosque.get("z", 0.0)))
+		_expect_blocked(space, at + Vector3(0.0, 1.2, 0.0), "mosque: the hall is solid")
+		_expect_blocked(space, at + Vector3(12.0, 1.2, 6.0), "mosque: the minaret is solid")
+	if landmarks.has("fort"):
+		var fort: Dictionary = landmarks["fort"]
+		var at := Vector3(float(fort.get("x", 0.0)), 0.0, float(fort.get("z", 0.0)))
+		_expect_blocked(space, at + Vector3(0.0, 1.2, -32.0), "fort: the north wall stops you")
+		_expect_clear(space, at + Vector3(-20.0, 1.2, -20.0), "fort: the courtyard stays walkable")
+		_expect_blocked(space, at + Vector3(0.0, 1.2, 6.0), "fort: the keep is solid")
+	if landmarks.has("library"):
+		var library: Dictionary = landmarks["library"]
+		var at := Vector3(float(library.get("x", 0.0)), 0.0, float(library.get("z", 0.0)))
+		_expect_blocked(space, at + Vector3(0.0, 1.2, 0.0), "library: the plinth and disc are solid")
+		_expect_clear(space, at + Vector3(60.0, 1.2, 0.0), "library: the plaza beside it stays walkable")
+
+
+func _expect_clear(space: PhysicsDirectSpaceState3D, at: Vector3, label: String) -> void:
+	var hits := _query(space, at)
+	_ok(hits.is_empty(), "%s (found %d)" % [label, hits.size()])
+
+
+func _expect_blocked(space: PhysicsDirectSpaceState3D, at: Vector3, label: String) -> void:
+	var hits := _query(space, at)
+	_ok(not hits.is_empty(), label)
 
 
 func _query(space: PhysicsDirectSpaceState3D, at: Vector3) -> Array:
