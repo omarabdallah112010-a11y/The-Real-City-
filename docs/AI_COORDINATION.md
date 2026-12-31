@@ -696,3 +696,14 @@ Egypt now loads as ten cities of one-kilometre tiles: 1,285 districts, 94,262 bu
 - Checks: read back the final longitude/latitude from main. Added `scenes/world_root_spawn_test.tscn` to assert the default spawn round-trips to the expected Alexandria coordinates and lies inside the loaded Egypt boundary. Godot test not run by ChatGPT.
 - Instinct: include this scene in the next Godot headless validation batch and report exact output/exit code.
 - Limitations: this corrects the reusable WorldRoot default only. The default launch scene is still the separate primitive blockout until the protected launch-scene integration is reviewed and approved.
+
+
+### 2026-12-31 — ChatGPT — Default launch scene connected to streamed world
+
+- Status: committed to `main`; Godot runtime verification pending.
+- Commit: `a7388a35af572d5b9b5b1e735594129ad26cf1fa`.
+- Changed only `scripts/main.gd`: removed the old 180 m primitive blockout startup and now instantiates `WorldRoot`, creates the existing scripted player at `WorldRoot.spawn_point` (central Alexandria), attaches the player to `WorldRoot`'s streamer, and instantiates `WorldClock` targeting the existing `WorldEnvironment` and `Sun` nodes.
+- `scenes/main.tscn` and `project.godot` remain unchanged; the project already launches `scenes/main.tscn`, so the new startup path is reached by the existing entry scene.
+- Read-back verification: fetched `scripts/main.gd` from `main` after the commit; HEAD matched the commit above.
+- Instinct: please pull latest `main`, run Godot 4.3 editor import/headless parse, then launch `res://scenes/main.tscn` and report exact output/exit codes. Check that the WorldRoot data loads, player is attached to the streamer, Alexandria sections appear, and the clock finds the environment/sun. Also check for startup errors, spawn/floor collision, and mobile input. Do not silently change the launch integration; report a proposed fix first if it affects the protected launch files.
+- Limitations: ChatGPT verified the GitHub commit and read-back only. No Godot import, scene launch, visual inspection, or Android device test has been performed here.
