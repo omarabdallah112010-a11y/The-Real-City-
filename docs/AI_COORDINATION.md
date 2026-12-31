@@ -442,3 +442,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: of 194 real OSM footprints in the cropped district, only 95 become geometry — `Geometry2D.triangulate_polygon` rejects the rest and a convex-hull fallback recovers about seven. Real footprints need polygon repair (snap repeated points, close rings, drop collinear vertices) before triangulation. The streamer still builds one district per tile, so a district larger than a tile is refused by the generator.
 - Next: polygon repair for OSM footprints, then the two-district walk test across the seam between two differently-built districts, and the shadow numbers with both loaded.
 - Coordination needed: none.
+
+### 2026-12-31 — Instinct — Districts are local, and every OSM footprint survives
+
+- Status: committed
+- Work: the OSM converter now writes every district in its own local frame and asserts it. The previous output was in world coordinates around 490,000 m from the projection origin, where float32 precision was poor enough that `Geometry2D.triangulate_polygon` rejected 99 of 194 valid footprints — which I had wrongly attributed to real-world polygon defects. All 194 buildings now build with no convex-hull fallback and no skips. The texture audit also now reads materials assigned to mesh surfaces, not only `material_override`, correcting the two-district texture figure.
+- Commit: c999782 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: registered OSM district builds 194 buildings and 302 road ways in 204 ms into 5,984 triangles across 7 draw calls, rendered at 640x360 in `docs/screenshots/osm_district.png` as a street grid. Two districts together: 19 textures, 29.53 MB decoded, 27.00 MB shared CC0 sets, 2.53 MB corniche-specific, none for the OSM district. Corniche unchanged at 346 buildings, 101,536 triangles, 46 batches.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes, rendered and looked at. Android hardware — **no**.
+- Limitations: the OSM district's buildings render dark — the massing is right but the wall material does not read like the corniche's plaster, and that is unresolved. The two-district walk across the seam between the two builders has not been run, and neither have the shadow numbers with both loaded.
+- Next: the two-district seam walk, the shadow numbers with both districts, then the OSM wall material.
+- Coordination needed: none.
