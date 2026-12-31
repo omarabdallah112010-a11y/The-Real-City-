@@ -11,6 +11,9 @@ extends Node3D
 ## Layout, local to the tile centre: +X east, +Z south, sea to the north.
 
 const TILE_SIZE := 1024.0
+## The shared street content: the same CC0 PBR sets and prop catalogue the demo
+## street uses, so the streamed district and the demo cannot drift apart.
+const Content := preload("res://scripts/district/street_content.gd")
 const SEA_EDGE := -455.0        ## where the water meets the quay
 const PROMENADE_SOUTH := -428.0
 const CORNICHE_ROAD_SOUTH := -402.0
@@ -84,6 +87,22 @@ func _slab(node_name: String, centre: Vector3, size: Vector3, texture: Texture2D
 	material.uv1_scale = Vector3(uv_scale.x, uv_scale.y, 1.0)
 	material.roughness = roughness
 	node.material_override = material
+	add_child(node)
+	triangle_count += 12
+
+
+## A slab surfaced with one of the shared CC0 PBR sets (asphalt, pavement) from
+## scripts/district/street_content.gd, so road and pavement here are the same
+## materials as the demo street's.
+func _slab_pbr(node_name: String, centre: Vector3, size: Vector3, set_name: String,
+		uv_scale: Vector2, normal_strength: float = 0.85) -> void:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var node := MeshInstance3D.new()
+	node.name = node_name
+	node.mesh = mesh
+	node.position = centre + Vector3(0.0, base_y, 0.0)
+	node.material_override = Content.surface_material(set_name, uv_scale, normal_strength)
 	add_child(node)
 	triangle_count += 12
 
@@ -251,9 +270,9 @@ func _build_promenade() -> void:
 	_slab("CurbSouth", Vector3(0.0, 0.2, CORNICHE_ROAD_SOUTH), Vector3(TILE_SIZE, 0.42, 0.55),
 		_noise_texture(_color("curb", "#e4ddcd"), 0.7, 128, 13, 0), Vector2(120.0, 1.0),
 		_color("curb", "#e4ddcd"), 0.9)
-	_slab("Pavement", Vector3(0.0, 0.12, (CORNICHE_ROAD_SOUTH + PAVEMENT_SOUTH) * 0.5),
-		Vector3(TILE_SIZE, 0.36, PAVEMENT_SOUTH - CORNICHE_ROAD_SOUTH), concrete,
-		Vector2(48.0, 1.6), paving)
+	_slab_pbr("Pavement", Vector3(0.0, 0.12, (CORNICHE_ROAD_SOUTH + PAVEMENT_SOUTH) * 0.5),
+		Vector3(TILE_SIZE, 0.36, PAVEMENT_SOUTH - CORNICHE_ROAD_SOUTH), "pavement",
+		Vector2(48.0, 1.6), 0.8)
 
 	# Palms.
 	var palm := _palm_mesh()
@@ -305,9 +324,8 @@ func _build_promenade() -> void:
 func _build_corniche_road() -> void:
 	var asphalt := _noise_texture(_color("road", "#3c3f45"), 1.5, 256, 17)
 	var length := CORNICHE_ROAD_SOUTH - PROMENADE_SOUTH
-	_slab("CornicheRoad", Vector3(0.0, 0.02, (PROMENADE_SOUTH + CORNICHE_ROAD_SOUTH) * 0.5),
-		Vector3(TILE_SIZE, 0.25, length), asphalt, Vector2(40.0, length / 12.0),
-		_color("road", "#3c3f45"), 0.82)
+	_slab_pbr("CornicheRoad", Vector3(0.0, 0.02, (PROMENADE_SOUTH + CORNICHE_ROAD_SOUTH) * 0.5),
+		Vector3(TILE_SIZE, 0.25, length), "asphalt", Vector2(40.0, length / 12.0), 0.9)
 	# Lane dashes down the middle.
 	var z_mid := (PROMENADE_SOUTH + CORNICHE_ROAD_SOUTH) * 0.5
 	var x := -490.0
@@ -333,13 +351,11 @@ func _build_blocks() -> void:
 
 	var asphalt := _noise_texture(_color("road", "#3c3f45"), 1.5, 256, 19)
 	for column in columns:
-		_slab("StreetNS", Vector3((column.x + column.y) * 0.5, 0.01, 60.0),
-			Vector3(column.y - column.x, 0.2, 1000.0), asphalt, Vector2(20.0, 60.0),
-			_color("road", "#3c3f45"), 0.82)
+		_slab_pbr("StreetNS", Vector3((column.x + column.y) * 0.5, 0.01, 60.0),
+			Vector3(column.y - column.x, 0.2, 1000.0), "asphalt", Vector2(20.0, 60.0), 0.9)
 	for row in rows:
-		_slab("StreetEW", Vector3(0.0, 0.01, (row.x + row.y) * 0.5),
-			Vector3(1000.0, 0.2, row.y - row.x), asphalt, Vector2(60.0, 20.0),
-			_color("road", "#3c3f45"), 0.82)
+		_slab_pbr("StreetEW", Vector3(0.0, 0.01, (row.x + row.y) * 0.5),
+			Vector3(1000.0, 0.2, row.y - row.x), "asphalt", Vector2(60.0, 20.0), 0.9)
 
 	for row in rows:
 		for column in columns:

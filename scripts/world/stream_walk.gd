@@ -1,0 +1,167 @@
+extends Node3D
+
+## Drives a player across tile boundaries and measures what the crossing costs
+## the frame.
+##
+## Run:
+##   godot --headless --path . res://scenes/stream_walk.tscn
+##
+## This is a CPU measurement. Headless draws nothing, so the frame times here are
+## the streaming cost - chunk building, LOD rebuilds, queue work - not the GPU
+## frame. That is the part a tile boundary changes, and it is the part that makes
+## a phone hitch. It is not a phone frame rate and nothing here claims to be one.
+
+const RootScript := preload("res://scripts/world/world_root.gd")
+const WorldChunkScript := preload("res://scripts/world/world_chunk.gd")
+
+const TILE := WorldChunkScript.TILE_SIZE
+const SETTLE_FRAMES := 30
+const STEP_M := 0.5            ## metres advanced per simulated frame
+const SPEED_MPS := 30.0        ## a car, not a walk: 2 km of street is the point
+const FRAME_BUDGET_MS := 16.7  ## one frame at 60 Hz
+const HITCH_MS := 33.3         ## one frame at 30 Hz: visible as a stutter
+
+var world
+var player: Node3D
+var checks := 0
+var failures: PackedStringArray = PackedStringArray()
+var samples: Array = []
+var boundary_frames: Array = []
+
+
+func _ready() -> void:
+	print("=== The Real City :: tile-boundary frame cost ===")
+	world = RootScript.new()
+	world.name = "WorldRoot"
+	add_child(world)
+	player = Node3D.new()
+	player.name = "WalkPlayer"
+	add_child(player)
+	player.global_position = world.spawn_point
+	world.attach_player(player)
+	await _settle(SETTLE_FRAMES)
+
+	var start_tile := _tile_of(player.global_position)
+	print("[walk] start tile %s, spawn %.0f, %.0f" % [start_tile, world.spawn_point.x, world.spawn_point.z])
+
+	var loads_before: int = world.streamer.loads_total
+	var unloads_before: int = world.streamer.unloads_total
+	var crossings := await _walk(TILE * 2.2)
+	var loads_after: int = world.streamer.loads_total
+	var unloads_after: int = world.streamer.unloads_total
+
+	print("[walk] frames=%d distance=%.0f m tile crossings=%d" % [samples.size(), STEP_M * samples.size(), crossings])
+	print("[walk] chunk loads=%d unloads=%d during the walk" % [loads_after - loads_before, unloads_after - unloads_before])
+	print("[perf] worst frame %.2f ms | p99 %.2f ms | median %.2f ms | mean %.2f ms" % [
+		_worst(), _percentile(0.99), _percentile(0.5), _mean()])
+	print("[perf] frames over %.1f ms: %d | over %.1f ms: %d | over %.1f ms: %d" % [
+		FRAME_BUDGET_MS, _over(FRAME_BUDGET_MS), HITCH_MS, _over(HITCH_MS), 50.0, _over(50.0)])
+	if not boundary_frames.is_empty():
+		var worst_boundary := 0.0
+		for value in boundary_frames:
+			worst_boundary = maxf(worst_boundary, float(value))
+		print("[perf] the %d frames that loaded a new tile column: worst %.2f ms, mean %.2f ms" % [
+			boundary_frames.size(), worst_boundary, _mean_of(boundary_frames)])
+	print("[perf] streamer's own worst tick %.2f ms, total build %.1f ms" % [
+		float(world.streamer.max_tick_usec) / 1000.0, float(world.streamer.total_build_usec) / 1000.0])
+
+	_check("the walk crossed at least two tile boundaries", crossings >= 2, "(%d crossings)" % crossings)
+	_check("crossing a boundary loads the new tiles", loads_after - loads_before > 0,
+		"(%d loads)" % (loads_after - loads_before))
+	_check("tiles behind the player are freed", unloads_after - unloads_before > 0,
+		"(%d unloads)" % (unloads_after - unloads_before))
+	_check("no frame during the walk passes the hitch line", _over(HITCH_MS) == 0,
+		"(worst %.2f ms, %.1f ms line)" % [_worst(), HITCH_MS])
+	_check("the worst frame stays inside the frame budget", _worst() <= FRAME_BUDGET_MS,
+		"(worst %.2f ms of %.1f ms)" % [_worst(), FRAME_BUDGET_MS])
+
+	print("")
+	print("checks=%d failures=%d" % [checks, failures.size()])
+	if failures.is_empty():
+		print("RESULT: PASS")
+		get_tree().quit(0)
+	else:
+		for failure in failures:
+			print("FAILED: %s" % failure)
+		print("RESULT: FAIL")
+		get_tree().quit(1)
+
+
+## Moves the player STEP_M per frame until the distance is covered, timing every
+## frame. A frame counts as a boundary frame when the tile under the player
+## changed since the frame before.
+func _walk(distance_m: float) -> int:
+	var steps := int(distance_m / STEP_M)
+	var crossings := 0
+	var last_tile := _tile_of(player.global_position)
+	var last_usec := Time.get_ticks_usec()
+	for i in range(steps):
+		player.global_position += Vector3(STEP_M, 0.0, 0.0)
+		var now := Time.get_ticks_usec()
+		var frame_ms := float(now - last_usec) / 1000.0
+		last_usec = now
+		await get_tree().process_frame
+		var tile := _tile_of(player.global_position)
+		if tile != last_tile:
+			crossings += 1
+			boundary_frames.append(frame_ms)
+			print("[walk] crossed into tile %s at %.0f m, that frame %.2f ms" % [
+				tile, STEP_M * float(i), frame_ms])
+			last_tile = tile
+		samples.append(frame_ms)
+	return crossings
+
+
+func _settle(frames: int) -> void:
+	for i in range(frames):
+		await get_tree().process_frame
+
+
+func _tile_of(pos: Vector3) -> Vector2i:
+	return Vector2i(int(floor(pos.x / TILE)), int(floor(pos.z / TILE)))
+
+
+func _worst() -> float:
+	var w := 0.0
+	for value in samples:
+		w = maxf(w, float(value))
+	return w
+
+
+func _over(limit: float) -> int:
+	var count := 0
+	for value in samples:
+		if float(value) > limit:
+			count += 1
+	return count
+
+
+func _mean() -> float:
+	return _mean_of(samples)
+
+
+func _mean_of(values: Array) -> float:
+	if values.is_empty():
+		return 0.0
+	var total := 0.0
+	for value in values:
+		total += float(value)
+	return total / float(values.size())
+
+
+func _percentile(fraction: float) -> float:
+	if samples.is_empty():
+		return 0.0
+	var sorted := samples.duplicate()
+	sorted.sort()
+	var index := clampi(int(round(fraction * float(sorted.size() - 1))), 0, sorted.size() - 1)
+	return float(sorted[index])
+
+
+func _check(label: String, condition: bool, detail: String = "") -> void:
+	checks += 1
+	if condition:
+		print("[PASS] %s %s" % [label, detail])
+	else:
+		print("[FAIL] %s %s" % [label, detail])
+		failures.append(label)

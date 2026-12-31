@@ -36,13 +36,8 @@ var _cylinder: CylinderMesh = null
 var _shop_names: Array = []
 var _colliders: Array = []
 var _collision_body: StaticBody3D = null
-var _model_transforms: Dictionary = {}
-var _model_tris: Dictionary = {}
-var _model_shadow: Dictionary = {}
-var _model_path: Dictionary = {}
-var _model_cell: Dictionary = {}
-var _lod_cache: Dictionary = {}
-const MeshLOD := preload("res://scripts/district/mesh_lod.gd")
+var _content = Content.new()
+const Content := preload("res://scripts/district/street_content.gd")
 
 
 func build(font: Font, shop_names: Array) -> void:
@@ -91,22 +86,9 @@ func _setup_materials() -> void:
 
 
 func _wall_material(color: Color) -> StandardMaterial3D:
-	# One real CC0 plaster surface (Poly Haven, CC0 1.0, see
-	# assets/textures/plastered_wall/SOURCE.md), tinted per wall material so the
-	# street keeps four distinct building tones without four texture sets.
-	# Verified first in scenes/wall_test.tscn, then here.
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.albedo_texture = load("res://assets/textures/plastered_wall/plastered_wall_diff_1k.jpg")
-	material.normal_enabled = true
-	material.normal_texture = load("res://assets/textures/plastered_wall/plastered_wall_nor_gl_1k.jpg")
-	material.normal_scale = 0.5
-	material.roughness_texture = load("res://assets/textures/plastered_wall/plastered_wall_rough_1k.jpg")
-	material.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GRAYSCALE
-	material.roughness = 1.0
-	material.uv1_scale = Vector3(3.0, 3.0, 1.0)
-	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	return material
+	# The shared CC0 plaster set, tinted per building. See
+	# scripts/district/street_content.gd and assets/textures/plastered_wall/SOURCE.md.
+	return Content.wall_material(color)
 
 
 func _flat_material(color: Color, roughness: float, metallic: float = 0.0) -> StandardMaterial3D:
@@ -209,101 +191,13 @@ func _add_collider(centre: Vector3, size: Vector3, yaw: float = 0.0) -> void:
 	_colliders.append({"centre": centre + Vector3(0.0, base_y, 0.0), "size": size, "yaw": yaw})
 
 
-## Queue a real imported glTF model (Poly Haven, CC0, see
-## assets/models/<name>/SOURCE.md). Instances are collected here and baked into
-## one mesh per material in _bake_models(), so 50 props cost a handful of draw
-## calls instead of one per node, which is what an Android frame budget wants.
-## `cell` is the vertex-clustering size in metres for this instance: 0 keeps the
-## original mesh for a hero position, anything else uses a derived low-detail
-## mesh. See scripts/district/mesh_lod.gd and the SOURCE.md of each model.
-func _add_model(path: String, tris: int, pos: Vector3, yaw: float, scl: float, casts_shadow: bool = false,
-		cell: float = 0.05) -> void:
-	var key := "%s@%.3f" % [path, cell]
-	if not _model_transforms.has(key):
-		_model_transforms[key] = []
-		_model_path[key] = path
-		_model_cell[key] = cell
-		_model_shadow[key] = casts_shadow
-	elif casts_shadow:
-		_model_shadow[key] = true
-	_model_transforms[key].append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scl, scl, scl)),
-		pos + Vector3(0.0, base_y, 0.0)))
+## Queue one instance of a catalogue prop from the shared street content.
+## `cell` overrides the low-detail size: 0 keeps the full model.
+func _add_model(model_id: String, pos: Vector3, yaw: float, scl: float, casts_shadow: bool = false,
+		cell: float = -1.0) -> void:
+	_content.add(model_id, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scl, scl, scl)),
+		pos + Vector3(0.0, base_y, 0.0)), cell, casts_shadow)
 	model_count += 1
-	model_triangles += tris
-
-
-## Bake every queued model instance into merged geometry, one surface per
-## material. Keeps the models' own PBR materials, which is the whole point of
-## using them, and keeps the draw-call count low.
-func _bake_models() -> void:
-	var tools: Dictionary = {}
-	var shadow: Dictionary = {}
-	model_triangles = 0
-	for key in _model_transforms.keys():
-		var path: String = String(_model_path[key])
-		var cell: float = float(_model_cell[key])
-		var scene: PackedScene = load(path)
-		if scene == null:
-			push_warning("street: model missing %s" % path)
-			continue
-		var root: Node = scene.instantiate()
-		var casts: bool = bool(_model_shadow.get(key, false))
-		for xf in _model_transforms[key]:
-			_bake_node(root, xf, tools, cell)
-		root.free()
-		for material in tools.keys():
-			shadow[material] = bool(shadow.get(material, false)) or casts
-	for material in tools.keys():
-		var tool: SurfaceTool = tools[material]
-		var mesh: ArrayMesh = tool.commit()
-		if mesh.get_surface_count() == 0:
-			continue
-		mesh.surface_set_material(0, material)
-		var node := MeshInstance3D.new()
-		node.name = "Props_%d" % merged_surfaces
-		node.mesh = mesh
-		# Small props do not need a shadow pass: on a phone that is a draw call
-		# each. Lamp posts keep theirs because their shadow is the point.
-		if not bool(shadow.get(material, false)):
-			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(node)
-		for surface in range(mesh.get_surface_count()):
-			var indices = mesh.surface_get_arrays(surface)[Mesh.ARRAY_INDEX]
-			model_triangles += (indices.size() if indices != null else 0) / 3
-		draw_calls += 1
-		merged_surfaces += 1
-
-
-func _lod_mesh(mesh: Mesh, cell: float) -> Mesh:
-	if cell <= 0.0:
-		return mesh
-	if _lod_cache.has(mesh):
-		return _lod_cache[mesh]
-	var decimated: Mesh = MeshLOD.decimate(mesh, cell)
-	_lod_cache[mesh] = decimated
-	return decimated
-
-
-func _bake_node(node: Node, parent_xf: Transform3D, tools: Dictionary, cell: float = 0.0) -> void:
-	var xf := parent_xf
-	if node is Node3D:
-		xf = parent_xf * (node as Node3D).transform
-	if node is MeshInstance3D:
-		var mesh: Mesh = _lod_mesh((node as MeshInstance3D).mesh, cell)
-		if mesh != null:
-			for surface in range(mesh.get_surface_count()):
-				var material: Material = mesh.surface_get_material(surface)
-				if material == null:
-					material = (node as MeshInstance3D).get_active_material(surface)
-				if material == null:
-					continue
-				if not tools.has(material):
-					var tool := SurfaceTool.new()
-					tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-					tools[material] = tool
-				tools[material].append_from(mesh, surface, xf)
-	for child in node.get_children():
-		_bake_node(child, xf, tools, cell)
 
 
 ## Ground height at a world position, asked instead of assumed. Casts down
@@ -321,7 +215,10 @@ func ground_height_at(world_pos: Vector3) -> float:
 
 
 func _commit() -> void:
-	_bake_models()
+	var baked: Dictionary = _content.bake(self)
+	merged_surfaces += int(baked["surfaces"])
+	draw_calls += int(baked["surfaces"])
+	model_triangles = int(baked["triangles"])
 	for material_name in _tools.keys():
 		var tool: SurfaceTool = _tools[material_name]
 		var mesh: ArrayMesh = tool.commit()
@@ -361,11 +258,7 @@ func _build_road() -> void:
 	plane.size = Vector2(LENGTH, ROAD_HALF * 2.0)
 	asphalt.mesh = plane
 	asphalt.position = Vector3(0.0, base_y + 0.01, 0.0)
-	asphalt.material_override = _pbr_surface_material(
-		"res://assets/textures/asphalt_02/asphalt_02_diff_1k.jpg",
-		"res://assets/textures/asphalt_02/asphalt_02_nor_gl_1k.jpg",
-		"res://assets/textures/asphalt_02/asphalt_02_rough_1k.jpg",
-		Vector2(64.0, 3.4), 0.9)
+	asphalt.material_override = _pbr_surface_material("asphalt", Vector2(64.0, 3.4), 0.9)
 	add_child(asphalt)
 	draw_calls += 1
 	triangle_count += 2
@@ -376,11 +269,7 @@ func _build_road() -> void:
 		slab.size = Vector2(LENGTH, PAVEMENT + BUILDING_SETBACK + 3.0)
 		pavement.mesh = slab
 		pavement.position = Vector3(0.0, base_y + 0.11, side * (ROAD_HALF + (PAVEMENT + BUILDING_SETBACK + 3.0) * 0.5))
-		pavement.material_override = _pbr_surface_material(
-			"res://assets/textures/concrete_pavement/concrete_pavement_diff_1k.jpg",
-			"res://assets/textures/concrete_pavement/concrete_pavement_nor_gl_1k.jpg",
-			"res://assets/textures/concrete_pavement/concrete_pavement_rough_1k.jpg",
-			Vector2(43.0, 2.0), 0.8)
+		pavement.material_override = _pbr_surface_material("pavement", Vector2(43.0, 2.0), 0.8)
 		add_child(pavement)
 		draw_calls += 1
 		triangle_count += 2
@@ -399,19 +288,8 @@ func _build_road() -> void:
 
 
 ## Real PBR surface from a CC0 texture set (see assets/textures/*/SOURCE.md).
-func _pbr_surface_material(albedo_path: String, normal_path: String, roughness_path: String,
-		uv: Vector2, normal_strength: float) -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.albedo_texture = load(albedo_path)
-	material.normal_enabled = true
-	material.normal_texture = load(normal_path)
-	material.normal_scale = normal_strength
-	material.roughness_texture = load(roughness_path)
-	material.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GRAYSCALE
-	material.roughness = 1.0
-	material.uv1_scale = Vector3(uv.x, uv.y, 1.0)
-	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	return material
+func _pbr_surface_material(set_name: String, uv: Vector2, normal_strength: float) -> StandardMaterial3D:
+	return Content.surface_material(set_name, uv, normal_strength)
 
 
 func _surface_material(color: Color, roughness: float, metallic: float, seed_value: int, uv: float, lines: int = 0) -> StandardMaterial3D:
@@ -551,8 +429,8 @@ func _commercial(origin: Vector3, width: float, depth: float, wall: String, yaw:
 		# Real roller shutter (Poly Haven, CC0) on some shops, some of them half open.
 		if (bay + int(origin.x / 7.0)) % 3 != 1:
 			var lift := 0.0 if (bay % 2 == 0) else 0.62
-			_add_model("res://assets/models/rollershutter_window_01/rollershutter_window_01_1k.gltf", 1104,
-				centre + normal * 0.2 - Vector3(0.0, 1.25 - lift, 0.0), atan2(normal.x, normal.z), 1.05, false, 0.0)
+			_add_model("shutter", centre + normal * 0.2 - Vector3(0.0, 1.25 - lift, 0.0),
+				atan2(normal.x, normal.z), 1.05, false, 0.0)
 		if sign_count < 8 and _font != null and not _shop_names.is_empty():
 			var text := String(_shop_names[sign_count % _shop_names.size()])
 			var label := Label3D.new()
@@ -642,38 +520,33 @@ func _build_props() -> void:
 			# The two lamps nearest the comparison camera keep the full mesh; the
 			# rest use the derived low-detail one.
 			var cell := 0.0 if (x > -60.0 and x < 0.0) else 0.05
-			_add_model("res://assets/models/street_lamp_01/street_lamp_01_1k.gltf", 30610,
-				Vector3(x, pavement_y, side * (ROAD_HALF + 0.85)), yaw, 1.55, true, cell)
+			_add_model("lamp", Vector3(x, pavement_y, side * (ROAD_HALF + 0.85)), yaw, 1.55, true, cell)
 			_add_collider(Vector3(x, 3.2, side * (ROAD_HALF + 0.85)), Vector3(0.5, 6.4, 0.5))
 		x += 78.0
 
 	# Benches on the residential pavement, facing the road.
 	x = -LENGTH * 0.5 + 44.0
 	while x < LENGTH * 0.5 - 30.0:
-		_add_model("res://assets/models/modular_street_seating/modular_street_seating_1k.gltf", 25156,
-			Vector3(x, pavement_y + 0.29, ROAD_HALF + 4.6), PI, 1.0)
+		_add_model("bench", Vector3(x, pavement_y + 0.29, ROAD_HALF + 4.6), PI, 1.0)
 		_add_collider(Vector3(x, pavement_y + 0.35, ROAD_HALF + 4.6), Vector3(1.9, 0.7, 1.2), PI)
 		x += 132.0
 
 	x = -LENGTH * 0.5 + 50.0
 	while x < LENGTH * 0.5 - 20.0:
 		for side in [-1.0, 1.0]:
-			_add_model("res://assets/models/metal_trash_can/metal_trash_can_1k.gltf", 13960,
-				Vector3(x, pavement_y + 0.08, side * (ROAD_HALF + 1.7)), _rng.randf_range(0.0, TAU), 1.0)
+			_add_model("bin", Vector3(x, pavement_y + 0.08, side * (ROAD_HALF + 1.7)), _rng.randf_range(0.0, TAU), 1.0)
 			_add_collider(Vector3(x, pavement_y + 0.5, side * (ROAD_HALF + 1.7)), Vector3(0.7, 1.0, 0.7))
 		x += 104.0
 
 	x = -LENGTH * 0.5 + 34.0
 	while x < LENGTH * 0.5 - 20.0:
-		_add_model("res://assets/models/planter_box_02/planter_box_02_1k.gltf", 10944,
-			Vector3(x, pavement_y, -(ROAD_HALF + PAVEMENT + 0.4)), 0.0, 1.1)
+		_add_model("planter", Vector3(x, pavement_y, -(ROAD_HALF + PAVEMENT + 0.4)), 0.0, 1.1)
 		_add_collider(Vector3(x, pavement_y + 0.25, -(ROAD_HALF + PAVEMENT + 0.4)), Vector3(1.4, 0.5, 0.6))
 		x += 78.0
 
 	x = -LENGTH * 0.5 + 62.0
 	while x < LENGTH * 0.5 - 20.0:
-		_add_model("res://assets/models/outdoor_table_chair_set_01/outdoor_table_chair_set_01_1k.gltf", 9828,
-			Vector3(x, pavement_y, ROAD_HALF + 5.4), _rng.randf_range(-0.4, 0.4), 1.0)
+		_add_model("cafe_set", Vector3(x, pavement_y, ROAD_HALF + 5.4), _rng.randf_range(-0.4, 0.4), 1.0)
 		_add_collider(Vector3(x, pavement_y + 0.4, ROAD_HALF + 5.4), Vector3(1.0, 0.9, 1.8))
 		x += 120.0
 
@@ -707,52 +580,8 @@ func _add_multimesh(node_name: String, mesh: Mesh, transforms: Array, tris_per_i
 
 # ---------------------------------------------------------------- assets
 
-## Coloured mesh builder. SurfaceTool.set_color() does not reach geometry added
-## with append_from(), so a mesh built that way carries no vertex colours and
-## renders black under a material that uses vertex colour as albedo. This writes
-## the colour array itself, part by part.
-class MeshBuilder:
-	var verts := PackedVector3Array()
-	var norms := PackedVector3Array()
-	var uvs := PackedVector2Array()
-	var cols := PackedColorArray()
-	var idx := PackedInt32Array()
-
-	func add(source: Mesh, xform: Transform3D, colour: Color) -> void:
-		var arrays := source.surface_get_arrays(0)
-		var src_v: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-		var src_n: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
-		var src_uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV] if arrays[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
-		var src_i: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
-		var normal_basis := xform.basis.inverse().transposed()
-		var base := verts.size()
-		for i in range(src_v.size()):
-			verts.append(xform * src_v[i])
-			norms.append((normal_basis * src_n[i]).normalized())
-			uvs.append(src_uv[i] if i < src_uv.size() else Vector2.ZERO)
-			cols.append(colour)
-		if src_i.is_empty():
-			for i in range(src_v.size()):
-				idx.append(base + i)
-		else:
-			for i in src_i:
-				idx.append(base + i)
-
-	func build() -> ArrayMesh:
-		var arrays := []
-		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = verts
-		arrays[Mesh.ARRAY_NORMAL] = norms
-		arrays[Mesh.ARRAY_TEX_UV] = uvs
-		arrays[Mesh.ARRAY_COLOR] = cols
-		arrays[Mesh.ARRAY_INDEX] = idx
-		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		return mesh
-
-
 func _palm_mesh() -> ArrayMesh:
-	var builder := MeshBuilder.new()
+	var builder := Content.MeshBuilder.new()
 	var y := 0.0
 	var radius := 0.4
 	for segment in range(4):
@@ -781,7 +610,7 @@ func _palm_mesh() -> ArrayMesh:
 
 
 func _car_mesh(paint: Color = Color("#c9c2b4"), taxi: bool = false) -> ArrayMesh:
-	var builder := MeshBuilder.new()
+	var builder := Content.MeshBuilder.new()
 	var body := BoxMesh.new()
 	body.size = Vector3(1.8, 0.7, 4.3)
 	builder.add(body, Transform3D(Basis(), Vector3(0.0, 0.6, 0.0)), paint)
