@@ -481,6 +481,29 @@ steps, and every step is a script in `world/osm` or `world/districts`.
    a tile that failed to convert fails the check instead of quietly leaving the
    count. Update the manifest's `areas` entry when an area is added.
 
+   It also walks every boundary between two districts, corridor to corridor,
+   corridor to area and area to area, so the ground that joins one city to the
+   next is checked and not only the seams inside an area.
+
+   Two limits worth knowing before trusting a green run:
+
+   * **A road that ends more than a metre from a boundary is invisible.** The
+     check only looks at endpoints within a metre of an edge, so a road that
+     stops 20 m short of a seam is not in the boundary set at all and nothing
+     reports it. Proved by moving a city endpoint 20 m: the check stayed green.
+     Catching that needs a different check - every road endpoint inside a tile
+     must be a junction or a genuine dead end in OSM - which is a large
+     false-positive surface, because OSM is full of real dead ends and driveways,
+     so it is not attempted here.
+   * **Corridor-area endpoints with no road on the area side are recorded, not
+     fixed.** An area keeps a way only when its centroid is inside the 6 km
+     circle, while the corridor keeps any way touching its cells, so a road just
+     outside a circle arrives from the corridor and stops at the area's tile
+     edge. 1,502 of them on 2026-12-31, listed by identity in
+     `world/osm/corridor_area_gaps.json`: a new one fails the check by name, and
+     so does a recorded one that moves. Fixing the rule that produces them
+     changes area data, not the check.
+
 The Godot side is `scripts/district/registry_test.gd` (the index and the
 declarations reconcile), `scripts/district/osm_collision_test.gd` (every section
 against the collision ceiling) and `scripts/world/section_stream_test.gd` (the
