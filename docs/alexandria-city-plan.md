@@ -89,6 +89,10 @@ The authored rollout should cover, at minimum, the following connected areas. Na
 - Public Egypt OSM extract: https://download.geofabrik.de/africa/egypt/
 - OSM copyright and ODbL attribution guidance: https://www.openstreetmap.org/copyright
 
+## Geographic scale lock
+
+The city is not to be scaled down or compressed. Streaming divides rendering work only; it must preserve the real distances between streets, neighbourhoods and landmarks. See `docs/geographic-scale-and-continuity-contract.md` for the required anchor/section transform, projection-accuracy gate and continuous traversal tests. The current legacy projection still has an approximately 4.35% east-west scale error at Alexandria, so strict 1:1 distance accuracy remains a required engineering task, not a completed claim.
+
 ## Status
 
 Snapshot: 2026-12-31. The project now contains more than the original Corniche sample:
