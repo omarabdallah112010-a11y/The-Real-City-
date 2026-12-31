@@ -18,7 +18,7 @@ to record here, so the licence obligation is discharged by this file writing
 that metadata for every tile it emits: a bug in the sidecar is a licence
 problem, not a metadata problem.
 """
-import argparse, json, math, os, time
+import argparse, json, math, os, sys, time
 
 import osmium
 
@@ -128,6 +128,11 @@ class Splitter(osmium.SimpleHandler):
         # cities: [(name, (x, z) centre or None, radius_m)]
         self.cities = cities
         self.tiles = {name: {} for name, _, _ in cities}
+        # What the pass kept, counted where it is kept rather than where it is
+        # written. A writer that loses elements cannot be trusted to report how
+        # many it wrote, so the two counts come from different places and are
+        # compared before the tool may exit 0.
+        self.kept = {name: 0 for name, _, _ in cities}
         self.ways = 0
         self.skipped = 0
         self.invalid = 0
@@ -210,6 +215,7 @@ class Splitter(osmium.SimpleHandler):
         emitted = dict(tags)
         if closed:
             emitted["__closed"] = "yes"
+        self.kept[name] += 1
         self.tiles[name][tile].append({
             "type": "way",
             "id": way.id,
@@ -300,8 +306,20 @@ def main():
 
     print("[split] %.1f s for the whole file, %d ways kept, %d outside the clip, %d with invalid locations" % (
         elapsed, splitter.ways, splitter.skipped, splitter.invalid))
+    written_elements = sum(t[2] for t in totals)
+    written_tiles = sum(t[1] for t in totals)
+    kept_elements = sum(splitter.kept.values())
     print("[split] wrote %d cities, %d tiles, %d elements, into %s" % (
-        len(totals), sum(t[1] for t in totals), sum(t[2] for t in totals), args.out))
+        len(totals), written_tiles, written_elements, args.out))
+    # The check that matters: what the pass kept against what reached the disk.
+    # A streaming version of this tool lost five sixths of the world and reported
+    # success because nothing compared the two numbers. Any future change to how
+    # elements are written has to satisfy this.
+    if kept_elements != written_elements:
+        print("[split] FAIL kept %d elements and wrote %d" % (kept_elements, written_elements))
+        sys.exit(1)
+    print("[split] verified: %d tiles and %d elements kept and written" % (
+        written_tiles, written_elements))
 
 
 if __name__ == "__main__":
