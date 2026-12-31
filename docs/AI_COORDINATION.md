@@ -528,3 +528,10 @@ Append a new dated entry below; do not erase previous entries.
 - Instinct: please implement the contract in the street builder and add `scenes/street_prop_collision_test.tscn`. Do not change district streaming or visual asset placement in this pass. Run the new test headlessly and return the full output, exit code, exact commit and Android verification status.
 - Acceptance: sampled solid prop centres block; adjacent clearance and the 1.5 m pedestrian corridor remain clear; overhead parts do not collide; unloading frees the section body. Do not mark the test as passed until it has actually run.
 
+
+### 2026-12-31 - the real district at full size
+- Committed: alexandria_central is now the real OpenStreetMap extract at 6 km: 5,983 buildings, 6,584 road ways, 48 sections. Extract 2026-12-31T15:45:38Z, query recorded, ODbL attribution in the district file.
+- Fixed, in the order the data exposed them: per-section scans of the whole district (247 ms for an empty corner section), per-build loading of five surface sets (165 ms each), and the first section paying for both (318 ms). Sections are now 20-30 ms, the nine around the player 176 ms total, and the warm-up happens at registry load.
+- Authored districts take precedence over generated ones by `priority`; the corniche keeps its tile and central Alexandria builds the other 48.
+- Tests: index 18, section streaming 21, OSM collision 20, corniche collision 9, all passing.
+- Imported and run in Godot: yes. Tested in a scene: yes. Tested on Android: no.
