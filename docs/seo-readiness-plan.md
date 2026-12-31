@@ -9,6 +9,7 @@ Status: preparation only. This document does not claim that a public marketing w
 - The repository currently has no HTML, CSS, JavaScript website, sitemap, or robots file.
 - GitHub repository metadata reports GitHub Pages disabled (`has_pages: false`) and no homepage URL.
 - The README accurately describes a prototype and technical foundation; it does not claim the full city or planned systems are complete.
+- Geography has progressed beyond the original Corniche sample: the repository now includes separate central Alexandria and Sidi Gaber/Cleopatra OSM extracts. This is still partial coverage, not a complete or continuous Alexandria map; see `docs/alexandria-coverage-status.md`.
 
 ## Goals
 
