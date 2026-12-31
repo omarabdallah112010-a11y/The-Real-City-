@@ -12,12 +12,16 @@ const START_PITCH_DEGREES := -18.0
 
 @export var distance := 7.5
 @export var pivot_height := 2.8
+## The camera never goes closer than this to the pivot, so it stays in front
+## of a wall even in a tight corner instead of clipping through it.
+const MIN_DISTANCE := 0.15
 
 var yaw_degrees := 0.0
 var pitch_degrees := START_PITCH_DEGREES
 
 var _camera: Camera3D
 var _dragging := false
+var _current_distance := distance
 
 func _ready() -> void:
 	position = Vector3(0.0, pivot_height, 0.0)
@@ -28,6 +32,28 @@ func _ready() -> void:
 	_camera.position = Vector3(0.0, 0.0, distance)
 	_camera.current = true
 	add_child(_camera)
+
+func _physics_process(_delta: float) -> void:
+	_pull_camera_in_front_of_walls()
+
+## Keeps the camera out of buildings: cast a ray from the pivot backwards and
+## shorten the arm to whatever the ray hits first.
+func _pull_camera_in_front_of_walls() -> void:
+	if _camera == null or not is_inside_tree():
+		return
+	var from := global_position
+	var back := global_transform.basis.z.normalized()
+	var to := from + back * distance
+	var exclude: Array[RID] = []
+	if get_parent() is CollisionObject3D:
+		exclude.append((get_parent() as CollisionObject3D).get_rid())
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1, exclude)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	var wanted := distance
+	if not hit.is_empty():
+		wanted = clampf(from.distance_to(hit["position"]) - 0.25, MIN_DISTANCE, distance)
+	_current_distance = wanted
+	_camera.position = Vector3(0.0, 0.0, _current_distance)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:
