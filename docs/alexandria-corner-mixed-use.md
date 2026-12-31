@@ -1,6 +1,6 @@
 # Alexandria corner mixed-use prototype
 
-An original four-storey corner building intended for dense mixed-use streets. The design has two public-facing elevations, a glazed shop bay, upper-floor window bays, timber shutters, continuous belt courses, a projecting corner balcony, parapets and rooftop services.
+An original four-storey corner building intended for dense mixed-use streets. The design has two public-facing elevations, a glazed shop bay, upper-floor window bays, timber shutters, continuous belt courses, repeated projecting balconies, a projecting corner balcony, side AC units, a rainwater downpipe, a shop awning, parapets and rooftop services. Opaque wall panels use the shared CC0 plaster PBR set; trim, glass and metal details use cached authored materials.
 
 - Footprint envelope: 18 m × 16 m.
 - Approximate roof datum: 13.7 m before rooftop service objects.
