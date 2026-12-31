@@ -535,3 +535,11 @@ Append a new dated entry below; do not erase previous entries.
 - Authored districts take precedence over generated ones by `priority`; the corniche keeps its tile and central Alexandria builds the other 48.
 - Tests: index 18, section streaming 21, OSM collision 20, corniche collision 9, all passing.
 - Imported and run in Godot: yes. Tested in a scene: yes. Tested on Android: no.
+
+### 2026-12-31 - a second real district, and precedence both ways
+- Committed: alexandria_sidigaber, Sidi Gaber and Cleopatra, 1,016 buildings and 426 road ways over three tiles, extracted 2026-12-31T15:46:36Z with the query recorded. Chosen for the station a player would walk to, not for density.
+- Precedence between districts is tested in both directions now, and a district entirely outranked is dropped with a message instead of failing the build.
+- Fixed: a district that yielded a tile kept that tile's section, so 48 tiles had 49 sections and the streamer would have built OSM geometry on the corniche's ground. Sections are filtered with the tiles; the registry test that caught it stays.
+- The corniche's file records that its precedence over real geography is deliberate and temporary, and flips when the design lands.
+- Tests: index 27, registry 26, section streaming 21, OSM collision 20, corniche collision 9.
+- Imported and run in Godot: yes. Tested in a scene: yes. Tested on Android: no.
