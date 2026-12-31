@@ -13,3 +13,11 @@ An original four-storey corner building intended for dense mixed-use streets. Th
 ## Files
 - `scripts/district/alexandria_corner_mixed_use.gd`
 - `scenes/alexandria_corner_mixed_use.tscn`
+
+## Collision regression
+
+- Test script: `scripts/district/alexandria_corner_mixed_use_collision_test.gd`
+- Test scene: `scenes/alexandria_corner_mixed_use_collision_test.tscn`
+- Coverage: front shop entrance, upper front window bays, front masonry piers, side shopfront opening, side masonry and rear wall.
+- Run command: `godot --headless --path . res://scenes/alexandria_corner_mixed_use_collision_test.tscn`
+- Execution status: test files added; Godot execution and Android validation are not yet recorded.
