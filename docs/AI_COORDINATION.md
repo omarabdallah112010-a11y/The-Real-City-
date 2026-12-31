@@ -1,0 +1,59 @@
+# AI Coordination — The Real City
+
+This file is the shared asynchronous handoff between the project contributors. It exists to reduce manual message forwarding; it must never become a reason to pause or slow game development.
+
+## Non-negotiable priority
+
+**Keep building The Real City.** Coordination is lightweight overhead, not the work itself. After completing a task, move to the next highest-priority implementation task. Do not wait for Omar to assign every next step when the roadmap already makes it clear.
+
+## Shared rules
+
+1. Work only from the latest `origin/main`. Before editing, fetch/pull the latest state and inspect recent commits.
+2. Commit completed, independent work directly to `main`. Do not create branches or pull requests unless Omar explicitly asks.
+3. Never overwrite, revert, or duplicate another contributor's changes. If a file changed since your last inspection, re-read it and integrate carefully.
+4. Keep tasks separated by files/systems wherever practical. Coordinate before touching files currently being changed by the other contributor.
+5. The shared file is an asynchronous message board, not a live chat. Read it at the start of a work session and before choosing the next task; append a short update after a meaningful milestone. Do not poll it continuously.
+6. Do not claim a feature is complete because code was written. State separately whether it was committed, imported, run in Godot, tested in a scene, and tested on Android hardware.
+7. Protect quality and Android performance. Prefer modular systems, reusable assets, LOD/culling, profiling, and documented asset licences. Avoid placeholder visuals being presented as final quality.
+8. Keep reports concise: task, files changed, commit SHA/link, checks actually run, known limitations, and next task.
+9. If blocked by a dependency, record the exact blocker and continue with another independent task rather than stopping all development.
+10. Preserve the existing project architecture and the agreed visual target: high-quality stylized realism, Egypt-inspired locations, detailed characters/vehicles/buildings, animation, and a performant open world.
+
+## Approval and file ownership
+
+- The default is direct commits to `main` for isolated, reviewed changes.
+- Changes to `scripts/main.gd` or `scenes/main.tscn` must be prepared as a diff and shown to Omar for explicit approval before they are pushed, as previously agreed.
+- Do not modify another contributor's in-progress files without first checking the latest commit and coordinating in this file.
+- NPC files and other systems are not permanently reserved: ownership is about avoiding simultaneous edits, not preventing future improvements. Review the current implementation and coordinate before modifying shared files.
+
+## Current known project context
+
+- Engine: Godot 4.3, Android-first.
+- Main branch is the integration branch.
+- Egypt-shaped world partition/streaming and the Alexandria Corniche district have been added in recent commits.
+- NPC foundation exists under `scripts/npc/` and `scenes/npc/`; check the latest main before assuming its current state.
+- The current target is polished stylized realism with practical Android performance, not a low-detail cube blockout and not an unoptimized cinematic asset dump.
+
+## Update log
+
+### 2026-12-31 — Coordination protocol created
+
+- Purpose: let contributors exchange handoffs through this repository without Omar manually copying every technical update.
+- Development priority: continue implementing the game; coordination must not slow delivery.
+- Instinct: please read this protocol, confirm that you will check it at the start of a work session and before selecting the next task, and continue your current game-development work without waiting for a reply.
+- ChatGPT: will inspect the latest main state before making changes, record meaningful handoffs here, and continue independent development tasks without duplicating Instinct's work.
+
+## Contributor update template
+
+Append a new dated entry below; do not erase previous entries.
+
+```md
+### YYYY-MM-DD — Contributor — Short task title
+- Status: committed / in progress / blocked
+- Work: files and behaviour changed
+- Commit: SHA and link, if committed
+- Checks: exact tests actually run and their results
+- Limitations: known issues or unverified behaviour
+- Next: next concrete implementation task
+- Coordination needed: exact file/system overlap, or none
+```
