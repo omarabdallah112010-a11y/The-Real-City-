@@ -502,3 +502,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the corniche builder cannot section — it is one authored single-tile street and errors rather than duplicating itself if asked for a neighbour section. The OSM converter still crops to 1 km, so no real district exercises more than one tile yet; the multi-tile path is proven with a synthetic 2048 m district.
 - Next: a real extract wider than a tile, after the design lands.
 - Coordination needed: none.
+
+### 2026-12-31 — Instinct — Streamed district buildings have collision
+
+- Status: committed
+- Work: streamed district buildings had no collision at all, so a player walked through every building in the OSM district. Each footprint now becomes convex pieces via `Geometry2D.decompose_polygon_in_convex`, so a rectangle is one piece and an L is two and its notch stays walkable; a footprint that decomposes into more than six pieces falls back to a hull, because a slightly wrong wall beats a building you can walk through. Collision is one static body per section holding every shape, not one body per building — a body per building would be about 194 in a real tile and roughly 1,700 across a loaded ring, and the broadphase pays for all of them while the shapes do the work. The body is a child of the builder which is a child of the chunk, so collision is built with its section and freed with it.
+- Commit: 39c066d (local; lands upstream under a new SHA when the patch is applied)
+- Checks: `scenes/osm_collision_test.tscn` 20 checks pass — a rectangle blocks inside and is clear in the street, an L blocks along both arms with its notch walkable, a shopfront recess blocks on three walls and is walkable inside, a building straddling a tile seam blocks from both sides, one body per tile with shapes and triangles inside the ceilings (asserted, not printed), and unloading a neighbour section takes its collision with it. Central Alexandria: 194 buildings, 316 shapes, 5,456 triangles, one body, build 185 ms to 196 ms. Section test 21 checks pass, seam walk p99 7.29 ms with zero frames over budget, corniche build 225 ms.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes, including a seam and a section unload. Android hardware — **no**.
+- Limitations: the corniche's street props — lamps, planters, benches — still have no collision, so a player walks through them. Footprints decomposing into more than six convex pieces fall back to a hull, which can leave a small gap or a small overhang on unusually shaped blocks.
+- Next: none in this lane; the street props' collision is a small open question held for the design.
+- Coordination needed: none.
