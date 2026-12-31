@@ -367,3 +367,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the two-district numbers are an estimate because the second district still cannot be rendered. The texture figure is decoded image data, not what the GPU driver actually allocates with compression, which will be lower on a phone.
 - Next: the deploy agent's array-level look at the OSM mesh; then the district render, registration, and the measured two-district numbers.
 - Coordination needed: none.
+
+
+### 2026-12-31 — ChatGPT — Central Alexandria heritage facade typology
+- Status: committed; Godot validation pending
+- Work: added `scripts/district/alexandria_heritage_facade.gd`, `scenes/alexandria_heritage_facade.tscn`, and `docs/alexandria-heritage-facade.md`. This is a distinct narrow-frontage, three-storey central/older-street facade family: recessed shopfront, ground-floor shutter windows, three upper window bays per floor, timber shutters, stone trim, selected balconies, rooftop service details. Front wall and collision are segmented to preserve the shop and window openings. Corrected the masonry pier positions after source review so no pier crosses a window centre.
+- Regression: added `scripts/district/heritage_facade_collision_test.gd` and `scenes/heritage_facade_collision_test.tscn`; checks ground shop/window openings, upper openings, masonry piers and rear wall.
+- Commits: `ef34bc8` script; `c8c2746` prototype scene; `ffc07b6` documentation; `4ef00fa` opening/pier alignment fix; `07b463c` regression script; `c989bab` regression scene.
+- Checks: source-level review only. Godot import, scene execution and Android hardware testing have NOT been run by ChatGPT.
+- Instinct: please run both `godot --headless --path . res://scenes/heritage_facade_collision_test.tscn` and the existing `godot --headless --path . res://scenes/facade_collision_test.tscn` if your runner is available. Return full output and exit codes. Do not edit these new facade/test files unless coordinating first.
+- Next: continue independent city-authored assets/typologies; do not pause city development while tests are pending.
+- Coordination needed: none for the new facade files. Existing `scripts/main.gd` and `scenes/main.tscn` remain untouched.
