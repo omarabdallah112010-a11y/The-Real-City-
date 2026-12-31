@@ -17,8 +17,13 @@ single-tile district. A district that covered six tiles and built as one node
 would put the whole city into the frame the first time any part of it was
 needed, which is the hitch this project already spent a session removing.
 
-The district's local origin is the centre of its home tile, which is where the
-streamer places it today. Section offsets are therefore whole tiles.
+The OSM district's local origin is its exact projected anchor, which is the
+coordinate at local (0, 0) in the converted geometry. The streamer still places
+each section at its tile centre, so each section offset is tile-centre minus
+that exact anchor. These offsets are not generally whole tiles. The authored
+Corniche blockout is the exception: its geometry is authored around its home
+tile centre, so its origin remains that centre until it is replaced by aligned
+real-world geometry.
 
 Authored districts take precedence over generated ones. A district whose file
 carries `priority` above another's claims its tiles first, and the other
@@ -67,7 +72,10 @@ def coverage(anchor, extent):
     width = float(extent.get("x", TILE))
     depth = float(extent.get("z", TILE))
     home = (math.floor(x / TILE), math.floor(z / TILE))
-    origin = ((home[0] + 0.5) * TILE, (home[1] + 0.5) * TILE)
+    # OSM local (0, 0) is the projected geographic anchor, not the tile
+    # centre. The authored Corniche blockout was laid out around its tile
+    # centre, so preserve that origin until its geometry is geographically reset.
+    origin = ((home[0] + 0.5) * TILE, (home[1] + 0.5) * TILE) if extent.get("_authored_tile_origin", False) else (x, z)
     eps = 1e-6
     tx0 = math.floor((origin[0] - width * 0.5) / TILE)
     tx1 = math.floor((origin[0] + width * 0.5 - eps) / TILE)
@@ -113,9 +121,11 @@ def main():
         if "lon" not in anchor or "lat" not in anchor:
             problems.append("%s: no anchor_lonlat" % district_id)
             continue
-        extent = data.get("extent_m", {})
+        extent = dict(data.get("extent_m", {}))
         if not extent and "size_m" in data:
             extent = {"x": float(data["size_m"]), "z": float(data["size_m"])}
+        if builder == "corniche":
+            extent["_authored_tile_origin"] = True
         tiles, home, origin, sections = coverage(anchor, extent)
         stored = data.get("tiles")
         if stored is not None and [[int(t[0]), int(t[1])] for t in stored] != tiles:
