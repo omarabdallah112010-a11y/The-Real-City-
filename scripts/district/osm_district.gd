@@ -30,6 +30,7 @@ extends Node3D
 ## readback.
 
 const Content := preload("res://scripts/district/street_content.gd")
+const FacadeDetail := preload("res://scripts/district/osm_facade_detail.gd")
 const Geo := preload("res://scripts/world/geo_project.gd")
 const GROUND_MAX_M := 1500.0
 ## Ground texture repeat in metres. The UV is world metres over this, so the
@@ -92,6 +93,9 @@ var road_count: int = 0
 ## and not an impression.
 var land_count: int = 0
 var canal_count: int = 0
+## Batched facade-detail cost, counted separately from the footprint massing.
+var facade_detail_vertices: int = 0
+var facade_detail_buildings: int = 0
 ## A mesh committed without its material draws in the engine's default white,
 ## which is plausible enough to survive a review: a Delta frame full of unlit
 ## white boxes looked like a palette choice for a while. A missing material is a
@@ -237,6 +241,8 @@ func begin_build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = nu
 	_land_i = 0
 	_canal_i = 0
 	missing_materials = 0
+	facade_detail_vertices = 0
+	facade_detail_buildings = 0
 	_deadline_usec = 0
 	var t0 := Time.get_ticks_usec()
 	_setup_materials()
@@ -440,6 +446,7 @@ static func warm_materials() -> void:
 	_materials_cache["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
 	_materials_cache["land"] = _land_material()
 	_materials_cache["water"] = _water_material()
+	_materials_cache["facade_detail"] = FacadeDetail.make_material()
 
 
 ## One plain material for every land polygon, coloured per vertex. A material per
@@ -484,7 +491,8 @@ func _setup_materials() -> void:
 		_materials_cache["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0, false)
 		_materials_cache["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
 		_materials_cache["land"] = _land_material()
-	_materials_cache["water"] = _water_material()
+		_materials_cache["water"] = _water_material()
+		_materials_cache["facade_detail"] = FacadeDetail.make_material()
 	_materials = _materials_cache
 
 
@@ -834,6 +842,19 @@ func _build_buildings(buildings: Array, start: int = 0) -> int:
 				tool.set_uv(Vector2(vertex.x * 0.15, vertex.y * 0.15))
 				tool.add_vertex(vertex)
 			triangle_count += 2
+		# Facade details are a separate merged surface. The actual footprint,
+		# roof, collision and section ownership above remain unchanged.
+		if FacadeDetail.should_detail(building, height, polygon):
+			var detail_seen := int(_built_per_material.get("facade_detail", 0))
+			if detail_seen > 0 and detail_seen % 30 == 0:
+				_advance("facade_detail")
+			var detail_tool := _tool("facade_detail")
+			var detail_vertices := FacadeDetail.append_building(detail_tool, polygon, height, building)
+			if detail_vertices > 0:
+				_built_per_material["facade_detail"] = detail_seen + 1
+				facade_detail_vertices += detail_vertices
+				facade_detail_buildings += 1
+				triangle_count += detail_vertices / 3
 		triangle_count += indices.size() / 3
 		building_count += 1
 	return buildings.size()
