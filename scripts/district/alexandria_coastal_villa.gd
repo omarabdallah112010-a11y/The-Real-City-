@@ -66,7 +66,7 @@ func _build_upper() -> void:
 		_add_box("timber", Vector3(x + 1.45, y, FRONT_Z - 0.02), Vector3(0.42, 2.0, 0.12))
 		_add_balcony(x, base + 0.42)
 	# Four wall piers keep the two upper openings clear.
-	for spec in [[-7.45, 1.1], [-1.95, 1.0], [1.95, 1.0], [7.45, 1.1]]:
+	for spec in [[-6.94, 2.12], [0.0, 5.05], [6.94, 2.12]]:
 		_add_box("plaster", Vector3(spec[0], y, FRONT_Z - WALL_T * 0.5), Vector3(spec[1], 2.62, WALL_T))
 	_add_box("plaster", Vector3(0, base + 0.18, FRONT_Z - WALL_T * 0.5), Vector3(WIDTH, 0.36, WALL_T))
 	_add_box("plaster", Vector3(0, base + 3.08, FRONT_Z - WALL_T * 0.5), Vector3(WIDTH, 0.34, WALL_T))
