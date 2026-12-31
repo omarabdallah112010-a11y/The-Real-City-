@@ -24,10 +24,6 @@ jobs:
     name: Export and verify Android APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/the-real-city-debug.keystore
-      GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
-      GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -46,6 +42,10 @@ jobs:
           sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Create temporary debug signing key
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/the-real-city-debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           keytool -genkeypair -v \
             -keystore "$GODOT_ANDROID_KEYSTORE_DEBUG_PATH" \
