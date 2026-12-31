@@ -60,15 +60,13 @@ def world_of(lon, lat):
     return ((lon - ORIGIN_LON) * M_PER_DEG_LON, -(lat - ORIGIN_LAT) * M_PER_DEG_LAT)
 
 
-def coverage(anchor, extent):
+def coverage(anchor, extent, authored_tile_origin=False):
     """Every tile the district's box touches, plus its home tile and origin.
 
-    The anchor decides which tile is the district's home; the box is centred on
-    that tile's centre, because that is where the streamer places the district
-    and therefore where its local origin already is. Centring the box on the
-    anchor's own world position instead would report four tiles for a district
-    whose geometry sits inside one, and the streamer would build sections that
-    contain nothing.
+    The anchor decides the home tile. For OSM, both the extent and the local
+    geometry origin are centred on the exact projected anchor. For the authored
+    Corniche blockout only, geometry is centred on the home tile centre until
+    that placeholder is replaced with geographically aligned data.
 
     A box edge sitting exactly on a tile boundary must not claim the tile beyond
     it, hence the epsilon: without it a 1024 m district reports two tiles along
@@ -81,7 +79,7 @@ def coverage(anchor, extent):
     # OSM local (0, 0) is the projected geographic anchor, not the tile
     # centre. The authored Corniche blockout was laid out around its tile
     # centre, so preserve that origin until its geometry is geographically reset.
-    origin = ((home[0] + 0.5) * TILE, (home[1] + 0.5) * TILE) if extent.get("_authored_tile_origin", False) else (x, z)
+    origin = ((home[0] + 0.5) * TILE, (home[1] + 0.5) * TILE) if authored_tile_origin else (x, z)
     eps = 1e-6
     tx0 = math.floor((origin[0] - width * 0.5) / TILE)
     tx1 = math.floor((origin[0] + width * 0.5 - eps) / TILE)
@@ -127,12 +125,10 @@ def main():
         if "lon" not in anchor or "lat" not in anchor:
             problems.append("%s: no anchor_lonlat" % district_id)
             continue
-        extent = dict(data.get("extent_m", {}))
+        extent = data.get("extent_m", {})
         if not extent and "size_m" in data:
             extent = {"x": float(data["size_m"]), "z": float(data["size_m"])}
-        if builder == "corniche":
-            extent["_authored_tile_origin"] = True
-        tiles, home, origin, sections = coverage(anchor, extent)
+        tiles, home, origin, sections = coverage(anchor, extent, builder == "corniche")
         stored = data.get("tiles")
         if stored is not None and [[int(t[0]), int(t[1])] for t in stored] != tiles:
             problems.append("%s: stored tiles %s do not match the tiles computed from its anchor %s; tiles are computed, not authored" % (
