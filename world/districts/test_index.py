@@ -27,8 +27,20 @@ def check(condition, label):
         print("[index-test] FAIL %s" % label)
 
 
-def district(district_id, size_m, lon=29.906281, lat=31.19815, **extra):
-    data = {"id": district_id, "builder": "osm",
+EARTH_RADIUS_M = 6378137.0
+DEG_TO_RAD = 0.017453292519943295
+ORIGIN_LON, ORIGIN_LAT = 30.8, 26.8
+M_PER_DEG_LON = EARTH_RADIUS_M * DEG_TO_RAD * __import__("math").cos(ORIGIN_LAT * DEG_TO_RAD)
+M_PER_DEG_LAT = EARTH_RADIUS_M * DEG_TO_RAD
+
+
+def anchor_at_world(x, z):
+    return (ORIGIN_LON + x / M_PER_DEG_LON,
+            ORIGIN_LAT - z / M_PER_DEG_LAT)
+
+
+def district(district_id, size_m, lon=30.8, lat=26.8, builder="osm", **extra):
+    data = {"id": district_id, "builder": builder,
             "anchor_lonlat": {"lon": lon, "lat": lat},
             "extent_m": {"x": size_m, "z": size_m}}
     data.update(extra)
@@ -56,7 +68,8 @@ def by_id(index):
 
 
 def test_single_tile():
-    code, index, out = run({"one.json": district("one", 1000.0)})
+    lon, lat = anchor_at_world(512.0, 512.0)
+    code, index, out = run({"one.json": district("one", 1000.0, lon, lat)})
     check(code == 0, "a single-tile district builds an index")
     if code != 0:
         print(out)
@@ -65,11 +78,13 @@ def test_single_tile():
     check(index["format"] == "the-real-city/districts/3", "the index is format 3")
     check(len(entry["tiles"]) == 1, "a 1000 m district covers one tile")
     check(entry["home_tile"] == entry["tiles"][0], "its home tile is the tile it covers")
-    check(entry["sections"][0]["offset_m"] == [0.0, 0.0], "its one section sits at the origin")
+    check(entry["origin_m"] == [512.0, 512.0], "OSM origin is the exact projected geographic anchor")
+    check(entry["sections"][0]["offset_m"] == [0.0, 0.0], "anchor at tile centre needs no section offset")
 
 
 def test_multi_tile():
-    code, index, out = run({"wide.json": district("wide", TILE * 2.0)})
+    lon, lat = anchor_at_world(512.0, 512.0)
+    code, index, out = run({"wide.json": district("wide", TILE * 2.0, lon, lat)})
     check(code == 0, "a district wider than a tile is accepted, not refused")
     if code != 0:
         print(out)
@@ -80,15 +95,21 @@ def test_multi_tile():
     check(len(entry["tiles"]) == 9, "a 2048 m district covers nine tiles, got %d" % len(entry["tiles"]))
     check("spans 9 tiles" in out, "the generator says the district is built in sections")
     offsets = [tuple(section["offset_m"]) for section in entry["sections"]]
-    check(all(offset[0] % TILE == 0.0 and offset[1] % TILE == 0.0 for offset in offsets),
-          "every section offset is a whole number of tiles")
     check(len(set(offsets)) == 9, "the nine sections have nine distinct offsets")
+    check(all(abs((offsets[i][0] - offsets[j][0]) / TILE -
+                  round((offsets[i][0] - offsets[j][0]) / TILE)) < 1e-9 and
+              abs((offsets[i][1] - offsets[j][1]) / TILE -
+                  round((offsets[i][1] - offsets[j][1]) / TILE)) < 1e-9
+              for i in range(len(offsets)) for j in range(len(offsets))),
+          "neighbouring section offsets differ by exact 1024 m tile steps")
+    check(entry["origin_m"] == [512.0, 512.0], "multi-tile OSM origin remains at its geographic anchor")
     home = entry["home_tile"]
     check([home[0], home[1]] in entry["tiles"], "the home tile is one of the covered tiles")
 
 
 def test_city_sized():
-    code, index, out = run({"city.json": district("city", TILE * 4.0)})
+    lon, lat = anchor_at_world(512.0, 512.0)
+    code, index, out = run({"city.json": district("city", TILE * 4.0, lon, lat)})
     check(code == 0, "a 4x4 district builds")
     if code != 0:
         return
@@ -106,9 +127,9 @@ def test_priority_decides_overlap():
     generated district wins when it is the higher priority, and the authored one
     wins when it is.
     """
-    authored = district("authored", 1000.0, priority=10)
-    authored["builder"] = "corniche"
-    generated = district("generated", 1000.0, priority=0)
+    lon, lat = anchor_at_world(512.0, 512.0)
+    authored = district("authored", 1000.0, lon, lat, builder="corniche", priority=10)
+    generated = district("generated", 1000.0, lon, lat, priority=0)
     code, index, out = run({"a.json": authored, "b.json": generated})
     check(code == 0, "authored above generated builds")
     if code == 0:
@@ -116,9 +137,8 @@ def test_priority_decides_overlap():
               "the lower-priority district yields every tile and is dropped")
         check("entirely covered" in out, "the generator says the district was entirely outranked")
 
-    authored_low = district("authored_low", 1000.0, priority=0)
-    authored_low["builder"] = "corniche"
-    generated_high = district("generated_high", 1000.0, priority=10)
+    authored_low = district("authored_low", 1000.0, lon, lat, builder="corniche", priority=0)
+    generated_high = district("generated_high", 1000.0, lon, lat, priority=10)
     code, index, out = run({"a.json": authored_low, "b.json": generated_high})
     check(code == 0, "generated above authored builds")
     if code == 0:
@@ -128,10 +148,9 @@ def test_priority_decides_overlap():
 
 def test_partial_yield_keeps_the_rest():
     """A district that loses one tile keeps the others and says so."""
-    wide = district("wide", TILE * 3.0, priority=0)
-    wide["tiles"] = None
-    wide.pop("tiles")
-    small = district("small", 1000.0, priority=10)
+    lon, lat = anchor_at_world(512.0, 512.0)
+    wide = district("wide", TILE * 3.0, lon, lat, priority=0)
+    small = district("small", 1000.0, lon, lat, priority=10)
     # Put the small one on the wide one's home tile.
     code, index, out = run({"wide.json": wide, "small.json": small})
     check(code == 0, "a partial yield builds")
