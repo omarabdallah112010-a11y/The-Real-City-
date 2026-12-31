@@ -39,6 +39,11 @@ ORIGIN_MODE = os.environ.get("ORIGIN_MODE", "content").strip().lower()
 # priority above the hand-made districts so the city supersedes them on the
 # ground they share, instead of the two fighting over it or one being deleted.
 PRIORITY = os.environ.get("PRIORITY", "").strip()
+# Tiles a higher-priority district owns: a hand-made district that still covers
+# ground the city has taken would declare buildings it is never asked to build,
+# which makes its own declaration fiction and the sum guard meaningless for it.
+EXCLUDE_TILES = {tuple(int(v) for v in pair.split(","))
+                 for pair in os.environ.get("EXCLUDE_TILES", "").split(";") if pair.strip()}
 TILE_M = 1024.0
 
 M_PER_DEG_LON = EARTH_RADIUS_M * DEG_TO_RAD * math.cos(math.radians(ORIGIN_LAT))
@@ -195,7 +200,9 @@ def main():
             # the far side - the loop turns back into itself. Recording that is
             # what lets the seam check tell a clipped loop from a road that stops
             # in the middle of nowhere.
-            if len(geometry) > 2:
+            if tags.get("__closed") == "yes":
+                road["closed"] = True
+            elif len(geometry) > 2:
                 first, last = geometry[0], geometry[-1]
                 if abs(first["lon"] - last["lon"]) < 1e-9 and abs(first["lat"] - last["lat"]) < 1e-9:
                     road["closed"] = True
@@ -307,6 +314,19 @@ def main():
         assert max(abs(min_z), abs(max_z)) <= TILE_M * 0.5 + 0.01, "tile district leaks past its tile in z"
     else:
         extent_x, extent_z = max_x - min_x, max_z - min_z
+    if EXCLUDE_TILES:
+        # Drop what a higher-priority district owns, after the extent is fixed, so
+        # the district keeps the ground it still covers instead of shrinking away
+        # from tiles it should keep drawing bare ground on.
+        def owned_elsewhere(building):
+            xs = [p[0] for p in building["outline"]]
+            zs = [p[1] for p in building["outline"]]
+            return (math.floor((origin_x + (min(xs) + max(xs)) * 0.5) / TILE_M),
+                    math.floor((origin_z + (min(zs) + max(zs)) * 0.5) / TILE_M)) in EXCLUDE_TILES
+        before = len(buildings)
+        buildings = [b for b in buildings if not owned_elsewhere(b)]
+        if before != len(buildings):
+            print("[convert] %d buildings sit in tiles a higher-priority district owns and were dropped" % (before - len(buildings)))
     size = max(extent_x, extent_z)
     lon = ORIGIN_LON + world_centre_x / M_PER_DEG_LON
     lat = ORIGIN_LAT - world_centre_z / M_PER_DEG_LAT

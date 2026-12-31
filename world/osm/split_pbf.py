@@ -134,6 +134,12 @@ class Splitter(osmium.SimpleHandler):
             return
         if len(geometry) < 2:
             return
+        # A closed way is a loop. Clipping it to a tile turns it into open pieces
+        # whose ends need not meet anything on the far side of a seam, so the flag
+        # travels with every piece; without it the seam check cannot tell a clipped
+        # loop from a road that stops in the middle of nowhere.
+        closed = (abs(geometry[0][0] - geometry[-1][0]) < 1e-9
+                  and abs(geometry[0][1] - geometry[-1][1]) < 1e-9)
         cx = sum(p[0] for p in geometry) / len(geometry)
         cz = sum(p[1] for p in geometry) / len(geometry)
         x, z = to_world(cx, cz)
@@ -170,25 +176,28 @@ class Splitter(osmium.SimpleHandler):
                                 out.append(piece[1])
                             else:
                                 if len(out) > 1:
-                                    self._emit(tile, w, tags, out)
+                                    self._emit(tile, w, tags, out, closed)
                                     pieces += 1
                                 out = [piece[0], piece[1]]
                     if len(out) > 1:
-                        self._emit(tile, w, tags, out)
+                        self._emit(tile, w, tags, out, closed)
                         pieces += 1
                     continue
-                self._emit(tile, w, tags, out)
+                self._emit(tile, w, tags, out, closed)
                 pieces += 1
         if pieces:
             self.ways += 1
 
-    def _emit(self, tile, way, tags, points):
+    def _emit(self, tile, way, tags, points, closed=False):
         if tile not in self.tiles:
             self.tiles[tile] = []
+        emitted = dict(tags)
+        if closed:
+            emitted["__closed"] = "yes"
         self.tiles[tile].append({
             "type": "way",
             "id": way.id,
-            "tags": dict(tags),
+            "tags": emitted,
             "geometry": [{"lon": ORIGIN_LON + p[0] / M_PER_DEG_LON,
                           "lat": ORIGIN_LAT - p[1] / M_PER_DEG_LAT} for p in points],
         })
