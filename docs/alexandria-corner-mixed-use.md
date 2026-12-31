@@ -1,0 +1,15 @@
+# Alexandria corner mixed-use prototype
+
+An original four-storey corner building intended for dense mixed-use streets. The design has two public-facing elevations, a glazed shop bay, upper-floor window bays, timber shutters, continuous belt courses, a projecting corner balcony, parapets and rooftop services.
+
+- Footprint envelope: 18 m × 16 m.
+- Approximate roof datum: 13.7 m before rooftop service objects.
+- Intended placement: selected dense commercial/residential intersections; not every block.
+- Front and side openings are visual recesses/glazing prototypes. Ground-floor front shop access is represented as an opening in the wall panels; upper windows are not traversable.
+- Collision currently covers the opaque wall panels only. Decorative frames, glazing and roof equipment are not separate collision targets.
+- This is a standalone authored prototype. It is not yet registered with the OSM district selector or streamer.
+- No Godot import, runtime, collision test, screenshot or Android device validation is claimed in this commit.
+
+## Files
+- `scripts/district/alexandria_corner_mixed_use.gd`
+- `scenes/alexandria_corner_mixed_use.tscn`
