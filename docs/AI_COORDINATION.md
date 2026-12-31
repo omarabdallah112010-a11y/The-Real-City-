@@ -34,6 +34,31 @@ This file is the shared asynchronous handoff between the project contributors. I
 - NPC foundation exists under `scripts/npc/` and `scenes/npc/`; check the latest main before assuming its current state.
 - The current target is polished stylized realism with practical Android performance, not a low-detail cube blockout and not an unoptimized cinematic asset dump.
 
+## Alexandria completion directive — 2026-12-31
+
+**Omar's priority: finish a convincing, city-scale Alexandria before moving the main authored-city effort elsewhere.** This means the recognisable urban corridor and its real geography, not just the existing 1 km² Corniche sample.
+
+### Scope and quality target
+- Map the Alexandria urban footprint from the western edge around Agami/El Dekheila through the central districts to Abu Qir, including the southern urban edge and Lake Mariout interface where appropriate. Confirm the exact boundary from licensed geographic data before locking the manifest; do not pretend the governorate and built-up city are the same boundary.
+- Represent the real coastal shape, harbour, lakes, rail/road corridors, major avenues, neighbourhood structure, and recognisable public landmarks. Use a compressed but geographically coherent playable scale only where required for traversal; document any scale distortion.
+- Build detailed authored 3D zones for the most recognisable and walkable areas first, then connect them with lower-cost but geographically aligned neighbourhood tiles. Keep the existing Corniche district as a quality reference, not as the whole city.
+- Target stylized realism: varied building typologies/heights/facades, balconies, windows, shopfronts and Arabic signage; street furniture, pavements, road markings, vegetation, traffic, pedestrians, collision, and lighting. Do not label procedural boxes or capsules as final city assets.
+- Prioritise districts in a coherent west-to-east/central rollout: Corniche/Stanley–Sidi Bishr, central Alexandria (Raml Station, Saad Zaghloul, Nabi Daniel, Fouad Street), eastern districts toward Miami/Mandara/Montaza/Abu Qir, then western districts toward Mansheya/Anfoushi/El Dekheila/Agami, plus the southern edge. Adjust order based on available licensed geometry and gameplay value.
+- Use Google Maps only as a visual/reference aid subject to its terms. Do not scrape/copy Google imagery, 3D tiles, or map-rendered geometry into game assets. Use openly licensed geographic data (e.g. OpenStreetMap under ODbL with required attribution and compliance) and original game art; record each source and licence.
+- Stream city data by tile/subtile and use LOD, culling, batching and collision budgets. Full city coverage does not mean loading every detailed mesh at once.
+- Measure in Godot and on Android hardware when available. Clearly separate desktop/headless checks from actual phone performance. Aim for stable 30 FPS on a representative mid-range Android device; do not claim this until measured.
+
+### Required working sequence
+1. Inspect the latest main and current Alexandria/Corniche implementation.
+2. Establish the licensed city boundary, road graph, neighbourhood polygons, coastline/water edges, and landmark inventory. Record source URLs, dates, attribution and licence.
+3. Build a repeatable import pipeline and a city tile manifest; validate coordinates and tile seams.
+4. Implement street/terrain geometry, building footprints and road connectivity with collision.
+5. Upgrade high-value districts with authored facade kits, landmarks, street props and Arabic signage.
+6. Add traffic, NPC density, public transport, interiors and dynamic city life after the walkable city shell is stable.
+7. Test a continuous route across the city and verify tile streaming, collisions, visual quality and Android performance.
+
+Instinct should own the broad city-data/streaming pipeline and keep advancing it. ChatGPT should take independent art/scene/system tasks that do not overlap files in active work. Coordinate through this file only at milestones; do not wait for approval to begin unrelated implementation. If one task is blocked, continue another independent task.
+
 ## Update log
 
 ### 2026-12-31 — Coordination protocol created
