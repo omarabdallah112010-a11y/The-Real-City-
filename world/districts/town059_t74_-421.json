@@ -1,0 +1,65 @@
+{
+ "id": "town059_t74_-421",
+ "builder": "osm",
+ "name": "town059 tile 74,-421",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.56777689,
+  "lat": 30.66807375
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town059 tile 74,-421",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town059",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   74,
+   -421
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/742505364",
+   "class": "tertiary",
+   "name": "طريق الزقازيق, البحر",
+   "centreline": [
+    [
+     512.0,
+     179.19
+    ],
+    [
+     503.24,
+     195.08
+    ],
+    [
+     495.24,
+     210.37
+    ],
+    [
+     486.45,
+     227.7
+    ],
+    [
+     477.52,
+     247.98
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

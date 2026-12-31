@@ -1,0 +1,226 @@
+{
+ "id": "al_hanuvil_t-104_-468",
+ "builder": "osm",
+ "name": "Al Hanuvil tile -104,-468",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.73335694,
+  "lat": 31.10041493
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Hanuvil tile -104,-468",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_hanuvil",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -104,
+   -468
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 7,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/290372757",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     509.85,
+     76.91
+    ],
+    [
+     482.81,
+     91.16
+    ],
+    [
+     417.65,
+     124.28
+    ],
+    [
+     306.51,
+     194.46
+    ],
+    [
+     88.0,
+     363.43
+    ],
+    [
+     -2.2,
+     436.53
+    ],
+    [
+     -19.23,
+     450.34
+    ]
+   ]
+  },
+  {
+   "id": "way/692262780",
+   "class": "residential",
+   "name": "شارع عصفور الجنه",
+   "centreline": [
+    [
+     -10.84,
+     512.0
+    ],
+    [
+     -54.23,
+     465.69
+    ]
+   ]
+  },
+  {
+   "id": "way/692692660",
+   "class": "residential",
+   "name": "شارع جلاديوس",
+   "centreline": [
+    [
+     -13.21,
+     436.2
+    ],
+    [
+     -54.23,
+     465.69
+    ],
+    [
+     -118.66,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/692717828",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     219.84,
+     512.0
+    ],
+    [
+     220.76,
+     511.24
+    ]
+   ]
+  },
+  {
+   "id": "way/692717845",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     98.75,
+     512.0
+    ],
+    [
+     133.14,
+     482.99
+    ],
+    [
+     169.55,
+     454.22
+    ]
+   ]
+  },
+  {
+   "id": "way/692717846",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     221.44,
+     512.0
+    ],
+    [
+     220.76,
+     511.24
+    ],
+    [
+     169.55,
+     454.22
+    ],
+    [
+     142.5,
+     424.1
+    ],
+    [
+     116.34,
+     394.98
+    ],
+    [
+     88.0,
+     363.43
+    ]
+   ]
+  },
+  {
+   "id": "way/750177374",
+   "class": "residential",
+   "name": "شارع شاطئ السلام 17",
+   "centreline": [
+    [
+     -2.2,
+     436.53
+    ],
+    [
+     26.99,
+     469.17
+    ],
+    [
+     53.72,
+     499.76
+    ],
+    [
+     64.77,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1497629883",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     395.89
+    ],
+    [
+     456.29,
+     321.02
+    ]
+   ]
+  },
+  {
+   "id": "way/1497629885",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     494.39,
+     481.07
+    ],
+    [
+     512.0,
+     468.71
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

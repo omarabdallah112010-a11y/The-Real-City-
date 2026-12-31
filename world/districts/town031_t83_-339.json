@@ -1,0 +1,250 @@
+{
+ "id": "town031_t83_-339",
+ "builder": "osm",
+ "name": "town031 tile 83,-339",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.66052846,
+  "lat": 29.91377637
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town031 tile 83,-339",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town031",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   83,
+   -339
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 3,
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/543044766",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     404.05
+    ],
+    [
+     -492.39,
+     404.48
+    ],
+    [
+     -483.22,
+     404.68
+    ],
+    [
+     172.73,
+     413.94
+    ],
+    [
+     217.83,
+     410.97
+    ],
+    [
+     271.93,
+     402.19
+    ],
+    [
+     320.9,
+     387.25
+    ],
+    [
+     369.56,
+     365.63
+    ],
+    [
+     408.47,
+     342.62
+    ],
+    [
+     443.34,
+     318.56
+    ],
+    [
+     466.38,
+     299.95
+    ],
+    [
+     485.94,
+     282.29
+    ],
+    [
+     494.33,
+     276.18
+    ],
+    [
+     503.31,
+     270.93
+    ],
+    [
+     512.0,
+     264.32
+    ]
+   ]
+  },
+  {
+   "id": "way/543044773",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -492.39,
+     404.48
+    ],
+    [
+     -493.43,
+     392.93
+    ],
+    [
+     -512.0,
+     -0.43
+    ]
+   ]
+  },
+  {
+   "id": "way/544251480",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     490.55,
+     230.51
+    ],
+    [
+     487.82,
+     249.04
+    ],
+    [
+     483.63,
+     261.74
+    ],
+    [
+     475.7,
+     272.64
+    ],
+    [
+     436.26,
+     308.23
+    ],
+    [
+     403.35,
+     331.26
+    ],
+    [
+     364.7,
+     354.29
+    ],
+    [
+     318.06,
+     373.96
+    ],
+    [
+     267.7,
+     388.72
+    ],
+    [
+     218.66,
+     398.81
+    ],
+    [
+     169.88,
+     402.18
+    ],
+    [
+     -174.17,
+     393.57
+    ],
+    [
+     -199.47,
+     393.71
+    ],
+    [
+     -493.43,
+     392.93
+    ],
+    [
+     -512.0,
+     392.15
+    ]
+   ]
+  },
+  {
+   "id": "way/829928432",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     446.61
+    ],
+    [
+     235.78,
+     455.32
+    ],
+    [
+     279.48,
+     458.33
+    ],
+    [
+     307.46,
+     461.64
+    ],
+    [
+     333.33,
+     467.77
+    ],
+    [
+     499.12,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/829928433",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     495.45
+    ],
+    [
+     330.99,
+     448.45
+    ],
+    [
+     283.93,
+     439.15
+    ],
+    [
+     231.05,
+     435.91
+    ],
+    [
+     -512.0,
+     427.59
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

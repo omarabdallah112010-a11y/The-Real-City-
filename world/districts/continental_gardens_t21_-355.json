@@ -1,0 +1,80 @@
+{
+ "id": "continental_gardens_t21_-355",
+ "builder": "osm",
+ "name": "Continental Gardens tile 21,-355",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.0215732,
+  "lat": 30.06095635
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Continental Gardens tile 21,-355",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, continental_gardens",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   21,
+   -355
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/545569228",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -170.13,
+     512.0
+    ],
+    [
+     -53.54,
+     343.64
+    ]
+   ]
+  },
+  {
+   "id": "way/680464372",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -99.66
+    ],
+    [
+     -498.04,
+     -119.54
+    ],
+    [
+     -277.64,
+     -431.96
+    ],
+    [
+     -223.34,
+     -503.08
+    ],
+    [
+     -217.13,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

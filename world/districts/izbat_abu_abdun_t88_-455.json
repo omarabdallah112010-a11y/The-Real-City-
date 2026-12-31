@@ -1,0 +1,155 @@
+{
+ "id": "izbat_abu_abdun_t88_-455",
+ "builder": "osm",
+ "name": "Izbat Abu Abdun tile 88,-455",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.71205711,
+  "lat": 30.9808312
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Izbat Abu Abdun tile 88,-455",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, izbat_abu_abdun",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   88,
+   -455
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 3
+ },
+ "roads": [
+  {
+   "id": "way/687915570",
+   "class": "unclassified",
+   "name": "شارع ترعه المسروعة",
+   "centreline": [
+    [
+     -214.43,
+     512.0
+    ],
+    [
+     -189.62,
+     451.57
+    ],
+    [
+     -99.72,
+     236.7
+    ],
+    [
+     -94.52,
+     223.99
+    ],
+    [
+     -44.09,
+     97.63
+    ],
+    [
+     50.82,
+     -126.88
+    ],
+    [
+     67.15,
+     -169.22
+    ],
+    [
+     130.71,
+     -325.05
+    ],
+    [
+     202.73,
+     -501.68
+    ],
+    [
+     207.22,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/740932794",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -386.13,
+     -512.0
+    ],
+    [
+     -401.33,
+     -498.19
+    ],
+    [
+     -438.36,
+     -464.57
+    ],
+    [
+     -472.21,
+     -436.8
+    ],
+    [
+     -512.0,
+     -402.94
+    ]
+   ]
+  },
+  {
+   "id": "way/741876033",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -194.28,
+     512.0
+    ],
+    [
+     -193.6,
+     510.28
+    ],
+    [
+     -186.98,
+     493.52
+    ],
+    [
+     -164.53,
+     441.63
+    ],
+    [
+     -142.93,
+     386.08
+    ],
+    [
+     -122.81,
+     339.99
+    ],
+    [
+     -99.89,
+     288.42
+    ],
+    [
+     -79.17,
+     238.17
+    ],
+    [
+     -75.35,
+     229.12
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

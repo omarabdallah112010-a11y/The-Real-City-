@@ -1,0 +1,146 @@
+{
+ "id": "the_new_capital_t93_-355",
+ "builder": "osm",
+ "name": "The New Capital tile 93,-355",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.76358576,
+  "lat": 30.06095635
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, The New Capital tile 93,-355",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, the_new_capital",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   93,
+   -355
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "tertiary": 3
+ },
+ "roads": [
+  {
+   "id": "way/543044759",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     476.14
+    ],
+    [
+     196.58,
+     84.84
+    ],
+    [
+     473.03,
+     -69.4
+    ],
+    [
+     512.0,
+     -91.02
+    ]
+   ]
+  },
+  {
+   "id": "way/814422906",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -112.33
+    ],
+    [
+     442.38,
+     -74.57
+    ],
+    [
+     304.06,
+     -1.44
+    ],
+    [
+     188.0,
+     65.49
+    ],
+    [
+     -487.18,
+     437.38
+    ],
+    [
+     -512.0,
+     449.55
+    ]
+   ]
+  },
+  {
+   "id": "way/1196386637",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -497.28,
+     419.36
+    ],
+    [
+     -512.0,
+     427.54
+    ]
+   ]
+  },
+  {
+   "id": "way/1217479983",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -502.48,
+     499.2
+    ],
+    [
+     -494.88,
+     510.51
+    ],
+    [
+     -494.17,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1292100848",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     504.34
+    ],
+    [
+     -502.48,
+     499.2
+    ],
+    [
+     209.73,
+     103.11
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

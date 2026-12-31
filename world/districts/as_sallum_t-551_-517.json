@@ -1,0 +1,185 @@
+{
+ "id": "as_sallum_t-551_-517",
+ "builder": "osm",
+ "name": "As Sallum tile -551,-517",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.1266956,
+  "lat": 31.55115361
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, As Sallum tile -551,-517",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, as_sallum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -551,
+   -517
+  ]
+ ],
+ "road_class_counts": {
+  "path": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/103220988",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     248.97,
+     -218.86
+    ],
+    [
+     269.59,
+     -224.2
+    ],
+    [
+     288.67,
+     -229.72
+    ],
+    [
+     317.62,
+     -239.8
+    ],
+    [
+     348.28,
+     -246.96
+    ],
+    [
+     361.57,
+     -249.56
+    ],
+    [
+     391.55,
+     -252.16
+    ],
+    [
+     427.32,
+     -266.8
+    ]
+   ]
+  },
+  {
+   "id": "way/103221001",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     330.75,
+     -96.58
+    ],
+    [
+     342.71,
+     -88.32
+    ],
+    [
+     345.9,
+     -87.45
+    ],
+    [
+     348.6,
+     -87.26
+    ],
+    [
+     351.46,
+     -88.06
+    ],
+    [
+     364.44,
+     -96.66
+    ],
+    [
+     371.84,
+     -100.5
+    ],
+    [
+     414.71,
+     -122.72
+    ]
+   ]
+  },
+  {
+   "id": "way/103221002",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     371.84,
+     -100.5
+    ],
+    [
+     357.14,
+     -119.14
+    ],
+    [
+     355.1,
+     -152.0
+    ],
+    [
+     352.72,
+     -189.39
+    ],
+    [
+     349.31,
+     -210.86
+    ],
+    [
+     348.28,
+     -246.96
+    ],
+    [
+     349.98,
+     -272.98
+    ],
+    [
+     356.46,
+     -308.76
+    ],
+    [
+     365.65,
+     -323.71
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/102573358",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     446.26,
+     -268.0
+    ],
+    [
+     452.49,
+     -259.23
+    ],
+    [
+     444.29,
+     -252.96
+    ],
+    [
+     438.05,
+     -260.8
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

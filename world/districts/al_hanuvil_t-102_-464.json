@@ -1,0 +1,148 @@
+{
+ "id": "al_hanuvil_t-102_-464",
+ "builder": "osm",
+ "name": "Al Hanuvil tile -102,-464",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.7539684,
+  "lat": 31.06361993
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Hanuvil tile -102,-464",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_hanuvil",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -102,
+   -464
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/692706906",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -348.61
+    ],
+    [
+     457.34,
+     -409.67
+    ],
+    [
+     452.19,
+     -413.82
+    ],
+    [
+     445.92,
+     -416.18
+    ],
+    [
+     439.19,
+     -416.5
+    ],
+    [
+     432.71,
+     -414.75
+    ],
+    [
+     337.04,
+     -364.38
+    ],
+    [
+     330.41,
+     -362.69
+    ],
+    [
+     323.59,
+     -363.37
+    ],
+    [
+     317.47,
+     -366.33
+    ],
+    [
+     312.85,
+     -371.19
+    ],
+    [
+     236.39,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/692706906",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -183.28,
+     -512.0
+    ],
+    [
+     -512.0,
+     -382.14
+    ]
+   ]
+  },
+  {
+   "id": "way/1092035631",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     182.28
+    ],
+    [
+     473.2,
+     196.02
+    ],
+    [
+     437.97,
+     208.41
+    ],
+    [
+     402.44,
+     219.98
+    ],
+    [
+     366.62,
+     230.72
+    ],
+    [
+     330.54,
+     240.63
+    ],
+    [
+     294.22,
+     249.7
+    ],
+    [
+     158.99,
+     276.41
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

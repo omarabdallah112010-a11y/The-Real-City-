@@ -1,0 +1,90 @@
+{
+ "id": "town069_t336_-484",
+ "builder": "osm",
+ "name": "town069 tile 336,-484",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.26787817,
+  "lat": 31.2475949
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town069 tile 336,-484",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town069",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   336,
+   -484
+  ]
+ ],
+ "road_class_counts": {
+  "services": 1,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/41313250",
+   "class": "services",
+   "name": "מעבר רפיח",
+   "centreline": [
+    [
+     -488.45,
+     -512.0
+    ],
+    [
+     -480.89,
+     -505.22
+    ],
+    [
+     -512.0,
+     -485.46
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/1540061978",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -427.16
+    ],
+    [
+     -503.79,
+     -441.58
+    ],
+    [
+     -496.52,
+     -464.79
+    ],
+    [
+     -492.16,
+     -487.07
+    ],
+    [
+     -497.98,
+     -506.56
+    ],
+    [
+     -501.43,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,220 @@
+{
+ "id": "mit_al_qurshi_t57_-419",
+ "builder": "osm",
+ "name": "Mit Al Qurshi tile 57,-419",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.39257948,
+  "lat": 30.64967625
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mit Al Qurshi tile 57,-419",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mit_al_qurshi",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   57,
+   -419
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "residential": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/93714546",
+   "class": "trunk",
+   "name": "طريق ميت غمر, الزقازيق",
+   "centreline": [
+    [
+     -512.0,
+     -12.34
+    ],
+    [
+     -57.36,
+     333.26
+    ],
+    [
+     144.81,
+     485.26
+    ],
+    [
+     148.77,
+     488.28
+    ],
+    [
+     160.86,
+     497.61
+    ],
+    [
+     179.67,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/879191762",
+   "class": "residential",
+   "name": "شارع مضيفه مجمع العرب الاجتماعي",
+   "centreline": [
+    [
+     -57.36,
+     333.26
+    ],
+    [
+     -66.07,
+     344.56
+    ],
+    [
+     -69.48,
+     348.55
+    ],
+    [
+     -73.52,
+     350.46
+    ],
+    [
+     -78.07,
+     350.52
+    ],
+    [
+     -82.4,
+     349.15
+    ],
+    [
+     -113.53,
+     336.71
+    ],
+    [
+     -121.9,
+     333.49
+    ],
+    [
+     -130.62,
+     331.31
+    ],
+    [
+     -139.89,
+     329.98
+    ],
+    [
+     -149.74,
+     327.52
+    ],
+    [
+     -159.4,
+     324.5
+    ],
+    [
+     -168.88,
+     320.94
+    ],
+    [
+     -178.21,
+     318.37
+    ],
+    [
+     -187.82,
+     317.08
+    ],
+    [
+     -197.53,
+     317.1
+    ],
+    [
+     -235.58,
+     317.8
+    ],
+    [
+     -312.26,
+     323.46
+    ],
+    [
+     -370.7,
+     327.37
+    ],
+    [
+     -454.78,
+     332.59
+    ],
+    [
+     -468.39,
+     333.01
+    ],
+    [
+     -481.94,
+     334.24
+    ],
+    [
+     -495.39,
+     336.31
+    ],
+    [
+     -512.0,
+     338.2
+    ]
+   ]
+  },
+  {
+   "id": "way/879191764",
+   "class": "trunk",
+   "name": "طريق ميت غمر, الزقازيق",
+   "centreline": [
+    [
+     199.36,
+     512.0
+    ],
+    [
+     151.92,
+     475.61
+    ],
+    [
+     -51.38,
+     324.54
+    ],
+    [
+     -267.33,
+     158.65
+    ],
+    [
+     -512.0,
+     -28.43
+    ]
+   ]
+  },
+  {
+   "id": "way/973225844",
+   "class": "unclassified",
+   "name": "شارع المقابر",
+   "centreline": [
+    [
+     -494.26,
+     357.63
+    ],
+    [
+     -507.88,
+     358.57
+    ],
+    [
+     -512.0,
+     358.77
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

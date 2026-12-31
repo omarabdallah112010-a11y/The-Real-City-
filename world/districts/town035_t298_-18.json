@@ -1,0 +1,159 @@
+{
+ "id": "town035_t298_-18",
+ "builder": "osm",
+ "name": "town035 tile 298,-18",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.87626043,
+  "lat": 26.9609781
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town035 tile 298,-18",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town035",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   298,
+   -18
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "unclassified": 1,
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/216979473",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     21.64
+    ],
+    [
+     450.39,
+     28.75
+    ],
+    [
+     184.75,
+     61.64
+    ],
+    [
+     41.76,
+     74.13
+    ],
+    [
+     -62.68,
+     82.97
+    ]
+   ]
+  },
+  {
+   "id": "way/216979479",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     232.35,
+     -512.0
+    ],
+    [
+     208.59,
+     -443.05
+    ],
+    [
+     181.65,
+     -360.0
+    ],
+    [
+     151.44,
+     -265.59
+    ],
+    [
+     112.12,
+     -147.95
+    ],
+    [
+     98.75,
+     -106.2
+    ],
+    [
+     58.55,
+     15.97
+    ],
+    [
+     41.76,
+     74.13
+    ]
+   ]
+  },
+  {
+   "id": "way/413477369",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -444.9
+    ],
+    [
+     511.91,
+     -443.91
+    ],
+    [
+     512.0,
+     -443.01
+    ]
+   ]
+  },
+  {
+   "id": "way/583307008",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     428.58,
+     -480.89
+    ],
+    [
+     424.77,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/583307012",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     463.82,
+     -512.0
+    ],
+    [
+     466.54,
+     -485.49
+    ],
+    [
+     471.93,
+     -449.63
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,144 @@
+{
+ "id": "kafr_al_zahayra_t75_-473",
+ "builder": "osm",
+ "name": "Kafr al Zahayra tile 75,-473",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.57808262,
+  "lat": 31.14640867
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafr al Zahayra tile 75,-473",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafr_al_zahayra",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   75,
+   -473
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/434253515",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -95.68,
+     -60.53
+    ],
+    [
+     -92.38,
+     -27.21
+    ],
+    [
+     -83.2,
+     -18.59
+    ]
+   ]
+  },
+  {
+   "id": "way/434253806",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     28.06,
+     250.23
+    ],
+    [
+     23.51,
+     275.27
+    ],
+    [
+     11.08,
+     346.48
+    ],
+    [
+     -2.8,
+     407.6
+    ],
+    [
+     -53.97,
+     468.93
+    ],
+    [
+     -98.65,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/765364173",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -43.9,
+     -66.87
+    ],
+    [
+     -95.68,
+     -60.53
+    ],
+    [
+     -150.18,
+     -54.0
+    ],
+    [
+     -254.62,
+     -41.58
+    ],
+    [
+     -256.82,
+     -41.0
+    ],
+    [
+     -258.15,
+     -40.08
+    ],
+    [
+     -258.88,
+     -38.78
+    ],
+    [
+     -258.98,
+     -37.21
+    ],
+    [
+     -231.73,
+     174.7
+    ],
+    [
+     -210.14,
+     341.58
+    ],
+    [
+     -188.83,
+     499.51
+    ],
+    [
+     -187.03,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

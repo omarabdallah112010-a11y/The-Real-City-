@@ -1,0 +1,118 @@
+{
+ "id": "ab_ghlib_t11_-377",
+ "builder": "osm",
+ "name": "Abū Ghālib tile 11,-377",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.9185159,
+  "lat": 30.26332881
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abū Ghālib tile 11,-377",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ab_ghlib",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   11,
+   -377
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 4
+ },
+ "roads": [
+  {
+   "id": "way/98738080",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -396.48
+    ],
+    [
+     480.69,
+     -424.58
+    ],
+    [
+     385.41,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/727500232",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -4.33,
+     -512.0
+    ],
+    [
+     -90.27,
+     -420.54
+    ]
+   ]
+  },
+  {
+   "id": "way/1554266252",
+   "class": "unclassified",
+   "name": "شارع فتح الله عبد المحسن",
+   "centreline": [
+    [
+     501.27,
+     159.87
+    ],
+    [
+     506.24,
+     154.1
+    ],
+    [
+     511.45,
+     147.71
+    ],
+    [
+     512.0,
+     146.92
+    ]
+   ]
+  },
+  {
+   "id": "way/1554266253",
+   "class": "unclassified",
+   "name": "شارع فتح الله عبد المحسن",
+   "centreline": [
+    [
+     512.0,
+     136.31
+    ],
+    [
+     505.18,
+     142.49
+    ],
+    [
+     499.82,
+     147.81
+    ],
+    [
+     494.69,
+     153.62
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

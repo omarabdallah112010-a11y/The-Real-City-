@@ -397,6 +397,29 @@ steps, and every step is a script in `world/osm` or `world/districts`.
    `world/osm/areas/` holds the areas that live in the repo's own scratch space;
    the split output is a build artefact and is gitignored either way.
 
+   A way is tested against a circle by its centroid, so a fifty-kilometre road
+   whose middle sits inside a city used to carry every tile it touched into that
+   city. A tile now belongs to an area only if it overlaps the circle, and the
+   tiles that fall outside are dropped and counted. The first run of that rule
+   found 562 districts that were one road piece each, up to 60 km from the city
+   they were filed under, with no buildings in any of them; they are gone, and
+   the check refuses to exit 0 if a written tile still lies outside its circle.
+
+   Towns are split the same way at a smaller radius, and in batches: one pass
+   holds every area's tiles in memory before it writes, and the whole country at
+   once is more than the box has.
+
+   ```
+   python3 world/osm/split_pbf.py --pbf egypt-latest.osm.pbf \
+       --out /workspace/osm-towns --cities towns-b1.json --radius-km 3 \
+       --manifest world/osm/areas.json
+   ```
+
+   `world/osm/towns.json` is the 73-town list: every built-up 1 km tile at least
+   12 km from a city centre, deduplicated to one town per 7 km. A town is named
+   after the nearest OpenStreetMap place node within 4 km when there is one; 31
+   of the 73 have no place node near them and keep their `townNNN` id.
+
 3. **Convert each tile to a district.** One call per tile, all of it env:
 
    ```

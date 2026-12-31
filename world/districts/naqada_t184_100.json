@@ -1,0 +1,145 @@
+{
+ "id": "naqada_t184_100",
+ "builder": "osm",
+ "name": "Naqada tile 184,100",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.7014072,
+  "lat": 25.87552577
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Naqada tile 184,100",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, naqada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   184,
+   100
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/98045458",
+   "class": "secondary",
+   "name": "طريق الاقصر",
+   "centreline": [
+    [
+     114.18,
+     -512.0
+    ],
+    [
+     112.98,
+     -497.63
+    ],
+    [
+     107.33,
+     -396.93
+    ],
+    [
+     106.44,
+     -381.11
+    ],
+    [
+     104.63,
+     -345.04
+    ],
+    [
+     100.53,
+     -263.36
+    ],
+    [
+     92.95,
+     -179.84
+    ],
+    [
+     87.91,
+     -91.87
+    ],
+    [
+     83.03,
+     -9.28
+    ],
+    [
+     76.04,
+     108.98
+    ],
+    [
+     75.56,
+     118.96
+    ],
+    [
+     72.29,
+     166.74
+    ],
+    [
+     67.94,
+     209.08
+    ],
+    [
+     64.52,
+     249.32
+    ],
+    [
+     59.49,
+     287.25
+    ],
+    [
+     53.23,
+     327.8
+    ],
+    [
+     42.17,
+     367.96
+    ],
+    [
+     34.96,
+     390.95
+    ],
+    [
+     18.41,
+     443.66
+    ],
+    [
+     -0.47,
+     504.44
+    ],
+    [
+     -2.58,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/434642362",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     312.44,
+     -512.0
+    ],
+    [
+     312.44,
+     -502.51
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

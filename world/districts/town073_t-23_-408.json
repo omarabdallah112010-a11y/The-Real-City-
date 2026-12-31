@@ -1,0 +1,134 @@
+{
+ "id": "town073_t-23_-408",
+ "builder": "osm",
+ "name": "town073 tile -23,-408",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.56812107,
+  "lat": 30.54849002
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town073 tile -23,-408",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town073",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -23,
+   -408
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/251277996",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -412.92,
+     478.34
+    ],
+    [
+     -421.68,
+     511.09
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/251100096",
+   "kind": "hangar",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -373.98,
+     425.28
+    ],
+    [
+     -334.25,
+     433.51
+    ],
+    [
+     -340.78,
+     462.8
+    ],
+    [
+     -359.09,
+     459.01
+    ],
+    [
+     -380.5,
+     454.56
+    ]
+   ]
+  },
+  {
+   "id": "way/251100097",
+   "kind": "bunker",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -409.1,
+     459.4
+    ],
+    [
+     -403.49,
+     461.2
+    ],
+    [
+     -409.77,
+     479.35
+    ],
+    [
+     -415.38,
+     477.55
+    ]
+   ]
+  },
+  {
+   "id": "way/251100107",
+   "kind": "hangar",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -494.46,
+     408.86
+    ],
+    [
+     -480.98,
+     437.24
+    ],
+    [
+     -500.32,
+     445.79
+    ],
+    [
+     -512.0,
+     450.95
+    ],
+    [
+     -512.0,
+     416.61
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

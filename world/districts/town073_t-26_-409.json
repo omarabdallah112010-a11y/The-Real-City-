@@ -1,0 +1,251 @@
+{
+ "id": "town073_t-26_-409",
+ "builder": "osm",
+ "name": "town073 tile -26,-409",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.53720388,
+  "lat": 30.55768877
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town073 tile -26,-409",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town073",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -26,
+   -409
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "living_street": 3,
+  "secondary": 3
+ },
+ "roads": [
+  {
+   "id": "way/250937522",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     434.91,
+     512.0
+    ],
+    [
+     494.45,
+     479.75
+    ],
+    [
+     512.0,
+     470.32
+    ]
+   ]
+  },
+  {
+   "id": "way/546319791",
+   "class": "living_street",
+   "name": "",
+   "centreline": [
+    [
+     11.15,
+     241.94
+    ],
+    [
+     2.01,
+     290.44
+    ],
+    [
+     -91.68,
+     277.22
+    ],
+    [
+     -84.82,
+     228.71
+    ],
+    [
+     11.15,
+     241.94
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/750340802",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     100.91,
+     -512.0
+    ],
+    [
+     101.58,
+     -509.75
+    ],
+    [
+     103.81,
+     -505.29
+    ],
+    [
+     106.65,
+     -501.43
+    ]
+   ]
+  },
+  {
+   "id": "way/774653741",
+   "class": "living_street",
+   "name": "",
+   "centreline": [
+    [
+     65.24,
+     246.72
+    ],
+    [
+     11.15,
+     241.94
+    ]
+   ]
+  },
+  {
+   "id": "way/774653742",
+   "class": "living_street",
+   "name": "",
+   "centreline": [
+    [
+     91.54,
+     249.51
+    ],
+    [
+     78.04,
+     248.11
+    ],
+    [
+     65.24,
+     246.72
+    ]
+   ]
+  },
+  {
+   "id": "way/1181941846",
+   "class": "secondary",
+   "name": "طريق التحدي",
+   "centreline": [
+    [
+     109.18,
+     -482.89
+    ],
+    [
+     95.59,
+     -494.23
+    ],
+    [
+     88.04,
+     -497.31
+    ],
+    [
+     83.8,
+     -497.37
+    ],
+    [
+     79.22,
+     -497.42
+    ],
+    [
+     73.55,
+     -496.7
+    ],
+    [
+     67.93,
+     -495.89
+    ],
+    [
+     63.71,
+     -494.8
+    ]
+   ]
+  },
+  {
+   "id": "way/1181941847",
+   "class": "secondary",
+   "name": "طريق التحدي",
+   "centreline": [
+    [
+     63.71,
+     -494.8
+    ],
+    [
+     69.68,
+     -494.45
+    ],
+    [
+     73.61,
+     -493.42
+    ],
+    [
+     76.87,
+     -492.41
+    ],
+    [
+     81.01,
+     -490.28
+    ],
+    [
+     84.19,
+     -487.46
+    ],
+    [
+     86.39,
+     -485.78
+    ],
+    [
+     89.45,
+     -484.0
+    ],
+    [
+     103.66,
+     -474.97
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/251280208",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     354.71,
+     -185.61
+    ],
+    [
+     363.48,
+     -185.34
+    ],
+    [
+     362.66,
+     -166.3
+    ],
+    [
+     353.62,
+     -166.84
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,225 @@
+{
+ "id": "saqqara_t39_-334",
+ "builder": "osm",
+ "name": "Saqqara tile 39,-334",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.20707634,
+  "lat": 29.86778263
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Saqqara tile 39,-334",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saqqara",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   39,
+   -334
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "footway": 1
+ },
+ "roads": [
+  {
+   "id": "way/1187802392",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -399.04,
+     512.0
+    ],
+    [
+     -487.82,
+     326.01
+    ],
+    [
+     -512.0,
+     275.09
+    ]
+   ]
+  },
+  {
+   "id": "way/1187802392",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -157.09
+    ],
+    [
+     -505.77,
+     -163.66
+    ],
+    [
+     -493.98,
+     -174.76
+    ],
+    [
+     -481.59,
+     -185.19
+    ],
+    [
+     -468.61,
+     -194.94
+    ],
+    [
+     -455.08,
+     -203.83
+    ],
+    [
+     -128.89,
+     -402.93
+    ],
+    [
+     49.76,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1249830268",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     391.16,
+     -53.22
+    ],
+    [
+     393.99,
+     -78.77
+    ],
+    [
+     395.47,
+     -83.68
+    ],
+    [
+     397.5,
+     -88.4
+    ],
+    [
+     400.08,
+     -92.86
+    ],
+    [
+     403.15,
+     -97.01
+    ],
+    [
+     406.93,
+     -101.04
+    ],
+    [
+     411.19,
+     -104.59
+    ],
+    [
+     415.86,
+     -107.62
+    ],
+    [
+     427.62,
+     -113.9
+    ],
+    [
+     436.62,
+     -118.04
+    ],
+    [
+     448.62,
+     -122.28
+    ],
+    [
+     460.58,
+     -125.21
+    ],
+    [
+     472.64,
+     -126.95
+    ],
+    [
+     497.79,
+     -127.85
+    ],
+    [
+     504.36,
+     -127.52
+    ],
+    [
+     509.17,
+     -126.87
+    ],
+    [
+     512.0,
+     -126.11
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1246333030",
+   "kind": "ruins",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     440.77,
+     -32.46
+    ],
+    [
+     444.65,
+     -32.99
+    ],
+    [
+     445.05,
+     -30.25
+    ],
+    [
+     441.16,
+     -29.73
+    ]
+   ]
+  },
+  {
+   "id": "way/1246333031",
+   "kind": "ruins",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     456.7,
+     -69.5
+    ],
+    [
+     456.44,
+     -84.33
+    ],
+    [
+     466.03,
+     -84.49
+    ],
+    [
+     466.3,
+     -69.66
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

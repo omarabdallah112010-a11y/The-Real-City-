@@ -1,0 +1,173 @@
+{
+ "id": "al_roda_t89_-491",
+ "builder": "osm",
+ "name": "Al Roda tile 89,-491",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.72236284,
+  "lat": 31.31198614
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Roda tile 89,-491",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_roda",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   89,
+   -491
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/721639772",
+   "class": "tertiary",
+   "name": "شارع فرسكور, البستان",
+   "centreline": [
+    [
+     512.0,
+     -200.83
+    ],
+    [
+     496.66,
+     -203.53
+    ],
+    [
+     482.41,
+     -205.52
+    ],
+    [
+     468.09,
+     -207.07
+    ],
+    [
+     453.73,
+     -208.15
+    ],
+    [
+     439.34,
+     -208.79
+    ],
+    [
+     424.94,
+     -208.95
+    ],
+    [
+     410.53,
+     -208.67
+    ],
+    [
+     396.15,
+     -207.94
+    ],
+    [
+     381.06,
+     -206.99
+    ],
+    [
+     359.12,
+     -205.57
+    ],
+    [
+     214.71,
+     -195.34
+    ],
+    [
+     81.19,
+     -185.42
+    ],
+    [
+     -14.88,
+     -180.96
+    ],
+    [
+     -27.9,
+     -180.34
+    ],
+    [
+     -40.89,
+     -179.41
+    ],
+    [
+     -53.86,
+     -178.15
+    ],
+    [
+     -129.43,
+     -170.02
+    ],
+    [
+     -146.81,
+     -168.15
+    ],
+    [
+     -164.24,
+     -166.95
+    ],
+    [
+     -181.72,
+     -166.4
+    ],
+    [
+     -198.24,
+     -166.86
+    ],
+    [
+     -214.75,
+     -167.76
+    ],
+    [
+     -231.22,
+     -169.09
+    ],
+    [
+     -247.65,
+     -170.84
+    ],
+    [
+     -259.6,
+     -171.74
+    ],
+    [
+     -299.25,
+     -173.97
+    ],
+    [
+     -312.79,
+     -174.6
+    ],
+    [
+     -326.33,
+     -174.96
+    ],
+    [
+     -339.88,
+     -175.03
+    ],
+    [
+     -359.94,
+     -175.66
+    ],
+    [
+     -512.0,
+     -184.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

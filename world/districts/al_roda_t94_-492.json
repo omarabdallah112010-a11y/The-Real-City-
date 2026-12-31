@@ -1,0 +1,61 @@
+{
+ "id": "al_roda_t94_-492",
+ "builder": "osm",
+ "name": "Al Roda tile 94,-492",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.77389149,
+  "lat": 31.32118489
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Roda tile 94,-492",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_roda",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   94,
+   -492
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/674456090",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -345.24,
+     512.0
+    ],
+    [
+     -319.11,
+     474.95
+    ],
+    [
+     -286.32,
+     426.36
+    ],
+    [
+     -278.39,
+     412.66
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

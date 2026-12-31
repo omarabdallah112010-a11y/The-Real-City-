@@ -1,0 +1,160 @@
+{
+ "id": "madinaty_t76_-357",
+ "builder": "osm",
+ "name": "Madinaty tile 76,-357",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.58838835,
+  "lat": 30.07935384
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Madinaty tile 76,-357",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinaty",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   76,
+   -357
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/1561127758",
+   "class": "motorway",
+   "name": "الطريق الدائري الأوسطى",
+   "centreline": [
+    [
+     240.22,
+     -512.0
+    ],
+    [
+     259.78,
+     -494.2
+    ],
+    [
+     292.16,
+     -468.12
+    ],
+    [
+     312.95,
+     -454.42
+    ],
+    [
+     351.72,
+     -432.46
+    ],
+    [
+     386.76,
+     -416.44
+    ],
+    [
+     420.35,
+     -403.78
+    ],
+    [
+     468.86,
+     -385.69
+    ],
+    [
+     512.0,
+     -369.91
+    ]
+   ]
+  },
+  {
+   "id": "way/1561127759",
+   "class": "motorway",
+   "name": "الطريق الدائري الأوسطى",
+   "centreline": [
+    [
+     512.0,
+     -387.68
+    ],
+    [
+     449.26,
+     -410.31
+    ],
+    [
+     407.33,
+     -425.36
+    ],
+    [
+     374.27,
+     -440.35
+    ],
+    [
+     340.55,
+     -457.71
+    ],
+    [
+     313.48,
+     -474.44
+    ],
+    [
+     288.78,
+     -491.76
+    ],
+    [
+     269.11,
+     -508.02
+    ],
+    [
+     264.82,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1561127760",
+   "class": "trunk",
+   "name": "الطريق الدائري الأوسطى الجانبي",
+   "centreline": [
+    [
+     512.0,
+     -409.89
+    ],
+    [
+     447.74,
+     -432.92
+    ],
+    [
+     418.06,
+     -445.5
+    ],
+    [
+     391.28,
+     -458.05
+    ],
+    [
+     361.22,
+     -476.26
+    ],
+    [
+     324.44,
+     -501.07
+    ],
+    [
+     310.54,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

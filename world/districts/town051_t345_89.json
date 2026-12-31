@@ -1,0 +1,232 @@
+{
+ "id": "town051_t345_89",
+ "builder": "osm",
+ "name": "town051 tile 345,89",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.36062974,
+  "lat": 25.97671201
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town051 tile 345,89",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town051",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   345,
+   89
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [
+  {
+   "id": "way/1390011185",
+   "kind": "residential",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -492.71,
+     442.55
+    ],
+    [
+     -512.0,
+     470.13
+    ],
+    [
+     -512.0,
+     384.88
+    ],
+    [
+     -507.11,
+     389.81
+    ],
+    [
+     -506.84,
+     397.32
+    ],
+    [
+     -512.0,
+     402.52
+    ],
+    [
+     -512.0,
+     449.91
+    ],
+    [
+     -505.24,
+     440.0
+    ],
+    [
+     -497.65,
+     439.6
+    ]
+   ]
+  },
+  {
+   "id": "way/1390011187",
+   "kind": "hotel",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -441.63,
+     487.18
+    ],
+    [
+     -448.98,
+     497.86
+    ],
+    [
+     -445.54,
+     500.26
+    ],
+    [
+     -450.77,
+     507.85
+    ],
+    [
+     -454.73,
+     505.09
+    ],
+    [
+     -457.45,
+     509.03
+    ],
+    [
+     -454.82,
+     510.87
+    ],
+    [
+     -455.6,
+     512.0
+    ],
+    [
+     -512.0,
+     512.0
+    ],
+    [
+     -512.0,
+     486.62
+    ],
+    [
+     -509.09,
+     482.39
+    ],
+    [
+     -512.0,
+     480.37
+    ],
+    [
+     -512.0,
+     480.26
+    ],
+    [
+     -509.63,
+     476.83
+    ],
+    [
+     -507.8,
+     478.11
+    ],
+    [
+     -493.39,
+     457.19
+    ],
+    [
+     -490.68,
+     459.08
+    ],
+    [
+     -488.59,
+     455.83
+    ],
+    [
+     -488.72,
+     452.15
+    ],
+    [
+     -484.58,
+     451.88
+    ],
+    [
+     -481.25,
+     454.96
+    ],
+    [
+     -481.69,
+     464.96
+    ],
+    [
+     -488.81,
+     464.95
+    ],
+    [
+     -492.38,
+     470.14
+    ],
+    [
+     -484.27,
+     475.8
+    ],
+    [
+     -482.89,
+     473.82
+    ],
+    [
+     -479.97,
+     475.86
+    ],
+    [
+     -478.26,
+     473.38
+    ],
+    [
+     -470.51,
+     478.79
+    ],
+    [
+     -472.18,
+     481.21
+    ],
+    [
+     -468.78,
+     483.58
+    ],
+    [
+     -470.56,
+     486.16
+    ],
+    [
+     -460.97,
+     492.86
+    ],
+    [
+     -457.68,
+     488.06
+    ],
+    [
+     -453.3,
+     491.11
+    ],
+    [
+     -447.68,
+     482.95
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

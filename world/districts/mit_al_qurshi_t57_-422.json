@@ -1,0 +1,109 @@
+{
+ "id": "mit_al_qurshi_t57_-422",
+ "builder": "osm",
+ "name": "Mit Al Qurshi tile 57,-422",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.39257948,
+  "lat": 30.6772725
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mit Al Qurshi tile 57,-422",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mit_al_qurshi",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   57,
+   -422
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/747003982",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -20.76,
+     110.04
+    ],
+    [
+     -23.83,
+     106.77
+    ],
+    [
+     -34.23,
+     114.98
+    ],
+    [
+     -45.29,
+     123.0
+    ],
+    [
+     -54.35,
+     128.4
+    ],
+    [
+     -64.61,
+     133.66
+    ],
+    [
+     -77.94,
+     139.44
+    ],
+    [
+     -91.26,
+     143.67
+    ],
+    [
+     -112.05,
+     148.18
+    ],
+    [
+     -146.56,
+     155.23
+    ],
+    [
+     -221.19,
+     171.92
+    ],
+    [
+     -279.95,
+     186.82
+    ],
+    [
+     -345.24,
+     202.61
+    ],
+    [
+     -390.55,
+     212.75
+    ],
+    [
+     -445.86,
+     223.54
+    ],
+    [
+     -512.0,
+     235.58
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

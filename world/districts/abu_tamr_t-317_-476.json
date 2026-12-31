@@ -1,0 +1,129 @@
+{
+ "id": "abu_tamr_t-317_-476",
+ "builder": "osm",
+ "name": "Abu Tamr tile -317,-476",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.53823643,
+  "lat": 31.17400492
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Tamr tile -317,-476",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_tamr",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -317,
+   -476
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/410089424",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     11.91,
+     -512.0
+    ],
+    [
+     13.41,
+     -500.46
+    ],
+    [
+     16.41,
+     -488.72
+    ],
+    [
+     20.0,
+     -479.23
+    ],
+    [
+     25.12,
+     -470.04
+    ],
+    [
+     50.72,
+     -427.65
+    ],
+    [
+     74.98,
+     -386.01
+    ],
+    [
+     98.42,
+     -344.89
+    ],
+    [
+     124.81,
+     -297.37
+    ],
+    [
+     140.0,
+     -269.52
+    ],
+    [
+     146.13,
+     -260.84
+    ],
+    [
+     153.32,
+     -250.62
+    ],
+    [
+     199.96,
+     -197.99
+    ],
+    [
+     285.78,
+     -102.46
+    ],
+    [
+     304.44,
+     -82.53
+    ],
+    [
+     326.56,
+     -59.28
+    ],
+    [
+     351.13,
+     -35.31
+    ],
+    [
+     403.84,
+     16.09
+    ],
+    [
+     418.77,
+     29.88
+    ],
+    [
+     437.16,
+     45.98
+    ],
+    [
+     512.0,
+     113.81
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

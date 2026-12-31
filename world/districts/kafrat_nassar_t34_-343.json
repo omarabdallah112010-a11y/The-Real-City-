@@ -1,0 +1,84 @@
+{
+ "id": "kafrat_nassar_t34_-343",
+ "builder": "osm",
+ "name": "Kafrat Nassar tile 34,-343",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.15554769,
+  "lat": 29.95057136
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafrat Nassar tile 34,-343",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafrat_nassar",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   34,
+   -343
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2
+ },
+ "roads": [
+  {
+   "id": "way/86375738",
+   "class": "secondary",
+   "name": "شارع أبو الهول السياحى",
+   "centreline": [
+    [
+     -81.72,
+     -467.8
+    ],
+    [
+     -93.85,
+     -489.84
+    ],
+    [
+     -99.55,
+     -501.04
+    ],
+    [
+     -105.51,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/306589389",
+   "class": "secondary",
+   "name": "شارع أبو الهول السياحى",
+   "centreline": [
+    [
+     -152.44,
+     -512.0
+    ],
+    [
+     -148.64,
+     -505.48
+    ],
+    [
+     -134.44,
+     -481.06
+    ],
+    [
+     -117.11,
+     -452.48
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

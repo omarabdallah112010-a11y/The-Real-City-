@@ -1,0 +1,117 @@
+{
+ "id": "esna_t167_161",
+ "builder": "osm",
+ "name": "Esna tile 167,161",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.52620979,
+  "lat": 25.31440212
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Esna tile 167,161",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, esna",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   167,
+   161
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/248402219",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     426.24,
+     -226.47
+    ],
+    [
+     428.3,
+     -210.61
+    ],
+    [
+     429.23,
+     -202.64
+    ],
+    [
+     430.83,
+     -192.26
+    ],
+    [
+     433.9,
+     -177.95
+    ],
+    [
+     437.36,
+     -165.54
+    ],
+    [
+     439.78,
+     -157.23
+    ],
+    [
+     443.09,
+     -149.61
+    ],
+    [
+     447.35,
+     -141.39
+    ],
+    [
+     450.95,
+     -135.04
+    ],
+    [
+     455.48,
+     -127.75
+    ],
+    [
+     463.87,
+     -115.2
+    ],
+    [
+     471.78,
+     -105.01
+    ],
+    [
+     477.86,
+     -98.87
+    ],
+    [
+     486.67,
+     -91.98
+    ],
+    [
+     494.66,
+     -86.59
+    ],
+    [
+     503.0,
+     -82.24
+    ],
+    [
+     512.0,
+     -77.89
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

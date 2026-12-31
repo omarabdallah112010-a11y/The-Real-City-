@@ -1,0 +1,111 @@
+{
+ "id": "madinaty_t76_-359",
+ "builder": "osm",
+ "name": "Madinaty tile 76,-359",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.58838835,
+  "lat": 30.09775134
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Madinaty tile 76,-359",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinaty",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   76,
+   -359
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "motorway": 2
+ },
+ "roads": [
+  {
+   "id": "way/628911446",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -337.88,
+     -493.53
+    ],
+    [
+     -245.84,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1561127758",
+   "class": "motorway",
+   "name": "الطريق الدائري الأوسطى",
+   "centreline": [
+    [
+     -56.21,
+     347.93
+    ],
+    [
+     -51.38,
+     376.53
+    ],
+    [
+     -44.17,
+     419.08
+    ],
+    [
+     -28.96,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1561127759",
+   "class": "motorway",
+   "name": "الطريق الدائري الأوسطى",
+   "centreline": [
+    [
+     -6.12,
+     512.0
+    ],
+    [
+     -17.6,
+     439.63
+    ]
+   ]
+  },
+  {
+   "id": "way/1561127760",
+   "class": "trunk",
+   "name": "الطريق الدائري الأوسطى الجانبي",
+   "centreline": [
+    [
+     11.22,
+     512.0
+    ],
+    [
+     9.42,
+     502.04
+    ],
+    [
+     -3.5,
+     413.17
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

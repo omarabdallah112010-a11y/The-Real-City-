@@ -1,0 +1,212 @@
+{
+ "id": "saint_catherine_t303_-195",
+ "builder": "osm",
+ "name": "Saint Catherine tile 303,-195",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.92778908,
+  "lat": 28.58915659
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Saint Catherine tile 303,-195",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saint_catherine",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   303,
+   -195
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/374953536",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     350.46,
+     512.0
+    ],
+    [
+     348.18,
+     508.35
+    ],
+    [
+     333.04,
+     486.78
+    ],
+    [
+     324.52,
+     473.47
+    ],
+    [
+     319.94,
+     465.5
+    ],
+    [
+     314.53,
+     456.29
+    ],
+    [
+     311.46,
+     448.89
+    ],
+    [
+     307.74,
+     436.18
+    ],
+    [
+     305.6,
+     427.47
+    ],
+    [
+     303.27,
+     418.58
+    ],
+    [
+     302.2,
+     416.39
+    ],
+    [
+     300.9,
+     414.65
+    ],
+    [
+     299.27,
+     413.66
+    ],
+    [
+     296.04,
+     412.55
+    ],
+    [
+     284.42,
+     410.19
+    ],
+    [
+     276.86,
+     408.1
+    ],
+    [
+     273.49,
+     406.33
+    ],
+    [
+     268.89,
+     402.16
+    ]
+   ]
+  },
+  {
+   "id": "way/578452374",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     319.79,
+     150.59
+    ],
+    [
+     319.12,
+     178.65
+    ],
+    [
+     316.46,
+     198.31
+    ],
+    [
+     316.46,
+     204.87
+    ],
+    [
+     318.06,
+     213.39
+    ],
+    [
+     322.06,
+     221.65
+    ],
+    [
+     340.84,
+     250.88
+    ],
+    [
+     357.64,
+     275.91
+    ],
+    [
+     361.63,
+     283.26
+    ],
+    [
+     364.04,
+     291.25
+    ],
+    [
+     368.83,
+     311.05
+    ],
+    [
+     370.83,
+     321.93
+    ],
+    [
+     376.3,
+     337.66
+    ],
+    [
+     388.29,
+     358.5
+    ],
+    [
+     400.81,
+     379.8
+    ],
+    [
+     407.34,
+     390.89
+    ],
+    [
+     422.0,
+     417.1
+    ],
+    [
+     432.4,
+     432.96
+    ],
+    [
+     443.06,
+     444.76
+    ],
+    [
+     451.19,
+     451.71
+    ],
+    [
+     465.57,
+     461.02
+    ],
+    [
+     512.0,
+     486.55
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

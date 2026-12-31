@@ -1,0 +1,121 @@
+{
+ "id": "al_nubaria_t-68_-419",
+ "builder": "osm",
+ "name": "Al Nubaria tile -68,-419",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.10436322,
+  "lat": 30.64967625
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Nubaria tile -68,-419",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_nubaria",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -68,
+   -419
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "motorway_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/250259430",
+   "class": "primary",
+   "name": "طريق القاهرة, الاسكندرية الصحراوي الجانبي",
+   "centreline": [
+    [
+     365.28,
+     512.0
+    ],
+    [
+     334.71,
+     478.03
+    ],
+    [
+     278.75,
+     414.6
+    ],
+    [
+     259.62,
+     391.67
+    ],
+    [
+     238.29,
+     363.63
+    ],
+    [
+     179.99,
+     298.73
+    ],
+    [
+     160.68,
+     276.9
+    ],
+    [
+     139.36,
+     252.62
+    ],
+    [
+     103.51,
+     215.75
+    ],
+    [
+     60.87,
+     172.72
+    ],
+    [
+     -162.59,
+     -58.08
+    ],
+    [
+     -302.11,
+     -207.3
+    ],
+    [
+     -512.0,
+     -431.0
+    ]
+   ]
+  },
+  {
+   "id": "way/603265228",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -418.96,
+     -270.78
+    ],
+    [
+     -445.9,
+     -311.79
+    ],
+    [
+     -464.02,
+     -334.52
+    ],
+    [
+     -512.0,
+     -392.01
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

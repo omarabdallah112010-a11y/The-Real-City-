@@ -1,0 +1,152 @@
+{
+ "id": "al_lewa_sobeih_t-282_-31",
+ "builder": "osm",
+ "name": "Al-Lewa Sobeih tile -282,-31",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.89893699,
+  "lat": 27.08056183
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al-Lewa Sobeih tile -282,-31",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_lewa_sobeih",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -282,
+   -31
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/561070496",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -248.41,
+     512.0
+    ],
+    [
+     -294.66,
+     488.67
+    ]
+   ]
+  },
+  {
+   "id": "way/772424445",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -294.66,
+     488.67
+    ],
+    [
+     -310.71,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/772424446",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -343.42,
+     -325.36
+    ],
+    [
+     -290.92,
+     -169.3
+    ],
+    [
+     -233.76,
+     -12.19
+    ],
+    [
+     -211.77,
+     60.92
+    ],
+    [
+     -199.51,
+     98.73
+    ],
+    [
+     -197.38,
+     102.65
+    ],
+    [
+     -194.71,
+     106.85
+    ],
+    [
+     -192.31,
+     110.43
+    ],
+    [
+     -187.51,
+     115.49
+    ],
+    [
+     -181.99,
+     120.73
+    ],
+    [
+     -167.26,
+     135.76
+    ],
+    [
+     -133.25,
+     166.14
+    ],
+    [
+     -122.21,
+     177.06
+    ],
+    [
+     -114.46,
+     190.49
+    ],
+    [
+     -110.57,
+     205.5
+    ],
+    [
+     -110.8,
+     221.01
+    ],
+    [
+     -115.14,
+     235.89
+    ],
+    [
+     -123.28,
+     249.09
+    ],
+    [
+     -294.66,
+     488.67
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

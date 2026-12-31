@@ -1,0 +1,92 @@
+{
+ "id": "saqqara_t43_-333",
+ "builder": "osm",
+ "name": "Saqqara tile 43,-333",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.24829926,
+  "lat": 29.85858388
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Saqqara tile 43,-333",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saqqara",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   43,
+   -333
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/681197126",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -229.57
+    ],
+    [
+     -496.34,
+     -228.12
+    ],
+    [
+     -440.1,
+     -223.06
+    ]
+   ]
+  },
+  {
+   "id": "way/749328216",
+   "class": "secondary",
+   "name": "طريق شبرامنت, منشاه دهشور",
+   "centreline": [
+    [
+     -512.0,
+     -349.53
+    ],
+    [
+     -469.69,
+     -472.16
+    ],
+    [
+     -456.08,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1551209619",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     65.98
+    ],
+    [
+     -484.08,
+     66.57
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,168 @@
+{
+ "id": "kafr_al_zahayra_t70_-476",
+ "builder": "osm",
+ "name": "Kafr al Zahayra tile 70,-476",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.52655397,
+  "lat": 31.17400492
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafr al Zahayra tile 70,-476",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafr_al_zahayra",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   70,
+   -476
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/93575037",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -70.56,
+     -427.22
+    ],
+    [
+     -67.77,
+     -364.08
+    ],
+    [
+     -64.04,
+     -279.31
+    ],
+    [
+     -62.2,
+     -237.74
+    ],
+    [
+     -60.89,
+     -204.97
+    ],
+    [
+     -58.72,
+     -173.27
+    ],
+    [
+     -58.02,
+     -161.85
+    ],
+    [
+     -56.83,
+     -144.99
+    ],
+    [
+     -54.43,
+     -117.14
+    ],
+    [
+     -46.44,
+     -59.15
+    ],
+    [
+     -36.98,
+     4.08
+    ],
+    [
+     -27.53,
+     72.46
+    ],
+    [
+     -20.11,
+     212.54
+    ],
+    [
+     -16.55,
+     290.0
+    ],
+    [
+     -10.15,
+     397.58
+    ],
+    [
+     -4.46,
+     451.28
+    ],
+    [
+     1.36,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/674471281",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     342.8,
+     481.17
+    ],
+    [
+     396.84,
+     473.83
+    ],
+    [
+     405.16,
+     473.0
+    ],
+    [
+     410.9,
+     473.19
+    ],
+    [
+     413.49,
+     473.77
+    ],
+    [
+     416.56,
+     476.19
+    ],
+    [
+     453.67,
+     506.15
+    ],
+    [
+     461.98,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/674471284",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     352.95,
+     512.0
+    ],
+    [
+     342.8,
+     481.17
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

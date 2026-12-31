@@ -1,0 +1,161 @@
+{
+ "id": "al_rouby_t-15_-165",
+ "builder": "osm",
+ "name": "Al rouby tile -15,-165",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.65056691,
+  "lat": 28.31319413
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al rouby tile -15,-165",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_rouby",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -15,
+   -165
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/248369817",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     429.24,
+     512.0
+    ],
+    [
+     392.13,
+     448.58
+    ],
+    [
+     366.29,
+     405.16
+    ],
+    [
+     338.94,
+     356.57
+    ],
+    [
+     330.51,
+     338.09
+    ],
+    [
+     322.74,
+     318.14
+    ],
+    [
+     316.93,
+     300.31
+    ],
+    [
+     300.17,
+     229.64
+    ],
+    [
+     279.56,
+     144.38
+    ],
+    [
+     272.26,
+     100.88
+    ],
+    [
+     265.33,
+     67.44
+    ],
+    [
+     250.15,
+     23.66
+    ],
+    [
+     229.56,
+     -30.11
+    ],
+    [
+     208.2,
+     -94.03
+    ],
+    [
+     177.77,
+     -173.68
+    ],
+    [
+     158.76,
+     -217.08
+    ],
+    [
+     146.16,
+     -254.64
+    ],
+    [
+     113.64,
+     -345.06
+    ],
+    [
+     102.85,
+     -380.69
+    ],
+    [
+     101.38,
+     -387.52
+    ],
+    [
+     101.65,
+     -394.88
+    ],
+    [
+     104.18,
+     -402.51
+    ],
+    [
+     123.33,
+     -444.35
+    ],
+    [
+     143.23,
+     -492.26
+    ],
+    [
+     150.38,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/752999820",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -483.22,
+     -512.0
+    ],
+    [
+     -512.0,
+     -504.27
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

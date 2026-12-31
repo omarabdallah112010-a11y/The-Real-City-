@@ -1,0 +1,199 @@
+{
+ "id": "new_damietta_t86_-502",
+ "builder": "osm",
+ "name": "New Damietta tile 86,-502",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.69144565,
+  "lat": 31.41317238
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, New Damietta tile 86,-502",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, new_damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   86,
+   -502
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/732398145",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -407.24,
+     83.77
+    ],
+    [
+     -417.77,
+     49.49
+    ],
+    [
+     -425.56,
+     24.13
+    ],
+    [
+     -427.03,
+     20.06
+    ],
+    [
+     -428.24,
+     17.89
+    ],
+    [
+     -430.03,
+     16.29
+    ],
+    [
+     -432.7,
+     15.15
+    ],
+    [
+     -436.49,
+     15.34
+    ],
+    [
+     -442.75,
+     17.63
+    ],
+    [
+     -484.47,
+     33.18
+    ]
+   ]
+  },
+  {
+   "id": "way/732398146",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -422.77,
+     190.28
+    ],
+    [
+     -478.87,
+     99.82
+    ],
+    [
+     -490.2,
+     84.02
+    ],
+    [
+     -497.12,
+     75.86
+    ],
+    [
+     -505.52,
+     68.6
+    ],
+    [
+     -510.32,
+     63.76
+    ],
+    [
+     -512.0,
+     61.6
+    ]
+   ]
+  },
+  {
+   "id": "way/732398147",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -272.46,
+     325.97
+    ],
+    [
+     -286.71,
+     289.27
+    ],
+    [
+     -303.9,
+     249.78
+    ],
+    [
+     -326.29,
+     205.82
+    ],
+    [
+     -335.08,
+     189.01
+    ],
+    [
+     -343.21,
+     170.65
+    ],
+    [
+     -353.35,
+     144.79
+    ],
+    [
+     -359.74,
+     130.52
+    ],
+    [
+     -366.67,
+     118.16
+    ],
+    [
+     -377.33,
+     98.67
+    ],
+    [
+     -384.8,
+     85.67
+    ],
+    [
+     -387.19,
+     82.93
+    ],
+    [
+     -389.65,
+     81.53
+    ],
+    [
+     -392.72,
+     81.34
+    ],
+    [
+     -396.58,
+     81.85
+    ],
+    [
+     -407.24,
+     83.77
+    ],
+    [
+     -478.87,
+     99.82
+    ],
+    [
+     -512.0,
+     105.91
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

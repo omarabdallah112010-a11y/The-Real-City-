@@ -1,0 +1,185 @@
+{
+ "id": "abu_ramad_t544_477",
+ "builder": "osm",
+ "name": "Abu Ramad tile 544,477",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 36.41147002,
+  "lat": 22.40759759
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Ramad tile 544,477",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_ramad",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   544,
+   477
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/34417266",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     289.83,
+     512.0
+    ],
+    [
+     275.86,
+     318.38
+    ],
+    [
+     257.47,
+     138.4
+    ],
+    [
+     229.21,
+     -151.16
+    ],
+    [
+     228.41,
+     -200.02
+    ],
+    [
+     230.82,
+     -234.53
+    ],
+    [
+     237.74,
+     -258.82
+    ],
+    [
+     247.07,
+     -283.11
+    ],
+    [
+     258.0,
+     -299.12
+    ],
+    [
+     278.52,
+     -323.14
+    ],
+    [
+     304.37,
+     -345.49
+    ],
+    [
+     420.03,
+     -444.03
+    ],
+    [
+     498.26,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/378016522",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     121.12,
+     512.0
+    ],
+    [
+     69.3,
+     464.68
+    ],
+    [
+     -0.67,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/577515420",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     69.3,
+     464.68
+    ],
+    [
+     275.86,
+     318.38
+    ]
+   ]
+  },
+  {
+   "id": "way/979544408",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -68.28,
+     512.0
+    ],
+    [
+     -104.58,
+     453.98
+    ],
+    [
+     -134.58,
+     419.42
+    ],
+    [
+     -152.33,
+     378.51
+    ],
+    [
+     -183.56,
+     366.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/799495823",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     394.85,
+     79.6
+    ],
+    [
+     401.92,
+     77.05
+    ],
+    [
+     403.97,
+     83.2
+    ],
+    [
+     396.92,
+     85.75
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

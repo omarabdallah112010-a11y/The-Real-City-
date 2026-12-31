@@ -1,0 +1,197 @@
+{
+ "id": "kafrat_nassar_t30_-343",
+ "builder": "osm",
+ "name": "Kafrat Nassar tile 30,-343",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.11432477,
+  "lat": 29.95057136
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafrat Nassar tile 30,-343",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafrat_nassar",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   30,
+   -343
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/1227372225",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     29.73,
+     -512.0
+    ],
+    [
+     293.41,
+     -465.01
+    ],
+    [
+     311.4,
+     -461.91
+    ],
+    [
+     326.34,
+     -459.39
+    ],
+    [
+     341.41,
+     -457.85
+    ],
+    [
+     356.55,
+     -457.28
+    ],
+    [
+     371.71,
+     -457.72
+    ],
+    [
+     386.79,
+     -459.13
+    ],
+    [
+     401.75,
+     -461.52
+    ],
+    [
+     408.52,
+     -463.05
+    ],
+    [
+     415.66,
+     -464.66
+    ],
+    [
+     429.33,
+     -468.64
+    ],
+    [
+     442.72,
+     -473.46
+    ],
+    [
+     455.77,
+     -479.08
+    ],
+    [
+     468.43,
+     -485.49
+    ],
+    [
+     480.64,
+     -492.67
+    ],
+    [
+     492.36,
+     -500.59
+    ],
+    [
+     508.04,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1232181719",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     346.25,
+     -512.0
+    ],
+    [
+     356.57,
+     -492.56
+    ],
+    [
+     360.03,
+     -487.2
+    ],
+    [
+     364.04,
+     -482.22
+    ],
+    [
+     370.22,
+     -475.88
+    ],
+    [
+     375.43,
+     -471.03
+    ],
+    [
+     378.63,
+     -468.89
+    ],
+    [
+     382.23,
+     -467.47
+    ],
+    [
+     385.33,
+     -466.88
+    ],
+    [
+     388.5,
+     -466.81
+    ],
+    [
+     391.62,
+     -467.28
+    ],
+    [
+     398.09,
+     -468.57
+    ],
+    [
+     400.1,
+     -468.96
+    ],
+    [
+     402.13,
+     -468.85
+    ],
+    [
+     404.08,
+     -468.25
+    ],
+    [
+     406.08,
+     -466.97
+    ],
+    [
+     407.6,
+     -465.19
+    ],
+    [
+     408.52,
+     -463.05
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,204 @@
+{
+ "id": "san_al_hagar_t-6_-454",
+ "builder": "osm",
+ "name": "San al Hagar tile -6,-454",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.74331848,
+  "lat": 30.97163245
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, San al Hagar tile -6,-454",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, san_al_hagar",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -6,
+   -454
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/740756385",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     75.92,
+     512.0
+    ],
+    [
+     65.19,
+     475.46
+    ],
+    [
+     42.41,
+     380.99
+    ],
+    [
+     36.55,
+     335.92
+    ],
+    [
+     28.28,
+     252.72
+    ],
+    [
+     20.55,
+     172.07
+    ],
+    [
+     15.49,
+     113.96
+    ],
+    [
+     11.76,
+     51.75
+    ],
+    [
+     11.76,
+     29.98
+    ],
+    [
+     16.02,
+     -2.01
+    ],
+    [
+     22.42,
+     -43.23
+    ],
+    [
+     33.35,
+     -132.32
+    ],
+    [
+     45.34,
+     -218.08
+    ],
+    [
+     52.8,
+     -248.8
+    ],
+    [
+     63.46,
+     -282.86
+    ],
+    [
+     76.79,
+     -313.06
+    ],
+    [
+     131.02,
+     -391.14
+    ],
+    [
+     136.42,
+     -398.51
+    ],
+    [
+     141.02,
+     -404.06
+    ],
+    [
+     148.74,
+     -399.84
+    ],
+    [
+     168.94,
+     -388.22
+    ]
+   ]
+  },
+  {
+   "id": "way/740756389",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     464.64
+    ],
+    [
+     -509.94,
+     464.39
+    ],
+    [
+     -506.81,
+     463.94
+    ],
+    [
+     -503.21,
+     462.92
+    ],
+    [
+     -498.21,
+     461.38
+    ],
+    [
+     -490.55,
+     458.75
+    ],
+    [
+     -487.08,
+     458.31
+    ],
+    [
+     -480.68,
+     457.66
+    ],
+    [
+     -352.03,
+     451.45
+    ],
+    [
+     -349.0,
+     452.76
+    ],
+    [
+     -346.63,
+     455.17
+    ],
+    [
+     -344.96,
+     457.22
+    ],
+    [
+     -343.5,
+     461.25
+    ],
+    [
+     -342.7,
+     470.72
+    ],
+    [
+     -340.84,
+     498.75
+    ],
+    [
+     -341.64,
+     508.99
+    ],
+    [
+     -342.23,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,133 @@
+{
+ "id": "sudr_cape_t186_-306",
+ "builder": "osm",
+ "name": "Sudr Cape tile 186,-306",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.72201866,
+  "lat": 29.61021767
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sudr Cape tile 186,-306",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sudr_cape",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   186,
+   -306
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/724397873",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     453.67
+    ],
+    [
+     510.39,
+     453.04
+    ],
+    [
+     495.44,
+     455.26
+    ],
+    [
+     440.04,
+     471.72
+    ],
+    [
+     422.84,
+     475.3
+    ],
+    [
+     411.23,
+     471.99
+    ],
+    [
+     405.26,
+     463.36
+    ],
+    [
+     401.92,
+     453.11
+    ],
+    [
+     373.77,
+     363.13
+    ],
+    [
+     329.54,
+     230.37
+    ],
+    [
+     316.2,
+     190.38
+    ],
+    [
+     215.34,
+     -124.57
+    ],
+    [
+     175.93,
+     -244.98
+    ],
+    [
+     141.48,
+     -360.07
+    ]
+   ]
+  },
+  {
+   "id": "way/726996319",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     329.54,
+     230.37
+    ],
+    [
+     311.24,
+     227.27
+    ],
+    [
+     288.61,
+     214.68
+    ],
+    [
+     273.67,
+     207.6
+    ],
+    [
+     264.38,
+     200.91
+    ],
+    [
+     145.21,
+     223.34
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

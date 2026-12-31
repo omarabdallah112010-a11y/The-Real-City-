@@ -1,0 +1,128 @@
+{
+ "id": "al_rouby_t-16_-164",
+ "builder": "osm",
+ "name": "Al rouby tile -16,-164",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.64026118,
+  "lat": 28.30399538
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al rouby tile -16,-164",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_rouby",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -16,
+   -164
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/752962024",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     206.46,
+     -512.0
+    ],
+    [
+     210.91,
+     -450.45
+    ],
+    [
+     216.05,
+     -396.03
+    ],
+    [
+     217.37,
+     -358.16
+    ],
+    [
+     221.11,
+     -306.05
+    ],
+    [
+     231.77,
+     -198.17
+    ]
+   ]
+  },
+  {
+   "id": "way/1010927910",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     92.38
+    ],
+    [
+     -510.05,
+     92.23
+    ],
+    [
+     -504.44,
+     92.23
+    ],
+    [
+     -498.64,
+     95.38
+    ],
+    [
+     -496.31,
+     97.86
+    ],
+    [
+     -494.19,
+     101.77
+    ],
+    [
+     -493.41,
+     150.44
+    ],
+    [
+     -492.25,
+     186.79
+    ],
+    [
+     -489.35,
+     199.29
+    ],
+    [
+     -482.77,
+     208.08
+    ],
+    [
+     -475.13,
+     217.99
+    ],
+    [
+     -471.16,
+     226.97
+    ],
+    [
+     -466.9,
+     249.3
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

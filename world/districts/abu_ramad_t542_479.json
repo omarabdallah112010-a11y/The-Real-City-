@@ -1,0 +1,158 @@
+{
+ "id": "abu_ramad_t542_479",
+ "builder": "osm",
+ "name": "Abu Ramad tile 542,479",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 36.39085856,
+  "lat": 22.38920009
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Ramad tile 542,479",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_ramad",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   542,
+   479
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 3,
+  "service": 2,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/26333382",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     149.93,
+     -17.86
+    ],
+    [
+     449.13,
+     -201.51
+    ],
+    [
+     512.0,
+     -241.83
+    ]
+   ]
+  },
+  {
+   "id": "way/416248234",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     257.2,
+     99.83
+    ],
+    [
+     291.98,
+     57.72
+    ],
+    [
+     309.96,
+     34.53
+    ],
+    [
+     350.3,
+     -15.34
+    ]
+   ]
+  },
+  {
+   "id": "way/573216068",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     449.13,
+     -201.51
+    ],
+    [
+     402.36,
+     -355.98
+    ],
+    [
+     370.14,
+     -466.27
+    ],
+    [
+     355.99,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/755159465",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     379.92,
+     193.42
+    ],
+    [
+     408.98,
+     148.0
+    ]
+   ]
+  },
+  {
+   "id": "way/760438228",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     149.93,
+     -17.86
+    ],
+    [
+     134.34,
+     -16.4
+    ],
+    [
+     112.08,
+     -6.19
+    ]
+   ]
+  },
+  {
+   "id": "way/760438229",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     128.88,
+     4.85
+    ],
+    [
+     141.8,
+     -5.78
+    ],
+    [
+     149.93,
+     -17.86
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

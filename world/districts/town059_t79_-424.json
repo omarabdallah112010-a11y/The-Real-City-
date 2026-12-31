@@ -1,0 +1,193 @@
+{
+ "id": "town059_t79_-424",
+ "builder": "osm",
+ "name": "town059 tile 79,-424",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.61930554,
+  "lat": 30.69566999
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town059 tile 79,-424",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town059",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   79,
+   -424
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "unclassified": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/433576092",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -403.11,
+     -266.01
+    ],
+    [
+     -393.51,
+     -275.51
+    ],
+    [
+     -379.02,
+     -287.93
+    ]
+   ]
+  },
+  {
+   "id": "way/731076725",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     66.82,
+     311.74
+    ],
+    [
+     62.53,
+     305.42
+    ],
+    [
+     34.5,
+     269.95
+    ],
+    [
+     27.81,
+     259.43
+    ],
+    [
+     4.26,
+     230.03
+    ],
+    [
+     -5.2,
+     219.11
+    ],
+    [
+     -43.32,
+     174.18
+    ],
+    [
+     -72.5,
+     136.19
+    ],
+    [
+     -107.01,
+     95.23
+    ],
+    [
+     -271.18,
+     -104.38
+    ],
+    [
+     -336.61,
+     -182.95
+    ],
+    [
+     -403.11,
+     -266.01
+    ],
+    [
+     -455.61,
+     -328.66
+    ],
+    [
+     -512.0,
+     -395.86
+    ]
+   ]
+  },
+  {
+   "id": "way/744610925",
+   "class": "residential",
+   "name": "شارع عمر بن الخطاب",
+   "centreline": [
+    [
+     -256.67,
+     512.0
+    ],
+    [
+     -246.53,
+     502.32
+    ],
+    [
+     -232.8,
+     489.47
+    ],
+    [
+     -214.82,
+     472.66
+    ],
+    [
+     -177.11,
+     430.94
+    ],
+    [
+     -146.45,
+     398.58
+    ],
+    [
+     -130.07,
+     382.67
+    ],
+    [
+     -111.81,
+     367.26
+    ],
+    [
+     -77.43,
+     339.4
+    ],
+    [
+     -49.71,
+     318.48
+    ],
+    [
+     -25.19,
+     299.48
+    ],
+    [
+     -8.13,
+     286.77
+    ],
+    [
+     11.98,
+     273.29
+    ],
+    [
+     17.58,
+     269.95
+    ],
+    [
+     21.31,
+     266.74
+    ],
+    [
+     27.81,
+     259.43
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

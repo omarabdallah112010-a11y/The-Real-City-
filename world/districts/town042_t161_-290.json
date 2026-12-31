@@ -1,0 +1,177 @@
+{
+ "id": "town042_t161_-290",
+ "builder": "osm",
+ "name": "town042 tile 161,-290",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.46437541,
+  "lat": 29.46303769
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town042 tile 161,-290",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town042",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   161,
+   -290
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/926264148",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     465.29
+    ],
+    [
+     466.68,
+     417.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1227770550",
+   "class": "trunk",
+   "name": "طريق العين السخنه, الزعفرانه",
+   "centreline": [
+    [
+     -317.7,
+     -381.46
+    ],
+    [
+     -302.38,
+     -366.53
+    ],
+    [
+     -285.68,
+     -351.06
+    ],
+    [
+     -272.93,
+     -335.04
+    ],
+    [
+     -222.46,
+     -282.13
+    ],
+    [
+     -204.15,
+     -265.03
+    ],
+    [
+     -186.35,
+     -247.43
+    ],
+    [
+     -169.08,
+     -229.34
+    ],
+    [
+     -152.33,
+     -210.78
+    ],
+    [
+     -77.92,
+     -130.24
+    ],
+    [
+     -63.79,
+     -114.99
+    ],
+    [
+     -49.07,
+     -100.27
+    ],
+    [
+     -33.79,
+     -86.11
+    ],
+    [
+     -17.98,
+     -72.51
+    ],
+    [
+     -1.64,
+     -59.51
+    ],
+    [
+     38.57,
+     -30.88
+    ],
+    [
+     79.61,
+     -3.38
+    ],
+    [
+     121.43,
+     22.98
+    ],
+    [
+     134.93,
+     32.23
+    ],
+    [
+     148.97,
+     40.65
+    ],
+    [
+     163.28,
+     48.65
+    ],
+    [
+     177.83,
+     56.2
+    ],
+    [
+     192.61,
+     63.32
+    ],
+    [
+     207.6,
+     70.03
+    ],
+    [
+     228.47,
+     79.36
+    ],
+    [
+     249.06,
+     89.29
+    ],
+    [
+     269.33,
+     99.83
+    ],
+    [
+     368.01,
+     152.11
+    ],
+    [
+     512.0,
+     227.75
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

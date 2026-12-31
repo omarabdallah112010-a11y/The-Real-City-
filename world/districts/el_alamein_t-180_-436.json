@@ -1,0 +1,204 @@
+{
+ "id": "el_alamein_t-180_-436",
+ "builder": "osm",
+ "name": "El Alamein tile -180,-436",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 28.95012145,
+  "lat": 30.80605498
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, El Alamein tile -180,-436",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, el_alamein",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -180,
+   -436
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/692267807",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     150.38,
+     -136.57
+    ],
+    [
+     172.55,
+     -305.31
+    ],
+    [
+     181.06,
+     -358.28
+    ],
+    [
+     205.77,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/692267812",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -385.65,
+     -277.81
+    ],
+    [
+     -292.8,
+     -211.32
+    ],
+    [
+     -260.04,
+     -204.57
+    ],
+    [
+     -147.0,
+     -185.55
+    ],
+    [
+     87.39,
+     -147.72
+    ]
+   ]
+  },
+  {
+   "id": "way/1338299970",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -340.08
+    ],
+    [
+     181.06,
+     -358.28
+    ],
+    [
+     54.57,
+     -368.47
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1338299961",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     147.86,
+     -84.75
+    ],
+    [
+     147.67,
+     -76.67
+    ],
+    [
+     155.81,
+     -76.49
+    ],
+    [
+     155.99,
+     -84.58
+    ]
+   ]
+  },
+  {
+   "id": "way/1338299964",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     69.52,
+     -98.0
+    ],
+    [
+     68.66,
+     -89.95
+    ],
+    [
+     76.76,
+     -89.16
+    ],
+    [
+     77.62,
+     -97.21
+    ]
+   ]
+  },
+  {
+   "id": "way/1338299965",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -151.22,
+     -87.23
+    ],
+    [
+     -152.51,
+     -79.23
+    ],
+    [
+     -144.46,
+     -78.03
+    ],
+    [
+     -143.18,
+     -86.03
+    ]
+   ]
+  },
+  {
+   "id": "way/1338299966",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -183.62,
+     -127.68
+    ],
+    [
+     -185.15,
+     -119.72
+    ],
+    [
+     -177.14,
+     -118.29
+    ],
+    [
+     -175.61,
+     -126.25
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

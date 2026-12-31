@@ -1,0 +1,125 @@
+{
+ "id": "continental_gardens_t20_-356",
+ "builder": "osm",
+ "name": "Continental Gardens tile 20,-356",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.01126747,
+  "lat": 30.0701551
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Continental Gardens tile 20,-356",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, continental_gardens",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   20,
+   -356
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5
+ },
+ "roads": [
+  {
+   "id": "way/545569224",
+   "class": "residential",
+   "name": "شارع 8",
+   "centreline": [
+    [
+     -512.0,
+     195.56
+    ],
+    [
+     -424.85,
+     71.98
+    ],
+    [
+     -219.86,
+     -209.34
+    ]
+   ]
+  },
+  {
+   "id": "way/545569225",
+   "class": "residential",
+   "name": "شارع 7",
+   "centreline": [
+    [
+     -426.47,
+     512.0
+    ],
+    [
+     -390.71,
+     458.12
+    ],
+    [
+     -20.52,
+     -60.95
+    ]
+   ]
+  },
+  {
+   "id": "way/545569226",
+   "class": "residential",
+   "name": "شارع 4",
+   "centreline": [
+    [
+     512.0,
+     500.71
+    ],
+    [
+     504.24,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/545569232",
+   "class": "residential",
+   "name": "شارع 5",
+   "centreline": [
+    [
+     194.09,
+     512.0
+    ],
+    [
+     407.44,
+     219.35
+    ]
+   ]
+  },
+  {
+   "id": "way/680463562",
+   "class": "residential",
+   "name": "شارع 6",
+   "centreline": [
+    [
+     -113.3,
+     512.0
+    ],
+    [
+     -32.25,
+     396.94
+    ],
+    [
+     195.22,
+     78.85
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

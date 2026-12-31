@@ -1,0 +1,271 @@
+{
+ "id": "marsa_alam_t398_189",
+ "builder": "osm",
+ "name": "Marsa Alam tile 398,189",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.90683343,
+  "lat": 25.05683716
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Marsa Alam tile 398,189",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, marsa_alam",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   398,
+   189
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5,
+  "tertiary": 2,
+  "tertiary_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/129423520",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -462.08,
+     -289.44
+    ],
+    [
+     -497.79,
+     -296.38
+    ],
+    [
+     -512.0,
+     -300.21
+    ]
+   ]
+  },
+  {
+   "id": "way/136057434",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -324.9,
+     512.0
+    ],
+    [
+     -326.33,
+     504.31
+    ],
+    [
+     -417.12,
+     -87.86
+    ],
+    [
+     -420.6,
+     -111.8
+    ],
+    [
+     -457.21,
+     -364.1
+    ],
+    [
+     -462.57,
+     -401.21
+    ],
+    [
+     -480.44,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/185585689",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -496.32,
+     -512.0
+    ],
+    [
+     -491.75,
+     -484.61
+    ],
+    [
+     -462.08,
+     -289.44
+    ],
+    [
+     -437.08,
+     -110.3
+    ],
+    [
+     -432.98,
+     -84.3
+    ],
+    [
+     -397.31,
+     140.12
+    ],
+    [
+     -342.24,
+     501.47
+    ],
+    [
+     -341.06,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/206964164",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -470.46,
+     -512.0
+    ],
+    [
+     -467.39,
+     -493.51
+    ],
+    [
+     -453.14,
+     -402.09
+    ],
+    [
+     -447.44,
+     -365.54
+    ],
+    [
+     -423.95,
+     -214.92
+    ],
+    [
+     -320.48,
+     475.0
+    ],
+    [
+     -315.94,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/206964166",
+   "class": "tertiary_link",
+   "name": "",
+   "centreline": [
+    [
+     -437.08,
+     -110.3
+    ],
+    [
+     -433.22,
+     -107.34
+    ],
+    [
+     -428.44,
+     -106.57
+    ],
+    [
+     -423.88,
+     -108.19
+    ],
+    [
+     -420.6,
+     -111.8
+    ]
+   ]
+  },
+  {
+   "id": "way/206964441",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -425.6,
+     -404.68
+    ],
+    [
+     -453.14,
+     -402.09
+    ]
+   ]
+  },
+  {
+   "id": "way/416255147",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -481.51
+    ],
+    [
+     -491.75,
+     -484.61
+    ]
+   ]
+  },
+  {
+   "id": "way/754537556",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -457.21,
+     -364.1
+    ],
+    [
+     -447.44,
+     -365.54
+    ]
+   ]
+  },
+  {
+   "id": "way/754537558",
+   "class": "tertiary_link",
+   "name": "",
+   "centreline": [
+    [
+     -417.12,
+     -87.86
+    ],
+    [
+     -420.27,
+     -90.28
+    ],
+    [
+     -424.13,
+     -91.14
+    ],
+    [
+     -428.0,
+     -90.27
+    ],
+    [
+     -431.14,
+     -87.85
+    ],
+    [
+     -432.98,
+     -84.3
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,84 @@
+{
+ "id": "mut_t-179_140",
+ "builder": "osm",
+ "name": "Mut tile -179,140",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 28.96042718,
+  "lat": 25.50757583
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mut tile -179,140",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -179,
+   140
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/410113252",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -298.26
+    ],
+    [
+     467.65,
+     -293.92
+    ]
+   ]
+  },
+  {
+   "id": "way/752868817",
+   "class": "trunk",
+   "name": "طريق الفرافرة, الواحات الداخلة",
+   "centreline": [
+    [
+     493.36,
+     -512.0
+    ],
+    [
+     512.0,
+     -464.35
+    ]
+   ]
+  },
+  {
+   "id": "way/752868818",
+   "class": "trunk",
+   "name": "طريق الفرافرة, الواحات الداخلة",
+   "centreline": [
+    [
+     512.0,
+     -490.99
+    ],
+    [
+     503.6,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

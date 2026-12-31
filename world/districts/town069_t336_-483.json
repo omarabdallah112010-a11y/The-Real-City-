@@ -1,0 +1,102 @@
+{
+ "id": "town069_t336_-483",
+ "builder": "osm",
+ "name": "town069 tile 336,-483",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.26787817,
+  "lat": 31.23839616
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town069 tile 336,-483",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town069",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   336,
+   -483
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/41314982",
+   "class": "primary",
+   "name": "Philadelphi Corridor",
+   "centreline": [
+    [
+     -493.87,
+     512.0
+    ],
+    [
+     -512.0,
+     455.39
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1537959109",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -472.33,
+     500.49
+    ],
+    [
+     -471.11,
+     503.48
+    ],
+    [
+     -475.82,
+     505.06
+    ],
+    [
+     -477.07,
+     501.83
+    ]
+   ]
+  },
+  {
+   "id": "way/1537959110",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -464.74,
+     485.15
+    ],
+    [
+     -463.92,
+     489.16
+    ],
+    [
+     -466.88,
+     489.85
+    ],
+    [
+     -468.49,
+     486.25
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,80 @@
+{
+ "id": "siwa_oasis_t-514_-259",
+ "builder": "osm",
+ "name": "Siwa Oasis tile -514,-259",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.50800761,
+  "lat": 29.17787649
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Siwa Oasis tile -514,-259",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, siwa_oasis",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -514,
+   -259
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/1127376534",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     364.24,
+     -50.61
+    ],
+    [
+     443.13,
+     -51.13
+    ],
+    [
+     483.84,
+     -52.43
+    ],
+    [
+     512.0,
+     -52.36
+    ]
+   ]
+  },
+  {
+   "id": "way/1127376537",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     363.51,
+     -179.69
+    ],
+    [
+     440.4,
+     -180.95
+    ],
+    [
+     512.0,
+     -180.83
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

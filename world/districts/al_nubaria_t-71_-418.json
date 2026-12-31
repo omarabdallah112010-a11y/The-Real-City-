@@ -1,0 +1,101 @@
+{
+ "id": "al_nubaria_t-71_-418",
+ "builder": "osm",
+ "name": "Al Nubaria tile -71,-418",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.07344603,
+  "lat": 30.6404775
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Nubaria tile -71,-418",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_nubaria",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -71,
+   -418
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/417359447",
+   "class": "tertiary",
+   "name": "طريق عبد الرقيب اليشع",
+   "centreline": [
+    [
+     512.0,
+     226.64
+    ],
+    [
+     410.81,
+     119.82
+    ],
+    [
+     400.28,
+     107.94
+    ],
+    [
+     139.3,
+     -172.13
+    ],
+    [
+     -180.04,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/750892287",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -49.64,
+     -512.0
+    ],
+    [
+     -48.94,
+     -511.48
+    ],
+    [
+     -46.59,
+     -510.39
+    ],
+    [
+     -43.12,
+     -509.68
+    ],
+    [
+     -39.56,
+     -509.89
+    ],
+    [
+     -36.2,
+     -511.03
+    ],
+    [
+     -34.77,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

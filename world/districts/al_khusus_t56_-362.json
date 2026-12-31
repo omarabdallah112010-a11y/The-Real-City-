@@ -1,0 +1,103 @@
+{
+ "id": "al_khusus_t56_-362",
+ "builder": "osm",
+ "name": "Al Khusus tile 56,-362",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.38227375,
+  "lat": 30.12534759
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Khusus tile 56,-362",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_khusus",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   56,
+   -362
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 3
+ },
+ "roads": [
+  {
+   "id": "way/30615440",
+   "class": "tertiary",
+   "name": "محور طه حسين",
+   "centreline": [
+    [
+     -512.0,
+     -473.27
+    ],
+    [
+     -505.67,
+     -475.29
+    ],
+    [
+     -464.28,
+     -487.98
+    ],
+    [
+     -423.51,
+     -500.75
+    ],
+    [
+     -421.13,
+     -501.46
+    ],
+    [
+     -387.46,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/245044907",
+   "class": "tertiary",
+   "name": "محور طه حسين",
+   "centreline": [
+    [
+     -455.56,
+     -512.0
+    ],
+    [
+     -460.12,
+     -510.52
+    ],
+    [
+     -512.0,
+     -493.23
+    ]
+   ]
+  },
+  {
+   "id": "way/671739189",
+   "class": "tertiary",
+   "name": "شارع البباوى",
+   "centreline": [
+    [
+     -459.4,
+     -512.0
+    ],
+    [
+     -460.12,
+     -510.52
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

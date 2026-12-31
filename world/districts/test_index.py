@@ -64,7 +64,27 @@ def run(files):
 
 
 def by_id(index):
-    return {entry["id"]: entry for entry in index["districts"]}
+    """Every district in the index, from the manifest and the area files it lists.
+
+    The index is one file per area since the country got too big to load at once,
+    and index.json became a manifest of those files. A test that read a flat
+    "districts" key would pass against the old format and fail against the world
+    it is meant to check, so it reads whichever shape the generator wrote and
+    follows the manifest to the area files.
+    """
+    if "districts" in index:
+        return {entry["id"]: entry for entry in index["districts"]}
+    entries = []
+    for region in index["regions"]:
+        path = region["file"]
+        if path.startswith("res://"):
+            path = path[len("res://"):]
+        with open(path) as handle:
+            area = json.load(handle)
+        check(len(area["districts"]) == region["districts"],
+              "the manifest's district count for %s matches the area file" % region["area"])
+        entries.extend(area["districts"])
+    return {entry["id"]: entry for entry in entries}
 
 
 def test_single_tile():
@@ -75,7 +95,7 @@ def test_single_tile():
         print(out)
         return
     entry = by_id(index)["one"]
-    check(index["format"] == "the-real-city/districts/4", "the index is format 4")
+    check(index["format"] == "the-real-city/districts/5", "the index manifest is format 5")
     check(len(entry["tiles"]) == 1, "a 1000 m district covers one tile")
     check(entry["home_tile"] == entry["tiles"][0], "its home tile is the tile it covers")
     # The anchor is stored to six decimal degrees, so projecting it back and

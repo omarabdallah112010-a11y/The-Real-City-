@@ -1,0 +1,295 @@
+{
+ "id": "town020_t76_-379",
+ "builder": "osm",
+ "name": "town020 tile 76,-379",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.58838835,
+  "lat": 30.28172631
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town020 tile 76,-379",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town020",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   76,
+   -379
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2,
+  "unclassified": 1,
+  "construction": 2
+ },
+ "roads": [
+  {
+   "id": "way/702162484",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -49.47,
+     512.0
+    ],
+    [
+     -65.0,
+     500.06
+    ],
+    [
+     -92.48,
+     479.82
+    ],
+    [
+     -120.4,
+     459.64
+    ],
+    [
+     -157.18,
+     434.05
+    ],
+    [
+     -194.5,
+     409.2
+    ],
+    [
+     -232.33,
+     385.12
+    ],
+    [
+     -276.02,
+     358.07
+    ],
+    [
+     -320.08,
+     331.61
+    ],
+    [
+     -364.51,
+     305.73
+    ],
+    [
+     -409.3,
+     280.43
+    ],
+    [
+     -452.52,
+     256.96
+    ],
+    [
+     -496.15,
+     234.17
+    ],
+    [
+     -512.0,
+     226.22
+    ]
+   ]
+  },
+  {
+   "id": "way/761909699",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -176.43,
+     503.54
+    ],
+    [
+     -373.17,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1151431002",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     247.17
+    ],
+    [
+     -477.82,
+     264.61
+    ],
+    [
+     -439.68,
+     285.07
+    ],
+    [
+     -402.05,
+     305.95
+    ],
+    [
+     -364.73,
+     327.36
+    ],
+    [
+     -327.74,
+     349.28
+    ],
+    [
+     -204.62,
+     425.85
+    ],
+    [
+     -172.06,
+     447.58
+    ],
+    [
+     -139.9,
+     469.85
+    ],
+    [
+     -108.14,
+     492.65
+    ],
+    [
+     -82.24,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1151431003",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -23.09,
+     512.0
+    ],
+    [
+     -27.54,
+     508.43
+    ],
+    [
+     -54.84,
+     487.44
+    ],
+    [
+     -82.53,
+     467.05
+    ],
+    [
+     -110.62,
+     446.74
+    ],
+    [
+     -151.92,
+     416.58
+    ],
+    [
+     -189.52,
+     391.55
+    ],
+    [
+     -227.86,
+     366.28
+    ],
+    [
+     -271.73,
+     339.12
+    ],
+    [
+     -315.99,
+     312.54
+    ],
+    [
+     -353.32,
+     290.48
+    ],
+    [
+     -370.18,
+     281.17
+    ],
+    [
+     -409.83,
+     259.29
+    ],
+    [
+     -459.93,
+     232.47
+    ],
+    [
+     -512.0,
+     207.35
+    ]
+   ]
+  },
+  {
+   "id": "way/1151431004",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     266.2
+    ],
+    [
+     -488.69,
+     278.14
+    ],
+    [
+     -453.38,
+     297.09
+    ],
+    [
+     -418.48,
+     316.72
+    ],
+    [
+     -383.97,
+     337.0
+    ],
+    [
+     -339.23,
+     364.29
+    ],
+    [
+     -295.61,
+     390.5
+    ],
+    [
+     -252.34,
+     417.28
+    ],
+    [
+     -215.02,
+     441.04
+    ],
+    [
+     -178.35,
+     465.45
+    ],
+    [
+     -142.17,
+     490.62
+    ],
+    [
+     -125.36,
+     502.78
+    ],
+    [
+     -112.77,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

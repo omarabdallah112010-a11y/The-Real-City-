@@ -1,0 +1,166 @@
+{
+ "id": "town019_t568_505",
+ "builder": "osm",
+ "name": "town019 tile 568,505",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 36.65880754,
+  "lat": 22.15003263
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town019 tile 568,505",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town019",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   568,
+   505
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/668057060",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     463.3,
+     -512.0
+    ],
+    [
+     512.0,
+     -302.09
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1062071382",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     490.04,
+     -507.93
+    ],
+    [
+     489.01,
+     -512.0
+    ],
+    [
+     496.23,
+     -512.0
+    ],
+    [
+     496.8,
+     -509.77
+    ]
+   ]
+  },
+  {
+   "id": "way/1062071387",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     507.8,
+     -438.42
+    ],
+    [
+     505.6,
+     -447.08
+    ],
+    [
+     512.0,
+     -448.83
+    ],
+    [
+     512.0,
+     -439.57
+    ]
+   ]
+  },
+  {
+   "id": "way/1062071388",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     504.11,
+     -453.56
+    ],
+    [
+     501.9,
+     -462.23
+    ],
+    [
+     510.77,
+     -464.66
+    ],
+    [
+     511.71,
+     -460.94
+    ],
+    [
+     509.59,
+     -460.36
+    ],
+    [
+     510.87,
+     -455.4
+    ]
+   ]
+  },
+  {
+   "id": "way/1062071389",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     493.21,
+     -492.96
+    ],
+    [
+     491.0,
+     -501.64
+    ],
+    [
+     499.87,
+     -504.06
+    ],
+    [
+     500.8,
+     -500.34
+    ],
+    [
+     498.69,
+     -499.77
+    ],
+    [
+     499.97,
+     -494.81
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

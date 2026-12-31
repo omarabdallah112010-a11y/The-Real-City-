@@ -1,0 +1,129 @@
+{
+ "id": "new_damietta_t86_-501",
+ "builder": "osm",
+ "name": "New Damietta tile 86,-501",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.69144565,
+  "lat": 31.40397363
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, New Damietta tile 86,-501",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, new_damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   86,
+   -501
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/585326813",
+   "class": "secondary",
+   "name": "طريق جمصه السريع",
+   "centreline": [
+    [
+     512.0,
+     348.74
+    ],
+    [
+     499.89,
+     348.59
+    ],
+    [
+     479.35,
+     349.35
+    ],
+    [
+     458.87,
+     351.12
+    ],
+    [
+     423.77,
+     355.86
+    ],
+    [
+     405.3,
+     358.94
+    ],
+    [
+     386.87,
+     361.77
+    ],
+    [
+     273.15,
+     376.5
+    ],
+    [
+     92.15,
+     401.59
+    ],
+    [
+     67.63,
+     404.76
+    ],
+    [
+     42.77,
+     405.93
+    ],
+    [
+     18.01,
+     404.1
+    ],
+    [
+     -5.72,
+     399.89
+    ],
+    [
+     -93.96,
+     382.5
+    ],
+    [
+     -143.29,
+     373.34
+    ],
+    [
+     -192.71,
+     364.65
+    ],
+    [
+     -247.13,
+     355.46
+    ],
+    [
+     -290.31,
+     346.43
+    ],
+    [
+     -350.28,
+     334.07
+    ],
+    [
+     -410.71,
+     323.12
+    ],
+    [
+     -512.0,
+     305.2
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

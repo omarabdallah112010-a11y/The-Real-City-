@@ -1,0 +1,53 @@
+{
+ "id": "fifteenth_of_may_t54_-333",
+ "builder": "osm",
+ "name": "Fifteenth Of May tile 54,-333",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.36166229,
+  "lat": 29.85858388
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fifteenth Of May tile 54,-333",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fifteenth_of_may",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   54,
+   -333
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/679665369",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     396.45
+    ],
+    [
+     501.79,
+     388.58
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

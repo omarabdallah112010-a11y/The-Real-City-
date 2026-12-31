@@ -1,0 +1,177 @@
+{
+ "id": "kafr_al_zahayra_t74_-472",
+ "builder": "osm",
+ "name": "Kafr al Zahayra tile 74,-472",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.56777689,
+  "lat": 31.13720992
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafr al Zahayra tile 74,-472",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafr_al_zahayra",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   74,
+   -472
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/671425836",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -318.19,
+     512.0
+    ],
+    [
+     -286.84,
+     479.11
+    ],
+    [
+     -244.19,
+     432.6
+    ],
+    [
+     -175.97,
+     360.52
+    ],
+    [
+     -124.53,
+     306.6
+    ],
+    [
+     -57.1,
+     235.54
+    ],
+    [
+     -8.86,
+     183.41
+    ],
+    [
+     27.65,
+     147.63
+    ],
+    [
+     63.62,
+     109.81
+    ],
+    [
+     84.68,
+     88.59
+    ],
+    [
+     117.2,
+     62.02
+    ],
+    [
+     140.11,
+     44.64
+    ],
+    [
+     154.78,
+     36.2
+    ],
+    [
+     168.37,
+     31.61
+    ],
+    [
+     200.08,
+     22.4
+    ],
+    [
+     240.59,
+     14.49
+    ],
+    [
+     295.49,
+     6.56
+    ],
+    [
+     385.04,
+     -4.94
+    ],
+    [
+     469.79,
+     -21.04
+    ],
+    [
+     512.0,
+     -22.37
+    ]
+   ]
+  },
+  {
+   "id": "way/671505101",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -289.46,
+     512.0
+    ],
+    [
+     -234.86,
+     454.06
+    ],
+    [
+     -181.56,
+     398.09
+    ],
+    [
+     -92.33,
+     307.73
+    ],
+    [
+     83.06,
+     128.33
+    ],
+    [
+     137.26,
+     74.32
+    ],
+    [
+     184.57,
+     50.36
+    ],
+    [
+     226.55,
+     41.19
+    ],
+    [
+     334.43,
+     25.39
+    ],
+    [
+     488.55,
+     -0.09
+    ],
+    [
+     512.0,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

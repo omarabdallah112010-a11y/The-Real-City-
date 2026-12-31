@@ -1,0 +1,181 @@
+{
+ "id": "new_damietta_t85_-506",
+ "builder": "osm",
+ "name": "New Damietta tile 85,-506",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.68113992,
+  "lat": 31.44996737
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, New Damietta tile 85,-506",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, new_damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   85,
+   -506
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "footway": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/97362953",
+   "class": "tertiary",
+   "name": "شارع 50",
+   "centreline": [
+    [
+     -446.92,
+     330.04
+    ],
+    [
+     -444.68,
+     338.59
+    ],
+    [
+     -424.62,
+     414.9
+    ],
+    [
+     -405.8,
+     486.47
+    ],
+    [
+     -402.99,
+     497.16
+    ],
+    [
+     -399.09,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/794696369",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -474.34,
+     504.15
+    ],
+    [
+     -509.18,
+     511.37
+    ],
+    [
+     -512.0,
+     511.41
+    ]
+   ]
+  },
+  {
+   "id": "way/800658808",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     -512.0,
+     -121.16
+    ],
+    [
+     -492.53,
+     -125.87
+    ],
+    [
+     -452.57,
+     -136.95
+    ],
+    [
+     -394.21,
+     -152.22
+    ],
+    [
+     -330.62,
+     -169.52
+    ],
+    [
+     -292.51,
+     -179.45
+    ],
+    [
+     -255.33,
+     -188.62
+    ],
+    [
+     -220.94,
+     -197.54
+    ],
+    [
+     -119.94,
+     -221.61
+    ],
+    [
+     131.64,
+     -283.62
+    ],
+    [
+     221.2,
+     -304.47
+    ],
+    [
+     237.62,
+     -308.15
+    ],
+    [
+     254.13,
+     -311.51
+    ],
+    [
+     270.69,
+     -314.57
+    ],
+    [
+     289.35,
+     -317.71
+    ],
+    [
+     307.94,
+     -321.17
+    ],
+    [
+     334.99,
+     -326.76
+    ],
+    [
+     346.06,
+     -329.36
+    ],
+    [
+     365.55,
+     -334.12
+    ],
+    [
+     465.32,
+     -358.56
+    ],
+    [
+     512.0,
+     -370.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

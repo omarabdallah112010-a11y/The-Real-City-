@@ -1,0 +1,160 @@
+{
+ "id": "al_khusus_t50_-362",
+ "builder": "osm",
+ "name": "Al Khusus tile 50,-362",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.32043937,
+  "lat": 30.12534759
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Khusus tile 50,-362",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_khusus",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   50,
+   -362
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/28846867",
+   "class": "secondary",
+   "name": "شارع احمد عصمت",
+   "centreline": [
+    [
+     512.0,
+     -271.71
+    ],
+    [
+     473.56,
+     -285.5
+    ],
+    [
+     450.27,
+     -294.53
+    ],
+    [
+     435.64,
+     -299.78
+    ],
+    [
+     403.28,
+     -311.5
+    ],
+    [
+     382.01,
+     -318.78
+    ],
+    [
+     312.55,
+     -344.37
+    ],
+    [
+     243.99,
+     -368.64
+    ],
+    [
+     218.78,
+     -377.34
+    ],
+    [
+     174.66,
+     -394.05
+    ],
+    [
+     142.48,
+     -405.67
+    ],
+    [
+     107.84,
+     -418.87
+    ]
+   ]
+  },
+  {
+   "id": "way/30986636",
+   "class": "residential",
+   "name": "شارع شاكر سليمان",
+   "centreline": [
+    [
+     511.81,
+     -408.92
+    ],
+    [
+     512.0,
+     -409.21
+    ]
+   ]
+  },
+  {
+   "id": "way/688086131",
+   "class": "residential",
+   "name": "شارع عفت عفيفي",
+   "centreline": [
+    [
+     512.0,
+     -408.87
+    ],
+    [
+     511.81,
+     -408.92
+    ],
+    [
+     466.22,
+     -419.09
+    ],
+    [
+     457.02,
+     -421.16
+    ],
+    [
+     445.09,
+     -424.04
+    ],
+    [
+     403.72,
+     -433.81
+    ],
+    [
+     366.53,
+     -443.65
+    ],
+    [
+     345.62,
+     -450.6
+    ],
+    [
+     330.44,
+     -456.83
+    ],
+    [
+     269.09,
+     -481.99
+    ],
+    [
+     202.97,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

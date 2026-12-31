@@ -1,0 +1,270 @@
+{
+ "id": "madinaty_t77_-356",
+ "builder": "osm",
+ "name": "Madinaty tile 77,-356",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.59869408,
+  "lat": 30.0701551
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Madinaty tile 77,-356",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinaty",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   77,
+   -356
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "tertiary": 2,
+  "service": 2,
+  "motorway": 2,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/684364865",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     287.87,
+     -512.0
+    ],
+    [
+     512.0,
+     -8.07
+    ]
+   ]
+  },
+  {
+   "id": "way/1151530461",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     182.75
+    ],
+    [
+     62.34,
+     374.81
+    ],
+    [
+     53.89,
+     378.44
+    ],
+    [
+     -110.25,
+     448.77
+    ]
+   ]
+  },
+  {
+   "id": "way/1312814138",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     370.81,
+     262.4
+    ],
+    [
+     389.45,
+     281.42
+    ],
+    [
+     395.35,
+     284.14
+    ],
+    [
+     401.71,
+     285.61
+    ],
+    [
+     408.24,
+     285.75
+    ],
+    [
+     414.66,
+     284.53
+    ],
+    [
+     420.67,
+     282.04
+    ],
+    [
+     491.74,
+     245.09
+    ],
+    [
+     497.63,
+     242.8
+    ],
+    [
+     503.89,
+     241.84
+    ],
+    [
+     510.22,
+     242.26
+    ],
+    [
+     512.0,
+     242.79
+    ]
+   ]
+  },
+  {
+   "id": "way/1312814138",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     421.98
+    ],
+    [
+     487.53,
+     425.15
+    ],
+    [
+     484.14,
+     426.05
+    ],
+    [
+     481.04,
+     427.67
+    ],
+    [
+     478.38,
+     429.89
+    ],
+    [
+     476.46,
+     432.33
+    ],
+    [
+     475.08,
+     435.09
+    ],
+    [
+     474.29,
+     438.06
+    ],
+    [
+     474.12,
+     441.13
+    ],
+    [
+     476.24,
+     473.94
+    ]
+   ]
+  },
+  {
+   "id": "way/1408807304",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -102.33,
+     465.26
+    ],
+    [
+     370.81,
+     262.4
+    ],
+    [
+     512.0,
+     200.46
+    ]
+   ]
+  },
+  {
+   "id": "way/1561127758",
+   "class": "motorway",
+   "name": "الطريق الدائري الأوسطى",
+   "centreline": [
+    [
+     326.34,
+     -512.0
+    ],
+    [
+     367.24,
+     -419.85
+    ],
+    [
+     431.74,
+     -275.4
+    ],
+    [
+     482.38,
+     -162.76
+    ],
+    [
+     512.0,
+     -97.24
+    ]
+   ]
+  },
+  {
+   "id": "way/1561127759",
+   "class": "motorway",
+   "name": "الطريق الدائري الأوسطى",
+   "centreline": [
+    [
+     512.0,
+     -137.57
+    ],
+    [
+     448.97,
+     -278.74
+    ],
+    [
+     344.84,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1561127760",
+   "class": "trunk",
+   "name": "الطريق الدائري الأوسطى الجانبي",
+   "centreline": [
+    [
+     512.0,
+     -191.31
+    ],
+    [
+     472.55,
+     -280.74
+    ],
+    [
+     381.4,
+     -486.92
+    ],
+    [
+     369.85,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

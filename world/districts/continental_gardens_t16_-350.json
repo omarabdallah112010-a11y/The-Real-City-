@@ -1,0 +1,92 @@
+{
+ "id": "continental_gardens_t16_-350",
+ "builder": "osm",
+ "name": "Continental Gardens tile 16,-350",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.97004455,
+  "lat": 30.0149626
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Continental Gardens tile 16,-350",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, continental_gardens",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   16,
+   -350
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/44349125",
+   "class": "tertiary",
+   "name": "شارع الصفا",
+   "centreline": [
+    [
+     512.0,
+     -203.81
+    ],
+    [
+     509.17,
+     -204.88
+    ],
+    [
+     500.95,
+     -207.62
+    ],
+    [
+     486.02,
+     -212.88
+    ]
+   ]
+  },
+  {
+   "id": "way/909257740",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     461.78,
+     -347.82
+    ],
+    [
+     512.0,
+     -381.15
+    ]
+   ]
+  },
+  {
+   "id": "way/909257740",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -371.35
+    ],
+    [
+     466.61,
+     -340.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

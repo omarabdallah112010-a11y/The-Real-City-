@@ -1,0 +1,117 @@
+{
+ "id": "el_alamein_t-177_-437",
+ "builder": "osm",
+ "name": "El Alamein tile -177,-437",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 28.98103864,
+  "lat": 30.81525372
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, El Alamein tile -177,-437",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, el_alamein",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -177,
+   -437
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/199298097",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -434.62,
+     -512.0
+    ],
+    [
+     -416.91,
+     -476.76
+    ],
+    [
+     -409.9,
+     -462.15
+    ],
+    [
+     -399.6,
+     -448.78
+    ],
+    [
+     -393.47,
+     -442.97
+    ],
+    [
+     -384.66,
+     -436.41
+    ],
+    [
+     -372.04,
+     -429.71
+    ],
+    [
+     -362.89,
+     -426.03
+    ],
+    [
+     -356.43,
+     -423.41
+    ],
+    [
+     -326.76,
+     -415.25
+    ],
+    [
+     -277.55,
+     -401.72
+    ],
+    [
+     -226.36,
+     -387.62
+    ],
+    [
+     -187.16,
+     -376.79
+    ],
+    [
+     -12.02,
+     -327.44
+    ],
+    [
+     103.9,
+     -294.44
+    ],
+    [
+     127.49,
+     -287.72
+    ],
+    [
+     251.5,
+     -252.43
+    ],
+    [
+     270.77,
+     -247.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,392 @@
+{
+ "id": "al_nubaria_t-72_-424",
+ "builder": "osm",
+ "name": "Al Nubaria tile -72,-424",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.0631403,
+  "lat": 30.69566999
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Nubaria tile -72,-424",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_nubaria",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -72,
+   -424
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "unclassified": 1,
+  "track": 7
+ },
+ "roads": [
+  {
+   "id": "way/250259430",
+   "class": "primary",
+   "name": "طريق القاهرة, الاسكندرية الصحراوي الجانبي",
+   "centreline": [
+    [
+     -349.97,
+     512.0
+    ],
+    [
+     -383.8,
+     476.38
+    ],
+    [
+     -491.73,
+     359.94
+    ],
+    [
+     -512.0,
+     338.18
+    ]
+   ]
+  },
+  {
+   "id": "way/416812323",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     222.72,
+     94.91
+    ],
+    [
+     241.24,
+     115.26
+    ],
+    [
+     333.12,
+     211.28
+    ],
+    [
+     464.37,
+     351.21
+    ],
+    [
+     512.0,
+     401.72
+    ]
+   ]
+  },
+  {
+   "id": "way/668422020",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     511.37,
+     512.0
+    ],
+    [
+     509.28,
+     509.12
+    ],
+    [
+     506.62,
+     503.99
+    ],
+    [
+     503.95,
+     498.33
+    ],
+    [
+     495.15,
+     484.08
+    ],
+    [
+     492.16,
+     479.72
+    ],
+    [
+     487.43,
+     473.5
+    ],
+    [
+     476.16,
+     462.9
+    ],
+    [
+     473.84,
+     461.43
+    ],
+    [
+     470.37,
+     460.34
+    ],
+    [
+     467.3,
+     460.27
+    ],
+    [
+     461.85,
+     461.62
+    ],
+    [
+     457.05,
+     464.31
+    ],
+    [
+     448.65,
+     471.25
+    ],
+    [
+     401.42,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/668422023",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     232.71,
+     512.0
+    ],
+    [
+     396.28,
+     367.39
+    ]
+   ]
+  },
+  {
+   "id": "way/668422026",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     68.71,
+     512.0
+    ],
+    [
+     309.14,
+     298.84
+    ]
+   ]
+  },
+  {
+   "id": "way/668422027",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     17.55,
+     512.0
+    ],
+    [
+     -32.17,
+     462.11
+    ],
+    [
+     -33.33,
+     459.58
+    ],
+    [
+     -33.39,
+     456.33
+    ],
+    [
+     -32.46,
+     454.02
+    ],
+    [
+     -30.53,
+     451.87
+    ],
+    [
+     94.45,
+     339.91
+    ],
+    [
+     245.97,
+     204.09
+    ]
+   ]
+  },
+  {
+   "id": "way/668422028",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     149.3,
+     147.25
+    ],
+    [
+     -15.36,
+     293.27
+    ],
+    [
+     -171.19,
+     430.99
+    ]
+   ]
+  },
+  {
+   "id": "way/668422031",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -171.19,
+     430.99
+    ],
+    [
+     -172.68,
+     432.25
+    ],
+    [
+     -174.12,
+     432.8
+    ],
+    [
+     -175.92,
+     432.9
+    ],
+    [
+     -177.45,
+     432.35
+    ],
+    [
+     -246.41,
+     358.66
+    ],
+    [
+     -512.0,
+     82.41
+    ]
+   ]
+  },
+  {
+   "id": "way/668422036",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     141.94,
+     178.93
+    ],
+    [
+     182.54,
+     219.32
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/668422024",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     310.74,
+     289.0
+    ],
+    [
+     301.84,
+     279.19
+    ],
+    [
+     306.46,
+     275.3
+    ],
+    [
+     315.36,
+     285.11
+    ]
+   ]
+  },
+  {
+   "id": "way/668422025",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     325.8,
+     305.49
+    ],
+    [
+     316.91,
+     295.69
+    ],
+    [
+     321.52,
+     291.8
+    ],
+    [
+     330.41,
+     301.6
+    ]
+   ]
+  },
+  {
+   "id": "way/668422037",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     188.48,
+     221.04
+    ],
+    [
+     205.93,
+     206.14
+    ],
+    [
+     209.25,
+     209.75
+    ],
+    [
+     191.8,
+     224.64
+    ]
+   ]
+  },
+  {
+   "id": "way/668422041",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     188.94,
+     205.47
+    ],
+    [
+     168.17,
+     183.55
+    ],
+    [
+     176.45,
+     176.05
+    ],
+    [
+     197.69,
+     197.61
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

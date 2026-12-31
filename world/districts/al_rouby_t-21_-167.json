@@ -1,0 +1,157 @@
+{
+ "id": "al_rouby_t-21_-167",
+ "builder": "osm",
+ "name": "Al rouby tile -21,-167",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.58873253,
+  "lat": 28.33159163
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al rouby tile -21,-167",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_rouby",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -21,
+   -167
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/748793297",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -301.91,
+     -189.73
+    ],
+    [
+     -288.38,
+     -177.12
+    ],
+    [
+     -283.98,
+     -171.07
+    ],
+    [
+     -280.78,
+     -165.55
+    ],
+    [
+     -276.66,
+     -159.12
+    ],
+    [
+     -272.13,
+     -153.33
+    ],
+    [
+     -260.8,
+     -140.98
+    ],
+    [
+     -176.85,
+     -53.85
+    ],
+    [
+     -113.02,
+     11.85
+    ],
+    [
+     -104.09,
+     21.83
+    ],
+    [
+     -99.82,
+     28.67
+    ],
+    [
+     -93.69,
+     41.68
+    ],
+    [
+     -91.03,
+     49.56
+    ],
+    [
+     -89.3,
+     57.84
+    ],
+    [
+     -89.03,
+     66.77
+    ],
+    [
+     -88.63,
+     83.99
+    ],
+    [
+     -92.36,
+     119.08
+    ],
+    [
+     -97.96,
+     187.41
+    ],
+    [
+     -104.35,
+     258.63
+    ],
+    [
+     -109.02,
+     306.87
+    ],
+    [
+     -114.22,
+     348.39
+    ],
+    [
+     -115.15,
+     357.33
+    ],
+    [
+     -114.75,
+     366.66
+    ],
+    [
+     -114.75,
+     373.62
+    ],
+    [
+     -116.22,
+     383.61
+    ],
+    [
+     -121.54,
+     437.74
+    ],
+    [
+     -125.55,
+     484.14
+    ],
+    [
+     -128.09,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

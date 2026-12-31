@@ -1,0 +1,65 @@
+{
+ "id": "saint_catherine_t308_-192",
+ "builder": "osm",
+ "name": "Saint Catherine tile 308,-192",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.97931773,
+  "lat": 28.56156034
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Saint Catherine tile 308,-192",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saint_catherine",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   308,
+   -192
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/39865614",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -399.07,
+     512.0
+    ],
+    [
+     -415.98,
+     500.03
+    ],
+    [
+     -443.83,
+     474.72
+    ],
+    [
+     -478.21,
+     452.17
+    ],
+    [
+     -512.0,
+     433.85
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

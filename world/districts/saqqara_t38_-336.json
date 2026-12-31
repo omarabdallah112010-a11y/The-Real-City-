@@ -1,0 +1,162 @@
+{
+ "id": "saqqara_t38_-336",
+ "builder": "osm",
+ "name": "Saqqara tile 38,-336",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.19677061,
+  "lat": 29.88618012
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Saqqara tile 38,-336",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saqqara",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   38,
+   -336
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/254019912",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     183.42,
+     512.0
+    ],
+    [
+     179.86,
+     451.49
+    ],
+    [
+     177.74,
+     403.55
+    ],
+    [
+     181.85,
+     352.47
+    ],
+    [
+     189.49,
+     291.83
+    ],
+    [
+     202.38,
+     262.04
+    ],
+    [
+     222.03,
+     239.58
+    ],
+    [
+     246.6,
+     223.78
+    ],
+    [
+     276.16,
+     217.32
+    ],
+    [
+     294.42,
+     214.75
+    ],
+    [
+     309.03,
+     219.58
+    ],
+    [
+     322.31,
+     233.77
+    ],
+    [
+     324.16,
+     247.19
+    ],
+    [
+     319.99,
+     264.1
+    ],
+    [
+     311.01,
+     282.15
+    ],
+    [
+     310.02,
+     304.41
+    ],
+    [
+     309.02,
+     339.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/254019907",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     278.44,
+     327.34
+    ],
+    [
+     285.03,
+     326.83
+    ],
+    [
+     285.46,
+     332.17
+    ],
+    [
+     278.87,
+     332.67
+    ]
+   ]
+  },
+  {
+   "id": "way/254019908",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     219.51,
+     396.67
+    ],
+    [
+     226.78,
+     396.27
+    ],
+    [
+     227.09,
+     401.51
+    ],
+    [
+     219.82,
+     401.91
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

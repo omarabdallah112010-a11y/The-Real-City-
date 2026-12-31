@@ -1,0 +1,101 @@
+{
+ "id": "new_damietta_t80_-501",
+ "builder": "osm",
+ "name": "New Damietta tile 80,-501",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.62961127,
+  "lat": 31.40397363
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, New Damietta tile 80,-501",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, new_damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   80,
+   -501
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/585326813",
+   "class": "secondary",
+   "name": "طريق جمصه السريع",
+   "centreline": [
+    [
+     512.0,
+     261.08
+    ],
+    [
+     472.65,
+     260.61
+    ],
+    [
+     370.84,
+     258.51
+    ],
+    [
+     276.83,
+     257.5
+    ],
+    [
+     172.42,
+     256.92
+    ],
+    [
+     57.19,
+     255.39
+    ],
+    [
+     -172.24,
+     254.84
+    ],
+    [
+     -512.0,
+     252.34
+    ]
+   ]
+  },
+  {
+   "id": "way/715745022",
+   "class": "unclassified",
+   "name": "طريق جمصه السريع",
+   "centreline": [
+    [
+     512.0,
+     302.81
+    ],
+    [
+     432.47,
+     302.4
+    ],
+    [
+     218.4,
+     298.6
+    ],
+    [
+     20.91,
+     296.31
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

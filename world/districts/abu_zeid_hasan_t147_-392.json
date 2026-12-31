@@ -1,0 +1,109 @@
+{
+ "id": "abu_zeid_hasan_t147_-392",
+ "builder": "osm",
+ "name": "Abu Zeid Hasan tile 147,-392",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.32009519,
+  "lat": 30.40131004
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Zeid Hasan tile 147,-392",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_zeid_hasan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   147,
+   -392
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/34422508",
+   "class": "secondary",
+   "name": "طريق بورسعيد, قناه السويس",
+   "centreline": [
+    [
+     -418.94,
+     -512.0
+    ],
+    [
+     -421.62,
+     -510.55
+    ],
+    [
+     -512.0,
+     -458.91
+    ]
+   ]
+  },
+  {
+   "id": "way/766479507",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -372.14,
+     -182.84
+    ],
+    [
+     -425.58,
+     -140.74
+    ],
+    [
+     -436.17,
+     -132.55
+    ],
+    [
+     -446.56,
+     -125.41
+    ],
+    [
+     -452.1,
+     -122.19
+    ],
+    [
+     -461.69,
+     -120.64
+    ],
+    [
+     -469.42,
+     -121.03
+    ],
+    [
+     -478.62,
+     -122.84
+    ],
+    [
+     -492.86,
+     -127.28
+    ],
+    [
+     -510.46,
+     -137.25
+    ],
+    [
+     -512.0,
+     -137.95
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

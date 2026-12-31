@@ -1,0 +1,180 @@
+{
+ "id": "kafr_al_zahayra_t69_-472",
+ "builder": "osm",
+ "name": "Kafr al Zahayra tile 69,-472",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.51624824,
+  "lat": 31.13720992
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafr al Zahayra tile 69,-472",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafr_al_zahayra",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   69,
+   -472
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 6,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/674934405",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     494.65,
+     -249.13
+    ],
+    [
+     507.31,
+     -257.57
+    ],
+    [
+     512.0,
+     -260.21
+    ]
+   ]
+  },
+  {
+   "id": "way/685629308",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     503.84,
+     -229.07
+    ],
+    [
+     507.37,
+     -230.86
+    ],
+    [
+     511.9,
+     -233.8
+    ],
+    [
+     512.0,
+     -233.87
+    ]
+   ]
+  },
+  {
+   "id": "way/685939323",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     474.27,
+     -512.0
+    ],
+    [
+     481.26,
+     -439.33
+    ],
+    [
+     490.18,
+     -310.79
+    ],
+    [
+     494.65,
+     -249.13
+    ]
+   ]
+  },
+  {
+   "id": "way/685939324",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     502.58,
+     -231.89
+    ],
+    [
+     503.84,
+     -229.07
+    ]
+   ]
+  },
+  {
+   "id": "way/685939325",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     497.24,
+     -243.32
+    ],
+    [
+     502.58,
+     -231.89
+    ]
+   ]
+  },
+  {
+   "id": "way/685940590",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     241.37
+    ],
+    [
+     407.63,
+     238.62
+    ],
+    [
+     372.58,
+     237.73
+    ],
+    [
+     36.65,
+     227.63
+    ],
+    [
+     -216.0,
+     216.9
+    ],
+    [
+     -328.73,
+     214.2
+    ]
+   ]
+  },
+  {
+   "id": "way/685941101",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     503.84,
+     -229.07
+    ],
+    [
+     512.0,
+     -220.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

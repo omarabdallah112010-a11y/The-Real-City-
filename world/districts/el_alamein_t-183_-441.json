@@ -1,0 +1,149 @@
+{
+ "id": "el_alamein_t-183_-441",
+ "builder": "osm",
+ "name": "El Alamein tile -183,-441",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 28.91920426,
+  "lat": 30.85204872
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, El Alamein tile -183,-441",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, el_alamein",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -183,
+   -441
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/1213005140",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -363.11,
+     512.0
+    ],
+    [
+     -336.31,
+     445.63
+    ],
+    [
+     -320.23,
+     407.51
+    ],
+    [
+     -313.27,
+     390.68
+    ]
+   ]
+  },
+  {
+   "id": "way/1530021335",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     235.66,
+     512.0
+    ],
+    [
+     226.83,
+     511.03
+    ],
+    [
+     198.38,
+     507.63
+    ],
+    [
+     170.04,
+     503.47
+    ],
+    [
+     141.83,
+     498.54
+    ],
+    [
+     118.92,
+     493.96
+    ],
+    [
+     96.12,
+     488.75
+    ],
+    [
+     73.44,
+     483.31
+    ],
+    [
+     51.11,
+     477.62
+    ],
+    [
+     28.92,
+     471.43
+    ],
+    [
+     6.89,
+     464.74
+    ],
+    [
+     -14.97,
+     457.55
+    ],
+    [
+     -36.64,
+     449.87
+    ],
+    [
+     -58.53,
+     441.7
+    ],
+    [
+     -89.92,
+     429.42
+    ],
+    [
+     -100.58,
+     425.19
+    ],
+    [
+     -111.16,
+     420.91
+    ],
+    [
+     -121.68,
+     416.46
+    ],
+    [
+     -132.11,
+     411.8
+    ],
+    [
+     -146.4,
+     405.1
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,155 @@
+{
+ "id": "town017_t-77_-485",
+ "builder": "osm",
+ "name": "town017 tile -77,-485",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.01161165,
+  "lat": 31.25679365
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town017 tile -77,-485",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town017",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -77,
+   -485
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3,
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/742136736",
+   "class": "residential",
+   "name": "شارع مسجد الفردوس",
+   "centreline": [
+    [
+     357.69,
+     -512.0
+    ],
+    [
+     357.69,
+     -512.0
+    ],
+    [
+     359.86,
+     -508.97
+    ],
+    [
+     362.92,
+     -506.89
+    ],
+    [
+     366.61,
+     -506.21
+    ],
+    [
+     370.27,
+     -507.05
+    ],
+    [
+     379.74,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/742136739",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     488.56,
+     -512.0
+    ],
+    [
+     490.65,
+     -510.84
+    ],
+    [
+     494.56,
+     -509.99
+    ],
+    [
+     496.75,
+     -510.29
+    ],
+    [
+     498.9,
+     -509.85
+    ],
+    [
+     500.76,
+     -508.71
+    ],
+    [
+     508.75,
+     -501.99
+    ]
+   ]
+  },
+  {
+   "id": "way/742136741",
+   "class": "residential",
+   "name": "شارع الجامع",
+   "centreline": [
+    [
+     498.16,
+     -492.37
+    ],
+    [
+     508.75,
+     -501.99
+    ],
+    [
+     512.0,
+     -505.17
+    ]
+   ]
+  },
+  {
+   "id": "way/742630261",
+   "class": "primary",
+   "name": "شارع مصطفى كامل",
+   "centreline": [
+    [
+     512.0,
+     -217.0
+    ],
+    [
+     502.16,
+     -211.37
+    ],
+    [
+     461.38,
+     -189.16
+    ],
+    [
+     425.14,
+     -167.1
+    ],
+    [
+     396.63,
+     -147.78
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

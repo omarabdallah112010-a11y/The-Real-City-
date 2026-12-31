@@ -1,0 +1,126 @@
+{
+ "id": "town044_t322_-468",
+ "builder": "osm",
+ "name": "town044 tile 322,-468",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.12359795,
+  "lat": 31.10041493
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town044 tile 322,-468",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town044",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   322,
+   -468
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/413998139",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     256.41,
+     -305.7
+    ],
+    [
+     252.81,
+     -346.01
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/908259997",
+   "kind": "residential",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     414.02,
+     -309.28
+    ],
+    [
+     425.57,
+     -310.34
+    ],
+    [
+     424.78,
+     -318.33
+    ],
+    [
+     413.22,
+     -317.26
+    ]
+   ]
+  },
+  {
+   "id": "way/908259998",
+   "kind": "residential",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     472.03,
+     -328.34
+    ],
+    [
+     481.33,
+     -328.86
+    ],
+    [
+     480.59,
+     -341.18
+    ],
+    [
+     471.29,
+     -340.67
+    ]
+   ]
+  },
+  {
+   "id": "way/908259999",
+   "kind": "residential",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     504.74,
+     -296.16
+    ],
+    [
+     509.87,
+     -297.85
+    ],
+    [
+     505.98,
+     -308.67
+    ],
+    [
+     500.85,
+     -306.98
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -66,6 +66,14 @@ def clip_segment(a, b, rect):
     return ((a[0] + dx * t0, a[1] + dz * t0), (a[0] + dx * t1, a[1] + dz * t1))
 
 
+def rect_distance(rect, point):
+    """How far a rectangle is from a point, zero when the point is inside it."""
+    min_x, min_z, max_x, max_z = rect
+    dx = max(min_x - point[0], 0.0, point[0] - max_x)
+    dz = max(min_z - point[1], 0.0, point[1] - max_z)
+    return math.hypot(dx, dz)
+
+
 def clip_polygon(points, rect):
     """Sutherland-Hodgman: the polygon clipped to the rectangle.
 
@@ -127,7 +135,16 @@ class Splitter(osmium.SimpleHandler):
         super().__init__()
         # cities: [(name, (x, z) centre or None, radius_m)]
         self.cities = cities
+        self.centres = {name: (centre, radius_m) for name, centre, radius_m in cities}
         self.tiles = {name: {} for name, _, _ in cities}
+        # Tiles a way reached that lie wholly outside the area's circle. A way is
+        # tested against the circles by its centroid, so a fifty-kilometre road
+        # whose middle sits inside a city used to carry every tile it touched into
+        # that city - 562 districts of one road piece each, up to 60 km from the
+        # city they were filed under, and ground no later area could claim without
+        # colliding. Counted per area and reported, because a dropped tile that is
+        # not counted is a tile that went missing.
+        self.outside = {name: set() for name, _, _ in cities}
         # What the pass kept, counted where it is kept rather than where it is
         # written. A writer that loses elements cannot be trusted to report how
         # many it wrote, so the two counts come from different places and are
@@ -179,33 +196,45 @@ class Splitter(osmium.SimpleHandler):
 
     def _split_into(self, name, w, tags, world, closed, tx0, tx1, tz0, tz1):
         pieces = 0
+        centre, radius_m = self.centres[name]
+
+        def emit(tile, points, outside):
+            """Write a piece, or count it as ground this area does not own."""
+            nonlocal pieces
+            if outside:
+                # The tile lies wholly outside the circle: a way long enough to
+                # reach it passed through the circle somewhere else, and this
+                # piece of it is not this area's ground. Counted only when there
+                # is a piece to lose - the bounding box of a long way visits
+                # hundreds of tiles it never touches.
+                self.outside[name].add(tile)
+                return
+            self._emit(name, tile, w, tags, points, closed)
+            pieces += 1
+
         for tx in range(tx0, tx1 + 1):
             for tz in range(tz0, tz1 + 1):
                 tile = (tx, tz)
                 rect = tile_rect(tile)
+                outside = centre is not None and rect_distance(rect, centre) > radius_m
                 if "building" in tags:
                     clipped = clip_polygon(world, rect)
                     if len(clipped) < 3:
                         continue
-                    out = clipped
-                else:
-                    out = []
-                    for i in range(len(world) - 1):
-                        piece = clip_segment(world[i], world[i + 1], rect)
-                        if piece is not None:
-                            if out and out[-1] == piece[0]:
-                                out.append(piece[1])
-                            else:
-                                if len(out) > 1:
-                                    self._emit(name, tile, w, tags, out, closed)
-                                    pieces += 1
-                                out = [piece[0], piece[1]]
-                    if len(out) > 1:
-                        self._emit(name, tile, w, tags, out, closed)
-                        pieces += 1
+                    emit(tile, clipped, outside)
                     continue
-                self._emit(name, tile, w, tags, out, closed)
-                pieces += 1
+                out = []
+                for i in range(len(world) - 1):
+                    piece = clip_segment(world[i], world[i + 1], rect)
+                    if piece is not None:
+                        if out and out[-1] == piece[0]:
+                            out.append(piece[1])
+                        else:
+                            if len(out) > 1:
+                                emit(tile, out, outside)
+                            out = [piece[0], piece[1]]
+                if len(out) > 1:
+                    emit(tile, out, outside)
         if pieces:
             self.ways += 1
 
@@ -311,6 +340,24 @@ def main():
     kept_elements = sum(splitter.kept.values())
     print("[split] wrote %d cities, %d tiles, %d elements, into %s" % (
         len(totals), written_tiles, written_elements, args.out))
+    dropped = sum(len(tiles) for tiles in splitter.outside.values())
+    print("[split] dropped %d tiles that lay wholly outside the area's circle" % dropped)
+    # The same rule, checked from the other side: a tile that reached the disk must
+    # overlap the circle it was filed under. The drop above and this check are one
+    # rule stated twice, so a future change to either side fails here rather than
+    # quietly filing a road fifty kilometres from the city that owns it.
+    stray = []
+    for name, _centre, _radius in cities:
+        centre, radius_m = splitter.centres[name]
+        if centre is None:
+            continue
+        for tile in splitter.tiles[name]:
+            if rect_distance(tile_rect(tile), centre) > radius_m:
+                stray.append((name, tile))
+    if stray:
+        print("[split] FAIL %d written tiles lie outside their area's circle, first %s" % (
+            len(stray), stray[0]))
+        sys.exit(1)
     # The check that matters: what the pass kept against what reached the disk.
     # A streaming version of this tool lost five sixths of the world and reported
     # success because nothing compared the two numbers. Any future change to how

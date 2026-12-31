@@ -1,0 +1,89 @@
+{
+ "id": "town063_t178_-459",
+ "builder": "osm",
+ "name": "town063 tile 178,-459",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.63957282,
+  "lat": 31.01762619
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town063 tile 178,-459",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town063",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   178,
+   -459
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/412502131",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -437.01,
+     389.49
+    ],
+    [
+     -439.87,
+     374.52
+    ],
+    [
+     -441.07,
+     367.04
+    ],
+    [
+     -440.87,
+     363.97
+    ],
+    [
+     -439.94,
+     361.34
+    ],
+    [
+     -437.4,
+     358.27
+    ],
+    [
+     -435.08,
+     356.99
+    ],
+    [
+     -432.48,
+     356.1
+    ],
+    [
+     -429.35,
+     355.52
+    ],
+    [
+     -425.18,
+     355.23
+    ],
+    [
+     -414.49,
+     354.82
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

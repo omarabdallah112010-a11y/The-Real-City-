@@ -1,0 +1,145 @@
+{
+ "id": "saqqara_t39_-331",
+ "builder": "osm",
+ "name": "Saqqara tile 39,-331",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.20707634,
+  "lat": 29.84018638
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Saqqara tile 39,-331",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saqqara",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   39,
+   -331
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/1014594093",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -49.82
+    ],
+    [
+     505.79,
+     -25.07
+    ]
+   ]
+  },
+  {
+   "id": "way/1187802392",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     289.85,
+     512.0
+    ],
+    [
+     125.51,
+     415.29
+    ],
+    [
+     40.57,
+     365.48
+    ],
+    [
+     -103.15,
+     280.21
+    ],
+    [
+     -115.16,
+     271.65
+    ],
+    [
+     -126.51,
+     262.28
+    ],
+    [
+     -137.12,
+     252.13
+    ],
+    [
+     -146.96,
+     241.26
+    ],
+    [
+     -155.95,
+     229.73
+    ],
+    [
+     -164.07,
+     217.59
+    ],
+    [
+     -171.26,
+     204.93
+    ],
+    [
+     -177.41,
+     191.79
+    ],
+    [
+     -182.53,
+     178.24
+    ],
+    [
+     -186.6,
+     164.36
+    ],
+    [
+     -189.57,
+     150.22
+    ],
+    [
+     -191.45,
+     135.91
+    ],
+    [
+     -192.22,
+     121.5
+    ],
+    [
+     -191.74,
+     92.03
+    ],
+    [
+     -188.08,
+     57.35
+    ],
+    [
+     -148.23,
+     -356.22
+    ],
+    [
+     -133.38,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

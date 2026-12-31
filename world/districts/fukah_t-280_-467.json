@@ -1,0 +1,322 @@
+{
+ "id": "fukah_t-280_-467",
+ "builder": "osm",
+ "name": "Fukah tile -280,-467",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.91954845,
+  "lat": 31.09121618
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fukah tile -280,-467",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fukah",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -280,
+   -467
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "secondary": 3,
+  "footway": 2,
+  "steps": 1,
+  "secondary_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/761774743",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     232.38,
+     497.87
+    ],
+    [
+     234.69,
+     489.24
+    ],
+    [
+     276.88,
+     359.65
+    ],
+    [
+     335.51,
+     174.52
+    ],
+    [
+     357.36,
+     107.28
+    ],
+    [
+     365.62,
+     81.45
+    ],
+    [
+     371.75,
+     62.78
+    ],
+    [
+     380.54,
+     41.82
+    ]
+   ]
+  },
+  {
+   "id": "way/1219775428",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -412.89,
+     512.0
+    ],
+    [
+     -469.97,
+     510.36
+    ],
+    [
+     -512.0,
+     508.78
+    ]
+   ]
+  },
+  {
+   "id": "way/1221354548",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -443.99,
+     512.0
+    ],
+    [
+     -437.78,
+     394.68
+    ]
+   ]
+  },
+  {
+   "id": "way/1221354550",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -417.12,
+     395.88
+    ],
+    [
+     -417.31,
+     404.91
+    ]
+   ]
+  },
+  {
+   "id": "way/1221354551",
+   "class": "steps",
+   "name": "",
+   "centreline": [
+    [
+     -437.78,
+     394.68
+    ],
+    [
+     -417.12,
+     395.88
+    ]
+   ]
+  },
+  {
+   "id": "way/1351224853",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     409.93
+    ],
+    [
+     -418.13,
+     413.24
+    ],
+    [
+     -324.93,
+     416.7
+    ],
+    [
+     -294.12,
+     418.39
+    ],
+    [
+     -263.31,
+     420.46
+    ],
+    [
+     -232.55,
+     422.91
+    ],
+    [
+     -199.88,
+     426.34
+    ],
+    [
+     -177.84,
+     428.52
+    ],
+    [
+     -107.45,
+     437.84
+    ],
+    [
+     -54.74,
+     444.34
+    ],
+    [
+     -26.01,
+     448.04
+    ],
+    [
+     1.5,
+     452.37
+    ],
+    [
+     30.91,
+     457.24
+    ],
+    [
+     78.55,
+     464.86
+    ],
+    [
+     125.9,
+     474.02
+    ],
+    [
+     172.9,
+     484.71
+    ],
+    [
+     232.38,
+     497.87
+    ],
+    [
+     296.04,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1351224860",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     337.83,
+     512.0
+    ],
+    [
+     234.69,
+     489.24
+    ],
+    [
+     174.5,
+     475.9
+    ],
+    [
+     127.34,
+     465.48
+    ],
+    [
+     79.85,
+     456.53
+    ],
+    [
+     32.1,
+     449.06
+    ],
+    [
+     4.04,
+     444.27
+    ],
+    [
+     -24.11,
+     440.05
+    ],
+    [
+     -52.34,
+     436.4
+    ],
+    [
+     -107.86,
+     429.59
+    ],
+    [
+     -177.02,
+     420.34
+    ],
+    [
+     -204.52,
+     416.87
+    ],
+    [
+     -232.37,
+     413.93
+    ],
+    [
+     -263.51,
+     410.96
+    ],
+    [
+     -294.73,
+     408.77
+    ],
+    [
+     -325.99,
+     407.38
+    ],
+    [
+     -417.31,
+     404.91
+    ],
+    [
+     -496.3,
+     401.61
+    ],
+    [
+     -512.0,
+     401.09
+    ]
+   ]
+  },
+  {
+   "id": "way/1351801650",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     -177.02,
+     420.34
+    ],
+    [
+     -177.84,
+     428.52
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,125 @@
+{
+ "id": "al_roda_t90_-487",
+ "builder": "osm",
+ "name": "Al Roda tile 90,-487",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.73266857,
+  "lat": 31.27519115
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Roda tile 90,-487",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_roda",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   90,
+   -487
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/99288209",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     439.69,
+     -512.0
+    ],
+    [
+     512.0,
+     -425.73
+    ]
+   ]
+  },
+  {
+   "id": "way/738502329",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -403.89,
+     447.59
+    ],
+    [
+     -333.75,
+     279.55
+    ],
+    [
+     -286.59,
+     166.75
+    ],
+    [
+     -257.27,
+     97.84
+    ],
+    [
+     -224.23,
+     14.14
+    ],
+    [
+     -172.79,
+     -107.33
+    ],
+    [
+     -88.57,
+     -310.72
+    ],
+    [
+     -59.78,
+     -378.85
+    ],
+    [
+     -24.61,
+     -461.91
+    ],
+    [
+     -6.48,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/738504259",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     401.12,
+     -512.0
+    ],
+    [
+     449.52,
+     -457.71
+    ],
+    [
+     496.68,
+     -400.29
+    ],
+    [
+     512.0,
+     -382.62
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

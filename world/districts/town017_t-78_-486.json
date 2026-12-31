@@ -1,0 +1,204 @@
+{
+ "id": "town017_t-78_-486",
+ "builder": "osm",
+ "name": "town017 tile -78,-486",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.00130592,
+  "lat": 31.2659924
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town017 tile -78,-486",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town017",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -78,
+   -486
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "tertiary": 2,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/251317415",
+   "class": "primary",
+   "name": "شارع جمال عبد الناصر",
+   "centreline": [
+    [
+     46.34,
+     -441.48
+    ],
+    [
+     50.01,
+     -447.94
+    ],
+    [
+     57.31,
+     -460.82
+    ],
+    [
+     58.88,
+     -463.6
+    ],
+    [
+     75.67,
+     -491.8
+    ],
+    [
+     87.6,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/387290868",
+   "class": "primary",
+   "name": "شارع جمال عبد الناصر",
+   "centreline": [
+    [
+     75.85,
+     -512.0
+    ],
+    [
+     51.68,
+     -471.95
+    ],
+    [
+     36.13,
+     -441.11
+    ]
+   ]
+  },
+  {
+   "id": "way/691634514",
+   "class": "tertiary",
+   "name": "شارع المعهد الدينى",
+   "centreline": [
+    [
+     512.0,
+     -458.17
+    ],
+    [
+     510.09,
+     -459.77
+    ],
+    [
+     493.69,
+     -473.2
+    ],
+    [
+     488.3,
+     -478.4
+    ],
+    [
+     484.07,
+     -484.5
+    ],
+    [
+     481.16,
+     -491.26
+    ],
+    [
+     479.41,
+     -499.72
+    ]
+   ]
+  },
+  {
+   "id": "way/691726782",
+   "class": "tertiary",
+   "name": "شارع المعهد الدينى",
+   "centreline": [
+    [
+     455.28,
+     -473.01
+    ],
+    [
+     464.5,
+     -471.98
+    ],
+    [
+     471.45,
+     -470.05
+    ],
+    [
+     477.79,
+     -466.67
+    ],
+    [
+     483.19,
+     -462.04
+    ],
+    [
+     512.0,
+     -436.84
+    ]
+   ]
+  },
+  {
+   "id": "way/744665659",
+   "class": "residential",
+   "name": "شارع مسجد التوبه",
+   "centreline": [
+    [
+     512.0,
+     -461.89
+    ],
+    [
+     510.09,
+     -459.77
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1126175616",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     508.69,
+     -512.0
+    ],
+    [
+     500.71,
+     -502.53
+    ],
+    [
+     503.38,
+     -478.01
+    ],
+    [
+     511.26,
+     -471.25
+    ],
+    [
+     512.0,
+     -471.42
+    ],
+    [
+     512.0,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

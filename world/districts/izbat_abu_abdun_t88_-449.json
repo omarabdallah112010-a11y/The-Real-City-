@@ -1,0 +1,68 @@
+{
+ "id": "izbat_abu_abdun_t88_-449",
+ "builder": "osm",
+ "name": "Izbat Abu Abdun tile 88,-449",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.71205711,
+  "lat": 30.92563871
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Izbat Abu Abdun tile 88,-449",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, izbat_abu_abdun",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   88,
+   -449
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/688360753",
+   "class": "residential",
+   "name": "شارع عبد المنعم صقر",
+   "centreline": [
+    [
+     -459.62,
+     -44.07
+    ],
+    [
+     -512.0,
+     -107.02
+    ]
+   ]
+  },
+  {
+   "id": "way/972208440",
+   "class": "residential",
+   "name": "شارع 1",
+   "centreline": [
+    [
+     -489.91,
+     -512.0
+    ],
+    [
+     -491.63,
+     -509.1
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

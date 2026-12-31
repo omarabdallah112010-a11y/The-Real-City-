@@ -1,0 +1,154 @@
+{
+ "id": "al_lewa_sobeih_t-285_-30",
+ "builder": "osm",
+ "name": "Al-Lewa Sobeih tile -285,-30",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.8680198,
+  "lat": 27.07136308
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al-Lewa Sobeih tile -285,-30",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_lewa_sobeih",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -285,
+   -30
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 4
+ },
+ "roads": [
+  {
+   "id": "way/772424445",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     326.55
+    ],
+    [
+     444.72,
+     339.64
+    ],
+    [
+     300.93,
+     363.85
+    ],
+    [
+     274.45,
+     366.84
+    ],
+    [
+     247.84,
+     368.3
+    ],
+    [
+     221.18,
+     368.23
+    ],
+    [
+     127.77,
+     366.5
+    ],
+    [
+     112.04,
+     366.66
+    ],
+    [
+     96.47,
+     368.89
+    ],
+    [
+     81.33,
+     373.14
+    ],
+    [
+     -206.15,
+     469.24
+    ],
+    [
+     -328.2,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/777019185",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     440.56,
+     446.77
+    ],
+    [
+     441.12,
+     454.37
+    ],
+    [
+     441.38,
+     458.23
+    ],
+    [
+     439.58,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/869040104",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     440.77,
+     431.35
+    ],
+    [
+     440.56,
+     446.77
+    ]
+   ]
+  },
+  {
+   "id": "way/869040105",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     444.72,
+     339.64
+    ],
+    [
+     444.45,
+     419.81
+    ],
+    [
+     443.65,
+     423.4
+    ],
+    [
+     440.77,
+     431.35
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,340 @@
+{
+ "id": "sudr_cape_t183_-304",
+ "builder": "osm",
+ "name": "Sudr Cape tile 183,-304",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.69110147,
+  "lat": 29.59182017
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sudr Cape tile 183,-304",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sudr_cape",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   183,
+   -304
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 2,
+  "path": 2
+ },
+ "roads": [
+  {
+   "id": "way/163743503",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -324.56,
+     -336.97
+    ],
+    [
+     -294.68,
+     -490.86
+    ],
+    [
+     -290.51,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/163743510",
+   "class": "residential",
+   "name": "طريق الكورنيش",
+   "centreline": [
+    [
+     -294.68,
+     -490.86
+    ],
+    [
+     -289.88,
+     -488.77
+    ],
+    [
+     -44.17,
+     -360.95
+    ],
+    [
+     123.54,
+     -283.96
+    ],
+    [
+     142.56,
+     -277.33
+    ],
+    [
+     162.06,
+     -272.23
+    ],
+    [
+     181.93,
+     -268.69
+    ],
+    [
+     202.02,
+     -266.74
+    ],
+    [
+     451.99,
+     -254.27
+    ],
+    [
+     464.08,
+     -253.11
+    ],
+    [
+     476.14,
+     -251.6
+    ],
+    [
+     488.14,
+     -249.73
+    ],
+    [
+     500.08,
+     -247.51
+    ],
+    [
+     512.0,
+     -245.06
+    ]
+   ]
+  },
+  {
+   "id": "way/188795138",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -366.16
+    ],
+    [
+     487.1,
+     -314.09
+    ],
+    [
+     483.68,
+     -305.65
+    ],
+    [
+     481.91,
+     -296.74
+    ],
+    [
+     481.86,
+     -287.66
+    ],
+    [
+     483.53,
+     -278.74
+    ],
+    [
+     489.23,
+     -262.65
+    ],
+    [
+     491.95,
+     -257.06
+    ],
+    [
+     495.6,
+     -252.02
+    ],
+    [
+     500.08,
+     -247.51
+    ]
+   ]
+  },
+  {
+   "id": "way/259522596",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -23.29,
+     -512.0
+    ],
+    [
+     -26.44,
+     -503.02
+    ]
+   ]
+  },
+  {
+   "id": "way/259522597",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     -26.44,
+     -503.02
+    ],
+    [
+     -33.08,
+     -469.44
+    ],
+    [
+     -44.17,
+     -360.95
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/785968577",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -129.59,
+     -216.27
+    ],
+    [
+     -153.94,
+     -226.58
+    ],
+    [
+     -148.91,
+     -237.85
+    ],
+    [
+     -124.58,
+     -227.53
+    ]
+   ]
+  },
+  {
+   "id": "way/785968578",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -66.75,
+     -190.52
+    ],
+    [
+     -97.43,
+     -203.96
+    ],
+    [
+     -92.3,
+     -215.06
+    ],
+    [
+     -61.62,
+     -201.61
+    ]
+   ]
+  },
+  {
+   "id": "way/785968579",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -146.47,
+     -151.48
+    ],
+    [
+     -161.39,
+     -158.31
+    ],
+    [
+     -148.8,
+     -184.41
+    ],
+    [
+     -154.39,
+     -186.96
+    ],
+    [
+     -148.08,
+     -200.04
+    ],
+    [
+     -127.57,
+     -190.67
+    ]
+   ]
+  },
+  {
+   "id": "way/785968580",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -178.64,
+     -161.98
+    ],
+    [
+     -186.5,
+     -165.52
+    ],
+    [
+     -164.63,
+     -211.59
+    ],
+    [
+     -156.76,
+     -208.05
+    ]
+   ]
+  },
+  {
+   "id": "way/785968581",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -58.4,
+     -203.9
+    ],
+    [
+     -99.84,
+     -221.36
+    ],
+    [
+     -97.76,
+     -226.04
+    ],
+    [
+     -60.46,
+     -210.3
+    ],
+    [
+     -57.73,
+     -216.45
+    ],
+    [
+     -53.59,
+     -214.72
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

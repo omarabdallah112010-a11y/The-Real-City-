@@ -1,0 +1,85 @@
+{
+ "id": "town006_t102_-457",
+ "builder": "osm",
+ "name": "town006 tile 102,-457",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.85633733,
+  "lat": 30.99922869
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town006 tile 102,-457",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town006",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   102,
+   -457
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/397172809",
+   "class": "tertiary",
+   "name": "طريق مدينه صان الحجر القبليه, قريه القصبى غرب",
+   "centreline": [
+    [
+     -12.82,
+     335.18
+    ],
+    [
+     -8.22,
+     343.35
+    ],
+    [
+     -4.43,
+     351.91
+    ],
+    [
+     -1.51,
+     360.77
+    ],
+    [
+     2.7,
+     370.15
+    ],
+    [
+     7.78,
+     379.11
+    ],
+    [
+     13.69,
+     387.59
+    ],
+    [
+     38.28,
+     432.48
+    ],
+    [
+     47.67,
+     450.06
+    ],
+    [
+     78.02,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

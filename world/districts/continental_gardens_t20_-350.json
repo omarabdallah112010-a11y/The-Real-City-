@@ -1,0 +1,126 @@
+{
+ "id": "continental_gardens_t20_-350",
+ "builder": "osm",
+ "name": "Continental Gardens tile 20,-350",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.01126747,
+  "lat": 30.0149626
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Continental Gardens tile 20,-350",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, continental_gardens",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   20,
+   -350
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "footway": 1
+ },
+ "roads": [
+  {
+   "id": "way/268281434",
+   "class": "secondary",
+   "name": "شارع الزهور",
+   "centreline": [
+    [
+     -432.5,
+     -512.0
+    ],
+    [
+     -430.33,
+     -504.38
+    ],
+    [
+     -428.71,
+     -495.55
+    ],
+    [
+     -428.35,
+     -491.09
+    ],
+    [
+     -427.65,
+     -482.6
+    ],
+    [
+     -428.49,
+     -469.53
+    ],
+    [
+     -431.1,
+     -456.69
+    ],
+    [
+     -435.43,
+     -444.29
+    ],
+    [
+     -447.01,
+     -420.66
+    ]
+   ]
+  },
+  {
+   "id": "way/1234259296",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -495.04,
+     -512.0
+    ],
+    [
+     -490.92,
+     -506.69
+    ],
+    [
+     -512.0,
+     -491.06
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1456049142",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -512.0,
+     -512.0
+    ],
+    [
+     -484.67,
+     -512.0
+    ],
+    [
+     -480.32,
+     -508.38
+    ],
+    [
+     -512.0,
+     -484.97
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,128 @@
+{
+ "id": "naqada_t184_95",
+ "builder": "osm",
+ "name": "Naqada tile 184,95",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.7014072,
+  "lat": 25.92151952
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Naqada tile 184,95",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, naqada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   184,
+   95
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/98045458",
+   "class": "secondary",
+   "name": "طريق الاقصر",
+   "centreline": [
+    [
+     512.0,
+     335.11
+    ],
+    [
+     485.68,
+     398.55
+    ],
+    [
+     445.67,
+     488.24
+    ],
+    [
+     435.3,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/434643142",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     304.43,
+     368.65
+    ],
+    [
+     321.5,
+     370.91
+    ],
+    [
+     328.61,
+     372.04
+    ],
+    [
+     334.49,
+     372.98
+    ],
+    [
+     343.31,
+     374.37
+    ],
+    [
+     358.51,
+     376.79
+    ],
+    [
+     444.2,
+     389.61
+    ],
+    [
+     457.06,
+     391.56
+    ],
+    [
+     467.39,
+     393.64
+    ],
+    [
+     485.68,
+     398.55
+    ]
+   ]
+  },
+  {
+   "id": "way/831296951",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     445.67,
+     488.24
+    ],
+    [
+     470.52,
+     493.09
+    ],
+    [
+     512.0,
+     501.62
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

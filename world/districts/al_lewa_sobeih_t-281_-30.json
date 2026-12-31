@@ -1,0 +1,57 @@
+{
+ "id": "al_lewa_sobeih_t-281_-30",
+ "builder": "osm",
+ "name": "Al-Lewa Sobeih tile -281,-30",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.90924272,
+  "lat": 27.07136308
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al-Lewa Sobeih tile -281,-30",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_lewa_sobeih",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -281,
+   -30
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/772424441",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -177.92,
+     512.0
+    ],
+    [
+     -159.34,
+     503.1
+    ],
+    [
+     -86.52,
+     470.12
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

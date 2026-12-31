@@ -1,0 +1,109 @@
+{
+ "id": "izbat_abu_abdun_t84_-449",
+ "builder": "osm",
+ "name": "Izbat Abu Abdun tile 84,-449",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.67083419,
+  "lat": 30.92563871
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Izbat Abu Abdun tile 84,-449",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, izbat_abu_abdun",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   84,
+   -449
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/99502810",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -210.46
+    ],
+    [
+     435.79,
+     -164.87
+    ],
+    [
+     362.11,
+     -119.53
+    ],
+    [
+     292.02,
+     -78.1
+    ],
+    [
+     258.83,
+     -56.53
+    ],
+    [
+     192.6,
+     -13.25
+    ],
+    [
+     140.64,
+     25.3
+    ],
+    [
+     97.99,
+     61.43
+    ],
+    [
+     85.33,
+     73.85
+    ],
+    [
+     15.11,
+     144.54
+    ],
+    [
+     -35.12,
+     195.12
+    ],
+    [
+     -83.69,
+     240.33
+    ],
+    [
+     -128.94,
+     285.03
+    ],
+    [
+     -199.97,
+     352.65
+    ],
+    [
+     -284.44,
+     433.21
+    ],
+    [
+     -366.04,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

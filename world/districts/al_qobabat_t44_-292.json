@@ -1,0 +1,125 @@
+{
+ "id": "al_qobabat_t44_-292",
+ "builder": "osm",
+ "name": "Al-Qobabat tile 44,-292",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.25860499,
+  "lat": 29.48143519
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al-Qobabat tile 44,-292",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_qobabat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   44,
+   -292
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/853304598",
+   "class": "unclassified",
+   "name": "شارع الترعه",
+   "centreline": [
+    [
+     -374.16,
+     -512.0
+    ],
+    [
+     -401.19,
+     -442.07
+    ],
+    [
+     -421.25,
+     -393.86
+    ],
+    [
+     -430.52,
+     -372.49
+    ],
+    [
+     -447.37,
+     -337.47
+    ],
+    [
+     -465.09,
+     -300.55
+    ],
+    [
+     -486.28,
+     -263.65
+    ],
+    [
+     -512.0,
+     -224.19
+    ]
+   ]
+  },
+  {
+   "id": "way/1014523265",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     137.97,
+     -512.0
+    ],
+    [
+     108.31,
+     -398.28
+    ],
+    [
+     61.13,
+     -207.24
+    ],
+    [
+     23.29,
+     -45.05
+    ],
+    [
+     15.83,
+     -22.97
+    ],
+    [
+     5.44,
+     3.55
+    ],
+    [
+     -13.22,
+     42.28
+    ],
+    [
+     -76.39,
+     195.38
+    ],
+    [
+     -169.67,
+     409.29
+    ],
+    [
+     -213.06,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

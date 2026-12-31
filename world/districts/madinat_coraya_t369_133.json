@@ -1,0 +1,117 @@
+{
+ "id": "madinat_coraya_t369_133",
+ "builder": "osm",
+ "name": "Madinat Coraya tile 369,133",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.60796726,
+  "lat": 25.57196707
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Madinat Coraya tile 369,133",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinat_coraya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   369,
+   133
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/414462497",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     479.4,
+     -512.0
+    ],
+    [
+     455.97,
+     -98.08
+    ],
+    [
+     442.58,
+     138.48
+    ],
+    [
+     439.33,
+     225.98
+    ],
+    [
+     439.06,
+     238.17
+    ],
+    [
+     438.57,
+     259.06
+    ]
+   ]
+  },
+  {
+   "id": "way/1521716258",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     455.97,
+     -98.08
+    ],
+    [
+     407.93,
+     -111.01
+    ],
+    [
+     365.82,
+     -104.54
+    ],
+    [
+     130.22,
+     29.59
+    ],
+    [
+     -32.89,
+     103.91
+    ],
+    [
+     -164.0,
+     112.54
+    ],
+    [
+     -244.49,
+     106.07
+    ],
+    [
+     -332.44,
+     71.06
+    ],
+    [
+     -405.46,
+     22.04
+    ],
+    [
+     -512.0,
+     -118.16
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,260 @@
+{
+ "id": "la_vista_1_resort_t173_-278",
+ "builder": "osm",
+ "name": "La Vista 1 Resort tile 173,-278",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.58804417,
+  "lat": 29.35265271
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, La Vista 1 Resort tile 173,-278",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, la_vista_1_resort",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   173,
+   -278
+  ]
+ ],
+ "road_class_counts": {
+  "service": 3
+ },
+ "roads": [
+  {
+   "id": "way/769930946",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     162.27
+    ],
+    [
+     -495.06,
+     177.57
+    ],
+    [
+     -482.78,
+     188.74
+    ],
+    [
+     -443.87,
+     224.14
+    ],
+    [
+     -404.15,
+     265.79
+    ],
+    [
+     -304.27,
+     381.39
+    ],
+    [
+     -298.74,
+     388.45
+    ],
+    [
+     -295.88,
+     396.89
+    ],
+    [
+     -296.0,
+     405.77
+    ],
+    [
+     -299.08,
+     414.13
+    ],
+    [
+     -303.82,
+     423.1
+    ],
+    [
+     -311.58,
+     433.59
+    ],
+    [
+     -319.27,
+     440.23
+    ],
+    [
+     -338.86,
+     454.14
+    ],
+    [
+     -359.45,
+     468.52
+    ],
+    [
+     -425.89,
+     510.39
+    ],
+    [
+     -428.35,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/929597353",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -495.06,
+     177.57
+    ],
+    [
+     -509.62,
+     173.05
+    ],
+    [
+     -512.0,
+     172.19
+    ]
+   ]
+  },
+  {
+   "id": "way/931035709",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -359.45,
+     468.52
+    ],
+    [
+     -410.41,
+     395.4
+    ],
+    [
+     -483.29,
+     288.49
+    ],
+    [
+     -496.04,
+     269.05
+    ],
+    [
+     -508.15,
+     249.23
+    ],
+    [
+     -512.0,
+     242.49
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1168152638",
+   "kind": "yes",
+   "levels": 1,
+   "height_m": 3.1,
+   "outline": [
+    [
+     -503.29,
+     478.59
+    ],
+    [
+     -483.14,
+     469.56
+    ],
+    [
+     -462.57,
+     512.0
+    ],
+    [
+     -487.93,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1168152639",
+   "kind": "yes",
+   "levels": 2,
+   "height_m": 6.2,
+   "outline": [
+    [
+     -512.0,
+     404.73
+    ],
+    [
+     -486.35,
+     460.99
+    ],
+    [
+     -506.52,
+     473.01
+    ],
+    [
+     -512.0,
+     460.04
+    ]
+   ]
+  },
+  {
+   "id": "way/1168152640",
+   "kind": "yes",
+   "levels": 2,
+   "height_m": 6.2,
+   "outline": [
+    [
+     -316.28,
+     430.77
+    ],
+    [
+     -357.31,
+     460.59
+    ],
+    [
+     -498.77,
+     255.87
+    ],
+    [
+     -482.15,
+     244.94
+    ],
+    [
+     -388.18,
+     382.74
+    ],
+    [
+     -365.12,
+     366.84
+    ],
+    [
+     -347.82,
+     393.01
+    ],
+    [
+     -374.96,
+     414.21
+    ],
+    [
+     -359.01,
+     437.73
+    ],
+    [
+     -325.43,
+     415.53
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

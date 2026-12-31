@@ -1,0 +1,256 @@
+{
+ "id": "izbat_abu_abdun_t84_-450",
+ "builder": "osm",
+ "name": "Izbat Abu Abdun tile 84,-450",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.67083419,
+  "lat": 30.93483745
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Izbat Abu Abdun tile 84,-450",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, izbat_abu_abdun",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   84,
+   -450
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/740935244",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     248.39,
+     36.76
+    ],
+    [
+     253.77,
+     45.81
+    ],
+    [
+     255.5,
+     50.95
+    ],
+    [
+     256.7,
+     59.52
+    ],
+    [
+     263.77,
+     128.03
+    ],
+    [
+     268.43,
+     177.84
+    ],
+    [
+     271.09,
+     198.4
+    ],
+    [
+     272.02,
+     202.05
+    ],
+    [
+     273.23,
+     205.89
+    ],
+    [
+     275.89,
+     209.34
+    ],
+    [
+     297.74,
+     224.58
+    ],
+    [
+     365.97,
+     267.35
+    ],
+    [
+     443.79,
+     318.45
+    ],
+    [
+     446.33,
+     321.02
+    ],
+    [
+     447.39,
+     322.93
+    ],
+    [
+     446.99,
+     325.11
+    ],
+    [
+     445.93,
+     327.8
+    ],
+    [
+     442.06,
+     331.26
+    ],
+    [
+     385.43,
+     374.8
+    ],
+    [
+     279.98,
+     452.46
+    ]
+   ]
+  },
+  {
+   "id": "way/740935245",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     8.1,
+     158.34
+    ],
+    [
+     49.62,
+     139.04
+    ],
+    [
+     95.35,
+     116.4
+    ],
+    [
+     119.98,
+     104.21
+    ],
+    [
+     203.4,
+     60.93
+    ],
+    [
+     213.26,
+     55.04
+    ],
+    [
+     248.39,
+     36.76
+    ],
+    [
+     300.41,
+     9.7
+    ],
+    [
+     384.36,
+     -32.04
+    ],
+    [
+     446.19,
+     -65.59
+    ],
+    [
+     512.0,
+     -98.86
+    ]
+   ]
+  },
+  {
+   "id": "way/1461436406",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     95.35,
+     116.4
+    ],
+    [
+     89.06,
+     93.0
+    ],
+    [
+     88.15,
+     41.37
+    ],
+    [
+     88.15,
+     -31.88
+    ],
+    [
+     87.22,
+     -109.4
+    ],
+    [
+     85.54,
+     -193.98
+    ],
+    [
+     83.7,
+     -283.86
+    ],
+    [
+     83.7,
+     -362.11
+    ],
+    [
+     81.72,
+     -432.86
+    ],
+    [
+     82.01,
+     -474.78
+    ],
+    [
+     116.61,
+     -472.28
+    ],
+    [
+     210.29,
+     -464.63
+    ],
+    [
+     239.07,
+     -460.8
+    ],
+    [
+     274.12,
+     -453.6
+    ],
+    [
+     279.93,
+     -452.86
+    ],
+    [
+     282.85,
+     -459.19
+    ],
+    [
+     286.06,
+     -485.51
+    ],
+    [
+     290.54,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

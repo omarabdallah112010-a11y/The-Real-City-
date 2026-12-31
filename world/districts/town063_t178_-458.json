@@ -1,0 +1,85 @@
+{
+ "id": "town063_t178_-458",
+ "builder": "osm",
+ "name": "town063 tile 178,-458",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.63957282,
+  "lat": 31.00842744
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town063 tile 178,-458",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town063",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   178,
+   -458
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/747491236",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     141.59,
+     -283.93
+    ],
+    [
+     24.59,
+     -279.44
+    ],
+    [
+     -20.18,
+     -278.67
+    ],
+    [
+     -64.7,
+     -279.06
+    ],
+    [
+     -116.93,
+     -281.23
+    ],
+    [
+     -146.38,
+     -282.51
+    ],
+    [
+     -361.72,
+     -300.68
+    ],
+    [
+     -412.75,
+     -305.03
+    ],
+    [
+     -445.8,
+     -307.72
+    ],
+    [
+     -512.0,
+     -313.5
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

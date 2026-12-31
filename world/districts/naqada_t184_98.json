@@ -1,0 +1,244 @@
+{
+ "id": "naqada_t184_98",
+ "builder": "osm",
+ "name": "Naqada tile 184,98",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.7014072,
+  "lat": 25.89392327
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Naqada tile 184,98",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, naqada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   184,
+   98
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "track": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/98045458",
+   "class": "secondary",
+   "name": "طريق الاقصر",
+   "centreline": [
+    [
+     260.17,
+     -512.0
+    ],
+    [
+     261.26,
+     -500.47
+    ],
+    [
+     261.96,
+     -470.91
+    ],
+    [
+     259.52,
+     -441.44
+    ],
+    [
+     254.0,
+     -412.41
+    ],
+    [
+     246.73,
+     -390.1
+    ],
+    [
+     240.03,
+     -374.59
+    ],
+    [
+     234.96,
+     -358.47
+    ],
+    [
+     231.58,
+     -341.91
+    ],
+    [
+     229.74,
+     -319.32
+    ],
+    [
+     223.4,
+     -208.59
+    ],
+    [
+     214.6,
+     -44.42
+    ],
+    [
+     211.4,
+     -1.71
+    ],
+    [
+     207.01,
+     92.85
+    ],
+    [
+     197.15,
+     233.55
+    ],
+    [
+     182.66,
+     476.64
+    ],
+    [
+     180.61,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/434639751",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     182.66,
+     476.64
+    ],
+    [
+     10.66,
+     461.45
+    ]
+   ]
+  },
+  {
+   "id": "way/434640418",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     318.62,
+     -332.98
+    ],
+    [
+     313.0,
+     -292.23
+    ],
+    [
+     310.19,
+     -257.5
+    ],
+    [
+     310.54,
+     -208.23
+    ],
+    [
+     309.13,
+     -147.98
+    ],
+    [
+     307.02,
+     -59.01
+    ],
+    [
+     307.02,
+     -20.03
+    ],
+    [
+     307.38,
+     -7.27
+    ],
+    [
+     307.38,
+     2.3
+    ],
+    [
+     303.86,
+     32.78
+    ],
+    [
+     303.5,
+     82.04
+    ],
+    [
+     302.8,
+     103.67
+    ],
+    [
+     311.95,
+     170.65
+    ],
+    [
+     324.95,
+     255.36
+    ],
+    [
+     334.1,
+     313.84
+    ],
+    [
+     353.44,
+     436.48
+    ],
+    [
+     364.19,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/434642245",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     229.74,
+     -319.32
+    ],
+    [
+     72.95,
+     -324.03
+    ],
+    [
+     53.5,
+     -326.18
+    ],
+    [
+     30.05,
+     -329.4
+    ],
+    [
+     -0.34,
+     -334.77
+    ],
+    [
+     -43.51,
+     -342.29
+    ],
+    [
+     -79.76,
+     -349.55
+    ],
+    [
+     -133.85,
+     -361.84
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

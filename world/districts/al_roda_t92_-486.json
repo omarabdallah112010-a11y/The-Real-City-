@@ -1,0 +1,244 @@
+{
+ "id": "al_roda_t92_-486",
+ "builder": "osm",
+ "name": "Al Roda tile 92,-486",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.75328003,
+  "lat": 31.2659924
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Roda tile 92,-486",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_roda",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   92,
+   -486
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "residential": 5,
+  "unclassified": 1,
+  "tertiary": 1,
+  "footway": 1
+ },
+ "roads": [
+  {
+   "id": "way/99288209",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -509.24
+    ],
+    [
+     -487.39,
+     -490.64
+    ],
+    [
+     -396.8,
+     -422.13
+    ],
+    [
+     -240.01,
+     -300.84
+    ]
+   ]
+  },
+  {
+   "id": "way/740675730",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     168.66,
+     -512.0
+    ],
+    [
+     210.32,
+     -479.81
+    ],
+    [
+     321.45,
+     -393.8
+    ],
+    [
+     411.27,
+     -324.13
+    ],
+    [
+     492.55,
+     -262.05
+    ],
+    [
+     512.0,
+     -247.19
+    ]
+   ]
+  },
+  {
+   "id": "way/740675739",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -218.5,
+     -284.32
+    ],
+    [
+     -197.18,
+     -325.67
+    ],
+    [
+     -170.53,
+     -386.4
+    ],
+    [
+     -164.66,
+     -423.66
+    ],
+    [
+     -167.86,
+     -463.22
+    ],
+    [
+     -172.02,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/740677039",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     208.93,
+     45.98
+    ],
+    [
+     315.86,
+     -65.34
+    ],
+    [
+     492.55,
+     -262.05
+    ]
+   ]
+  },
+  {
+   "id": "way/740677041",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -184.65,
+     -246.04
+    ],
+    [
+     -177.42,
+     -252.93
+    ]
+   ]
+  },
+  {
+   "id": "way/740677042",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -198.37,
+     -231.23
+    ],
+    [
+     -184.65,
+     -246.04
+    ]
+   ]
+  },
+  {
+   "id": "way/740677043",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -205.31,
+     -225.67
+    ],
+    [
+     -198.37,
+     -231.23
+    ]
+   ]
+  },
+  {
+   "id": "way/740735307",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     393.51,
+     201.99
+    ],
+    [
+     399.41,
+     196.46
+    ],
+    [
+     511.0,
+     57.15
+    ],
+    [
+     512.0,
+     55.99
+    ]
+   ]
+  },
+  {
+   "id": "way/750645645",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -240.01,
+     -300.84
+    ],
+    [
+     -228.82,
+     -292.1
+    ]
+   ]
+  },
+  {
+   "id": "way/853337319",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -487.39,
+     -490.64
+    ],
+    [
+     -509.62,
+     -465.24
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

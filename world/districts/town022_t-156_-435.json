@@ -1,0 +1,128 @@
+{
+ "id": "town022_t-156_-435",
+ "builder": "osm",
+ "name": "town022 tile -156,-435",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.19745897,
+  "lat": 30.79685623
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town022 tile -156,-435",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town022",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -156,
+   -435
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/415921692",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -417.5,
+     -512.0
+    ],
+    [
+     -412.93,
+     -495.03
+    ],
+    [
+     -404.75,
+     -464.66
+    ]
+   ]
+  },
+  {
+   "id": "way/692259798",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -396.89
+    ],
+    [
+     -489.23,
+     -401.19
+    ]
+   ]
+  },
+  {
+   "id": "way/693051226",
+   "class": "secondary",
+   "name": "شارع ساحل العميد",
+   "centreline": [
+    [
+     6.51,
+     512.0
+    ],
+    [
+     -10.92,
+     465.84
+    ],
+    [
+     -42.55,
+     361.07
+    ],
+    [
+     -58.28,
+     293.35
+    ],
+    [
+     -70.54,
+     231.02
+    ],
+    [
+     -79.61,
+     169.21
+    ],
+    [
+     -86.26,
+     45.59
+    ],
+    [
+     -78.67,
+     -93.29
+    ],
+    [
+     -67.61,
+     -193.45
+    ],
+    [
+     -55.28,
+     -260.83
+    ],
+    [
+     -29.51,
+     -386.82
+    ],
+    [
+     -1.4,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

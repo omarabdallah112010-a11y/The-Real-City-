@@ -1,0 +1,133 @@
+{
+ "id": "esna_t168_160",
+ "builder": "osm",
+ "name": "Esna tile 168,160",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.53651552,
+  "lat": 25.32360086
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Esna tile 168,160",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, esna",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   168,
+   160
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/33183221",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     415.95,
+     -512.0
+    ],
+    [
+     423.1,
+     -451.67
+    ],
+    [
+     448.35,
+     -234.36
+    ],
+    [
+     468.2,
+     -68.63
+    ],
+    [
+     491.0,
+     116.78
+    ],
+    [
+     507.65,
+     242.82
+    ],
+    [
+     512.0,
+     276.3
+    ]
+   ]
+  },
+  {
+   "id": "way/418647050",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     423.97,
+     -228.41
+    ],
+    [
+     425.83,
+     -205.2
+    ],
+    [
+     427.69,
+     -185.23
+    ],
+    [
+     434.9,
+     -123.69
+    ],
+    [
+     442.09,
+     -67.02
+    ],
+    [
+     448.75,
+     -3.87
+    ],
+    [
+     453.28,
+     36.62
+    ],
+    [
+     460.48,
+     95.19
+    ],
+    [
+     470.88,
+     178.32
+    ],
+    [
+     482.33,
+     262.79
+    ],
+    [
+     491.13,
+     335.12
+    ],
+    [
+     506.05,
+     445.24
+    ],
+    [
+     512.0,
+     493.55
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,77 @@
+{
+ "id": "al_nubaria_t-71_-424",
+ "builder": "osm",
+ "name": "Al Nubaria tile -71,-424",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.07344603,
+  "lat": 30.69566999
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Nubaria tile -71,-424",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_nubaria",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -71,
+   -424
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/416812323",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     401.72
+    ],
+    [
+     -408.01,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/668437087",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -58.32,
+     165.13
+    ],
+    [
+     -54.65,
+     164.75
+    ],
+    [
+     -50.93,
+     163.08
+    ],
+    [
+     13.43,
+     104.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

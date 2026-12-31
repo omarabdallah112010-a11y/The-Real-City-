@@ -1,0 +1,140 @@
+{
+ "id": "al_qobabat_t49_-292",
+ "builder": "osm",
+ "name": "Al-Qobabat tile 49,-292",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.31013364,
+  "lat": 29.48143519
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al-Qobabat tile 49,-292",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_qobabat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   49,
+   -292
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/761290521",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     419.12
+    ],
+    [
+     -445.05,
+     423.07
+    ],
+    [
+     -437.05,
+     422.81
+    ],
+    [
+     -432.39,
+     421.77
+    ],
+    [
+     -427.86,
+     418.78
+    ],
+    [
+     -425.59,
+     411.37
+    ],
+    [
+     -403.86,
+     119.06
+    ]
+   ]
+  },
+  {
+   "id": "way/761290525",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -44.21,
+     -167.74
+    ],
+    [
+     -62.07,
+     135.07
+    ],
+    [
+     -64.33,
+     139.75
+    ],
+    [
+     -68.46,
+     141.95
+    ],
+    [
+     -73.26,
+     143.12
+    ],
+    [
+     -85.78,
+     143.12
+    ],
+    [
+     -403.86,
+     119.06
+    ],
+    [
+     -512.0,
+     110.87
+    ]
+   ]
+  },
+  {
+   "id": "way/882371709",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -196.45
+    ],
+    [
+     -335.1,
+     -186.97
+    ],
+    [
+     -44.21,
+     -167.74
+    ],
+    [
+     190.31,
+     -152.92
+    ],
+    [
+     512.0,
+     -134.59
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

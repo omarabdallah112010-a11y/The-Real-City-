@@ -1,0 +1,147 @@
+{
+ "id": "town073_t-25_-410",
+ "builder": "osm",
+ "name": "town073 tile -25,-410",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.54750961,
+  "lat": 30.56688751
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town073 tile -25,-410",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town073",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -25,
+   -410
+  ]
+ ],
+ "road_class_counts": {
+  "living_street": 3,
+  "service": 2,
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/546319793",
+   "class": "living_street",
+   "name": "",
+   "centreline": [
+    [
+     -251.92,
+     290.21
+    ],
+    [
+     -114.25,
+     328.64
+    ],
+    [
+     -95.2,
+     265.99
+    ],
+    [
+     -226.82,
+     224.22
+    ],
+    [
+     -251.92,
+     290.21
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/546319796",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     503.48,
+     344.27
+    ],
+    [
+     512.0,
+     283.56
+    ]
+   ]
+  },
+  {
+   "id": "way/750340802",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -434.65,
+     -512.0
+    ],
+    [
+     -489.59,
+     -430.17
+    ],
+    [
+     -512.0,
+     -396.01
+    ]
+   ]
+  },
+  {
+   "id": "way/774654528",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     492.64,
+     507.28
+    ],
+    [
+     503.48,
+     344.27
+    ]
+   ]
+  },
+  {
+   "id": "way/774654529",
+   "class": "living_street",
+   "name": "",
+   "centreline": [
+    [
+     -316.23,
+     454.37
+    ],
+    [
+     -251.92,
+     290.21
+    ]
+   ]
+  },
+  {
+   "id": "way/774654530",
+   "class": "living_street",
+   "name": "",
+   "centreline": [
+    [
+     -342.34,
+     512.0
+    ],
+    [
+     -316.23,
+     454.37
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

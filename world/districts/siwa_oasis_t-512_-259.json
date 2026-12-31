@@ -1,0 +1,186 @@
+{
+ "id": "siwa_oasis_t-512_-259",
+ "builder": "osm",
+ "name": "Siwa Oasis tile -512,-259",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.52861907,
+  "lat": 29.17787649
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Siwa Oasis tile -512,-259",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, siwa_oasis",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -512,
+   -259
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 4
+ },
+ "roads": [
+  {
+   "id": "way/179131785",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -3.44,
+     512.0
+    ],
+    [
+     21.05,
+     292.84
+    ],
+    [
+     40.23,
+     156.75
+    ],
+    [
+     71.15,
+     -32.25
+    ],
+    [
+     79.95,
+     -78.92
+    ],
+    [
+     91.67,
+     -131.84
+    ],
+    [
+     103.94,
+     -186.33
+    ],
+    [
+     111.66,
+     -228.82
+    ],
+    [
+     145.51,
+     -430.85
+    ],
+    [
+     147.81,
+     -444.95
+    ],
+    [
+     158.78,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1010910885",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     5.86,
+     -501.23
+    ],
+    [
+     7.75,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1010910886",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -45.92,
+     -512.0
+    ],
+    [
+     -49.31,
+     -486.89
+    ],
+    [
+     -51.18,
+     -442.84
+    ],
+    [
+     -47.58,
+     -384.44
+    ],
+    [
+     -45.05,
+     -380.01
+    ],
+    [
+     -41.99,
+     -379.1
+    ],
+    [
+     -35.72,
+     -379.49
+    ],
+    [
+     -28.52,
+     -384.32
+    ],
+    [
+     33.04,
+     -430.85
+    ],
+    [
+     55.43,
+     -450.4
+    ],
+    [
+     63.16,
+     -453.53
+    ],
+    [
+     77.28,
+     -454.57
+    ],
+    [
+     147.81,
+     -444.95
+    ]
+   ]
+  },
+  {
+   "id": "way/1013734949",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     55.43,
+     -450.4
+    ],
+    [
+     54.1,
+     -471.77
+    ],
+    [
+     57.55,
+     -504.88
+    ],
+    [
+     58.75,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

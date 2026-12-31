@@ -1,0 +1,101 @@
+{
+ "id": "sudr_cape_t187_-306",
+ "builder": "osm",
+ "name": "Sudr Cape tile 187,-306",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.73232439,
+  "lat": 29.61021767
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sudr Cape tile 187,-306",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sudr_cape",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   187,
+   -306
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/724397873",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -447.15,
+     512.0
+    ],
+    [
+     -489.6,
+     464.34
+    ],
+    [
+     -500.6,
+     458.09
+    ],
+    [
+     -512.0,
+     453.67
+    ]
+   ]
+  },
+  {
+   "id": "way/771885276",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     107.53,
+     512.0
+    ],
+    [
+     194.59,
+     424.83
+    ],
+    [
+     240.66,
+     371.74
+    ],
+    [
+     276.53,
+     334.75
+    ],
+    [
+     302.55,
+     329.6
+    ],
+    [
+     320.48,
+     339.88
+    ],
+    [
+     391.3,
+     402.46
+    ],
+    [
+     504.76,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

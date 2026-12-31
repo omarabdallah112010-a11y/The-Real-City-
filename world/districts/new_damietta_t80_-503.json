@@ -1,0 +1,274 @@
+{
+ "id": "new_damietta_t80_-503",
+ "builder": "osm",
+ "name": "New Damietta tile 80,-503",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.62961127,
+  "lat": 31.42237113
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, New Damietta tile 80,-503",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, new_damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   80,
+   -503
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "track": 1,
+  "service": 3
+ },
+ "roads": [
+  {
+   "id": "way/93891713",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     357.66,
+     -512.0
+    ],
+    [
+     380.71,
+     -490.55
+    ],
+    [
+     414.91,
+     -458.73
+    ],
+    [
+     444.61,
+     -431.76
+    ],
+    [
+     463.38,
+     -415.55
+    ],
+    [
+     512.0,
+     -369.46
+    ]
+   ]
+  },
+  {
+   "id": "way/127222172",
+   "class": "motorway",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     512.0,
+     -386.21
+    ],
+    [
+     445.53,
+     -447.56
+    ],
+    [
+     435.89,
+     -456.75
+    ],
+    [
+     428.96,
+     -463.36
+    ],
+    [
+     407.86,
+     -484.09
+    ],
+    [
+     377.94,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/728809122",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     445.53,
+     -447.56
+    ],
+    [
+     450.02,
+     -454.82
+    ],
+    [
+     450.47,
+     -456.69
+    ],
+    [
+     450.52,
+     -458.83
+    ],
+    [
+     449.44,
+     -461.59
+    ],
+    [
+     447.47,
+     -463.85
+    ],
+    [
+     445.71,
+     -465.89
+    ],
+    [
+     443.62,
+     -468.54
+    ],
+    [
+     442.05,
+     -471.26
+    ],
+    [
+     441.46,
+     -473.41
+    ],
+    [
+     441.46,
+     -478.18
+    ],
+    [
+     446.72,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1303467140",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     353.31,
+     -494.99
+    ],
+    [
+     372.55,
+     -483.98
+    ]
+   ]
+  },
+  {
+   "id": "way/1303467141",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     351.28,
+     -476.62
+    ],
+    [
+     370.65,
+     -473.16
+    ]
+   ]
+  },
+  {
+   "id": "way/1303467142",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     355.18,
+     -512.0
+    ],
+    [
+     353.31,
+     -494.99
+    ],
+    [
+     351.28,
+     -476.62
+    ],
+    [
+     347.58,
+     -444.66
+    ],
+    [
+     347.61,
+     -442.75
+    ],
+    [
+     348.27,
+     -440.93
+    ],
+    [
+     349.5,
+     -439.41
+    ],
+    [
+     351.18,
+     -438.34
+    ],
+    [
+     353.12,
+     -437.84
+    ],
+    [
+     361.14,
+     -437.37
+    ],
+    [
+     362.83,
+     -437.63
+    ],
+    [
+     364.33,
+     -438.43
+    ],
+    [
+     365.47,
+     -439.66
+    ],
+    [
+     366.09,
+     -441.19
+    ],
+    [
+     370.65,
+     -473.16
+    ],
+    [
+     371.72,
+     -480.55
+    ],
+    [
+     372.55,
+     -483.98
+    ],
+    [
+     374.47,
+     -486.98
+    ],
+    [
+     377.28,
+     -489.25
+    ],
+    [
+     380.71,
+     -490.55
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

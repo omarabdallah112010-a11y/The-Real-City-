@@ -1,0 +1,156 @@
+{
+ "id": "town042_t161_-288",
+ "builder": "osm",
+ "name": "town042 tile 161,-288",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.46437541,
+  "lat": 29.4446402
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town042 tile 161,-288",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town042",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   161,
+   -288
+  ]
+ ],
+ "road_class_counts": {
+  "footway": 3
+ },
+ "roads": [
+  {
+   "id": "way/1230865853",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     454.39,
+     512.0
+    ],
+    [
+     453.78,
+     509.73
+    ]
+   ]
+  },
+  {
+   "id": "way/1230865863",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     424.38,
+     511.16
+    ],
+    [
+     424.19,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1230865864",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     430.57,
+     495.68
+    ],
+    [
+     427.22,
+     502.37
+    ],
+    [
+     426.92,
+     503.58
+    ],
+    [
+     427.16,
+     504.8
+    ],
+    [
+     427.86,
+     505.82
+    ],
+    [
+     428.95,
+     506.48
+    ],
+    [
+     450.57,
+     511.67
+    ],
+    [
+     451.89,
+     511.5
+    ],
+    [
+     453.03,
+     510.82
+    ],
+    [
+     453.78,
+     509.73
+    ],
+    [
+     454.01,
+     508.45
+    ],
+    [
+     453.68,
+     507.18
+    ],
+    [
+     446.17,
+     498.9
+    ],
+    [
+     444.59,
+     497.78
+    ],
+    [
+     442.82,
+     496.94
+    ],
+    [
+     440.93,
+     496.44
+    ],
+    [
+     433.64,
+     494.54
+    ],
+    [
+     432.49,
+     494.57
+    ],
+    [
+     431.43,
+     494.96
+    ],
+    [
+     430.57,
+     495.68
+    ]
+   ],
+   "closed": true
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

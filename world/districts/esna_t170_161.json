@@ -1,0 +1,246 @@
+{
+ "id": "esna_t170_161",
+ "builder": "osm",
+ "name": "Esna tile 170,161",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.55712698,
+  "lat": 25.31440212
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Esna tile 170,161",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, esna",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   170,
+   161
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 6,
+  "path": 1,
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/90492662",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -473.6,
+     512.0
+    ],
+    [
+     -487.37,
+     486.85
+    ],
+    [
+     -500.3,
+     465.93
+    ],
+    [
+     -512.0,
+     438.37
+    ]
+   ]
+  },
+  {
+   "id": "way/97370538",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     273.11
+    ],
+    [
+     466.73,
+     281.96
+    ]
+   ]
+  },
+  {
+   "id": "way/97370540",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     506.17,
+     179.11
+    ],
+    [
+     512.0,
+     178.25
+    ]
+   ]
+  },
+  {
+   "id": "way/97370543",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     460.34,
+     186.14
+    ],
+    [
+     506.17,
+     179.11
+    ],
+    [
+     512.0,
+     216.5
+    ]
+   ]
+  },
+  {
+   "id": "way/418646625",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     471.27
+    ],
+    [
+     -500.3,
+     465.93
+    ]
+   ]
+  },
+  {
+   "id": "way/641529185",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -201.33
+    ],
+    [
+     506.98,
+     -208.04
+    ],
+    [
+     493.39,
+     -223.71
+    ],
+    [
+     476.6,
+     -237.46
+    ],
+    [
+     461.54,
+     -248.66
+    ],
+    [
+     437.16,
+     -263.25
+    ],
+    [
+     410.9,
+     -273.5
+    ],
+    [
+     389.18,
+     -281.19
+    ],
+    [
+     371.33,
+     -286.19
+    ],
+    [
+     347.61,
+     -290.64
+    ],
+    [
+     300.08,
+     -298.74
+    ]
+   ]
+  },
+  {
+   "id": "way/641529189",
+   "class": "tertiary",
+   "name": "سد إسنا",
+   "centreline": [
+    [
+     -351.98,
+     -392.59
+    ],
+    [
+     -137.84,
+     -359.87
+    ]
+   ]
+  },
+  {
+   "id": "way/770408798",
+   "class": "tertiary",
+   "name": "سد إسنا",
+   "centreline": [
+    [
+     -482.7,
+     -410.81
+    ],
+    [
+     -464.46,
+     -409.46
+    ],
+    [
+     -430.67,
+     -405.35
+    ],
+    [
+     -351.98,
+     -392.59
+    ]
+   ]
+  },
+  {
+   "id": "way/770420730",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     300.08,
+     -298.74
+    ],
+    [
+     -137.84,
+     -359.87
+    ]
+   ]
+  },
+  {
+   "id": "way/1088517828",
+   "class": "tertiary",
+   "name": "سد إسنا",
+   "centreline": [
+    [
+     -512.0,
+     -411.34
+    ],
+    [
+     -482.7,
+     -410.81
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

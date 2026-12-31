@@ -1,0 +1,86 @@
+{
+ "id": "la_vista_1_resort_t170_-280",
+ "builder": "osm",
+ "name": "La Vista 1 Resort tile 170,-280",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.55712698,
+  "lat": 29.37105021
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, La Vista 1 Resort tile 170,-280",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, la_vista_1_resort",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   170,
+   -280
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/1306324351",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     161.13,
+     -512.0
+    ],
+    [
+     149.13,
+     -503.27
+    ],
+    [
+     144.29,
+     -501.6
+    ],
+    [
+     139.27,
+     -500.54
+    ],
+    [
+     133.65,
+     -500.08
+    ],
+    [
+     128.03,
+     -500.36
+    ],
+    [
+     122.49,
+     -501.39
+    ],
+    [
+     117.15,
+     -503.14
+    ],
+    [
+     111.02,
+     -506.39
+    ],
+    [
+     102.73,
+     -512.0
+    ]
+   ],
+   "closed": true
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,183 @@
+{
+ "id": "al_khusus_t56_-366",
+ "builder": "osm",
+ "name": "Al Khusus tile 56,-366",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.38227375,
+  "lat": 30.16214258
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Khusus tile 56,-366",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_khusus",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   56,
+   -366
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "secondary": 2
+ },
+ "roads": [
+  {
+   "id": "way/670048247",
+   "class": "residential",
+   "name": "شارع الرشاح",
+   "centreline": [
+    [
+     -512.0,
+     138.92
+    ],
+    [
+     -477.35,
+     98.84
+    ],
+    [
+     -460.33,
+     79.15
+    ]
+   ]
+  },
+  {
+   "id": "way/670070349",
+   "class": "residential",
+   "name": "شارع الرشاح",
+   "centreline": [
+    [
+     -484.03,
+     64.5
+    ],
+    [
+     -512.0,
+     95.52
+    ]
+   ]
+  },
+  {
+   "id": "way/703376781",
+   "class": "secondary",
+   "name": "محور المرج",
+   "centreline": [
+    [
+     -219.33,
+     512.0
+    ],
+    [
+     -189.63,
+     478.81
+    ],
+    [
+     -145.47,
+     425.98
+    ],
+    [
+     -120.14,
+     394.38
+    ],
+    [
+     -111.24,
+     383.27
+    ],
+    [
+     -105.81,
+     375.26
+    ],
+    [
+     -100.77,
+     365.2
+    ],
+    [
+     -97.45,
+     357.65
+    ],
+    [
+     -91.9,
+     338.04
+    ]
+   ]
+  },
+  {
+   "id": "way/703376783",
+   "class": "secondary",
+   "name": "محور المرج",
+   "centreline": [
+    [
+     -91.9,
+     338.04
+    ],
+    [
+     -98.79,
+     343.24
+    ],
+    [
+     -105.18,
+     346.72
+    ],
+    [
+     -110.38,
+     349.05
+    ],
+    [
+     -115.58,
+     350.85
+    ],
+    [
+     -119.97,
+     352.15
+    ],
+    [
+     -124.21,
+     354.35
+    ],
+    [
+     -128.1,
+     358.6
+    ],
+    [
+     -135.74,
+     370.14
+    ],
+    [
+     -146.18,
+     387.92
+    ],
+    [
+     -168.88,
+     422.41
+    ],
+    [
+     -181.12,
+     439.06
+    ],
+    [
+     -193.95,
+     455.32
+    ],
+    [
+     -216.83,
+     485.53
+    ],
+    [
+     -238.0,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

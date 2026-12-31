@@ -1,0 +1,124 @@
+{
+ "id": "marsa_alam_t396_185",
+ "builder": "osm",
+ "name": "Marsa Alam tile 396,185",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.88622197,
+  "lat": 25.09363215
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Marsa Alam tile 396,185",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, marsa_alam",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   396,
+   185
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/136057434",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -424.05,
+     512.0
+    ],
+    [
+     -440.84,
+     437.38
+    ],
+    [
+     -449.21,
+     404.69
+    ],
+    [
+     -456.36,
+     382.56
+    ],
+    [
+     -464.73,
+     360.87
+    ],
+    [
+     -476.45,
+     336.49
+    ],
+    [
+     -489.61,
+     312.45
+    ],
+    [
+     -504.48,
+     289.44
+    ],
+    [
+     -512.0,
+     279.47
+    ]
+   ]
+  },
+  {
+   "id": "way/185585689",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     309.78
+    ],
+    [
+     -505.84,
+     319.33
+    ],
+    [
+     -490.58,
+     346.81
+    ],
+    [
+     -478.82,
+     372.19
+    ],
+    [
+     -470.61,
+     393.73
+    ],
+    [
+     -463.33,
+     415.38
+    ],
+    [
+     -457.4,
+     437.52
+    ],
+    [
+     -446.77,
+     487.45
+    ],
+    [
+     -441.32,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,108 @@
+{
+ "id": "town071_t139_-390",
+ "builder": "osm",
+ "name": "town071 tile 139,-390",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.23764934,
+  "lat": 30.38291254
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town071 tile 139,-390",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town071",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   139,
+   -390
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [
+  {
+   "id": "way/1473304845",
+   "kind": "greenhouse",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -512.0,
+     -349.18
+    ],
+    [
+     -507.15,
+     -349.22
+    ],
+    [
+     -506.4,
+     -249.06
+    ],
+    [
+     -512.0,
+     -249.02
+    ]
+   ]
+  },
+  {
+   "id": "way/1473304846",
+   "kind": "greenhouse",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -512.0,
+     -457.36
+    ],
+    [
+     -507.96,
+     -457.38
+    ],
+    [
+     -507.21,
+     -357.22
+    ],
+    [
+     -512.0,
+     -357.19
+    ]
+   ]
+  },
+  {
+   "id": "way/1473304859",
+   "kind": "greenhouse",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -512.0,
+     -512.0
+    ],
+    [
+     -508.37,
+     -512.0
+    ],
+    [
+     -508.02,
+     -465.38
+    ],
+    [
+     -512.0,
+     -465.35
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

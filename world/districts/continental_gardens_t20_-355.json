@@ -1,0 +1,234 @@
+{
+ "id": "continental_gardens_t20_-355",
+ "builder": "osm",
+ "name": "Continental Gardens tile 20,-355",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.01126747,
+  "lat": 30.06095635
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Continental Gardens tile 20,-355",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, continental_gardens",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   20,
+   -355
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 8
+ },
+ "roads": [
+  {
+   "id": "way/545569225",
+   "class": "residential",
+   "name": "شارع 7",
+   "centreline": [
+    [
+     -512.0,
+     -383.14
+    ],
+    [
+     -426.47,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/545569226",
+   "class": "residential",
+   "name": "شارع 4",
+   "centreline": [
+    [
+     504.24,
+     -512.0
+    ],
+    [
+     430.01,
+     -404.05
+    ],
+    [
+     246.61,
+     -148.74
+    ],
+    [
+     64.63,
+     110.71
+    ],
+    [
+     -127.03,
+     368.93
+    ],
+    [
+     -227.92,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/545569231",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     84.93,
+     512.0
+    ],
+    [
+     80.9,
+     509.33
+    ],
+    [
+     -127.03,
+     368.93
+    ],
+    [
+     -330.91,
+     232.27
+    ],
+    [
+     -512.0,
+     110.39
+    ]
+   ]
+  },
+  {
+   "id": "way/545569232",
+   "class": "residential",
+   "name": "شارع 5",
+   "centreline": [
+    [
+     -512.0,
+     481.44
+    ],
+    [
+     -330.91,
+     232.27
+    ],
+    [
+     -195.21,
+     39.66
+    ],
+    [
+     32.62,
+     -290.69
+    ],
+    [
+     138.19,
+     -435.32
+    ],
+    [
+     194.09,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/680463562",
+   "class": "residential",
+   "name": "شارع 6",
+   "centreline": [
+    [
+     -512.0,
+     56.2
+    ],
+    [
+     -355.13,
+     -167.09
+    ],
+    [
+     -172.05,
+     -428.6
+    ],
+    [
+     -113.3,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/680464372",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     79.03,
+     512.0
+    ],
+    [
+     80.9,
+     509.33
+    ],
+    [
+     147.52,
+     414.1
+    ],
+    [
+     214.14,
+     320.29
+    ],
+    [
+     267.31,
+     244.45
+    ],
+    [
+     369.51,
+     99.35
+    ],
+    [
+     450.93,
+     -12.65
+    ],
+    [
+     512.0,
+     -99.66
+    ]
+   ]
+  },
+  {
+   "id": "way/1497996134",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     261.71,
+     240.96
+    ],
+    [
+     179.36,
+     186.18
+    ]
+   ]
+  },
+  {
+   "id": "way/1497996135",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     267.31,
+     244.45
+    ],
+    [
+     261.71,
+     240.96
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

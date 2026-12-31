@@ -1,0 +1,149 @@
+{
+ "id": "town069_t336_-485",
+ "builder": "osm",
+ "name": "town069 tile 336,-485",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.26787817,
+  "lat": 31.25679365
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town069 tile 336,-485",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town069",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   336,
+   -485
+  ]
+ ],
+ "road_class_counts": {
+  "services": 2,
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/41313250",
+   "class": "services",
+   "name": "מעבר רפיח",
+   "centreline": [
+    [
+     -491.41,
+     509.35
+    ],
+    [
+     -488.45,
+     512.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/41313250",
+   "class": "services",
+   "name": "מעבר רפיח",
+   "centreline": [
+    [
+     -512.0,
+     366.83
+    ],
+    [
+     -503.01,
+     358.99
+    ],
+    [
+     -494.98,
+     367.36
+    ],
+    [
+     -471.1,
+     346.1
+    ],
+    [
+     -451.96,
+     363.81
+    ],
+    [
+     -436.4,
+     348.21
+    ],
+    [
+     -398.53,
+     389.58
+    ],
+    [
+     -490.07,
+     478.81
+    ],
+    [
+     -481.03,
+     498.36
+    ],
+    [
+     -491.41,
+     509.35
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/1003000723",
+   "class": "tertiary",
+   "name": "صلاح الدين",
+   "centreline": [
+    [
+     -424.87,
+     352.19
+    ],
+    [
+     -481.2,
+     403.78
+    ],
+    [
+     -504.17,
+     395.05
+    ],
+    [
+     -511.31,
+     390.01
+    ],
+    [
+     -512.0,
+     389.75
+    ]
+   ]
+  },
+  {
+   "id": "way/1540061978",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -501.43,
+     512.0
+    ],
+    [
+     -506.22,
+     504.45
+    ],
+    [
+     -512.0,
+     499.16
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,167 @@
+{
+ "id": "madinat_coraya_t367_131",
+ "builder": "osm",
+ "name": "Madinat Coraya tile 367,131",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.5873558,
+  "lat": 25.59036457
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Madinat Coraya tile 367,131",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinat_coraya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   367,
+   131
+  ]
+ ],
+ "road_class_counts": {
+  "track": 3
+ },
+ "roads": [
+  {
+   "id": "way/477487729",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     193.3
+    ],
+    [
+     368.22,
+     291.95
+    ],
+    [
+     355.02,
+     297.67
+    ],
+    [
+     339.3,
+     298.48
+    ],
+    [
+     309.58,
+     291.95
+    ],
+    [
+     252.02,
+     263.95
+    ],
+    [
+     237.23,
+     261.04
+    ],
+    [
+     223.63,
+     261.85
+    ],
+    [
+     202.31,
+     267.78
+    ],
+    [
+     178.2,
+     278.27
+    ],
+    [
+     147.55,
+     294.11
+    ],
+    [
+     99.98,
+     336.85
+    ],
+    [
+     63.33,
+     367.36
+    ],
+    [
+     32.01,
+     388.29
+    ],
+    [
+     -104.03,
+     467.54
+    ],
+    [
+     -176.42,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/477487730",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     196.07
+    ],
+    [
+     387.54,
+     451.17
+    ],
+    [
+     349.85,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/477487731",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     485.5
+    ],
+    [
+     -312.62,
+     342.01
+    ],
+    [
+     -287.9,
+     322.96
+    ],
+    [
+     51.97,
+     72.71
+    ],
+    [
+     401.62,
+     -187.96
+    ],
+    [
+     415.39,
+     -194.93
+    ],
+    [
+     432.05,
+     -200.26
+    ],
+    [
+     512.0,
+     -215.66
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

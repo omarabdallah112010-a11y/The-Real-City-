@@ -1,0 +1,180 @@
+{
+ "id": "town041_t64_-508",
+ "builder": "osm",
+ "name": "town041 tile 64,-508",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.46471959,
+  "lat": 31.46836487
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town041 tile 64,-508",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town041",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   64,
+   -508
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [
+  {
+   "id": "way/1489725158",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -502.46,
+     512.0
+    ],
+    [
+     -502.87,
+     510.51
+    ],
+    [
+     -505.33,
+     511.13
+    ],
+    [
+     -506.37,
+     507.32
+    ],
+    [
+     -509.98,
+     508.24
+    ],
+    [
+     -510.43,
+     506.6
+    ],
+    [
+     -512.0,
+     506.99
+    ],
+    [
+     -512.0,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1489725178",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -472.54,
+     475.22
+    ],
+    [
+     -481.34,
+     477.84
+    ],
+    [
+     -480.94,
+     479.06
+    ],
+    [
+     -489.04,
+     481.46
+    ],
+    [
+     -487.9,
+     484.97
+    ],
+    [
+     -489.86,
+     485.55
+    ],
+    [
+     -487.08,
+     494.1
+    ],
+    [
+     -485.3,
+     493.58
+    ],
+    [
+     -483.67,
+     498.6
+    ],
+    [
+     -478.44,
+     497.04
+    ],
+    [
+     -477.61,
+     499.58
+    ],
+    [
+     -472.73,
+     498.12
+    ],
+    [
+     -473.79,
+     494.89
+    ],
+    [
+     -470.69,
+     493.98
+    ],
+    [
+     -469.54,
+     497.46
+    ],
+    [
+     -464.53,
+     495.97
+    ],
+    [
+     -465.25,
+     493.75
+    ],
+    [
+     -458.63,
+     491.78
+    ],
+    [
+     -460.09,
+     487.32
+    ],
+    [
+     -458.04,
+     486.71
+    ],
+    [
+     -460.85,
+     478.07
+    ],
+    [
+     -462.98,
+     478.7
+    ],
+    [
+     -464.24,
+     474.82
+    ],
+    [
+     -471.92,
+     477.1
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

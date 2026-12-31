@@ -1,0 +1,252 @@
+{
+ "id": "town060_t403_204",
+ "builder": "osm",
+ "name": "town060 tile 403,204",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.95836208,
+  "lat": 24.91885593
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town060 tile 403,204",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town060",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   403,
+   204
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "service": 3
+ },
+ "roads": [
+  {
+   "id": "way/414455010",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -50.92,
+     -512.0
+    ],
+    [
+     -136.51,
+     -416.51
+    ]
+   ]
+  },
+  {
+   "id": "way/454976285",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     409.5,
+     10.46
+    ],
+    [
+     468.02,
+     -20.13
+    ],
+    [
+     512.0,
+     -49.29
+    ]
+   ]
+  },
+  {
+   "id": "way/760438226",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     409.5,
+     10.46
+    ],
+    [
+     374.44,
+     20.53
+    ],
+    [
+     346.93,
+     30.69
+    ]
+   ]
+  },
+  {
+   "id": "way/760438227",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     362.56,
+     47.69
+    ],
+    [
+     382.44,
+     33.25
+    ],
+    [
+     409.5,
+     10.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/454976287",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     416.45,
+     20.37
+    ],
+    [
+     413.18,
+     16.26
+    ],
+    [
+     416.98,
+     13.15
+    ],
+    [
+     420.24,
+     17.26
+    ]
+   ]
+  },
+  {
+   "id": "way/454976289",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     404.12,
+     4.91
+    ],
+    [
+     400.85,
+     0.79
+    ],
+    [
+     404.65,
+     -2.32
+    ],
+    [
+     407.91,
+     1.8
+    ]
+   ]
+  },
+  {
+   "id": "way/454976290",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     345.04,
+     -45.48
+    ],
+    [
+     331.12,
+     -57.26
+    ],
+    [
+     346.21,
+     -75.67
+    ],
+    [
+     390.82,
+     -37.92
+    ],
+    [
+     376.99,
+     -21.05
+    ],
+    [
+     363.98,
+     -32.07
+    ],
+    [
+     372.26,
+     -42.18
+    ],
+    [
+     354.59,
+     -57.13
+    ]
+   ]
+  },
+  {
+   "id": "way/454976293",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     413.06,
+     -33.45
+    ],
+    [
+     387.27,
+     -54.48
+    ],
+    [
+     399.16,
+     -69.53
+    ],
+    [
+     396.42,
+     -71.76
+    ],
+    [
+     399.05,
+     -75.09
+    ],
+    [
+     427.58,
+     -51.83
+    ]
+   ]
+  },
+  {
+   "id": "way/1393672107",
+   "kind": "residential",
+   "levels": 2,
+   "height_m": 6.2,
+   "outline": [
+    [
+     512.0,
+     -137.57
+    ],
+    [
+     511.27,
+     -135.04
+    ],
+    [
+     512.0,
+     -134.82
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

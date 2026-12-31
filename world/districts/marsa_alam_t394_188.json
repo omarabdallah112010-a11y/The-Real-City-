@@ -1,0 +1,189 @@
+{
+ "id": "marsa_alam_t394_188",
+ "builder": "osm",
+ "name": "Marsa Alam tile 394,188",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.86561051,
+  "lat": 25.06603591
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Marsa Alam tile 394,188",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, marsa_alam",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   394,
+   188
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 4,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/131052052",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     494.42,
+     25.72
+    ],
+    [
+     501.43,
+     40.12
+    ],
+    [
+     511.49,
+     52.53
+    ],
+    [
+     512.0,
+     52.93
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/131052052",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -188.2
+    ],
+    [
+     506.35,
+     -177.81
+    ],
+    [
+     497.74,
+     -159.59
+    ],
+    [
+     494.46,
+     -147.31
+    ],
+    [
+     490.81,
+     -62.13
+    ],
+    [
+     490.31,
+     -48.45
+    ],
+    [
+     490.06,
+     7.55
+    ],
+    [
+     494.42,
+     25.72
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/385974237",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     171.69,
+     512.0
+    ],
+    [
+     168.76,
+     486.83
+    ]
+   ]
+  },
+  {
+   "id": "way/416254512",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -147.11
+    ],
+    [
+     494.46,
+     -147.31
+    ]
+   ]
+  },
+  {
+   "id": "way/754004747",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -61.77
+    ],
+    [
+     490.81,
+     -62.13
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1376859009",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     195.66,
+     484.61
+    ],
+    [
+     196.91,
+     490.86
+    ],
+    [
+     204.43,
+     489.32
+    ],
+    [
+     203.55,
+     484.93
+    ],
+    [
+     204.79,
+     484.67
+    ],
+    [
+     203.57,
+     478.56
+    ],
+    [
+     198.27,
+     479.64
+    ],
+    [
+     199.12,
+     483.9
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

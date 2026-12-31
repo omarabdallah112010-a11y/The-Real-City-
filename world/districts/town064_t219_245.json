@@ -1,0 +1,109 @@
+{
+ "id": "town064_t219_245",
+ "builder": "osm",
+ "name": "town064 tile 219,245",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.06210775,
+  "lat": 24.54170724
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town064 tile 219,245",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town064",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   219,
+   245
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/416728025",
+   "class": "residential",
+   "name": "شارع 3",
+   "centreline": [
+    [
+     -461.56,
+     335.9
+    ],
+    [
+     -473.97,
+     353.77
+    ],
+    [
+     -478.1,
+     358.31
+    ],
+    [
+     -482.43,
+     362.25
+    ],
+    [
+     -488.09,
+     365.99
+    ],
+    [
+     -493.63,
+     369.04
+    ],
+    [
+     -502.55,
+     371.49
+    ],
+    [
+     -512.0,
+     372.83
+    ]
+   ]
+  },
+  {
+   "id": "way/1014975133",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     505.5,
+     381.98
+    ],
+    [
+     504.7,
+     391.75
+    ],
+    [
+     496.51,
+     420.66
+    ],
+    [
+     478.5,
+     451.24
+    ],
+    [
+     447.41,
+     488.76
+    ],
+    [
+     430.19,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

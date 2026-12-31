@@ -1,0 +1,157 @@
+{
+ "id": "saint_catherine_t302_-190",
+ "builder": "osm",
+ "name": "Saint Catherine tile 302,-190",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.91748335,
+  "lat": 28.54316284
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Saint Catherine tile 302,-190",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saint_catherine",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   302,
+   -190
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/432410345",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     308.56,
+     -215.06
+    ],
+    [
+     311.6,
+     -230.69
+    ],
+    [
+     328.55,
+     -224.68
+    ],
+    [
+     342.79,
+     -219.35
+    ],
+    [
+     352.95,
+     -224.01
+    ],
+    [
+     361.09,
+     -240.03
+    ],
+    [
+     373.97,
+     -250.71
+    ],
+    [
+     375.33,
+     -262.05
+    ],
+    [
+     375.33,
+     -279.4
+    ],
+    [
+     384.14,
+     -288.08
+    ],
+    [
+     380.08,
+     -303.42
+    ],
+    [
+     380.08,
+     -312.76
+    ],
+    [
+     374.65,
+     -325.44
+    ],
+    [
+     376.68,
+     -338.79
+    ],
+    [
+     373.29,
+     -354.79
+    ],
+    [
+     400.42,
+     -390.16
+    ],
+    [
+     406.52,
+     -406.85
+    ],
+    [
+     430.24,
+     -411.51
+    ],
+    [
+     447.87,
+     -420.18
+    ],
+    [
+     465.5,
+     -436.2
+    ],
+    [
+     474.31,
+     -450.22
+    ],
+    [
+     485.16,
+     -452.21
+    ],
+    [
+     486.51,
+     -440.86
+    ],
+    [
+     498.04,
+     -450.22
+    ],
+    [
+     492.61,
+     -459.56
+    ],
+    [
+     504.82,
+     -457.55
+    ],
+    [
+     510.24,
+     -468.9
+    ],
+    [
+     512.0,
+     -469.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

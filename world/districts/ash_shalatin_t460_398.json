@@ -1,0 +1,72 @@
+{
+ "id": "ash_shalatin_t460_398",
+ "builder": "osm",
+ "name": "Ash Shalatin tile 460,398",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 35.5457887,
+  "lat": 23.13429872
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ash Shalatin tile 460,398",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ash_shalatin",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   460,
+   398
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/1007316074",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     504.92,
+     512.0
+    ],
+    [
+     507.31,
+     510.91
+    ],
+    [
+     512.0,
+     508.78
+    ]
+   ]
+  },
+  {
+   "id": "way/1007316076",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     507.31,
+     510.91
+    ],
+    [
+     507.77,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

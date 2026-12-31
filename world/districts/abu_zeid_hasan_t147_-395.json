@@ -1,0 +1,143 @@
+{
+ "id": "abu_zeid_hasan_t147_-395",
+ "builder": "osm",
+ "name": "Abu Zeid Hasan tile 147,-395",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.32009519,
+  "lat": 30.42890629
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Zeid Hasan tile 147,-395",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_zeid_hasan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   147,
+   -395
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/138773102",
+   "class": "residential",
+   "name": "شارع الجلاء",
+   "centreline": [
+    [
+     389.05,
+     512.0
+    ],
+    [
+     407.11,
+     496.54
+    ],
+    [
+     420.86,
+     489.18
+    ],
+    [
+     436.32,
+     486.6
+    ],
+    [
+     445.64,
+     487.38
+    ],
+    [
+     455.4,
+     487.27
+    ],
+    [
+     461.77,
+     485.57
+    ],
+    [
+     468.04,
+     480.42
+    ],
+    [
+     471.76,
+     473.34
+    ]
+   ]
+  },
+  {
+   "id": "way/411519169",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     125.51,
+     199.91
+    ],
+    [
+     95.11,
+     214.59
+    ],
+    [
+     -108.2,
+     300.29
+    ],
+    [
+     -163.65,
+     326.88
+    ],
+    [
+     -191.17,
+     347.92
+    ],
+    [
+     -225.26,
+     374.89
+    ],
+    [
+     -256.06,
+     391.16
+    ],
+    [
+     -512.0,
+     498.82
+    ]
+   ]
+  },
+  {
+   "id": "way/980514740",
+   "class": "residential",
+   "name": "شارع الجلاء",
+   "centreline": [
+    [
+     471.76,
+     473.34
+    ],
+    [
+     485.89,
+     374.1
+    ],
+    [
+     506.81,
+     208.15
+    ],
+    [
+     512.0,
+     167.44
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

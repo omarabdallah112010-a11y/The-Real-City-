@@ -1,0 +1,127 @@
+{
+ "id": "town006_t107_-453",
+ "builder": "osm",
+ "name": "town006 tile 107,-453",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.90786598,
+  "lat": 30.9624337
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town006 tile 107,-453",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town006",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   107,
+   -453
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/760213823",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -123.27,
+     86.16
+    ],
+    [
+     -259.76,
+     85.91
+    ],
+    [
+     -415.93,
+     88.72
+    ],
+    [
+     -428.46,
+     90.89
+    ],
+    [
+     -434.86,
+     94.22
+    ],
+    [
+     -441.65,
+     101.13
+    ],
+    [
+     -448.31,
+     108.05
+    ],
+    [
+     -450.72,
+     110.86
+    ],
+    [
+     -452.25,
+     113.87
+    ],
+    [
+     -453.11,
+     117.78
+    ],
+    [
+     -453.24,
+     186.27
+    ],
+    [
+     -452.97,
+     329.65
+    ]
+   ]
+  },
+  {
+   "id": "way/760213829",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     329.65
+    ],
+    [
+     -452.97,
+     329.65
+    ]
+   ]
+  },
+  {
+   "id": "way/760478563",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -448.31,
+     108.05
+    ],
+    [
+     -464.97,
+     107.02
+    ],
+    [
+     -512.0,
+     106.8
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

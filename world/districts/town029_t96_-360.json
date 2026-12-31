@@ -1,0 +1,96 @@
+{
+ "id": "town029_t96_-360",
+ "builder": "osm",
+ "name": "town029 tile 96,-360",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.79450295,
+  "lat": 30.10695009
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town029 tile 96,-360",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town029",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   96,
+   -360
+  ]
+ ],
+ "road_class_counts": {
+  "motorway_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/306831851",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     388.93
+    ],
+    [
+     508.74,
+     392.08
+    ],
+    [
+     496.38,
+     407.27
+    ],
+    [
+     487.55,
+     424.17
+    ],
+    [
+     480.42,
+     448.22
+    ],
+    [
+     473.98,
+     471.58
+    ],
+    [
+     466.93,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/306831854",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     489.53,
+     512.0
+    ],
+    [
+     498.26,
+     475.61
+    ],
+    [
+     506.65,
+     452.65
+    ],
+    [
+     512.0,
+     442.77
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,147 @@
+{
+ "id": "town009_t293_-29",
+ "builder": "osm",
+ "name": "town009 tile 293,-29",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.82473178,
+  "lat": 27.06216433
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town009 tile 293,-29",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town009",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   293,
+   -29
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "trunk": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/56228441",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -453.22
+    ],
+    [
+     506.24,
+     -457.0
+    ]
+   ]
+  },
+  {
+   "id": "way/755873084",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -473.89
+    ],
+    [
+     502.03,
+     -493.13
+    ],
+    [
+     495.0,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/774733525",
+   "class": "trunk",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     512.0,
+     -447.3
+    ],
+    [
+     506.24,
+     -457.0
+    ],
+    [
+     500.01,
+     -464.89
+    ],
+    [
+     483.38,
+     -483.99
+    ],
+    [
+     461.06,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/774733528",
+   "class": "trunk",
+   "name": "طريق الغردقة, سفاجا",
+   "centreline": [
+    [
+     415.64,
+     -512.0
+    ],
+    [
+     444.67,
+     -476.43
+    ],
+    [
+     469.37,
+     -450.51
+    ],
+    [
+     484.83,
+     -433.99
+    ],
+    [
+     512.0,
+     -399.5
+    ]
+   ]
+  },
+  {
+   "id": "way/775041585",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -496.19
+    ],
+    [
+     511.69,
+     -496.11
+    ],
+    [
+     502.03,
+     -493.13
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

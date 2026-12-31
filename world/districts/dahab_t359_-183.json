@@ -1,0 +1,281 @@
+{
+ "id": "dahab_t359_-183",
+ "builder": "osm",
+ "name": "Dahab tile 359,-183",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.50490996,
+  "lat": 28.4787716
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Dahab tile 359,-183",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, dahab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   359,
+   -183
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "secondary": 4,
+  "path": 1,
+  "primary_link": 1,
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/39869230",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -59.24
+    ],
+    [
+     509.74,
+     -69.71
+    ],
+    [
+     504.81,
+     -102.65
+    ],
+    [
+     500.82,
+     -126.54
+    ],
+    [
+     500.01,
+     -140.84
+    ],
+    [
+     502.01,
+     -150.68
+    ],
+    [
+     506.68,
+     -161.18
+    ],
+    [
+     510.41,
+     -169.05
+    ],
+    [
+     512.0,
+     -171.55
+    ]
+   ]
+  },
+  {
+   "id": "way/174349911",
+   "class": "secondary",
+   "name": "شارع عباس العقاد",
+   "centreline": [
+    [
+     -374.45,
+     -431.46
+    ],
+    [
+     -369.88,
+     -436.45
+    ],
+    [
+     -365.76,
+     -440.95
+    ],
+    [
+     -361.15,
+     -444.98
+    ],
+    [
+     -356.12,
+     -448.48
+    ],
+    [
+     -350.72,
+     -451.43
+    ],
+    [
+     -345.04,
+     -453.77
+    ]
+   ]
+  },
+  {
+   "id": "way/321479932",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     24.35,
+     -499.87
+    ],
+    [
+     146.0,
+     -501.69
+    ]
+   ]
+  },
+  {
+   "id": "way/358682921",
+   "class": "secondary",
+   "name": "شارع عباس العقاد",
+   "centreline": [
+    [
+     -345.04,
+     -453.77
+    ],
+    [
+     -350.57,
+     -454.34
+    ],
+    [
+     -356.02,
+     -455.39
+    ],
+    [
+     -361.36,
+     -456.9
+    ],
+    [
+     -366.53,
+     -458.88
+    ],
+    [
+     -371.5,
+     -461.32
+    ],
+    [
+     -376.57,
+     -464.16
+    ]
+   ]
+  },
+  {
+   "id": "way/358685663",
+   "class": "secondary",
+   "name": "شارع عباس العقاد",
+   "centreline": [
+    [
+     44.24,
+     -512.0
+    ],
+    [
+     41.86,
+     -510.2
+    ],
+    [
+     24.35,
+     -499.87
+    ],
+    [
+     7.21,
+     -492.13
+    ],
+    [
+     -10.67,
+     -486.22
+    ],
+    [
+     -29.07,
+     -482.18
+    ]
+   ]
+  },
+  {
+   "id": "way/747482319",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     -378.93,
+     -500.77
+    ],
+    [
+     -393.17,
+     -499.63
+    ]
+   ]
+  },
+  {
+   "id": "way/831240859",
+   "class": "secondary",
+   "name": "شارع عباس العقاد",
+   "centreline": [
+    [
+     -29.07,
+     -482.18
+    ],
+    [
+     -62.58,
+     -476.77
+    ],
+    [
+     -345.04,
+     -453.77
+    ]
+   ]
+  },
+  {
+   "id": "way/1362846386",
+   "class": "primary",
+   "name": "طريق النصر",
+   "centreline": [
+    [
+     -394.22,
+     -512.0
+    ],
+    [
+     -393.17,
+     -499.63
+    ],
+    [
+     -385.33,
+     -384.5
+    ]
+   ]
+  },
+  {
+   "id": "way/1362846387",
+   "class": "primary",
+   "name": "طريق النصر",
+   "centreline": [
+    [
+     -371.34,
+     -383.34
+    ],
+    [
+     -374.45,
+     -431.46
+    ],
+    [
+     -376.57,
+     -464.16
+    ],
+    [
+     -378.93,
+     -500.77
+    ],
+    [
+     -379.94,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

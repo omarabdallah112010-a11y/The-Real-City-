@@ -1,0 +1,133 @@
+{
+ "id": "fifteenth_of_may_t58_-328",
+ "builder": "osm",
+ "name": "Fifteenth Of May tile 58,-328",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.40288521,
+  "lat": 29.81259014
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fifteenth Of May tile 58,-328",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fifteenth_of_may",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   58,
+   -328
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/239230284",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -92.81,
+     -260.21
+    ],
+    [
+     -137.3,
+     -281.14
+    ],
+    [
+     -165.02,
+     -298.24
+    ],
+    [
+     -183.94,
+     -311.46
+    ],
+    [
+     -224.72,
+     -342.03
+    ],
+    [
+     -273.22,
+     -376.73
+    ],
+    [
+     -317.73,
+     -408.86
+    ],
+    [
+     -333.18,
+     -420.0
+    ],
+    [
+     -351.57,
+     -428.81
+    ],
+    [
+     -367.83,
+     -433.73
+    ],
+    [
+     -385.95,
+     -436.07
+    ],
+    [
+     -408.34,
+     -436.32
+    ],
+    [
+     -440.32,
+     -432.18
+    ],
+    [
+     -494.7,
+     -425.44
+    ],
+    [
+     -512.0,
+     -417.93
+    ]
+   ]
+  },
+  {
+   "id": "way/245491419",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -494.7,
+     -425.44
+    ],
+    [
+     -459.78,
+     -458.67
+    ],
+    [
+     -448.85,
+     -479.84
+    ],
+    [
+     -441.92,
+     -502.12
+    ],
+    [
+     -438.89,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

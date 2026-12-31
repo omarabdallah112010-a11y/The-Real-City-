@@ -1,0 +1,111 @@
+{
+ "id": "continental_gardens_t19_-356",
+ "builder": "osm",
+ "name": "Continental Gardens tile 19,-356",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.00096174,
+  "lat": 30.0701551
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Continental Gardens tile 19,-356",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, continental_gardens",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   19,
+   -356
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/545569224",
+   "class": "residential",
+   "name": "شارع 8",
+   "centreline": [
+    [
+     294.83,
+     512.0
+    ],
+    [
+     423.86,
+     320.56
+    ],
+    [
+     512.0,
+     195.56
+    ]
+   ]
+  },
+  {
+   "id": "way/545569231",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -425.07,
+     512.0
+    ],
+    [
+     -464.46,
+     485.49
+    ],
+    [
+     -512.0,
+     453.49
+    ]
+   ]
+  },
+  {
+   "id": "way/680463563",
+   "class": "residential",
+   "name": "شارع 9",
+   "centreline": [
+    [
+     -18.15,
+     512.0
+    ],
+    [
+     215.28,
+     180.85
+    ],
+    [
+     389.19,
+     -65.85
+    ]
+   ]
+  },
+  {
+   "id": "way/1143605720",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -464.46,
+     485.49
+    ],
+    [
+     -482.3,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

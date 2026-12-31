@@ -1,0 +1,156 @@
+{
+ "id": "ash_shalatin_t459_400",
+ "builder": "osm",
+ "name": "Ash Shalatin tile 459,400",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 35.53548297,
+  "lat": 23.11590122
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ash Shalatin tile 459,400",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ash_shalatin",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   459,
+   400
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "service": 1,
+  "secondary_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/250255001",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     184.01
+    ],
+    [
+     395.38,
+     235.68
+    ],
+    [
+     278.42,
+     287.49
+    ],
+    [
+     265.1,
+     289.08
+    ],
+    [
+     251.91,
+     287.56
+    ],
+    [
+     242.73,
+     282.04
+    ],
+    [
+     232.48,
+     267.19
+    ]
+   ]
+  },
+  {
+   "id": "way/250255002",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     257.99,
+     342.03
+    ],
+    [
+     256.84,
+     327.52
+    ],
+    [
+     258.5,
+     319.62
+    ],
+    [
+     262.27,
+     312.8
+    ],
+    [
+     268.43,
+     306.38
+    ],
+    [
+     274.96,
+     302.39
+    ],
+    [
+     400.1,
+     246.56
+    ],
+    [
+     512.0,
+     196.64
+    ]
+   ]
+  },
+  {
+   "id": "way/947692603",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     225.77,
+     246.34
+    ],
+    [
+     176.28,
+     239.75
+    ],
+    [
+     166.79,
+     209.52
+    ],
+    [
+     149.03,
+     157.04
+    ],
+    [
+     183.61,
+     115.42
+    ]
+   ]
+  },
+  {
+   "id": "way/1007316072",
+   "class": "secondary_link",
+   "name": "",
+   "centreline": [
+    [
+     395.38,
+     235.68
+    ],
+    [
+     400.1,
+     246.56
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

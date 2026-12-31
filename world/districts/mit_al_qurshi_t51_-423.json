@@ -1,0 +1,240 @@
+{
+ "id": "mit_al_qurshi_t51_-423",
+ "builder": "osm",
+ "name": "Mit Al Qurshi tile 51,-423",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.3307451,
+  "lat": 30.68647125
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mit Al Qurshi tile 51,-423",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mit_al_qurshi",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   51,
+   -423
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/93714546",
+   "class": "trunk",
+   "name": "طريق ميت غمر, الزقازيق",
+   "centreline": [
+    [
+     -512.0,
+     -145.15
+    ],
+    [
+     -397.87,
+     -74.99
+    ],
+    [
+     -382.08,
+     -65.28
+    ],
+    [
+     -216.43,
+     34.47
+    ],
+    [
+     -138.49,
+     80.18
+    ],
+    [
+     -107.25,
+     98.78
+    ],
+    [
+     25.21,
+     173.39
+    ],
+    [
+     70.01,
+     199.95
+    ],
+    [
+     99.91,
+     218.35
+    ],
+    [
+     117.97,
+     229.47
+    ],
+    [
+     202.26,
+     281.35
+    ],
+    [
+     298.09,
+     338.58
+    ],
+    [
+     445.82,
+     432.23
+    ],
+    [
+     512.0,
+     472.76
+    ]
+   ]
+  },
+  {
+   "id": "way/99798448",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -196.36
+    ],
+    [
+     496.67,
+     -192.51
+    ],
+    [
+     468.55,
+     -182.24
+    ],
+    [
+     439.23,
+     -167.73
+    ],
+    [
+     420.18,
+     -156.18
+    ],
+    [
+     407.52,
+     -147.7
+    ],
+    [
+     392.73,
+     -135.89
+    ],
+    [
+     376.74,
+     -121.77
+    ],
+    [
+     353.02,
+     -98.92
+    ],
+    [
+     314.37,
+     -51.67
+    ],
+    [
+     242.82,
+     37.43
+    ],
+    [
+     149.0,
+     156.05
+    ],
+    [
+     111.95,
+     210.28
+    ]
+   ]
+  },
+  {
+   "id": "way/879191764",
+   "class": "trunk",
+   "name": "طريق ميت غمر, الزقازيق",
+   "centreline": [
+    [
+     512.0,
+     459.32
+    ],
+    [
+     355.69,
+     360.64
+    ],
+    [
+     234.71,
+     286.37
+    ],
+    [
+     111.95,
+     210.28
+    ],
+    [
+     31.88,
+     161.96
+    ],
+    [
+     -96.88,
+     88.68
+    ],
+    [
+     -130.96,
+     69.62
+    ],
+    [
+     -145.68,
+     61.31
+    ],
+    [
+     -184.04,
+     39.08
+    ],
+    [
+     -213.25,
+     22.15
+    ],
+    [
+     -228.48,
+     13.0
+    ],
+    [
+     -290.41,
+     -24.2
+    ],
+    [
+     -347.64,
+     -58.48
+    ],
+    [
+     -391.15,
+     -84.7
+    ],
+    [
+     -397.61,
+     -88.58
+    ],
+    [
+     -451.44,
+     -121.26
+    ],
+    [
+     -505.87,
+     -154.18
+    ],
+    [
+     -512.0,
+     -157.9
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

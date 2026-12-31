@@ -1,0 +1,132 @@
+{
+ "id": "town071_t139_-389",
+ "builder": "osm",
+ "name": "town071 tile 139,-389",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.23764934,
+  "lat": 30.3737138
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town071 tile 139,-389",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town071",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   139,
+   -389
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [
+  {
+   "id": "way/1473304338",
+   "kind": "greenhouse",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -512.0,
+     360.18
+    ],
+    [
+     -494.12,
+     360.05
+    ],
+    [
+     -493.38,
+     460.21
+    ],
+    [
+     -512.0,
+     460.34
+    ]
+   ]
+  },
+  {
+   "id": "way/1473304340",
+   "kind": "greenhouse",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -512.0,
+     252.0
+    ],
+    [
+     -494.94,
+     251.88
+    ],
+    [
+     -494.18,
+     352.05
+    ],
+    [
+     -512.0,
+     352.17
+    ]
+   ]
+  },
+  {
+   "id": "way/1473304445",
+   "kind": "greenhouse",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -512.0,
+     512.0
+    ],
+    [
+     -512.0,
+     490.51
+    ],
+    [
+     -493.15,
+     490.38
+    ],
+    [
+     -492.99,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1473304446",
+   "kind": "greenhouse",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -512.0,
+     143.84
+    ],
+    [
+     -495.75,
+     143.72
+    ],
+    [
+     -495.0,
+     243.89
+    ],
+    [
+     -512.0,
+     244.01
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,117 @@
+{
+ "id": "taba_t399_-295",
+ "builder": "osm",
+ "name": "Taba tile 399,-295",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.91713916,
+  "lat": 29.50903144
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Taba tile 399,-295",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, taba",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   399,
+   -295
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/656860105",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     16.39,
+     512.0
+    ],
+    [
+     16.96,
+     510.68
+    ],
+    [
+     20.58,
+     502.44
+    ],
+    [
+     26.13,
+     490.8
+    ],
+    [
+     34.49,
+     476.48
+    ],
+    [
+     43.62,
+     461.9
+    ],
+    [
+     48.37,
+     455.48
+    ],
+    [
+     55.78,
+     445.47
+    ],
+    [
+     59.68,
+     440.47
+    ],
+    [
+     69.25,
+     428.25
+    ],
+    [
+     69.99,
+     427.36
+    ],
+    [
+     86.8,
+     407.4
+    ],
+    [
+     102.46,
+     388.93
+    ],
+    [
+     130.64,
+     356.52
+    ],
+    [
+     215.45,
+     261.07
+    ],
+    [
+     240.48,
+     232.67
+    ],
+    [
+     281.16,
+     186.5
+    ],
+    [
+     377.92,
+     76.67
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

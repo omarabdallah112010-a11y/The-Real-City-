@@ -1,0 +1,81 @@
+{
+ "id": "san_al_hagar_t-2_-456",
+ "builder": "osm",
+ "name": "San al Hagar tile -2,-456",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.7845414,
+  "lat": 30.99002995
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, San al Hagar tile -2,-456",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, san_al_hagar",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -2,
+   -456
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/745303081",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     120.37
+    ],
+    [
+     -505.07,
+     122.01
+    ],
+    [
+     -467.8,
+     128.79
+    ],
+    [
+     -466.03,
+     129.09
+    ],
+    [
+     -463.79,
+     129.16
+    ],
+    [
+     -461.99,
+     128.71
+    ],
+    [
+     -460.25,
+     127.93
+    ],
+    [
+     -459.5,
+     127.04
+    ],
+    [
+     -458.26,
+     124.12
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

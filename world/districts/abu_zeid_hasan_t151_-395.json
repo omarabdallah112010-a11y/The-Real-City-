@@ -1,0 +1,113 @@
+{
+ "id": "abu_zeid_hasan_t151_-395",
+ "builder": "osm",
+ "name": "Abu Zeid Hasan tile 151,-395",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.36131811,
+  "lat": 30.42890629
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Zeid Hasan tile 151,-395",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_zeid_hasan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   151,
+   -395
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/702596623",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     262.56,
+     512.0
+    ],
+    [
+     259.89,
+     507.35
+    ],
+    [
+     231.11,
+     459.46
+    ],
+    [
+     217.78,
+     430.63
+    ],
+    [
+     206.06,
+     392.01
+    ],
+    [
+     191.66,
+     324.04
+    ],
+    [
+     178.33,
+     250.91
+    ],
+    [
+     168.75,
+     187.58
+    ],
+    [
+     161.27,
+     144.18
+    ],
+    [
+     152.21,
+     99.13
+    ],
+    [
+     130.36,
+     2.73
+    ],
+    [
+     118.64,
+     -60.6
+    ],
+    [
+     97.58,
+     -192.57
+    ],
+    [
+     78.13,
+     -305.7
+    ],
+    [
+     58.14,
+     -421.96
+    ],
+    [
+     50.42,
+     -474.07
+    ],
+    [
+     44.75,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

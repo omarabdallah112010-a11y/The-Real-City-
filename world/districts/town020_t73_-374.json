@@ -1,0 +1,139 @@
+{
+ "id": "town020_t73_-374",
+ "builder": "osm",
+ "name": "town020 tile 73,-374",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.55747116,
+  "lat": 30.23573257
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town020 tile 73,-374",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town020",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   73,
+   -374
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 1,
+  "track": 2,
+  "motorway_link": 2
+ },
+ "roads": [
+  {
+   "id": "way/702159923",
+   "class": "motorway",
+   "name": "الطريق الدائري الأوسطى",
+   "centreline": [
+    [
+     -214.92,
+     512.0
+    ],
+    [
+     -294.91,
+     -84.44
+    ],
+    [
+     -352.26,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/702162491",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     150.39
+    ],
+    [
+     278.24,
+     165.92
+    ],
+    [
+     -201.48,
+     206.16
+    ]
+   ]
+  },
+  {
+   "id": "way/702162495",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -291.03,
+     -383.02
+    ],
+    [
+     392.31,
+     -441.84
+    ],
+    [
+     512.0,
+     -453.23
+    ]
+   ]
+  },
+  {
+   "id": "way/702173121",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -294.91,
+     -84.44
+    ],
+    [
+     -289.85,
+     -172.77
+    ],
+    [
+     -288.33,
+     -260.47
+    ]
+   ]
+  },
+  {
+   "id": "way/702173122",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -373.78,
+     -251.18
+    ],
+    [
+     -354.34,
+     -182.82
+    ],
+    [
+     -341.02,
+     -145.94
+    ],
+    [
+     -322.82,
+     -81.68
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

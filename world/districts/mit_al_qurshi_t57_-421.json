@@ -1,0 +1,224 @@
+{
+ "id": "mit_al_qurshi_t57_-421",
+ "builder": "osm",
+ "name": "Mit Al Qurshi tile 57,-421",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.39257948,
+  "lat": 30.66807375
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mit Al Qurshi tile 57,-421",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mit_al_qurshi",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   57,
+   -421
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 2,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/99798437",
+   "class": "unclassified",
+   "name": "شارع ترعه ميت ناجي",
+   "centreline": [
+    [
+     -155.9,
+     512.0
+    ],
+    [
+     -150.56,
+     509.05
+    ],
+    [
+     -120.12,
+     490.5
+    ],
+    [
+     -97.52,
+     474.77
+    ],
+    [
+     -71.89,
+     455.61
+    ],
+    [
+     5.49,
+     390.66
+    ],
+    [
+     117.15,
+     298.96
+    ],
+    [
+     197.84,
+     233.54
+    ],
+    [
+     248.93,
+     191.74
+    ],
+    [
+     262.66,
+     181.33
+    ],
+    [
+     275.85,
+     168.24
+    ],
+    [
+     288.79,
+     154.33
+    ],
+    [
+     303.15,
+     136.16
+    ],
+    [
+     311.47,
+     124.49
+    ],
+    [
+     319.25,
+     112.49
+    ],
+    [
+     326.49,
+     100.17
+    ],
+    [
+     333.15,
+     87.55
+    ],
+    [
+     339.23,
+     74.66
+    ],
+    [
+     344.72,
+     61.53
+    ],
+    [
+     373.1,
+     -31.91
+    ],
+    [
+     384.05,
+     -72.66
+    ],
+    [
+     392.06,
+     -100.0
+    ],
+    [
+     401.91,
+     -133.66
+    ],
+    [
+     411.37,
+     -176.55
+    ],
+    [
+     414.31,
+     -185.92
+    ],
+    [
+     421.68,
+     -202.3
+    ],
+    [
+     436.83,
+     -243.61
+    ],
+    [
+     440.24,
+     -251.33
+    ],
+    [
+     444.45,
+     -258.68
+    ],
+    [
+     449.42,
+     -265.57
+    ],
+    [
+     455.08,
+     -271.95
+    ],
+    [
+     497.98,
+     -320.51
+    ],
+    [
+     512.0,
+     -333.91
+    ]
+   ]
+  },
+  {
+   "id": "way/747058620",
+   "class": "residential",
+   "name": "شارع مسجد الرحمة",
+   "centreline": [
+    [
+     -188.81,
+     -447.96
+    ],
+    [
+     -179.82,
+     -448.48
+    ]
+   ]
+  },
+  {
+   "id": "way/767121457",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     503.68,
+     512.0
+    ],
+    [
+     512.0,
+     496.78
+    ]
+   ]
+  },
+  {
+   "id": "way/934998646",
+   "class": "residential",
+   "name": "شارع مسجد الرحمة",
+   "centreline": [
+    [
+     -193.6,
+     -447.67
+    ],
+    [
+     -188.81,
+     -447.96
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

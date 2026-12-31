@@ -1,0 +1,117 @@
+{
+ "id": "town026_t95_-464",
+ "builder": "osm",
+ "name": "town026 tile 95,-464",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.78419722,
+  "lat": 31.06361993
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town026 tile 95,-464",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town026",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   95,
+   -464
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/765141660",
+   "class": "tertiary",
+   "name": "طريق قصاصين الازهار, عزبة محمد السيد",
+   "centreline": [
+    [
+     -512.0,
+     -83.38
+    ],
+    [
+     -501.73,
+     -83.96
+    ],
+    [
+     -422.58,
+     -86.51
+    ],
+    [
+     -398.72,
+     -87.67
+    ],
+    [
+     -374.61,
+     -88.56
+    ],
+    [
+     -213.37,
+     -90.1
+    ],
+    [
+     -197.12,
+     -90.1
+    ],
+    [
+     -178.19,
+     -90.87
+    ],
+    [
+     -152.21,
+     -93.17
+    ],
+    [
+     -125.29,
+     -96.62
+    ],
+    [
+     84.8,
+     -118.18
+    ],
+    [
+     196.66,
+     -129.48
+    ],
+    [
+     259.55,
+     -136.65
+    ],
+    [
+     364.16,
+     -147.39
+    ],
+    [
+     412.8,
+     -150.97
+    ],
+    [
+     457.17,
+     -152.5
+    ],
+    [
+     486.29,
+     -152.62
+    ],
+    [
+     512.0,
+     -153.13
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

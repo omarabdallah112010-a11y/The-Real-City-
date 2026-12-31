@@ -1,0 +1,161 @@
+{
+ "id": "town003_t-47_-408",
+ "builder": "osm",
+ "name": "town003 tile -47,-408",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.32078355,
+  "lat": 30.54849002
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town003 tile -47,-408",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town003",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -47,
+   -408
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/748645936",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -122.18,
+     512.0
+    ],
+    [
+     -84.33,
+     395.21
+    ],
+    [
+     -77.68,
+     378.11
+    ],
+    [
+     -69.95,
+     360.76
+    ],
+    [
+     -55.55,
+     321.4
+    ],
+    [
+     -42.49,
+     280.26
+    ],
+    [
+     -40.37,
+     274.09
+    ],
+    [
+     -37.42,
+     268.44
+    ],
+    [
+     -32.9,
+     264.06
+    ],
+    [
+     -7.32,
+     249.93
+    ],
+    [
+     2.01,
+     246.83
+    ],
+    [
+     12.14,
+     245.29
+    ],
+    [
+     49.72,
+     242.72
+    ],
+    [
+     60.65,
+     243.24
+    ],
+    [
+     72.64,
+     244.52
+    ],
+    [
+     165.92,
+     258.41
+    ],
+    [
+     225.22,
+     266.38
+    ],
+    [
+     228.82,
+     267.66
+    ],
+    [
+     231.75,
+     270.62
+    ],
+    [
+     232.54,
+     275.12
+    ],
+    [
+     232.27,
+     279.1
+    ],
+    [
+     226.95,
+     296.33
+    ],
+    [
+     227.61,
+     299.42
+    ],
+    [
+     230.01,
+     301.61
+    ],
+    [
+     233.21,
+     302.38
+    ],
+    [
+     237.34,
+     302.38
+    ],
+    [
+     325.82,
+     311.0
+    ],
+    [
+     423.64,
+     321.4
+    ],
+    [
+     512.0,
+     330.88
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

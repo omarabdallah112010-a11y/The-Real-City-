@@ -1,0 +1,57 @@
+{
+ "id": "al_hanuvil_t-98_-466",
+ "builder": "osm",
+ "name": "Al Hanuvil tile -98,-466",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.79519132,
+  "lat": 31.08201743
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Hanuvil tile -98,-466",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_hanuvil",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -98,
+   -466
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/1092035631",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     392.94,
+     -512.0
+    ],
+    [
+     319.43,
+     -443.17
+    ],
+    [
+     -512.0,
+     333.33
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

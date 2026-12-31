@@ -1,0 +1,179 @@
+{
+ "id": "al_qobabat_t48_-295",
+ "builder": "osm",
+ "name": "Al-Qobabat tile 48,-295",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.29982791,
+  "lat": 29.50903144
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al-Qobabat tile 48,-295",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_qobabat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   48,
+   -295
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/762022056",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -69.34,
+     512.0
+    ],
+    [
+     -66.34,
+     506.4
+    ],
+    [
+     -63.07,
+     503.28
+    ],
+    [
+     -58.47,
+     500.94
+    ],
+    [
+     -38.54,
+     500.55
+    ]
+   ]
+  },
+  {
+   "id": "way/762027216",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -34.89
+    ],
+    [
+     -453.37,
+     -24.68
+    ],
+    [
+     -443.57,
+     -22.6
+    ],
+    [
+     -439.11,
+     -21.49
+    ],
+    [
+     -434.51,
+     -19.35
+    ],
+    [
+     -432.19,
+     -17.08
+    ],
+    [
+     -430.25,
+     -13.97
+    ],
+    [
+     -429.19,
+     -10.84
+    ],
+    [
+     -428.72,
+     -6.88
+    ],
+    [
+     -433.11,
+     96.22
+    ]
+   ]
+  },
+  {
+   "id": "way/1011584636",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -38.54,
+     500.55
+    ],
+    [
+     -30.55,
+     498.99
+    ],
+    [
+     -28.95,
+     496.13
+    ],
+    [
+     -28.15,
+     491.71
+    ],
+    [
+     -28.69,
+     427.27
+    ],
+    [
+     -26.55,
+     421.04
+    ],
+    [
+     -23.89,
+     417.92
+    ],
+    [
+     -19.09,
+     417.14
+    ],
+    [
+     18.22,
+     418.43
+    ],
+    [
+     21.95,
+     416.87
+    ],
+    [
+     25.42,
+     411.94
+    ],
+    [
+     31.28,
+     401.8
+    ],
+    [
+     35.81,
+     398.17
+    ],
+    [
+     42.21,
+     396.61
+    ],
+    [
+     263.14,
+     383.35
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,176 @@
+{
+ "id": "abu_tamr_t-318_-479",
+ "builder": "osm",
+ "name": "Abu Tamr tile -318,-479",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.5279307,
+  "lat": 31.20160116
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Tamr tile -318,-479",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_tamr",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -318,
+   -479
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/643886476",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     356.74,
+     -284.82
+    ],
+    [
+     394.32,
+     -193.39
+    ],
+    [
+     399.91,
+     -179.08
+    ],
+    [
+     401.78,
+     -171.43
+    ],
+    [
+     402.05,
+     -163.0
+    ],
+    [
+     400.99,
+     -152.28
+    ],
+    [
+     398.05,
+     -144.1
+    ],
+    [
+     392.72,
+     -136.44
+    ],
+    [
+     346.08,
+     -97.36
+    ],
+    [
+     328.22,
+     -82.8
+    ],
+    [
+     320.49,
+     -76.17
+    ],
+    [
+     314.1,
+     -69.01
+    ],
+    [
+     289.85,
+     -40.67
+    ],
+    [
+     284.51,
+     -33.52
+    ],
+    [
+     281.85,
+     -26.36
+    ],
+    [
+     277.59,
+     -14.88
+    ]
+   ]
+  },
+  {
+   "id": "way/643886477",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     277.59,
+     -14.88
+    ],
+    [
+     277.86,
+     5.82
+    ],
+    [
+     277.86,
+     14.24
+    ],
+    [
+     277.59,
+     22.67
+    ],
+    [
+     275.19,
+     39.78
+    ],
+    [
+     274.39,
+     55.35
+    ],
+    [
+     274.92,
+     81.92
+    ],
+    [
+     275.72,
+     91.37
+    ],
+    [
+     277.59,
+     106.44
+    ],
+    [
+     317.83,
+     268.87
+    ],
+    [
+     325.29,
+     323.27
+    ],
+    [
+     326.1,
+     333.74
+    ],
+    [
+     326.35,
+     346.26
+    ],
+    [
+     324.77,
+     428.5
+    ],
+    [
+     326.44,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

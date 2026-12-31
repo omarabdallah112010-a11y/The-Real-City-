@@ -1,0 +1,180 @@
+{
+ "id": "al_hanuvil_t-99_-465",
+ "builder": "osm",
+ "name": "Al Hanuvil tile -99,-465",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.78488559,
+  "lat": 31.07281868
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Hanuvil tile -99,-465",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_hanuvil",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -99,
+   -465
+  ]
+ ],
+ "road_class_counts": {
+  "motorway_link": 2,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/1092035621",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     112.04,
+     -221.66
+    ],
+    [
+     114.32,
+     -228.93
+    ],
+    [
+     117.48,
+     -235.89
+    ],
+    [
+     120.48,
+     -240.96
+    ],
+    [
+     123.96,
+     -245.75
+    ],
+    [
+     127.87,
+     -250.21
+    ],
+    [
+     162.52,
+     -282.94
+    ],
+    [
+     166.86,
+     -288.48
+    ],
+    [
+     170.52,
+     -294.45
+    ],
+    [
+     173.1,
+     -300.0
+    ],
+    [
+     175.09,
+     -305.76
+    ],
+    [
+     176.46,
+     -311.7
+    ],
+    [
+     177.19,
+     -317.72
+    ]
+   ]
+  },
+  {
+   "id": "way/1092035631",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     320.69,
+     -512.0
+    ],
+    [
+     272.58,
+     -467.07
+    ],
+    [
+     62.04,
+     -277.83
+    ],
+    [
+     -179.23,
+     -49.09
+    ],
+    [
+     -512.0,
+     266.39
+    ]
+   ]
+  },
+  {
+   "id": "way/1092035632",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     170.91,
+     -348.79
+    ],
+    [
+     161.54,
+     -344.35
+    ],
+    [
+     152.43,
+     -339.45
+    ],
+    [
+     143.6,
+     -334.09
+    ],
+    [
+     134.41,
+     -327.84
+    ],
+    [
+     125.6,
+     -321.09
+    ],
+    [
+     117.21,
+     -313.89
+    ],
+    [
+     88.96,
+     -287.81
+    ],
+    [
+     83.81,
+     -284.7
+    ],
+    [
+     78.44,
+     -282.0
+    ],
+    [
+     72.85,
+     -279.7
+    ],
+    [
+     62.04,
+     -277.83
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

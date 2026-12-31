@@ -1,0 +1,193 @@
+{
+ "id": "dahab_t360_-188",
+ "builder": "osm",
+ "name": "Dahab tile 360,-188",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.51521569,
+  "lat": 28.52476535
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Dahab tile 360,-188",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, dahab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   360,
+   -188
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "service": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/4417351",
+   "class": "secondary",
+   "name": "طريق السلام",
+   "centreline": [
+    [
+     -337.47,
+     512.0
+    ],
+    [
+     -335.59,
+     506.42
+    ],
+    [
+     -330.43,
+     495.19
+    ],
+    [
+     -324.08,
+     484.56
+    ],
+    [
+     -305.97,
+     462.89
+    ],
+    [
+     -303.58,
+     459.88
+    ],
+    [
+     -289.72,
+     432.59
+    ],
+    [
+     -288.52,
+     429.71
+    ],
+    [
+     -280.93,
+     401.5
+    ],
+    [
+     -259.46,
+     259.47
+    ],
+    [
+     -226.03,
+     97.84
+    ],
+    [
+     -186.31,
+     -102.97
+    ],
+    [
+     -172.6,
+     -192.81
+    ],
+    [
+     -146.34,
+     -364.82
+    ],
+    [
+     -123.38,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/411832041",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -407.22,
+     368.04
+    ],
+    [
+     -365.52,
+     380.05
+    ],
+    [
+     -321.52,
+     395.86
+    ],
+    [
+     -280.93,
+     401.5
+    ]
+   ]
+  },
+  {
+   "id": "way/1254331595",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -145.59
+    ],
+    [
+     -507.46,
+     -146.74
+    ],
+    [
+     -471.49,
+     -149.21
+    ],
+    [
+     -438.25,
+     -152.28
+    ],
+    [
+     -393.47,
+     -154.7
+    ],
+    [
+     -362.48,
+     -159.19
+    ],
+    [
+     -338.3,
+     -162.54
+    ],
+    [
+     -323.97,
+     -168.53
+    ],
+    [
+     -301.22,
+     -173.48
+    ],
+    [
+     -271.22,
+     -179.11
+    ],
+    [
+     -248.47,
+     -184.43
+    ],
+    [
+     -210.97,
+     -193.69
+    ],
+    [
+     -188.47,
+     -195.66
+    ],
+    [
+     -172.6,
+     -192.81
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

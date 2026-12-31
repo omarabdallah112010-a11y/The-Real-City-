@@ -1,0 +1,244 @@
+{
+ "id": "new_asyut_t44_-54",
+ "builder": "osm",
+ "name": "New Asyut tile 44,-54",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.25860499,
+  "lat": 27.29213305
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, New Asyut tile 44,-54",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, new_asyut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   44,
+   -54
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/262613652",
+   "class": "secondary",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     512.0,
+     235.47
+    ],
+    [
+     491.76,
+     255.37
+    ],
+    [
+     476.83,
+     270.27
+    ],
+    [
+     462.88,
+     286.06
+    ],
+    [
+     449.94,
+     302.7
+    ],
+    [
+     438.1,
+     320.13
+    ],
+    [
+     427.38,
+     338.26
+    ],
+    [
+     417.83,
+     357.03
+    ],
+    [
+     409.49,
+     376.37
+    ],
+    [
+     402.39,
+     396.19
+    ],
+    [
+     396.57,
+     416.42
+    ],
+    [
+     392.03,
+     436.97
+    ],
+    [
+     388.82,
+     457.76
+    ],
+    [
+     386.93,
+     478.72
+    ],
+    [
+     386.36,
+     499.75
+    ],
+    [
+     386.42,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/611872289",
+   "class": "secondary",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     401.76,
+     512.0
+    ],
+    [
+     401.75,
+     499.8
+    ],
+    [
+     401.97,
+     477.83
+    ],
+    [
+     403.8,
+     455.95
+    ],
+    [
+     407.22,
+     434.25
+    ],
+    [
+     412.22,
+     412.87
+    ],
+    [
+     418.77,
+     391.89
+    ],
+    [
+     426.85,
+     371.46
+    ],
+    [
+     436.39,
+     351.66
+    ],
+    [
+     447.37,
+     332.61
+    ],
+    [
+     459.7,
+     314.4
+    ],
+    [
+     473.34,
+     297.14
+    ],
+    [
+     488.21,
+     280.92
+    ],
+    [
+     501.56,
+     267.67
+    ],
+    [
+     512.0,
+     257.58
+    ]
+   ]
+  },
+  {
+   "id": "way/612718808",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     415.44,
+     512.0
+    ],
+    [
+     415.55,
+     499.43
+    ],
+    [
+     415.68,
+     485.25
+    ],
+    [
+     416.4,
+     465.7
+    ],
+    [
+     418.5,
+     446.24
+    ],
+    [
+     422.0,
+     426.99
+    ],
+    [
+     426.85,
+     408.04
+    ],
+    [
+     433.05,
+     389.47
+    ],
+    [
+     440.55,
+     371.39
+    ],
+    [
+     449.88,
+     353.03
+    ],
+    [
+     457.72,
+     339.59
+    ],
+    [
+     467.84,
+     324.6
+    ],
+    [
+     478.92,
+     310.3
+    ],
+    [
+     491.23,
+     296.65
+    ],
+    [
+     512.0,
+     275.95
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

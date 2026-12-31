@@ -1,0 +1,80 @@
+{
+ "id": "dusuq_t-12_-469",
+ "builder": "osm",
+ "name": "Dusuq tile -12,-469",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.6814841,
+  "lat": 31.10961368
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Dusuq tile -12,-469",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, dusuq",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -12,
+   -469
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/398100825",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -437.37
+    ],
+    [
+     -505.4,
+     -434.95
+    ]
+   ]
+  },
+  {
+   "id": "way/398100826",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -339.0
+    ],
+    [
+     -508.2,
+     -376.55
+    ],
+    [
+     -505.4,
+     -434.95
+    ],
+    [
+     -498.74,
+     -497.33
+    ],
+    [
+     -496.58,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

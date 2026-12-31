@@ -1,0 +1,118 @@
+{
+ "id": "abu_zeid_hasan_t146_-394",
+ "builder": "osm",
+ "name": "Abu Zeid Hasan tile 146,-394",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.30978946,
+  "lat": 30.41970754
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Zeid Hasan tile 146,-394",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_zeid_hasan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   146,
+   -394
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 4
+ },
+ "roads": [
+  {
+   "id": "way/138773102",
+   "class": "residential",
+   "name": "شارع الجلاء",
+   "centreline": [
+    [
+     335.38,
+     512.0
+    ],
+    [
+     432.93,
+     442.1
+    ],
+    [
+     512.0,
+     384.93
+    ]
+   ]
+  },
+  {
+   "id": "way/411519169",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     480.67,
+     -512.0
+    ],
+    [
+     399.1,
+     -477.69
+    ],
+    [
+     351.46,
+     -458.64
+    ],
+    [
+     319.01,
+     -450.32
+    ],
+    [
+     288.37,
+     -446.48
+    ],
+    [
+     -53.08,
+     -439.95
+    ]
+   ]
+  },
+  {
+   "id": "way/411519252",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     293.55,
+     221.04
+    ],
+    [
+     432.93,
+     442.1
+    ]
+   ]
+  },
+  {
+   "id": "way/764153605",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     243.69,
+     98.78
+    ],
+    [
+     368.43,
+     30.07
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

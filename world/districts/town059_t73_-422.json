@@ -1,0 +1,117 @@
+{
+ "id": "town059_t73_-422",
+ "builder": "osm",
+ "name": "town059 tile 73,-422",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.55747116,
+  "lat": 30.6772725
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town059 tile 73,-422",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town059",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   73,
+   -422
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/433572198",
+   "class": "residential",
+   "name": "شارع المهديه",
+   "centreline": [
+    [
+     512.0,
+     -301.81
+    ],
+    [
+     483.72,
+     -296.34
+    ],
+    [
+     452.33,
+     -291.85
+    ],
+    [
+     435.88,
+     -290.63
+    ],
+    [
+     412.09,
+     -290.82
+    ],
+    [
+     395.63,
+     -289.87
+    ],
+    [
+     392.63,
+     -288.25
+    ],
+    [
+     389.63,
+     -286.33
+    ],
+    [
+     387.64,
+     -282.54
+    ],
+    [
+     385.17,
+     -261.87
+    ],
+    [
+     383.1,
+     -252.24
+    ],
+    [
+     381.41,
+     -249.48
+    ],
+    [
+     377.91,
+     -246.27
+    ],
+    [
+     365.02,
+     -238.15
+    ],
+    [
+     361.48,
+     -237.12
+    ],
+    [
+     357.66,
+     -236.22
+    ],
+    [
+     353.79,
+     -235.88
+    ],
+    [
+     349.29,
+     -236.15
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

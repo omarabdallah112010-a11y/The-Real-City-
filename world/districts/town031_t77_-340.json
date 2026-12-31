@@ -1,0 +1,180 @@
+{
+ "id": "town031_t77_-340",
+ "builder": "osm",
+ "name": "town031 tile 77,-340",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.59869408,
+  "lat": 29.92297512
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town031 tile 77,-340",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town031",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   77,
+   -340
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 1,
+  "unclassified": 1,
+  "tertiary": 2
+ },
+ "roads": [
+  {
+   "id": "way/174820841",
+   "class": "motorway",
+   "name": "طريق القطامية, العين السخنه",
+   "centreline": [
+    [
+     512.0,
+     -362.37
+    ],
+    [
+     475.96,
+     -369.6
+    ],
+    [
+     268.04,
+     -411.01
+    ],
+    [
+     164.46,
+     -432.39
+    ],
+    [
+     100.47,
+     -441.0
+    ],
+    [
+     37.82,
+     -442.47
+    ],
+    [
+     -57.04,
+     -442.56
+    ],
+    [
+     -149.26,
+     -432.34
+    ],
+    [
+     -396.57,
+     -396.5
+    ],
+    [
+     -512.0,
+     -380.65
+    ]
+   ]
+  },
+  {
+   "id": "way/678439181",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     113.26,
+     161.95
+    ],
+    [
+     352.57,
+     132.03
+    ],
+    [
+     504.49,
+     113.04
+    ],
+    [
+     512.0,
+     112.69
+    ]
+   ]
+  },
+  {
+   "id": "way/887873648",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     320.64,
+     -512.0
+    ],
+    [
+     304.53,
+     -493.71
+    ],
+    [
+     280.8,
+     -474.36
+    ],
+    [
+     254.25,
+     -458.34
+    ],
+    [
+     228.66,
+     -448.77
+    ],
+    [
+     196.95,
+     -442.3
+    ],
+    [
+     164.46,
+     -432.39
+    ]
+   ]
+  },
+  {
+   "id": "way/887873649",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     475.96,
+     -369.6
+    ],
+    [
+     443.52,
+     -394.53
+    ],
+    [
+     418.43,
+     -414.83
+    ],
+    [
+     397.47,
+     -439.16
+    ],
+    [
+     381.33,
+     -466.75
+    ],
+    [
+     370.54,
+     -496.69
+    ],
+    [
+     368.05,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

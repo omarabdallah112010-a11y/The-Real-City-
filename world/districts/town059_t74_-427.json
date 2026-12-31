@@ -1,0 +1,212 @@
+{
+ "id": "town059_t74_-427",
+ "builder": "osm",
+ "name": "town059 tile 74,-427",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.56777689,
+  "lat": 30.72326624
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town059 tile 74,-427",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town059",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   74,
+   -427
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/99727247",
+   "class": "secondary",
+   "name": "شارع الحرية",
+   "centreline": [
+    [
+     -280.69,
+     512.0
+    ],
+    [
+     -285.03,
+     496.88
+    ],
+    [
+     -286.84,
+     486.84
+    ],
+    [
+     -286.27,
+     481.84
+    ],
+    [
+     -284.16,
+     476.95
+    ],
+    [
+     -280.38,
+     471.03
+    ],
+    [
+     -277.51,
+     465.53
+    ],
+    [
+     -275.2,
+     459.03
+    ],
+    [
+     -273.51,
+     449.96
+    ],
+    [
+     -273.93,
+     428.29
+    ],
+    [
+     -274.04,
+     419.59
+    ],
+    [
+     -275.16,
+     412.73
+    ],
+    [
+     -278.41,
+     400.6
+    ],
+    [
+     -282.4,
+     387.75
+    ],
+    [
+     -288.33,
+     370.85
+    ],
+    [
+     -291.8,
+     355.76
+    ],
+    [
+     -293.15,
+     346.32
+    ],
+    [
+     -295.49,
+     332.96
+    ],
+    [
+     -301.89,
+     287.78
+    ],
+    [
+     -306.72,
+     255.45
+    ],
+    [
+     -314.82,
+     191.91
+    ]
+   ]
+  },
+  {
+   "id": "way/99728048",
+   "class": "residential",
+   "name": "شارع بحر ام الريس الجديد",
+   "centreline": [
+    [
+     -162.2,
+     512.0
+    ],
+    [
+     -168.58,
+     506.41
+    ],
+    [
+     -186.72,
+     490.21
+    ],
+    [
+     -199.29,
+     478.98
+    ],
+    [
+     -214.48,
+     462.98
+    ],
+    [
+     -226.74,
+     444.81
+    ],
+    [
+     -231.16,
+     436.66
+    ],
+    [
+     -235.93,
+     427.79
+    ],
+    [
+     -252.84,
+     388.6
+    ],
+    [
+     -269.37,
+     341.18
+    ]
+   ]
+  },
+  {
+   "id": "way/433579264",
+   "class": "residential",
+   "name": "شارع بحر ام الريس الجديد 1",
+   "centreline": [
+    [
+     -184.64,
+     512.0
+    ],
+    [
+     -197.42,
+     500.95
+    ],
+    [
+     -200.38,
+     497.01
+    ],
+    [
+     -202.1,
+     492.44
+    ],
+    [
+     -202.43,
+     487.58
+    ],
+    [
+     -201.45,
+     483.09
+    ],
+    [
+     -199.29,
+     478.98
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

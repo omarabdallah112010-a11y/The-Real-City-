@@ -1,0 +1,285 @@
+{
+ "id": "san_al_hagar_t-2_-455",
+ "builder": "osm",
+ "name": "San al Hagar tile -2,-455",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.7845414,
+  "lat": 30.9808312
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, San al Hagar tile -2,-455",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, san_al_hagar",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -2,
+   -455
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 4,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/98004241",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -333.95,
+     244.89
+    ],
+    [
+     -332.57,
+     250.91
+    ],
+    [
+     -327.72,
+     272.0
+    ],
+    [
+     -321.96,
+     297.02
+    ],
+    [
+     -304.16,
+     358.2
+    ],
+    [
+     -301.82,
+     366.23
+    ],
+    [
+     -301.28,
+     368.09
+    ],
+    [
+     -299.75,
+     373.35
+    ],
+    [
+     -285.02,
+     424.98
+    ],
+    [
+     -280.42,
+     441.11
+    ],
+    [
+     -269.56,
+     479.46
+    ],
+    [
+     -265.26,
+     494.63
+    ],
+    [
+     -260.34,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/737550747",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -362.29,
+     252.45
+    ],
+    [
+     -347.33,
+     315.15
+    ],
+    [
+     -333.11,
+     366.19
+    ],
+    [
+     -328.18,
+     383.88
+    ],
+    [
+     -327.54,
+     386.0
+    ],
+    [
+     -322.32,
+     403.05
+    ],
+    [
+     -313.26,
+     432.7
+    ],
+    [
+     -304.76,
+     460.48
+    ],
+    [
+     -299.44,
+     479.92
+    ],
+    [
+     -290.66,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/745303078",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     268.05
+    ],
+    [
+     -449.45,
+     262.3
+    ],
+    [
+     -406.67,
+     260.12
+    ],
+    [
+     -368.61,
+     258.39
+    ]
+   ]
+  },
+  {
+   "id": "way/745303082",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -339.81,
+     245.96
+    ],
+    [
+     -333.95,
+     244.89
+    ]
+   ]
+  },
+  {
+   "id": "way/745303083",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -354.5,
+     249.27
+    ],
+    [
+     -339.81,
+     245.96
+    ]
+   ]
+  },
+  {
+   "id": "way/745303084",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     335.8
+    ],
+    [
+     -510.45,
+     334.51
+    ],
+    [
+     -500.69,
+     330.05
+    ],
+    [
+     -490.46,
+     326.58
+    ],
+    [
+     -480.25,
+     324.07
+    ],
+    [
+     -468.53,
+     321.85
+    ],
+    [
+     -458.87,
+     320.68
+    ],
+    [
+     -450.41,
+     319.34
+    ],
+    [
+     -442.51,
+     317.92
+    ],
+    [
+     -433.68,
+     315.68
+    ],
+    [
+     -428.01,
+     313.19
+    ],
+    [
+     -421.97,
+     309.7
+    ],
+    [
+     -408.03,
+     299.08
+    ],
+    [
+     -397.71,
+     290.78
+    ],
+    [
+     -387.21,
+     280.59
+    ],
+    [
+     -381.63,
+     274.52
+    ],
+    [
+     -376.52,
+     268.55
+    ],
+    [
+     -368.61,
+     258.39
+    ],
+    [
+     -362.29,
+     252.45
+    ],
+    [
+     -354.5,
+     249.27
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

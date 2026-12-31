@@ -1,0 +1,338 @@
+{
+ "id": "as_sallum_t-549_-519",
+ "builder": "osm",
+ "name": "As Sallum tile -549,-519",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.14730706,
+  "lat": 31.5695511
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, As Sallum tile -549,-519",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, as_sallum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -549,
+   -519
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "service": 2,
+  "footway": 1,
+  "path": 2,
+  "trunk": 3
+ },
+ "roads": [
+  {
+   "id": "way/103740728",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -218.61
+    ],
+    [
+     -443.48,
+     -249.31
+    ],
+    [
+     -362.32,
+     -275.99
+    ],
+    [
+     -311.32,
+     -290.42
+    ],
+    [
+     -290.03,
+     -298.99
+    ],
+    [
+     -272.14,
+     -307.59
+    ],
+    [
+     -230.08,
+     -328.77
+    ],
+    [
+     -191.06,
+     -345.65
+    ],
+    [
+     -39.07,
+     -384.92
+    ],
+    [
+     70.26,
+     -409.87
+    ],
+    [
+     160.96,
+     -429.4
+    ],
+    [
+     263.04,
+     -459.13
+    ],
+    [
+     461.73,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/103740776",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -288.16
+    ],
+    [
+     502.61,
+     -286.98
+    ],
+    [
+     499.28,
+     -286.2
+    ],
+    [
+     496.19,
+     -284.78
+    ],
+    [
+     493.48,
+     -282.77
+    ],
+    [
+     491.25,
+     -280.28
+    ],
+    [
+     489.62,
+     -277.4
+    ],
+    [
+     480.95,
+     -252.41
+    ]
+   ]
+  },
+  {
+   "id": "way/103740849",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -103.36
+    ],
+    [
+     505.01,
+     -99.63
+    ]
+   ]
+  },
+  {
+   "id": "way/369831520",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -94.2,
+     -200.9
+    ],
+    [
+     -126.91,
+     -291.03
+    ]
+   ]
+  },
+  {
+   "id": "way/637760077",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     37.53,
+     -389.31
+    ],
+    [
+     59.27,
+     -395.23
+    ]
+   ]
+  },
+  {
+   "id": "way/637760079",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     59.27,
+     -395.23
+    ],
+    [
+     103.51,
+     -409.47
+    ],
+    [
+     160.96,
+     -429.4
+    ]
+   ]
+  },
+  {
+   "id": "way/838506902",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     512.0,
+     -253.84
+    ],
+    [
+     510.35,
+     -253.22
+    ]
+   ]
+  },
+  {
+   "id": "way/838506903",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     510.35,
+     -253.22
+    ],
+    [
+     512.0,
+     -252.93
+    ]
+   ]
+  },
+  {
+   "id": "way/838506904",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     510.35,
+     -253.22
+    ],
+    [
+     480.95,
+     -252.41
+    ],
+    [
+     306.73,
+     -249.08
+    ],
+    [
+     192.12,
+     -245.39
+    ],
+    [
+     172.81,
+     -244.6
+    ],
+    [
+     153.52,
+     -243.24
+    ],
+    [
+     134.29,
+     -241.3
+    ],
+    [
+     115.14,
+     -238.77
+    ],
+    [
+     96.08,
+     -235.67
+    ],
+    [
+     76.32,
+     -232.12
+    ],
+    [
+     -94.2,
+     -200.9
+    ],
+    [
+     -512.0,
+     -125.07
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/637749213",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -226.77,
+     -326.42
+    ],
+    [
+     -216.24,
+     -329.71
+    ],
+    [
+     -214.5,
+     -324.63
+    ],
+    [
+     -225.02,
+     -321.33
+    ]
+   ]
+  },
+  {
+   "id": "way/1131166201",
+   "kind": "train_station",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -131.84,
+     -304.94
+    ],
+    [
+     -129.79,
+     -298.71
+    ],
+    [
+     -111.77,
+     -304.14
+    ],
+    [
+     -113.83,
+     -310.36
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

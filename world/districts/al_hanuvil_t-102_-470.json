@@ -1,0 +1,68 @@
+{
+ "id": "al_hanuvil_t-102_-470",
+ "builder": "osm",
+ "name": "Al Hanuvil tile -102,-470",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.7539684,
+  "lat": 31.11881243
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Hanuvil tile -102,-470",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_hanuvil",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -102,
+   -470
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/688959863",
+   "class": "residential",
+   "name": "شارع الكوثر",
+   "centreline": [
+    [
+     448.82,
+     501.75
+    ],
+    [
+     455.8,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/693058191",
+   "class": "residential",
+   "name": "شارع الإمام محمد عبده",
+   "centreline": [
+    [
+     489.4,
+     463.44
+    ],
+    [
+     512.0,
+     495.29
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,185 @@
+{
+ "id": "al_qobabat_t49_-291",
+ "builder": "osm",
+ "name": "Al-Qobabat tile 49,-291",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.31013364,
+  "lat": 29.47223644
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al-Qobabat tile 49,-291",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_qobabat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   49,
+   -291
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/728424557",
+   "class": "unclassified",
+   "name": "طريق القبابات, الديسمي",
+   "centreline": [
+    [
+     512.0,
+     283.89
+    ],
+    [
+     508.01,
+     281.97
+    ],
+    [
+     459.96,
+     258.3
+    ],
+    [
+     410.99,
+     237.5
+    ],
+    [
+     320.39,
+     198.73
+    ],
+    [
+     254.13,
+     170.07
+    ],
+    [
+     220.03,
+     154.96
+    ],
+    [
+     202.54,
+     147.36
+    ],
+    [
+     186.43,
+     139.34
+    ],
+    [
+     172.53,
+     130.55
+    ],
+    [
+     119.32,
+     96.66
+    ],
+    [
+     -158.72,
+     -64.56
+    ],
+    [
+     -312.32,
+     -146.44
+    ],
+    [
+     -458.67,
+     -231.11
+    ],
+    [
+     -464.04,
+     -234.36
+    ],
+    [
+     -469.39,
+     -237.64
+    ],
+    [
+     -475.29,
+     -240.79
+    ],
+    [
+     -482.76,
+     -244.59
+    ],
+    [
+     -502.48,
+     -253.66
+    ],
+    [
+     -512.0,
+     -258.85
+    ]
+   ]
+  },
+  {
+   "id": "way/882345891",
+   "class": "tertiary",
+   "name": "طريق القبابات, الديسمي",
+   "centreline": [
+    [
+     512.0,
+     258.34
+    ],
+    [
+     421.38,
+     214.88
+    ],
+    [
+     331.45,
+     173.14
+    ],
+    [
+     277.6,
+     149.62
+    ],
+    [
+     231.65,
+     130.54
+    ],
+    [
+     216.7,
+     124.06
+    ],
+    [
+     202.04,
+     116.98
+    ],
+    [
+     187.68,
+     109.32
+    ],
+    [
+     130.05,
+     75.9
+    ],
+    [
+     -152.54,
+     -81.58
+    ],
+    [
+     -300.33,
+     -165.02
+    ],
+    [
+     -440.9,
+     -244.69
+    ],
+    [
+     -512.0,
+     -285.36
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

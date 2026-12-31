@@ -1,0 +1,152 @@
+{
+ "id": "madinat_coraya_t370_132",
+ "builder": "osm",
+ "name": "Madinat Coraya tile 370,132",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.61827299,
+  "lat": 25.58116582
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Madinat Coraya tile 370,132",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinat_coraya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   370,
+   132
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/981320644",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -199.47
+    ],
+    [
+     -463.1,
+     -205.23
+    ],
+    [
+     -101.56,
+     -232.72
+    ],
+    [
+     51.95,
+     -185.32
+    ],
+    [
+     273.81,
+     -53.1
+    ],
+    [
+     375.5,
+     15.32
+    ],
+    [
+     415.47,
+     53.69
+    ],
+    [
+     453.85,
+     110.65
+    ],
+    [
+     470.46,
+     145.64
+    ],
+    [
+     476.12,
+     166.3
+    ],
+    [
+     512.0,
+     343.34
+    ]
+   ]
+  },
+  {
+   "id": "way/981689930",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     273.81,
+     -53.1
+    ],
+    [
+     293.96,
+     -78.93
+    ],
+    [
+     366.01,
+     -171.3
+    ],
+    [
+     485.68,
+     -322.65
+    ],
+    [
+     512.0,
+     -342.66
+    ]
+   ]
+  },
+  {
+   "id": "way/1427718477",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -106.89
+    ],
+    [
+     462.47,
+     -96.89
+    ],
+    [
+     424.64,
+     -91.91
+    ],
+    [
+     374.46,
+     -80.67
+    ],
+    [
+     341.61,
+     -72.41
+    ],
+    [
+     319.13,
+     -71.45
+    ],
+    [
+     293.96,
+     -78.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

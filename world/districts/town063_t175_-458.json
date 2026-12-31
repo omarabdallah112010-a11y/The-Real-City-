@@ -1,0 +1,175 @@
+{
+ "id": "town063_t175_-458",
+ "builder": "osm",
+ "name": "town063 tile 175,-458",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.60865563,
+  "lat": 31.00842744
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town063 tile 175,-458",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town063",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   175,
+   -458
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/412502217",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     499.04,
+     -494.4
+    ],
+    [
+     497.19,
+     -475.46
+    ],
+    [
+     497.32,
+     -467.4
+    ],
+    [
+     499.31,
+     -460.49
+    ],
+    [
+     503.97,
+     -453.08
+    ],
+    [
+     510.24,
+     -448.72
+    ],
+    [
+     512.0,
+     -448.17
+    ]
+   ]
+  },
+  {
+   "id": "way/412502458",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     505.1,
+     -509.89
+    ],
+    [
+     505.41,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/412502464",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     398.22,
+     -506.89
+    ],
+    [
+     393.17,
+     -459.8
+    ],
+    [
+     392.04,
+     -449.93
+    ],
+    [
+     390.58,
+     -440.1
+    ],
+    [
+     388.61,
+     -429.43
+    ],
+    [
+     386.28,
+     -418.85
+    ],
+    [
+     383.55,
+     -403.62
+    ],
+    [
+     381.89,
+     -388.73
+    ],
+    [
+     380.37,
+     -371.09
+    ],
+    [
+     378.67,
+     -356.4
+    ],
+    [
+     376.15,
+     -341.84
+    ],
+    [
+     372.1,
+     -320.88
+    ],
+    [
+     367.38,
+     -293.98
+    ],
+    [
+     363.05,
+     -267.04
+    ],
+    [
+     358.74,
+     -234.37
+    ]
+   ]
+  },
+  {
+   "id": "way/747491236",
+   "class": "trunk",
+   "name": "طريق القنطره شرق, العريش",
+   "centreline": [
+    [
+     512.0,
+     -509.02
+    ],
+    [
+     505.1,
+     -509.89
+    ],
+    [
+     488.78,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

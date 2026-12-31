@@ -1,0 +1,100 @@
+{
+ "id": "al_qobabat_t44_-291",
+ "builder": "osm",
+ "name": "Al-Qobabat tile 44,-291",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.25860499,
+  "lat": 29.47223644
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al-Qobabat tile 44,-291",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_qobabat",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   44,
+   -291
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/1014523264",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -296.26,
+     -317.21
+    ],
+    [
+     -267.2,
+     -313.32
+    ],
+    [
+     -195.78,
+     -304.61
+    ],
+    [
+     -68.26,
+     -287.85
+    ]
+   ]
+  },
+  {
+   "id": "way/1014523265",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -213.06,
+     -512.0
+    ],
+    [
+     -260.81,
+     -398.96
+    ],
+    [
+     -296.26,
+     -317.21
+    ],
+    [
+     -337.04,
+     -224.28
+    ],
+    [
+     -415.92,
+     -35.57
+    ],
+    [
+     -458.3,
+     58.53
+    ],
+    [
+     -468.96,
+     82.7
+    ],
+    [
+     -481.51,
+     116.26
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

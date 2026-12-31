@@ -1,0 +1,68 @@
+{
+ "id": "al_lewa_sobeih_t-287_-28",
+ "builder": "osm",
+ "name": "Al-Lewa Sobeih tile -287,-28",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.84740833,
+  "lat": 27.05296558
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al-Lewa Sobeih tile -287,-28",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_lewa_sobeih",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -287,
+   -28
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/869040109",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     425.27,
+     -160.86
+    ],
+    [
+     512.0,
+     -160.63
+    ]
+   ]
+  },
+  {
+   "id": "way/869040110",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     407.67,
+     -161.11
+    ],
+    [
+     425.27,
+     -160.86
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

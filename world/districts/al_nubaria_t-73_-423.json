@@ -1,0 +1,186 @@
+{
+ "id": "al_nubaria_t-73_-423",
+ "builder": "osm",
+ "name": "Al Nubaria tile -73,-423",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.05283457,
+  "lat": 30.68647125
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Nubaria tile -73,-423",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_nubaria",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -73,
+   -423
+  ]
+ ],
+ "road_class_counts": {
+  "track": 4
+ },
+ "roads": [
+  {
+   "id": "way/669382592",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -102.29,
+     488.07
+    ],
+    [
+     -92.96,
+     480.88
+    ],
+    [
+     -89.23,
+     479.6
+    ],
+    [
+     -82.04,
+     478.31
+    ],
+    [
+     -76.97,
+     476.78
+    ],
+    [
+     -72.98,
+     474.2
+    ],
+    [
+     82.19,
+     337.07
+    ],
+    [
+     85.07,
+     334.52
+    ],
+    [
+     233.77,
+     203.56
+    ],
+    [
+     410.21,
+     46.41
+    ],
+    [
+     512.0,
+     -41.31
+    ]
+   ]
+  },
+  {
+   "id": "way/669382595",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     33.9,
+     -263.77
+    ],
+    [
+     349.71,
+     70.68
+    ]
+   ]
+  },
+  {
+   "id": "way/669405569",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     492.82
+    ],
+    [
+     -459.69,
+     444.41
+    ],
+    [
+     -338.68,
+     336.57
+    ]
+   ]
+  },
+  {
+   "id": "way/669473234",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     251.73,
+     512.0
+    ],
+    [
+     160.75,
+     416.43
+    ],
+    [
+     137.03,
+     391.78
+    ],
+    [
+     132.77,
+     389.21
+    ],
+    [
+     127.97,
+     388.96
+    ],
+    [
+     124.25,
+     388.44
+    ],
+    [
+     119.45,
+     385.87
+    ],
+    [
+     103.99,
+     368.16
+    ],
+    [
+     102.12,
+     364.31
+    ],
+    [
+     102.12,
+     360.71
+    ],
+    [
+     99.72,
+     356.08
+    ],
+    [
+     95.73,
+     351.72
+    ],
+    [
+     87.19,
+     341.19
+    ],
+    [
+     82.19,
+     337.07
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

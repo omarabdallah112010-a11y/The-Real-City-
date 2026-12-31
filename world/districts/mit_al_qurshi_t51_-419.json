@@ -1,0 +1,93 @@
+{
+ "id": "mit_al_qurshi_t51_-419",
+ "builder": "osm",
+ "name": "Mit Al Qurshi tile 51,-419",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.3307451,
+  "lat": 30.64967625
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mit Al Qurshi tile 51,-419",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mit_al_qurshi",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   51,
+   -419
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/973225846",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     1.52
+    ],
+    [
+     495.07,
+     2.55
+    ],
+    [
+     440.7,
+     4.48
+    ],
+    [
+     429.24,
+     4.6
+    ],
+    [
+     321.71,
+     10.37
+    ],
+    [
+     224.83,
+     15.91
+    ],
+    [
+     164.33,
+     18.86
+    ],
+    [
+     146.94,
+     19.81
+    ],
+    [
+     119.99,
+     21.27
+    ],
+    [
+     33.83,
+     25.93
+    ],
+    [
+     -31.89,
+     29.49
+    ],
+    [
+     -72.34,
+     28.49
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,61 @@
+{
+ "id": "dusuq_t-14_-468",
+ "builder": "osm",
+ "name": "Dusuq tile -14,-468",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.66087264,
+  "lat": 31.10041493
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Dusuq tile -14,-468",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, dusuq",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -14,
+   -468
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/208503018",
+   "class": "residential",
+   "name": "شارع بورسعيد",
+   "centreline": [
+    [
+     -512.0,
+     -91.23
+    ],
+    [
+     -370.01,
+     -56.36
+    ],
+    [
+     -192.61,
+     -11.51
+    ],
+    [
+     -178.72,
+     -7.64
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,109 @@
+{
+ "id": "kafr_al_zahayra_t72_-470",
+ "builder": "osm",
+ "name": "Kafr al Zahayra tile 72,-470",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.54716543,
+  "lat": 31.11881243
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kafr al Zahayra tile 72,-470",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kafr_al_zahayra",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   72,
+   -470
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/1465613040",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -72.77,
+     -465.71
+    ],
+    [
+     -81.42,
+     -466.86
+    ],
+    [
+     -90.82,
+     -464.29
+    ],
+    [
+     -129.43,
+     -447.21
+    ],
+    [
+     -152.94,
+     -437.55
+    ],
+    [
+     -197.93,
+     -424.35
+    ],
+    [
+     -259.39,
+     -409.54
+    ],
+    [
+     -284.23,
+     -397.3
+    ],
+    [
+     -320.83,
+     -368.32
+    ],
+    [
+     -337.29,
+     -355.43
+    ],
+    [
+     -364.48,
+     -350.29
+    ],
+    [
+     -391.01,
+     -348.35
+    ],
+    [
+     -444.4,
+     -347.06
+    ],
+    [
+     -475.97,
+     -347.06
+    ],
+    [
+     -499.47,
+     -353.83
+    ],
+    [
+     -512.0,
+     -363.08
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

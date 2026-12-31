@@ -1,0 +1,89 @@
+{
+ "id": "the_new_capital_t93_-349",
+ "builder": "osm",
+ "name": "The New Capital tile 93,-349",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.76358576,
+  "lat": 30.00576386
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, The New Capital tile 93,-349",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, the_new_capital",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   93,
+   -349
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/543028776",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -241.0
+    ],
+    [
+     -57.32,
+     -244.44
+    ],
+    [
+     -370.45,
+     -246.33
+    ],
+    [
+     -504.37,
+     -246.94
+    ],
+    [
+     -512.0,
+     -247.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1090730794",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -30.48,
+     -487.63
+    ],
+    [
+     -359.88,
+     -490.89
+    ],
+    [
+     -373.16,
+     -490.99
+    ],
+    [
+     -512.0,
+     -492.22
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

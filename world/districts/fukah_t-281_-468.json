@@ -1,0 +1,135 @@
+{
+ "id": "fukah_t-281_-468",
+ "builder": "osm",
+ "name": "Fukah tile -281,-468",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.90924272,
+  "lat": 31.10041493
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fukah tile -281,-468",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fukah",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -281,
+   -468
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/761789706",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     369.68,
+     -164.05
+    ],
+    [
+     375.96,
+     -167.82
+    ],
+    [
+     429.41,
+     -184.12
+    ],
+    [
+     434.81,
+     -185.77
+    ],
+    [
+     439.12,
+     -186.3
+    ],
+    [
+     443.37,
+     -186.19
+    ],
+    [
+     447.64,
+     -185.44
+    ],
+    [
+     512.0,
+     -152.81
+    ]
+   ]
+  },
+  {
+   "id": "way/761789707",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     361.96,
+     -142.81
+    ],
+    [
+     494.29,
+     -74.63
+    ]
+   ]
+  },
+  {
+   "id": "way/761789710",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     293.46,
+     -66.9
+    ],
+    [
+     428.46,
+     17.79
+    ],
+    [
+     432.31,
+     19.45
+    ],
+    [
+     436.05,
+     19.71
+    ],
+    [
+     438.85,
+     18.94
+    ],
+    [
+     441.25,
+     17.02
+    ],
+    [
+     462.84,
+     -18.39
+    ],
+    [
+     494.29,
+     -74.63
+    ],
+    [
+     512.0,
+     -105.18
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

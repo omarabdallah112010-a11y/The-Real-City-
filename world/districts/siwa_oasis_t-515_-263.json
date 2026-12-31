@@ -1,0 +1,174 @@
+{
+ "id": "siwa_oasis_t-515_-263",
+ "builder": "osm",
+ "name": "Siwa Oasis tile -515,-263",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.49770188,
+  "lat": 29.21467148
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Siwa Oasis tile -515,-263",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, siwa_oasis",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -515,
+   -263
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/764132809",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     91.34,
+     388.29
+    ],
+    [
+     107.06,
+     389.85
+    ],
+    [
+     371.45,
+     413.83
+    ],
+    [
+     512.0,
+     427.31
+    ]
+   ]
+  },
+  {
+   "id": "way/773122576",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     510.55,
+     497.73
+    ],
+    [
+     512.0,
+     500.51
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1375809703",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     362.28,
+     374.34
+    ],
+    [
+     374.49,
+     375.77
+    ],
+    [
+     375.72,
+     365.62
+    ],
+    [
+     363.51,
+     364.19
+    ]
+   ]
+  },
+  {
+   "id": "way/1375809704",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     403.61,
+     376.31
+    ],
+    [
+     404.67,
+     372.03
+    ],
+    [
+     399.39,
+     370.77
+    ],
+    [
+     398.33,
+     375.07
+    ]
+   ]
+  },
+  {
+   "id": "way/1375809705",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     410.82,
+     377.17
+    ],
+    [
+     420.92,
+     378.5
+    ],
+    [
+     421.46,
+     374.54
+    ],
+    [
+     411.36,
+     373.22
+    ]
+   ]
+  },
+  {
+   "id": "way/1375809706",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     351.26,
+     372.41
+    ],
+    [
+     353.29,
+     365.14
+    ],
+    [
+     348.44,
+     363.83
+    ],
+    [
+     346.4,
+     371.12
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

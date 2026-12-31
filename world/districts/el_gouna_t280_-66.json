@@ -1,0 +1,143 @@
+{
+ "id": "el_gouna_t280_-66",
+ "builder": "osm",
+ "name": "El Gouna tile 280,-66",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.69075728,
+  "lat": 27.40251803
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, El Gouna tile 280,-66",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, el_gouna",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   280,
+   -66
+  ]
+ ],
+ "road_class_counts": {
+  "service": 4
+ },
+ "roads": [
+  {
+   "id": "way/224214463",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -456.16,
+     314.75
+    ],
+    [
+     -501.65,
+     344.79
+    ]
+   ]
+  },
+  {
+   "id": "way/258568758",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -501.65,
+     344.79
+    ],
+    [
+     -512.0,
+     358.29
+    ]
+   ]
+  },
+  {
+   "id": "way/416710781",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -453.05,
+     312.69
+    ],
+    [
+     -415.32,
+     367.55
+    ],
+    [
+     -413.14,
+     368.69
+    ],
+    [
+     -410.67,
+     368.67
+    ],
+    [
+     -408.51,
+     367.49
+    ],
+    [
+     -333.46,
+     313.27
+    ]
+   ]
+  },
+  {
+   "id": "way/774685375",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -439.57,
+     303.75
+    ],
+    [
+     -453.05,
+     312.69
+    ],
+    [
+     -456.16,
+     314.75
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/375423893",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -409.2,
+     336.3
+    ],
+    [
+     -400.38,
+     331.25
+    ],
+    [
+     -395.3,
+     340.04
+    ],
+    [
+     -404.11,
+     345.08
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

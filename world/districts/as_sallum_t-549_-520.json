@@ -1,0 +1,150 @@
+{
+ "id": "as_sallum_t-549_-520",
+ "builder": "osm",
+ "name": "As Sallum tile -549,-520",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.14730706,
+  "lat": 31.57874985
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, As Sallum tile -549,-520",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, as_sallum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -549,
+   -520
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1,
+  "path": 4
+ },
+ "roads": [
+  {
+   "id": "way/103740728",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     461.73,
+     512.0
+    ],
+    [
+     479.89,
+     507.17
+    ],
+    [
+     512.0,
+     499.34
+    ]
+   ]
+  },
+  {
+   "id": "way/103740767",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     97.39
+    ],
+    [
+     488.57,
+     103.73
+    ],
+    [
+     371.22,
+     122.45
+    ]
+   ]
+  },
+  {
+   "id": "way/103740801",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     444.68,
+     267.09
+    ],
+    [
+     461.5,
+     261.45
+    ],
+    [
+     491.06,
+     255.16
+    ],
+    [
+     512.0,
+     251.0
+    ]
+   ]
+  },
+  {
+   "id": "way/103740890",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     75.53
+    ],
+    [
+     511.01,
+     80.13
+    ],
+    [
+     512.0,
+     82.7
+    ]
+   ]
+  },
+  {
+   "id": "way/103740909",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     250.37
+    ],
+    [
+     459.24,
+     223.7
+    ],
+    [
+     446.05,
+     225.44
+    ],
+    [
+     440.14,
+     233.9
+    ],
+    [
+     443.55,
+     247.78
+    ],
+    [
+     461.5,
+     261.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

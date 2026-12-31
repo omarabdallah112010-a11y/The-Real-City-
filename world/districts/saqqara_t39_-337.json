@@ -1,0 +1,210 @@
+{
+ "id": "saqqara_t39_-337",
+ "builder": "osm",
+ "name": "Saqqara tile 39,-337",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.20707634,
+  "lat": 29.89537887
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Saqqara tile 39,-337",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saqqara",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   39,
+   -337
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/885823977",
+   "class": "secondary",
+   "name": "طريق زاويه أبو مسلم, سقاره",
+   "centreline": [
+    [
+     250.46,
+     -512.0
+    ],
+    [
+     295.87,
+     -471.25
+    ],
+    [
+     320.28,
+     -447.36
+    ],
+    [
+     413.18,
+     -363.44
+    ],
+    [
+     442.15,
+     -335.98
+    ],
+    [
+     454.21,
+     -324.54
+    ],
+    [
+     475.33,
+     -304.53
+    ],
+    [
+     512.0,
+     -269.76
+    ]
+   ]
+  },
+  {
+   "id": "way/1412106650",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     427.16,
+     205.57
+    ],
+    [
+     460.44,
+     197.09
+    ],
+    [
+     491.75,
+     188.79
+    ],
+    [
+     503.35,
+     185.96
+    ],
+    [
+     506.31,
+     185.96
+    ],
+    [
+     507.78,
+     186.25
+    ],
+    [
+     509.58,
+     187.64
+    ],
+    [
+     511.97,
+     190.29
+    ],
+    [
+     512.0,
+     190.36
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/233049552",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     367.31,
+     274.81
+    ],
+    [
+     377.43,
+     271.71
+    ],
+    [
+     380.58,
+     281.38
+    ],
+    [
+     370.46,
+     284.49
+    ]
+   ]
+  },
+  {
+   "id": "way/233049554",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     307.88,
+     270.67
+    ],
+    [
+     321.7,
+     268.3
+    ],
+    [
+     324.34,
+     282.85
+    ],
+    [
+     310.52,
+     285.22
+    ]
+   ]
+  },
+  {
+   "id": "way/233049555",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     384.4,
+     321.49
+    ],
+    [
+     379.03,
+     323.74
+    ],
+    [
+     371.3,
+     306.39
+    ],
+    [
+     392.15,
+     297.63
+    ],
+    [
+     399.88,
+     314.98
+    ],
+    [
+     394.64,
+     317.18
+    ],
+    [
+     401.02,
+     331.63
+    ],
+    [
+     390.76,
+     335.9
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

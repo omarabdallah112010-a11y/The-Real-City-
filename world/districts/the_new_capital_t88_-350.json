@@ -1,0 +1,198 @@
+{
+ "id": "the_new_capital_t88_-350",
+ "builder": "osm",
+ "name": "The New Capital tile 88,-350",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.71205711,
+  "lat": 30.0149626
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, The New Capital tile 88,-350",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, the_new_capital",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   88,
+   -350
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 2,
+  "unclassified": 1,
+  "motorway": 2,
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/678709447",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -129.27,
+     -512.0
+    ],
+    [
+     -158.53,
+     -442.26
+    ],
+    [
+     -174.77,
+     -403.55
+    ],
+    [
+     -184.9,
+     -385.45
+    ],
+    [
+     -191.83,
+     -375.11
+    ],
+    [
+     -205.16,
+     -360.74
+    ]
+   ]
+  },
+  {
+   "id": "way/721635529",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -104.33,
+     -365.36
+    ],
+    [
+     -119.34,
+     -379.25
+    ],
+    [
+     -128.4,
+     -391.14
+    ],
+    [
+     -135.33,
+     -410.28
+    ],
+    [
+     -135.33,
+     -427.34
+    ],
+    [
+     -130.4,
+     -443.2
+    ],
+    [
+     -101.9,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1205891088",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -417.93
+    ],
+    [
+     503.31,
+     -417.81
+    ],
+    [
+     443.12,
+     -418.61
+    ],
+    [
+     382.75,
+     -417.18
+    ],
+    [
+     240.97,
+     -407.87
+    ],
+    [
+     40.82,
+     -394.55
+    ]
+   ]
+  },
+  {
+   "id": "way/1205891097",
+   "class": "motorway",
+   "name": "الطريق الدائري الإقليمي",
+   "centreline": [
+    [
+     326.91,
+     -512.0
+    ],
+    [
+     313.35,
+     -476.22
+    ]
+   ]
+  },
+  {
+   "id": "way/1205891100",
+   "class": "motorway",
+   "name": "الطريق الدائري الإقليمي",
+   "centreline": [
+    [
+     342.46,
+     -473.29
+    ],
+    [
+     357.06,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1205891101",
+   "class": "trunk",
+   "name": "الطريق الدائري الإقليمي",
+   "centreline": [
+    [
+     365.3,
+     -459.48
+    ],
+    [
+     385.47,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1205891102",
+   "class": "trunk",
+   "name": "الطريق الدائري الإقليمي",
+   "centreline": [
+    [
+     298.89,
+     -512.0
+    ],
+    [
+     290.01,
+     -487.5
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

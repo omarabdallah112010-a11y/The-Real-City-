@@ -1,0 +1,447 @@
+{
+ "id": "al_nubaria_t-69_-423",
+ "builder": "osm",
+ "name": "Al Nubaria tile -69,-423",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.09405749,
+  "lat": 30.68647125
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Nubaria tile -69,-423",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_nubaria",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -69,
+   -423
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 15,
+  "tertiary": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/416811687",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -192.25,
+     -206.5
+    ],
+    [
+     -266.38,
+     -141.83
+    ],
+    [
+     -341.12,
+     -78.06
+    ],
+    [
+     -406.29,
+     -19.94
+    ],
+    [
+     -477.89,
+     36.33
+    ]
+   ]
+  },
+  {
+   "id": "way/416811689",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -406.29,
+     -19.94
+    ],
+    [
+     -478.14,
+     -122.55
+    ]
+   ]
+  },
+  {
+   "id": "way/416811927",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -472.88,
+     -237.71
+    ],
+    [
+     -419.46,
+     -161.27
+    ]
+   ]
+  },
+  {
+   "id": "way/416811929",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -472.88,
+     -237.71
+    ],
+    [
+     -512.0,
+     -212.79
+    ]
+   ]
+  },
+  {
+   "id": "way/416811930",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -472.88,
+     -237.71
+    ],
+    [
+     -392.93,
+     -288.55
+    ],
+    [
+     -358.01,
+     -310.11
+    ],
+    [
+     -313.9,
+     -339.39
+    ]
+   ]
+  },
+  {
+   "id": "way/416812064",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -319.72,
+     -51.39
+    ],
+    [
+     -341.12,
+     -78.06
+    ],
+    [
+     -411.68,
+     -166.02
+    ]
+   ]
+  },
+  {
+   "id": "way/416812224",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -313.9,
+     -339.39
+    ],
+    [
+     -297.79,
+     -352.34
+    ],
+    [
+     -279.52,
+     -367.63
+    ]
+   ]
+  },
+  {
+   "id": "way/416812271",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -335.65,
+     -220.59
+    ],
+    [
+     -266.38,
+     -141.83
+    ],
+    [
+     -243.79,
+     -118.08
+    ]
+   ]
+  },
+  {
+   "id": "way/416812272",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -335.65,
+     -220.59
+    ],
+    [
+     -411.68,
+     -166.02
+    ],
+    [
+     -419.46,
+     -161.27
+    ],
+    [
+     -463.93,
+     -132.26
+    ],
+    [
+     -478.14,
+     -122.55
+    ],
+    [
+     -512.0,
+     -100.48
+    ]
+   ]
+  },
+  {
+   "id": "way/416812273",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -335.65,
+     -220.59
+    ],
+    [
+     -392.93,
+     -288.55
+    ]
+   ]
+  },
+  {
+   "id": "way/416812275",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -313.9,
+     -339.39
+    ],
+    [
+     -247.14,
+     -266.59
+    ],
+    [
+     -192.25,
+     -206.5
+    ],
+    [
+     -169.59,
+     -183.27
+    ]
+   ]
+  },
+  {
+   "id": "way/416812489",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     123.61
+    ],
+    [
+     -454.31,
+     67.61
+    ],
+    [
+     -386.95,
+     7.67
+    ],
+    [
+     -319.72,
+     -51.39
+    ],
+    [
+     -243.79,
+     -118.08
+    ],
+    [
+     -169.59,
+     -183.27
+    ],
+    [
+     -139.34,
+     -209.98
+    ],
+    [
+     -21.81,
+     -313.58
+    ],
+    [
+     203.34,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/416812599",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -406.29,
+     -19.94
+    ],
+    [
+     -386.95,
+     7.67
+    ]
+   ]
+  },
+  {
+   "id": "way/668437058",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -477.89,
+     36.33
+    ],
+    [
+     -512.0,
+     -7.93
+    ]
+   ]
+  },
+  {
+   "id": "way/668437059",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -196.6
+    ],
+    [
+     -463.93,
+     -132.26
+    ]
+   ]
+  },
+  {
+   "id": "way/753253989",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -477.89,
+     36.33
+    ],
+    [
+     -454.31,
+     67.61
+    ]
+   ]
+  },
+  {
+   "id": "way/754607199",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     249.62,
+     -512.0
+    ],
+    [
+     98.92,
+     -377.26
+    ],
+    [
+     -41.53,
+     -248.1
+    ],
+    [
+     -73.52,
+     -220.12
+    ],
+    [
+     -100.43,
+     -198.8
+    ],
+    [
+     -120.16,
+     -184.16
+    ],
+    [
+     -133.75,
+     -173.64
+    ],
+    [
+     -147.07,
+     -162.34
+    ],
+    [
+     -242.48,
+     -78.89
+    ],
+    [
+     -270.46,
+     -53.47
+    ],
+    [
+     -320.57,
+     -5.72
+    ],
+    [
+     -398.12,
+     62.84
+    ],
+    [
+     -448.63,
+     108.42
+    ],
+    [
+     -450.76,
+     111.64
+    ],
+    [
+     -450.5,
+     116.12
+    ],
+    [
+     -447.96,
+     120.11
+    ],
+    [
+     -442.37,
+     125.75
+    ],
+    [
+     -369.48,
+     197.65
+    ],
+    [
+     -297.11,
+     268.53
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

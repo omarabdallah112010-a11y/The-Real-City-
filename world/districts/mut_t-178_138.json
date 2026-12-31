@@ -1,0 +1,73 @@
+{
+ "id": "mut_t-178_138",
+ "builder": "osm",
+ "name": "Mut tile -178,138",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 28.97073291,
+  "lat": 25.52597333
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mut tile -178,138",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -178,
+   138
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/410113543",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     377.25,
+     512.0
+    ],
+    [
+     373.02,
+     507.87
+    ],
+    [
+     367.26,
+     502.18
+    ]
+   ]
+  },
+  {
+   "id": "way/871809586",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     367.44,
+     512.0
+    ],
+    [
+     367.26,
+     502.18
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

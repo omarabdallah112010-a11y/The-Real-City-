@@ -1,0 +1,177 @@
+{
+ "id": "new_damietta_t83_-500",
+ "builder": "osm",
+ "name": "New Damietta tile 83,-500",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.66052846,
+  "lat": 31.39477488
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, New Damietta tile 83,-500",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, new_damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   83,
+   -500
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5
+ },
+ "roads": [
+  {
+   "id": "way/674838352",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     184.55,
+     -480.18
+    ],
+    [
+     242.38,
+     -479.17
+    ],
+    [
+     302.34,
+     -478.14
+    ],
+    [
+     337.26,
+     -476.87
+    ],
+    [
+     413.21,
+     -476.61
+    ],
+    [
+     512.0,
+     -475.93
+    ]
+   ]
+  },
+  {
+   "id": "way/674839379",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -255.47
+    ],
+    [
+     433.73,
+     -256.67
+    ],
+    [
+     179.5,
+     -262.52
+    ]
+   ]
+  },
+  {
+   "id": "way/674924875",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     179.74,
+     -273.93
+    ],
+    [
+     168.35,
+     -273.94
+    ],
+    [
+     165.02,
+     -273.8
+    ],
+    [
+     163.03,
+     -272.16
+    ],
+    [
+     161.49,
+     -268.26
+    ],
+    [
+     158.23,
+     -264.06
+    ],
+    [
+     154.76,
+     -262.59
+    ],
+    [
+     149.1,
+     -262.53
+    ],
+    [
+     38.5,
+     -266.1
+    ],
+    [
+     -82.5,
+     -271.96
+    ],
+    [
+     -171.78,
+     -271.45
+    ],
+    [
+     -387.65,
+     -274.0
+    ],
+    [
+     -512.0,
+     -276.75
+    ]
+   ]
+  },
+  {
+   "id": "way/674948539",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     302.34,
+     -478.14
+    ],
+    [
+     302.69,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1015177711",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     413.21,
+     -476.61
+    ],
+    [
+     414.49,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

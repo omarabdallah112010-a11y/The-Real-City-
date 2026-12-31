@@ -1,0 +1,80 @@
+{
+ "id": "town017_t-72_-490",
+ "builder": "osm",
+ "name": "town017 tile -72,-490",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.0631403,
+  "lat": 31.3027874
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town017 tile -72,-490",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town017",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -72,
+   -490
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/652426600",
+   "class": "residential",
+   "name": "شارع الجمعيه الاستهلاكيه",
+   "centreline": [
+    [
+     -428.06,
+     418.81
+    ],
+    [
+     -484.57,
+     467.43
+    ],
+    [
+     -485.86,
+     468.53
+    ],
+    [
+     -500.82,
+     481.33
+    ],
+    [
+     -512.0,
+     490.9
+    ]
+   ]
+  },
+  {
+   "id": "way/752989390",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -502.92,
+     450.2
+    ],
+    [
+     -512.0,
+     459.49
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

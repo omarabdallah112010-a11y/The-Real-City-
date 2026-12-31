@@ -1,0 +1,99 @@
+{
+ "id": "esna_t170_166",
+ "builder": "osm",
+ "name": "Esna tile 170,166",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.55712698,
+  "lat": 25.26840837
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Esna tile 170,166",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, esna",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   170,
+   166
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/418646343",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -462.89,
+     313.64
+    ],
+    [
+     -482.12,
+     283.46
+    ],
+    [
+     -512.0,
+     235.17
+    ]
+   ]
+  },
+  {
+   "id": "way/771680539",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     500.42,
+     -389.53
+    ],
+    [
+     512.0,
+     -394.08
+    ]
+   ]
+  },
+  {
+   "id": "way/771680540",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -364.64
+    ],
+    [
+     500.42,
+     -389.53
+    ],
+    [
+     489.39,
+     -413.23
+    ],
+    [
+     463.28,
+     -462.23
+    ],
+    [
+     436.4,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

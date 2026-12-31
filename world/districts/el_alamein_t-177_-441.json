@@ -1,0 +1,205 @@
+{
+ "id": "el_alamein_t-177_-441",
+ "builder": "osm",
+ "name": "El Alamein tile -177,-441",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 28.98103864,
+  "lat": 30.85204872
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, El Alamein tile -177,-441",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, el_alamein",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -177,
+   -441
+  ]
+ ],
+ "road_class_counts": {
+  "footway": 5
+ },
+ "roads": [
+  {
+   "id": "way/414486116",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -194.68,
+     512.0
+    ],
+    [
+     -198.78,
+     511.48
+    ],
+    [
+     -211.83,
+     511.79
+    ],
+    [
+     -214.53,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/414486116",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -417.22,
+     512.0
+    ],
+    [
+     -419.75,
+     511.04
+    ],
+    [
+     -423.17,
+     509.04
+    ],
+    [
+     -427.91,
+     506.1
+    ],
+    [
+     -432.17,
+     503.16
+    ],
+    [
+     -437.69,
+     498.28
+    ],
+    [
+     -440.77,
+     494.75
+    ],
+    [
+     -443.49,
+     490.94
+    ],
+    [
+     -454.22,
+     479.19
+    ],
+    [
+     -459.88,
+     474.38
+    ],
+    [
+     -468.08,
+     469.38
+    ],
+    [
+     -475.81,
+     464.71
+    ],
+    [
+     -489.67,
+     457.15
+    ],
+    [
+     -503.93,
+     449.39
+    ],
+    [
+     -512.0,
+     445.07
+    ]
+   ]
+  },
+  {
+   "id": "way/646474027",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -443.49,
+     490.94
+    ],
+    [
+     -447.2,
+     494.9
+    ],
+    [
+     -461.92,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1418019495",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -455.4,
+     512.0
+    ],
+    [
+     -440.77,
+     494.75
+    ]
+   ]
+  },
+  {
+   "id": "way/1418019500",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -447.2,
+     494.9
+    ],
+    [
+     -449.96,
+     490.72
+    ],
+    [
+     -454.36,
+     486.23
+    ],
+    [
+     -457.36,
+     483.54
+    ],
+    [
+     -462.02,
+     480.02
+    ],
+    [
+     -468.35,
+     475.34
+    ],
+    [
+     -479.34,
+     468.48
+    ],
+    [
+     -491.76,
+     461.19
+    ],
+    [
+     -512.0,
+     451.02
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

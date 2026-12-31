@@ -1,0 +1,141 @@
+{
+ "id": "town029_t96_-362",
+ "builder": "osm",
+ "name": "town029 tile 96,-362",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.79450295,
+  "lat": 30.12534759
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town029 tile 96,-362",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town029",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   96,
+   -362
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 5
+ },
+ "roads": [
+  {
+   "id": "way/1160028584",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     255.98,
+     -262.01
+    ],
+    [
+     260.33,
+     6.01
+    ],
+    [
+     262.62,
+     146.37
+    ],
+    [
+     264.58,
+     267.17
+    ]
+   ]
+  },
+  {
+   "id": "way/1160028587",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -85.95,
+     305.17
+    ],
+    [
+     -82.53,
+     430.14
+    ],
+    [
+     12.14,
+     430.64
+    ],
+    [
+     142.64,
+     431.32
+    ],
+    [
+     275.67,
+     432.01
+    ],
+    [
+     512.0,
+     433.23
+    ]
+   ]
+  },
+  {
+   "id": "way/1160028588",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     142.65,
+     307.26
+    ],
+    [
+     142.64,
+     431.32
+    ],
+    [
+     143.0,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1160028590",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     275.67,
+     432.01
+    ],
+    [
+     276.4,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1178776239",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     262.62,
+     146.37
+    ],
+    [
+     466.89,
+     146.35
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

@@ -1,0 +1,113 @@
+{
+ "id": "mut_t-176_138",
+ "builder": "osm",
+ "name": "Mut tile -176,138",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 28.99134437,
+  "lat": 25.52597333
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mut tile -176,138",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -176,
+   138
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1
+ },
+ "roads": [
+  {
+   "id": "way/772390979",
+   "class": "primary",
+   "name": "طريق العوينة, الهنداوي",
+   "centreline": [
+    [
+     -245.9,
+     512.0
+    ],
+    [
+     -225.74,
+     470.63
+    ],
+    [
+     -204.24,
+     430.03
+    ],
+    [
+     -182.26,
+     389.69
+    ],
+    [
+     -159.78,
+     349.64
+    ],
+    [
+     -136.83,
+     309.85
+    ],
+    [
+     -113.41,
+     270.35
+    ],
+    [
+     -80.51,
+     211.81
+    ],
+    [
+     -56.5,
+     165.19
+    ],
+    [
+     -38.57,
+     130.14
+    ],
+    [
+     -21.37,
+     94.71
+    ],
+    [
+     -4.9,
+     58.94
+    ],
+    [
+     10.84,
+     22.82
+    ],
+    [
+     53.28,
+     -77.83
+    ],
+    [
+     110.31,
+     -217.19
+    ],
+    [
+     206.52,
+     -472.15
+    ],
+    [
+     220.81,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

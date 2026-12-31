@@ -1,0 +1,84 @@
+{
+ "id": "new_damietta_t82_-500",
+ "builder": "osm",
+ "name": "New Damietta tile 82,-500",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.65022273,
+  "lat": 31.39477488
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, New Damietta tile 82,-500",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, new_damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   82,
+   -500
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/674924875",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -276.75
+    ],
+    [
+     417.28,
+     -278.85
+    ]
+   ]
+  },
+  {
+   "id": "way/675002043",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -46.22,
+     -490.09
+    ],
+    [
+     -45.38,
+     -488.97
+    ],
+    [
+     -45.12,
+     -482.47
+    ],
+    [
+     -49.64,
+     -362.18
+    ],
+    [
+     -51.24,
+     -296.17
+    ],
+    [
+     -50.85,
+     -291.01
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

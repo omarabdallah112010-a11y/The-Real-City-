@@ -1,0 +1,167 @@
+{
+ "id": "al_rouby_t-16_-166",
+ "builder": "osm",
+ "name": "Al rouby tile -16,-166",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.64026118,
+  "lat": 28.32239288
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al rouby tile -16,-166",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_rouby",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -16,
+   -166
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/752962023",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     18.03,
+     512.0
+    ],
+    [
+     0.18,
+     471.55
+    ],
+    [
+     -49.12,
+     357.99
+    ],
+    [
+     -78.18,
+     291.23
+    ],
+    [
+     -103.49,
+     230.77
+    ],
+    [
+     -132.01,
+     160.06
+    ],
+    [
+     -138.95,
+     137.99
+    ],
+    [
+     -144.0,
+     109.87
+    ],
+    [
+     -155.33,
+     47.76
+    ],
+    [
+     -156.07,
+     44.02
+    ],
+    [
+     -156.14,
+     41.79
+    ],
+    [
+     -155.2,
+     40.22
+    ],
+    [
+     -153.23,
+     38.77
+    ]
+   ]
+  },
+  {
+   "id": "way/752962025",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     289.08,
+     -72.28
+    ],
+    [
+     277.88,
+     -115.39
+    ],
+    [
+     250.17,
+     -212.38
+    ],
+    [
+     246.43,
+     -230.24
+    ],
+    [
+     234.17,
+     -309.09
+    ]
+   ]
+  },
+  {
+   "id": "way/752962026",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -130.14
+    ],
+    [
+     503.88,
+     -128.26
+    ],
+    [
+     370.62,
+     -93.83
+    ],
+    [
+     289.08,
+     -72.28
+    ],
+    [
+     237.1,
+     -59.4
+    ],
+    [
+     136.89,
+     -32.6
+    ],
+    [
+     93.18,
+     -24.45
+    ],
+    [
+     75.33,
+     -20.76
+    ],
+    [
+     -153.23,
+     38.77
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

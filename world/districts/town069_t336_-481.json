@@ -1,0 +1,337 @@
+{
+ "id": "town069_t336_-481",
+ "builder": "osm",
+ "name": "town069 tile 336,-481",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.26787817,
+  "lat": 31.21999866
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town069 tile 336,-481",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town069",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   336,
+   -481
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 1,
+  "service": 6,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/41314982",
+   "class": "primary",
+   "name": "Philadelphi Corridor",
+   "centreline": [
+    [
+     112.0,
+     -175.21
+    ],
+    [
+     -50.99,
+     -243.16
+    ],
+    [
+     -73.87,
+     -257.3
+    ],
+    [
+     -84.89,
+     -273.34
+    ],
+    [
+     -100.67,
+     -313.08
+    ],
+    [
+     -111.32,
+     -344.74
+    ],
+    [
+     -149.69,
+     -458.72
+    ],
+    [
+     -167.16,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/192565446",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -100.67,
+     -313.08
+    ],
+    [
+     -78.03,
+     -323.17
+    ],
+    [
+     24.42,
+     -401.11
+    ],
+    [
+     36.56,
+     -410.35
+    ],
+    [
+     99.25,
+     -456.9
+    ],
+    [
+     171.14,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/295837468",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     174.75,
+     -261.14
+    ],
+    [
+     126.86,
+     -279.55
+    ],
+    [
+     28.88,
+     -317.8
+    ],
+    [
+     2.85,
+     -325.0
+    ],
+    [
+     -73.87,
+     -257.3
+    ]
+   ]
+  },
+  {
+   "id": "way/328807950",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -233.75,
+     -512.0
+    ],
+    [
+     -216.78,
+     -462.86
+    ],
+    [
+     -196.87,
+     -400.08
+    ],
+    [
+     -167.87,
+     -308.94
+    ],
+    [
+     -125.63,
+     -178.82
+    ],
+    [
+     -85.47,
+     -54.62
+    ],
+    [
+     -40.11,
+     86.2
+    ],
+    [
+     -2.62,
+     198.67
+    ],
+    [
+     33.23,
+     310.25
+    ],
+    [
+     61.67,
+     400.75
+    ],
+    [
+     97.29,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1213987487",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     64.18,
+     512.0
+    ],
+    [
+     -29.73,
+     230.18
+    ],
+    [
+     -153.19,
+     -127.12
+    ],
+    [
+     -221.43,
+     -334.65
+    ],
+    [
+     -281.01,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1214403465",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -149.69,
+     -458.72
+    ],
+    [
+     -78.96,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1214403484",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -111.32,
+     -344.74
+    ],
+    [
+     -121.43,
+     -295.35
+    ],
+    [
+     -117.96,
+     -283.71
+    ],
+    [
+     -92.1,
+     -197.0
+    ],
+    [
+     -50.55,
+     -134.95
+    ],
+    [
+     -24.48,
+     -150.95
+    ],
+    [
+     -117.96,
+     -283.71
+    ]
+   ]
+  },
+  {
+   "id": "way/1214403485",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     24.42,
+     -401.11
+    ],
+    [
+     0.79,
+     -430.63
+    ],
+    [
+     -61.2,
+     -508.04
+    ],
+    [
+     -64.37,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1292393960",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     37.22,
+     -323.49
+    ],
+    [
+     35.91,
+     -319.93
+    ],
+    [
+     32.63,
+     -321.04
+    ],
+    [
+     33.95,
+     -324.6
+    ]
+   ]
+  },
+  {
+   "id": "way/1537959075",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -0.18,
+     -426.86
+    ],
+    [
+     2.7,
+     -424.28
+    ],
+    [
+     0.35,
+     -421.97
+    ],
+    [
+     -3.05,
+     -424.39
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,161 @@
+{
+ "id": "san_al_hagar_t-6_-456",
+ "builder": "osm",
+ "name": "San al Hagar tile -6,-456",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.74331848,
+  "lat": 30.99002995
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, San al Hagar tile -6,-456",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, san_al_hagar",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -6,
+   -456
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5
+ },
+ "roads": [
+  {
+   "id": "way/742246635",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     280.14
+    ],
+    [
+     493.34,
+     286.31
+    ],
+    [
+     370.74,
+     331.1
+    ],
+    [
+     355.82,
+     335.97
+    ],
+    [
+     345.17,
+     341.73
+    ],
+    [
+     336.1,
+     347.62
+    ],
+    [
+     326.25,
+     355.55
+    ],
+    [
+     318.78,
+     366.44
+    ],
+    [
+     316.11,
+     375.9
+    ],
+    [
+     315.58,
+     387.16
+    ],
+    [
+     318.51,
+     399.2
+    ],
+    [
+     349.43,
+     503.89
+    ],
+    [
+     351.74,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/742277945",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     509.2,
+     427.09
+    ],
+    [
+     512.0,
+     434.07
+    ]
+   ]
+  },
+  {
+   "id": "way/742277947",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     494.83,
+     512.0
+    ],
+    [
+     464.56,
+     428.89
+    ]
+   ]
+  },
+  {
+   "id": "way/742277951",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     471.99
+    ],
+    [
+     505.34,
+     454.75
+    ],
+    [
+     496.14,
+     430.03
+    ]
+   ]
+  },
+  {
+   "id": "way/742452052",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     450.37,
+     512.0
+    ],
+    [
+     444.84,
+     495.19
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

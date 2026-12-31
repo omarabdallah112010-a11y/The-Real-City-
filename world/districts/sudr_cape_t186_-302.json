@@ -1,0 +1,227 @@
+{
+ "id": "sudr_cape_t186_-302",
+ "builder": "osm",
+ "name": "Sudr Cape tile 186,-302",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.72201866,
+  "lat": 29.57342268
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sudr Cape tile 186,-302",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sudr_cape",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   186,
+   -302
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 4,
+  "residential": 3,
+  "footway": 2
+ },
+ "roads": [
+  {
+   "id": "way/88828309",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -401.61,
+     -195.29
+    ],
+    [
+     178.05,
+     -473.67
+    ],
+    [
+     257.21,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/163743514",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -401.61,
+     -195.29
+    ],
+    [
+     -422.89,
+     -306.37
+    ],
+    [
+     -438.21,
+     -387.31
+    ],
+    [
+     -460.57,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/165266819",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -509.95,
+     -140.64
+    ],
+    [
+     -468.41,
+     -35.61
+    ],
+    [
+     -450.87,
+     4.74
+    ]
+   ]
+  },
+  {
+   "id": "way/412558472",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     317.53
+    ],
+    [
+     -333.22,
+     272.47
+    ]
+   ]
+  },
+  {
+   "id": "way/724390429",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     498.92,
+     -512.0
+    ],
+    [
+     512.0,
+     -474.54
+    ]
+   ]
+  },
+  {
+   "id": "way/724390429",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     161.22
+    ],
+    [
+     510.06,
+     161.78
+    ]
+   ]
+  },
+  {
+   "id": "way/745623495",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -139.69
+    ],
+    [
+     -509.95,
+     -140.64
+    ]
+   ]
+  },
+  {
+   "id": "way/751467116",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -447.28,
+     -0.16
+    ],
+    [
+     -464.13,
+     -47.73
+    ],
+    [
+     -466.2,
+     -59.98
+    ],
+    [
+     -467.66,
+     -71.6
+    ],
+    [
+     -467.27,
+     -82.26
+    ],
+    [
+     -464.21,
+     -103.16
+    ],
+    [
+     -460.07,
+     -122.89
+    ],
+    [
+     -456.6,
+     -136.79
+    ],
+    [
+     -449.81,
+     -155.68
+    ],
+    [
+     -434.37,
+     -179.52
+    ]
+   ]
+  },
+  {
+   "id": "way/753786974",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -401.61,
+     -195.29
+    ],
+    [
+     -434.37,
+     -179.52
+    ],
+    [
+     -509.95,
+     -140.64
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

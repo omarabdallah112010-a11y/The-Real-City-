@@ -1,0 +1,77 @@
+{
+ "id": "madinat_coraya_t367_130",
+ "builder": "osm",
+ "name": "Madinat Coraya tile 367,130",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.5873558,
+  "lat": 25.59956332
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Madinat Coraya tile 367,130",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinat_coraya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   367,
+   130
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/771759897",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     95.45,
+     -512.0
+    ],
+    [
+     105.49,
+     -464.88
+    ],
+    [
+     110.33,
+     -399.3
+    ],
+    [
+     152.96,
+     -274.52
+    ],
+    [
+     230.94,
+     -132.11
+    ],
+    [
+     332.17,
+     -60.18
+    ],
+    [
+     493.45,
+     88.59
+    ],
+    [
+     512.0,
+     97.54
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

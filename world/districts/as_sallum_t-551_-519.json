@@ -1,0 +1,114 @@
+{
+ "id": "as_sallum_t-551_-519",
+ "builder": "osm",
+ "name": "As Sallum tile -551,-519",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.1266956,
+  "lat": 31.5695511
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, As Sallum tile -551,-519",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, as_sallum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -551,
+   -519
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/838506904",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     512.0,
+     65.46
+    ],
+    [
+     51.11,
+     163.73
+    ],
+    [
+     11.34,
+     172.2
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/102643378",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     296.97,
+     31.08
+    ],
+    [
+     296.69,
+     31.17
+    ],
+    [
+     295.62,
+     27.99
+    ],
+    [
+     303.18,
+     25.67
+    ],
+    [
+     304.11,
+     28.43
+    ],
+    [
+     316.41,
+     23.87
+    ],
+    [
+     319.74,
+     32.04
+    ],
+    [
+     316.28,
+     33.33
+    ],
+    [
+     318.83,
+     40.84
+    ],
+    [
+     312.9,
+     42.68
+    ],
+    [
+     310.46,
+     35.49
+    ],
+    [
+     300.3,
+     39.25
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

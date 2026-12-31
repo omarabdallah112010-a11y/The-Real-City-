@@ -1,0 +1,303 @@
+{
+ "id": "dusuq_t-18_-470",
+ "builder": "osm",
+ "name": "Dusuq tile -18,-470",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.61964972,
+  "lat": 31.11881243
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Dusuq tile -18,-470",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, dusuq",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -18,
+   -470
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "residential": 2,
+  "track": 2,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/97635659",
+   "class": "trunk",
+   "name": "طريق دمنهور, دسوق",
+   "centreline": [
+    [
+     196.96,
+     -512.0
+    ],
+    [
+     185.19,
+     -501.28
+    ]
+   ]
+  },
+  {
+   "id": "way/398100802",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -288.17
+    ],
+    [
+     492.16,
+     -308.17
+    ],
+    [
+     449.78,
+     -347.28
+    ],
+    [
+     416.34,
+     -380.13
+    ],
+    [
+     400.61,
+     -395.98
+    ],
+    [
+     364.5,
+     -428.7
+    ],
+    [
+     330.12,
+     -457.71
+    ],
+    [
+     304.53,
+     -478.93
+    ],
+    [
+     290.81,
+     -490.04
+    ],
+    [
+     267.25,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/398100814",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -413.88
+    ],
+    [
+     504.82,
+     -411.57
+    ],
+    [
+     416.34,
+     -380.13
+    ]
+   ]
+  },
+  {
+   "id": "way/398100822",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -238.79
+    ],
+    [
+     476.03,
+     -275.33
+    ],
+    [
+     368.63,
+     -378.08
+    ],
+    [
+     328.79,
+     -412.98
+    ],
+    [
+     234.64,
+     -502.11
+    ],
+    [
+     231.71,
+     -505.57
+    ],
+    [
+     230.65,
+     -507.24
+    ],
+    [
+     231.17,
+     -508.89
+    ],
+    [
+     237.1,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/398833429",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     120.33,
+     512.0
+    ],
+    [
+     123.44,
+     508.64
+    ],
+    [
+     131.17,
+     502.0
+    ],
+    [
+     153.55,
+     479.0
+    ],
+    [
+     172.75,
+     461.36
+    ],
+    [
+     204.06,
+     437.33
+    ],
+    [
+     232.97,
+     410.62
+    ],
+    [
+     279.09,
+     364.86
+    ],
+    [
+     330.78,
+     306.71
+    ],
+    [
+     338.78,
+     299.93
+    ],
+    [
+     344.65,
+     294.94
+    ],
+    [
+     352.9,
+     290.35
+    ],
+    [
+     369.82,
+     279.35
+    ],
+    [
+     375.56,
+     274.75
+    ],
+    [
+     429.53,
+     222.73
+    ],
+    [
+     463.5,
+     185.42
+    ],
+    [
+     471.1,
+     176.33
+    ],
+    [
+     476.84,
+     168.54
+    ],
+    [
+     490.02,
+     148.73
+    ],
+    [
+     512.0,
+     108.68
+    ]
+   ]
+  },
+  {
+   "id": "way/752090339",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -184.93
+    ],
+    [
+     478.17,
+     -218.72
+    ],
+    [
+     431.66,
+     -261.65
+    ],
+    [
+     400.21,
+     -291.05
+    ],
+    [
+     354.37,
+     -335.27
+    ],
+    [
+     285.21,
+     -401.6
+    ],
+    [
+     254.17,
+     -430.74
+    ],
+    [
+     217.78,
+     -464.73
+    ],
+    [
+     202.33,
+     -478.93
+    ],
+    [
+     188.87,
+     -489.4
+    ],
+    [
+     178.23,
+     -497.08
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

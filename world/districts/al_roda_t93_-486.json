@@ -1,0 +1,127 @@
+{
+ "id": "al_roda_t93_-486",
+ "builder": "osm",
+ "name": "Al Roda tile 93,-486",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.76358576,
+  "lat": 31.2659924
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Roda tile 93,-486",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_roda",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   93,
+   -486
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/740675730",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -247.19
+    ],
+    [
+     -498.13,
+     -236.6
+    ],
+    [
+     -352.9,
+     -128.5
+    ]
+   ]
+  },
+  {
+   "id": "way/740735307",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     55.99
+    ],
+    [
+     -352.9,
+     -128.5
+    ],
+    [
+     -281.16,
+     -215.21
+    ],
+    [
+     -146.3,
+     -379.76
+    ],
+    [
+     -35.7,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/740735314",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     319.79,
+     -366.5
+    ],
+    [
+     430.92,
+     -418.05
+    ],
+    [
+     512.0,
+     -456.56
+    ]
+   ]
+  },
+  {
+   "id": "way/740737368",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     266.19,
+     -512.0
+    ],
+    [
+     275.28,
+     -465.77
+    ],
+    [
+     283.94,
+     -432.21
+    ],
+    [
+     298.33,
+     -360.63
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

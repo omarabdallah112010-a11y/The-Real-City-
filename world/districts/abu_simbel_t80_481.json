@@ -1,0 +1,200 @@
+{
+ "id": "abu_simbel_t80_481",
+ "builder": "osm",
+ "name": "Abu Simbel tile 80,481",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.62961127,
+  "lat": 22.37080259
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Simbel tile 80,481",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_simbel",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   80,
+   481
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1,
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/233698866",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     215.43,
+     353.35
+    ],
+    [
+     252.57,
+     379.81
+    ],
+    [
+     259.64,
+     385.33
+    ],
+    [
+     266.31,
+     391.96
+    ],
+    [
+     268.97,
+     398.03
+    ],
+    [
+     270.17,
+     406.66
+    ],
+    [
+     270.23,
+     417.01
+    ],
+    [
+     258.28,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/245288996",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -179.72,
+     85.63
+    ],
+    [
+     -180.24,
+     84.36
+    ],
+    [
+     -183.03,
+     81.71
+    ],
+    [
+     -185.67,
+     79.46
+    ],
+    [
+     -201.55,
+     68.28
+    ],
+    [
+     -233.21,
+     46.74
+    ],
+    [
+     -324.95,
+     -18.15
+    ],
+    [
+     -387.85,
+     -63.43
+    ],
+    [
+     -451.04,
+     -105.3
+    ],
+    [
+     -512.0,
+     -147.59
+    ]
+   ]
+  },
+  {
+   "id": "way/747492259",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -413.09,
+     512.0
+    ],
+    [
+     -406.1,
+     489.77
+    ],
+    [
+     -379.18,
+     411.9
+    ],
+    [
+     -358.13,
+     353.64
+    ],
+    [
+     -346.4,
+     320.51
+    ],
+    [
+     -340.74,
+     305.53
+    ],
+    [
+     -332.54,
+     287.79
+    ],
+    [
+     -319.75,
+     268.32
+    ],
+    [
+     -304.04,
+     248.16
+    ],
+    [
+     -281.91,
+     218.62
+    ],
+    [
+     -261.26,
+     191.56
+    ],
+    [
+     -185.5,
+     97.55
+    ],
+    [
+     -182.04,
+     92.57
+    ],
+    [
+     -180.44,
+     89.68
+    ],
+    [
+     -179.87,
+     88.04
+    ],
+    [
+     -179.63,
+     87.07
+    ],
+    [
+     -179.72,
+     85.63
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

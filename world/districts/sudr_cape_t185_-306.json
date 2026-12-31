@@ -1,0 +1,227 @@
+{
+ "id": "sudr_cape_t185_-306",
+ "builder": "osm",
+ "name": "Sudr Cape tile 185,-306",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.71171293,
+  "lat": 29.61021767
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sudr Cape tile 185,-306",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sudr_cape",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   185,
+   -306
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1,
+  "residential": 3,
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/412558021",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     93.03,
+     -356.83
+    ],
+    [
+     93.03,
+     -335.84
+    ],
+    [
+     100.61,
+     -316.85
+    ],
+    [
+     108.19,
+     -257.41
+    ]
+   ]
+  },
+  {
+   "id": "way/412558022",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     93.03,
+     -356.83
+    ],
+    [
+     61.63,
+     -360.16
+    ],
+    [
+     -158.88,
+     -394.21
+    ]
+   ]
+  },
+  {
+   "id": "way/412558023",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     93.03,
+     -356.83
+    ],
+    [
+     130.04,
+     -357.33
+    ],
+    [
+     150.55,
+     -361.81
+    ]
+   ]
+  },
+  {
+   "id": "way/724397872",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     4.06
+    ],
+    [
+     -167.72,
+     46.48
+    ]
+   ]
+  },
+  {
+   "id": "way/771950436",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     58.39,
+     512.0
+    ],
+    [
+     82.75,
+     315.97
+    ],
+    [
+     86.89,
+     273.72
+    ],
+    [
+     94.74,
+     193.69
+    ],
+    [
+     97.4,
+     187.73
+    ],
+    [
+     102.2,
+     179.15
+    ],
+    [
+     105.67,
+     168.51
+    ],
+    [
+     113.13,
+     118.15
+    ],
+    [
+     113.93,
+     104.14
+    ],
+    [
+     97.67,
+     7.57
+    ],
+    [
+     95.01,
+     2.89
+    ],
+    [
+     89.94,
+     0.04
+    ],
+    [
+     83.01,
+     0.04
+    ],
+    [
+     -167.72,
+     46.48
+    ]
+   ]
+  },
+  {
+   "id": "way/1217736745",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -170.56,
+     222.13
+    ],
+    [
+     -98.56,
+     231.43
+    ],
+    [
+     20.07,
+     254.19
+    ],
+    [
+     86.89,
+     273.72
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1217736370",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     110.83,
+     489.48
+    ],
+    [
+     100.83,
+     488.09
+    ],
+    [
+     103.02,
+     473.24
+    ],
+    [
+     113.01,
+     474.63
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

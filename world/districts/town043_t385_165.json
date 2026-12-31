@@ -1,0 +1,121 @@
+{
+ "id": "town043_t385_165",
+ "builder": "osm",
+ "name": "town043 tile 385,165",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.77285894,
+  "lat": 25.27760712
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town043 tile 385,165",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town043",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   385,
+   165
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/301761549",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     161.52,
+     512.0
+    ],
+    [
+     152.07,
+     484.29
+    ],
+    [
+     136.61,
+     442.43
+    ],
+    [
+     119.82,
+     402.08
+    ],
+    [
+     109.92,
+     380.87
+    ],
+    [
+     99.4,
+     359.98
+    ],
+    [
+     88.23,
+     339.43
+    ],
+    [
+     76.85,
+     318.96
+    ],
+    [
+     64.06,
+     299.42
+    ],
+    [
+     43.81,
+     271.01
+    ],
+    [
+     21.32,
+     244.39
+    ],
+    [
+     -8.35,
+     212.92
+    ],
+    [
+     -34.3,
+     188.83
+    ],
+    [
+     -61.59,
+     166.29
+    ],
+    [
+     -105.37,
+     134.62
+    ],
+    [
+     -151.61,
+     103.14
+    ],
+    [
+     -338.04,
+     -22.41
+    ],
+    [
+     -504.89,
+     -134.43
+    ],
+    [
+     -512.0,
+     -139.34
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

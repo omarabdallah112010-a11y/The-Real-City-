@@ -1,0 +1,127 @@
+{
+ "id": "al_roda_t91_-486",
+ "builder": "osm",
+ "name": "Al Roda tile 91,-486",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.7429743,
+  "lat": 31.2659924
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Roda tile 91,-486",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_roda",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   91,
+   -486
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/99288209",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     508.36,
+     -512.0
+    ],
+    [
+     512.0,
+     -509.24
+    ]
+   ]
+  },
+  {
+   "id": "way/740670808",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     486.89,
+     -484.02
+    ],
+    [
+     471.97,
+     -496.53
+    ]
+   ]
+  },
+  {
+   "id": "way/740670809",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     471.97,
+     -496.53
+    ],
+    [
+     466.09,
+     -501.33
+    ],
+    [
+     453.02,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/740675737",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -213.4,
+     -512.0
+    ],
+    [
+     -208.57,
+     -508.14
+    ],
+    [
+     -134.21,
+     -450.97
+    ],
+    [
+     -63.97,
+     -395.04
+    ],
+    [
+     -59.86,
+     -391.77
+    ],
+    [
+     10.77,
+     -336.39
+    ],
+    [
+     88.05,
+     -277.94
+    ],
+    [
+     118.11,
+     -253.27
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

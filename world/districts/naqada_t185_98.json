@@ -1,0 +1,353 @@
+{
+ "id": "naqada_t185_98",
+ "builder": "osm",
+ "name": "Naqada tile 185,98",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.71171293,
+  "lat": 25.89392327
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Naqada tile 185,98",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, naqada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   185,
+   98
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "path": 1,
+  "unclassified": 1,
+  "primary_link": 3,
+  "residential": 1,
+  "primary": 3
+ },
+ "roads": [
+  {
+   "id": "way/434635320",
+   "class": "tertiary",
+   "name": "طريق الاوسط قمولا, طوخ",
+   "centreline": [
+    [
+     512.0,
+     -344.48
+    ],
+    [
+     496.84,
+     -268.69
+    ],
+    [
+     487.38,
+     -220.95
+    ],
+    [
+     460.94,
+     -98.6
+    ],
+    [
+     457.99,
+     -79.46
+    ],
+    [
+     455.67,
+     -62.07
+    ],
+    [
+     452.25,
+     -39.99
+    ],
+    [
+     448.6,
+     -25.82
+    ],
+    [
+     445.18,
+     -15.3
+    ],
+    [
+     442.67,
+     -4.52
+    ],
+    [
+     424.02,
+     98.75
+    ],
+    [
+     420.95,
+     111.98
+    ],
+    [
+     417.22,
+     129.71
+    ],
+    [
+     414.02,
+     145.29
+    ],
+    [
+     409.02,
+     180.88
+    ],
+    [
+     393.03,
+     253.2
+    ],
+    [
+     384.7,
+     304.83
+    ],
+    [
+     380.57,
+     325.6
+    ],
+    [
+     349.19,
+     466.01
+    ],
+    [
+     339.91,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/434638868",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -27.6
+    ],
+    [
+     452.25,
+     -39.99
+    ]
+   ]
+  },
+  {
+   "id": "way/434641799",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     485.99,
+     -512.0
+    ],
+    [
+     485.85,
+     -511.17
+    ],
+    [
+     465.52,
+     -412.73
+    ],
+    [
+     460.79,
+     -393.33
+    ],
+    [
+     455.13,
+     -367.95
+    ],
+    [
+     446.32,
+     -333.89
+    ],
+    [
+     428.29,
+     -249.96
+    ],
+    [
+     423.0,
+     -227.11
+    ],
+    [
+     418.85,
+     -204.03
+    ],
+    [
+     392.3,
+     -74.36
+    ],
+    [
+     389.9,
+     -65.04
+    ],
+    [
+     386.83,
+     -55.91
+    ],
+    [
+     383.1,
+     -47.04
+    ],
+    [
+     379.77,
+     -36.83
+    ],
+    [
+     378.04,
+     -26.22
+    ],
+    [
+     365.51,
+     53.63
+    ],
+    [
+     353.66,
+     107.29
+    ],
+    [
+     342.13,
+     174.1
+    ],
+    [
+     317.01,
+     291.08
+    ],
+    [
+     299.55,
+     382.2
+    ],
+    [
+     293.75,
+     417.52
+    ],
+    [
+     277.1,
+     497.84
+    ],
+    [
+     274.26,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/755090147",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     325.05,
+     292.34
+    ],
+    [
+     337.8,
+     295.16
+    ]
+   ]
+  },
+  {
+   "id": "way/831296941",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     384.7,
+     304.83
+    ],
+    [
+     399.22,
+     282.21
+    ],
+    [
+     512.0,
+     198.89
+    ]
+   ]
+  },
+  {
+   "id": "way/834733379",
+   "class": "primary",
+   "name": "كوبرى مركز نقاده",
+   "centreline": [
+    [
+     356.4,
+     298.82
+    ],
+    [
+     384.16,
+     304.72
+    ]
+   ]
+  },
+  {
+   "id": "way/1437031697",
+   "class": "primary",
+   "name": "كوبرى مركز نقاده",
+   "centreline": [
+    [
+     384.16,
+     304.72
+    ],
+    [
+     384.7,
+     304.83
+    ]
+   ]
+  },
+  {
+   "id": "way/1437031698",
+   "class": "primary",
+   "name": "كوبرى مركز نقاده",
+   "centreline": [
+    [
+     345.63,
+     296.54
+    ],
+    [
+     356.4,
+     298.82
+    ]
+   ]
+  },
+  {
+   "id": "way/1437031699",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     337.8,
+     295.16
+    ],
+    [
+     345.63,
+     296.54
+    ]
+   ]
+  },
+  {
+   "id": "way/1437031700",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     317.01,
+     291.08
+    ],
+    [
+     325.05,
+     292.34
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

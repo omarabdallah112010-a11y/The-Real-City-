@@ -1,0 +1,186 @@
+{
+ "id": "the_new_capital_t89_-349",
+ "builder": "osm",
+ "name": "The New Capital tile 89,-349",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.72236284,
+  "lat": 30.00576386
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, The New Capital tile 89,-349",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, the_new_capital",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   89,
+   -349
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 4
+ },
+ "roads": [
+  {
+   "id": "way/814406238",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     70.24,
+     -512.0
+    ],
+    [
+     70.17,
+     -484.7
+    ],
+    [
+     70.08,
+     -452.77
+    ],
+    [
+     70.25,
+     -444.08
+    ],
+    [
+     69.81,
+     -437.0
+    ],
+    [
+     68.48,
+     -424.59
+    ],
+    [
+     64.74,
+     -410.11
+    ],
+    [
+     59.15,
+     -396.67
+    ],
+    [
+     52.08,
+     -386.33
+    ],
+    [
+     45.62,
+     -379.85
+    ],
+    [
+     35.7,
+     -369.91
+    ],
+    [
+     29.96,
+     -362.93
+    ],
+    [
+     25.04,
+     -353.23
+    ]
+   ]
+  },
+  {
+   "id": "way/814406242",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     36.1,
+     -353.21
+    ],
+    [
+     42.09,
+     -362.02
+    ],
+    [
+     52.49,
+     -373.52
+    ],
+    [
+     60.75,
+     -382.44
+    ],
+    [
+     66.61,
+     -390.71
+    ],
+    [
+     72.74,
+     -401.58
+    ],
+    [
+     75.94,
+     -409.08
+    ],
+    [
+     78.87,
+     -420.71
+    ],
+    [
+     80.47,
+     -433.89
+    ],
+    [
+     80.44,
+     -444.39
+    ],
+    [
+     80.29,
+     -484.58
+    ],
+    [
+     80.2,
+     -510.17
+    ],
+    [
+     80.2,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/814406267",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     195.01,
+     -512.0
+    ],
+    [
+     194.99,
+     -484.04
+    ]
+   ]
+  },
+  {
+   "id": "way/814406268",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     209.74,
+     -484.65
+    ],
+    [
+     209.71,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

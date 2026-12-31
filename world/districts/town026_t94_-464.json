@@ -1,0 +1,256 @@
+{
+ "id": "town026_t94_-464",
+ "builder": "osm",
+ "name": "town026 tile 94,-464",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.77389149,
+  "lat": 31.06361993
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town026 tile 94,-464",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town026",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   94,
+   -464
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 2,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/728705171",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -34.77,
+     435.47
+    ],
+    [
+     -17.95,
+     438.96
+    ],
+    [
+     -5.96,
+     442.54
+    ],
+    [
+     7.63,
+     449.31
+    ],
+    [
+     18.16,
+     453.41
+    ],
+    [
+     27.23,
+     455.71
+    ],
+    [
+     36.56,
+     456.09
+    ],
+    [
+     42.82,
+     456.22
+    ],
+    [
+     48.95,
+     457.37
+    ],
+    [
+     54.41,
+     459.54
+    ],
+    [
+     60.01,
+     463.89
+    ],
+    [
+     106.06,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/740781141",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     13.74,
+     336.77
+    ],
+    [
+     79.86,
+     405.06
+    ]
+   ]
+  },
+  {
+   "id": "way/740781142",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     42.82,
+     456.22
+    ],
+    [
+     62.0,
+     435.0
+    ],
+    [
+     69.86,
+     430.26
+    ],
+    [
+     75.2,
+     428.98
+    ],
+    [
+     80.13,
+     430.01
+    ],
+    [
+     101.58,
+     450.59
+    ],
+    [
+     122.24,
+     471.56
+    ]
+   ]
+  },
+  {
+   "id": "way/765141660",
+   "class": "tertiary",
+   "name": "طريق قصاصين الازهار, عزبة محمد السيد",
+   "centreline": [
+    [
+     -71.91,
+     512.0
+    ],
+    [
+     -67.84,
+     504.77
+    ],
+    [
+     -56.48,
+     481.83
+    ],
+    [
+     -45.45,
+     458.72
+    ],
+    [
+     -34.77,
+     435.47
+    ],
+    [
+     -23.31,
+     410.49
+    ],
+    [
+     -11.44,
+     385.7
+    ],
+    [
+     0.91,
+     361.12
+    ],
+    [
+     13.74,
+     336.77
+    ],
+    [
+     33.09,
+     297.38
+    ],
+    [
+     58.54,
+     250.19
+    ],
+    [
+     95.59,
+     191.75
+    ],
+    [
+     122.5,
+     155.95
+    ],
+    [
+     151.15,
+     126.02
+    ],
+    [
+     179.13,
+     100.7
+    ],
+    [
+     209.66,
+     77.68
+    ],
+    [
+     296.8,
+     17.58
+    ],
+    [
+     345.7,
+     -14.78
+    ],
+    [
+     368.89,
+     -30.76
+    ],
+    [
+     396.21,
+     -49.69
+    ],
+    [
+     418.86,
+     -60.94
+    ],
+    [
+     443.91,
+     -70.15
+    ],
+    [
+     465.63,
+     -76.03
+    ],
+    [
+     488.42,
+     -80.64
+    ],
+    [
+     504.27,
+     -82.94
+    ],
+    [
+     512.0,
+     -83.38
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

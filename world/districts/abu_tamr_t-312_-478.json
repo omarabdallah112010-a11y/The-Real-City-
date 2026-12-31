@@ -1,0 +1,224 @@
+{
+ "id": "abu_tamr_t-312_-478",
+ "builder": "osm",
+ "name": "Abu Tamr tile -312,-478",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.58976508,
+  "lat": 31.19240241
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Tamr tile -312,-478",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_tamr",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -312,
+   -478
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/1351172924",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -209.33,
+     431.78
+    ],
+    [
+     -221.6,
+     416.84
+    ],
+    [
+     -226.13,
+     412.74
+    ],
+    [
+     -231.32,
+     409.94
+    ],
+    [
+     -247.71,
+     402.02
+    ],
+    [
+     -259.04,
+     394.61
+    ],
+    [
+     -266.77,
+     388.61
+    ],
+    [
+     -274.63,
+     380.95
+    ],
+    [
+     -286.76,
+     367.41
+    ],
+    [
+     -294.22,
+     357.96
+    ],
+    [
+     -297.15,
+     350.03
+    ],
+    [
+     -318.87,
+     292.06
+    ],
+    [
+     -322.47,
+     278.27
+    ],
+    [
+     -325.8,
+     260.13
+    ],
+    [
+     -327.27,
+     240.46
+    ],
+    [
+     -328.33,
+     214.54
+    ],
+    [
+     -330.86,
+     184.9
+    ],
+    [
+     -338.72,
+     124.88
+    ],
+    [
+     -339.39,
+     117.54
+    ],
+    [
+     -341.06,
+     110.64
+    ],
+    [
+     -343.72,
+     104.32
+    ],
+    [
+     -347.66,
+     98.32
+    ],
+    [
+     -361.38,
+     76.87
+    ],
+    [
+     -371.11,
+     52.86
+    ],
+    [
+     -380.96,
+     27.7
+    ]
+   ]
+  },
+  {
+   "id": "way/1351172925",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -162.0,
+     512.0
+    ],
+    [
+     -160.59,
+     505.57
+    ],
+    [
+     -160.0,
+     484.53
+    ],
+    [
+     -163.35,
+     463.73
+    ],
+    [
+     -170.38,
+     443.79
+    ],
+    [
+     -176.43,
+     434.7
+    ],
+    [
+     -181.48,
+     430.37
+    ],
+    [
+     -187.59,
+     427.52
+    ],
+    [
+     -194.54,
+     426.29
+    ],
+    [
+     -200.06,
+     427.17
+    ],
+    [
+     -207.59,
+     430.52
+    ],
+    [
+     -209.33,
+     431.78
+    ],
+    [
+     -212.39,
+     435.74
+    ],
+    [
+     -215.47,
+     441.38
+    ],
+    [
+     -219.57,
+     454.3
+    ],
+    [
+     -221.68,
+     474.72
+    ],
+    [
+     -219.84,
+     495.25
+    ],
+    [
+     -214.8,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

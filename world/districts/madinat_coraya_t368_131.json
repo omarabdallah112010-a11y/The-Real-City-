@@ -1,0 +1,221 @@
+{
+ "id": "madinat_coraya_t368_131",
+ "builder": "osm",
+ "name": "Madinat Coraya tile 368,131",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.59766153,
+  "lat": 25.59036457
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Madinat Coraya tile 368,131",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinat_coraya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   368,
+   131
+  ]
+ ],
+ "road_class_counts": {
+  "track": 5
+ },
+ "roads": [
+  {
+   "id": "way/414462631",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -129.7,
+     512.0
+    ],
+    [
+     -138.88,
+     470.82
+    ],
+    [
+     -141.55,
+     392.73
+    ],
+    [
+     -138.88,
+     322.18
+    ],
+    [
+     -136.22,
+     247.85
+    ],
+    [
+     -135.16,
+     188.06
+    ],
+    [
+     -134.89,
+     17.61
+    ],
+    [
+     -105.04,
+     -171.97
+    ],
+    [
+     -72.26,
+     -359.36
+    ]
+   ]
+  },
+  {
+   "id": "way/477487729",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -509.97,
+     191.91
+    ],
+    [
+     -512.0,
+     193.3
+    ]
+   ]
+  },
+  {
+   "id": "way/477487730",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -134.89,
+     17.61
+    ],
+    [
+     -247.09,
+     47.49
+    ],
+    [
+     -312.91,
+     68.22
+    ],
+    [
+     -380.88,
+     91.11
+    ],
+    [
+     -417.82,
+     109.35
+    ],
+    [
+     -461.9,
+     143.35
+    ],
+    [
+     -485.88,
+     165.71
+    ],
+    [
+     -509.97,
+     191.91
+    ],
+    [
+     -512.0,
+     196.07
+    ]
+   ]
+  },
+  {
+   "id": "way/477487731",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -215.66
+    ],
+    [
+     -482.72,
+     -221.3
+    ],
+    [
+     -150.66,
+     -308.71
+    ],
+    [
+     -131.59,
+     -317.76
+    ],
+    [
+     -102.15,
+     -336.56
+    ],
+    [
+     -72.26,
+     -359.36
+    ],
+    [
+     85.96,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1520153930",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -134.89,
+     17.61
+    ],
+    [
+     -48.27,
+     -24.68
+    ],
+    [
+     19.96,
+     -132.94
+    ],
+    [
+     38.61,
+     -148.56
+    ],
+    [
+     63.66,
+     -147.48
+    ],
+    [
+     371.75,
+     274.78
+    ],
+    [
+     433.57,
+     338.33
+    ],
+    [
+     466.1,
+     406.19
+    ],
+    [
+     495.94,
+     511.22
+    ],
+    [
+     496.28,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

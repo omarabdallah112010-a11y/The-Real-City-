@@ -1,0 +1,315 @@
+{
+ "id": "al_rouby_t-15_-166",
+ "builder": "osm",
+ "name": "Al rouby tile -15,-166",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.65056691,
+  "lat": 28.32239288
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al rouby tile -15,-166",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_rouby",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -15,
+   -166
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "residential": 4
+ },
+ "roads": [
+  {
+   "id": "way/248369817",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     150.38,
+     512.0
+    ],
+    [
+     164.27,
+     473.64
+    ],
+    [
+     168.33,
+     463.11
+    ],
+    [
+     170.3,
+     458.0
+    ],
+    [
+     189.07,
+     409.24
+    ],
+    [
+     203.18,
+     369.29
+    ],
+    [
+     222.11,
+     314.89
+    ],
+    [
+     223.57,
+     310.55
+    ],
+    [
+     225.58,
+     305.95
+    ],
+    [
+     229.18,
+     300.56
+    ],
+    [
+     233.84,
+     295.96
+    ],
+    [
+     263.69,
+     268.89
+    ],
+    [
+     327.39,
+     216.58
+    ],
+    [
+     350.3,
+     199.76
+    ],
+    [
+     358.03,
+     195.29
+    ],
+    [
+     366.3,
+     191.61
+    ],
+    [
+     374.29,
+     188.72
+    ],
+    [
+     467.3,
+     171.63
+    ],
+    [
+     512.0,
+     162.91
+    ]
+   ]
+  },
+  {
+   "id": "way/752953050",
+   "class": "residential",
+   "name": "‏شارع المطارفه",
+   "centreline": [
+    [
+     -223.63,
+     443.03
+    ],
+    [
+     -224.56,
+     439.21
+    ],
+    [
+     -226.29,
+     433.82
+    ],
+    [
+     -238.15,
+     384.81
+    ],
+    [
+     -248.01,
+     361.41
+    ],
+    [
+     -270.66,
+     311.2
+    ],
+    [
+     -284.79,
+     282.56
+    ],
+    [
+     -352.49,
+     149.82
+    ],
+    [
+     -376.21,
+     98.83
+    ],
+    [
+     -396.46,
+     44.68
+    ],
+    [
+     -402.32,
+     25.49
+    ],
+    [
+     -410.85,
+     -18.14
+    ],
+    [
+     -429.24,
+     -149.29
+    ],
+    [
+     -440.7,
+     -232.08
+    ],
+    [
+     -442.49,
+     -276.6
+    ],
+    [
+     -449.31,
+     -331.36
+    ],
+    [
+     -460.04,
+     -393.25
+    ],
+    [
+     -469.45,
+     -473.02
+    ],
+    [
+     -472.43,
+     -498.3
+    ],
+    [
+     -474.07,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/752962026",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -429.24,
+     -149.29
+    ],
+    [
+     -512.0,
+     -130.14
+    ]
+   ]
+  },
+  {
+   "id": "way/752999820",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -223.63,
+     443.03
+    ],
+    [
+     -256.94,
+     451.95
+    ],
+    [
+     -344.49,
+     473.64
+    ],
+    [
+     -403.12,
+     490.47
+    ],
+    [
+     -483.22,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1391948065",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -497.87,
+     -467.32
+    ],
+    [
+     -469.45,
+     -473.02
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/1024670005",
+   "kind": "mosque",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -424.74,
+     -109.82
+    ],
+    [
+     -434.54,
+     -109.42
+    ],
+    [
+     -433.91,
+     -94.13
+    ],
+    [
+     -424.09,
+     -94.53
+    ]
+   ]
+  },
+  {
+   "id": "way/1564502084",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -428.22,
+     -28.58
+    ],
+    [
+     -415.96,
+     -31.54
+    ],
+    [
+     -414.46,
+     -18.47
+    ],
+    [
+     -425.72,
+     -15.75
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

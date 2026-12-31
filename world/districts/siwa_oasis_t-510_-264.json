@@ -1,0 +1,244 @@
+{
+ "id": "siwa_oasis_t-510_-264",
+ "builder": "osm",
+ "name": "Siwa Oasis tile -510,-264",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.54923053,
+  "lat": 29.22387023
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Siwa Oasis tile -510,-264",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, siwa_oasis",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -510,
+   -264
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 2,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/179117242",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -86.78
+    ],
+    [
+     -378.85,
+     -48.34
+    ],
+    [
+     -365.79,
+     -44.96
+    ],
+    [
+     -347.36,
+     -40.02
+    ],
+    [
+     -294.77,
+     -25.93
+    ],
+    [
+     -263.19,
+     -16.68
+    ],
+    [
+     -251.86,
+     -12.93
+    ],
+    [
+     -226.95,
+     -4.69
+    ],
+    [
+     -163.95,
+     21.63
+    ],
+    [
+     -158.98,
+     23.7
+    ],
+    [
+     -141.43,
+     31.31
+    ],
+    [
+     -134.22,
+     34.41
+    ],
+    [
+     -111.75,
+     44.14
+    ],
+    [
+     -109.28,
+     45.21
+    ],
+    [
+     -85.56,
+     55.79
+    ],
+    [
+     -59.57,
+     68.4
+    ],
+    [
+     -34.71,
+     80.37
+    ],
+    [
+     -9.2,
+     92.63
+    ],
+    [
+     69.28,
+     126.51
+    ]
+   ]
+  },
+  {
+   "id": "way/179117250",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -438.51,
+     512.0
+    ],
+    [
+     -438.69,
+     507.22
+    ],
+    [
+     -440.09,
+     481.29
+    ],
+    [
+     -442.41,
+     436.02
+    ],
+    [
+     -441.45,
+     394.64
+    ],
+    [
+     -440.76,
+     392.71
+    ],
+    [
+     -439.01,
+     390.84
+    ],
+    [
+     -436.35,
+     389.11
+    ],
+    [
+     -432.92,
+     387.97
+    ],
+    [
+     -427.56,
+     386.25
+    ],
+    [
+     -419.09,
+     384.36
+    ],
+    [
+     -411.1,
+     382.21
+    ],
+    [
+     -406.04,
+     380.06
+    ],
+    [
+     -400.98,
+     376.41
+    ],
+    [
+     -394.98,
+     369.9
+    ],
+    [
+     -388.65,
+     361.68
+    ],
+    [
+     -384.46,
+     356.21
+    ],
+    [
+     -381.19,
+     350.28
+    ],
+    [
+     -376.99,
+     341.62
+    ]
+   ]
+  },
+  {
+   "id": "way/179117266",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -87.76,
+     512.0
+    ],
+    [
+     -64.1,
+     487.42
+    ],
+    [
+     -53.42,
+     475.04
+    ],
+    [
+     -42.84,
+     462.59
+    ],
+    [
+     -31.28,
+     446.42
+    ],
+    [
+     -19.38,
+     430.5
+    ],
+    [
+     -10.37,
+     418.91
+    ],
+    [
+     3.85,
+     402.25
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

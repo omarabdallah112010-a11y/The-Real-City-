@@ -1,0 +1,105 @@
+{
+ "id": "el_gouna_t275_-64",
+ "builder": "osm",
+ "name": "El Gouna tile 275,-64",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.63922863,
+  "lat": 27.38412053
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, El Gouna tile 275,-64",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, el_gouna",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   275,
+   -64
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/8659534",
+   "class": "tertiary",
+   "name": "شارع مهندس مجدي يوسف",
+   "centreline": [
+    [
+     252.16,
+     512.0
+    ],
+    [
+     271.48,
+     495.06
+    ],
+    [
+     292.51,
+     481.35
+    ],
+    [
+     333.02,
+     460.68
+    ],
+    [
+     372.73,
+     439.99
+    ],
+    [
+     512.0,
+     376.62
+    ]
+   ]
+  },
+  {
+   "id": "way/374912050",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -417.98
+    ],
+    [
+     506.75,
+     -418.5
+    ],
+    [
+     450.07,
+     -429.98
+    ],
+    [
+     390.85,
+     -447.53
+    ],
+    [
+     334.39,
+     -472.53
+    ],
+    [
+     281.59,
+     -504.46
+    ],
+    [
+     271.17,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

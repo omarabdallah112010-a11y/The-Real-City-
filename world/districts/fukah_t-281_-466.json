@@ -1,0 +1,110 @@
+{
+ "id": "fukah_t-281_-466",
+ "builder": "osm",
+ "name": "Fukah tile -281,-466",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.90924272,
+  "lat": 31.08201743
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fukah tile -281,-466",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fukah",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -281,
+   -466
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/1351224858",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     343.77,
+     -512.0
+    ],
+    [
+     512.0,
+     -506.42
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/642657322",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     417.26,
+     -491.88
+    ],
+    [
+     417.26,
+     -467.85
+    ],
+    [
+     408.86,
+     -467.85
+    ],
+    [
+     408.86,
+     -470.67
+    ],
+    [
+     385.94,
+     -470.67
+    ],
+    [
+     385.94,
+     -467.59
+    ],
+    [
+     376.88,
+     -467.59
+    ],
+    [
+     376.88,
+     -492.4
+    ],
+    [
+     384.88,
+     -492.4
+    ],
+    [
+     384.88,
+     -489.07
+    ],
+    [
+     408.73,
+     -489.07
+    ],
+    [
+     408.73,
+     -491.88
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,161 @@
+{
+ "id": "town026_t96_-464",
+ "builder": "osm",
+ "name": "town026 tile 96,-464",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.79450295,
+  "lat": 31.06361993
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town026 tile 96,-464",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town026",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   96,
+   -464
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/765141660",
+   "class": "tertiary",
+   "name": "طريق قصاصين الازهار, عزبة محمد السيد",
+   "centreline": [
+    [
+     -512.0,
+     -153.13
+    ],
+    [
+     -511.0,
+     -153.15
+    ],
+    [
+     -483.14,
+     -153.41
+    ],
+    [
+     -430.78,
+     -153.76
+    ],
+    [
+     -415.4,
+     -153.73
+    ],
+    [
+     -400.05,
+     -152.86
+    ],
+    [
+     -384.77,
+     -151.17
+    ],
+    [
+     -369.61,
+     -148.65
+    ],
+    [
+     -273.57,
+     -130.65
+    ],
+    [
+     -133.22,
+     -105.06
+    ],
+    [
+     -23.02,
+     -84.34
+    ],
+    [
+     89.59,
+     -63.37
+    ],
+    [
+     103.85,
+     -61.46
+    ],
+    [
+     121.04,
+     -60.04
+    ],
+    [
+     141.56,
+     -59.05
+    ],
+    [
+     158.5,
+     -59.17
+    ],
+    [
+     175.42,
+     -59.93
+    ],
+    [
+     192.29,
+     -61.31
+    ],
+    [
+     209.1,
+     -63.34
+    ],
+    [
+     292.13,
+     -70.92
+    ],
+    [
+     302.35,
+     -70.7
+    ],
+    [
+     312.66,
+     -69.38
+    ],
+    [
+     325.05,
+     -67.72
+    ],
+    [
+     435.23,
+     -51.23
+    ],
+    [
+     454.04,
+     -47.92
+    ],
+    [
+     471.16,
+     -44.48
+    ],
+    [
+     488.3,
+     -41.2
+    ],
+    [
+     505.48,
+     -38.09
+    ],
+    [
+     512.0,
+     -36.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

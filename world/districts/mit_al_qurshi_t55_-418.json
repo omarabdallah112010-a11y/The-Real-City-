@@ -1,0 +1,226 @@
+{
+ "id": "mit_al_qurshi_t55_-418",
+ "builder": "osm",
+ "name": "Mit Al Qurshi tile 55,-418",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.37196802,
+  "lat": 30.6404775
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mit Al Qurshi tile 55,-418",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mit_al_qurshi",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   55,
+   -418
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 4,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/433584332",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -31.75,
+     -512.0
+    ],
+    [
+     -38.88,
+     -487.02
+    ]
+   ]
+  },
+  {
+   "id": "way/433585272",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     180.19,
+     -460.24
+    ],
+    [
+     174.27,
+     -484.73
+    ],
+    [
+     175.52,
+     -495.75
+    ],
+    [
+     177.52,
+     -506.41
+    ],
+    [
+     177.78,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/433585723",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     180.72,
+     -512.0
+    ],
+    [
+     204.16,
+     -502.85
+    ],
+    [
+     226.94,
+     -487.99
+    ]
+   ]
+  },
+  {
+   "id": "way/433585887",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     246.57,
+     -512.0
+    ],
+    [
+     238.41,
+     -500.87
+    ],
+    [
+     226.94,
+     -487.99
+    ],
+    [
+     217.14,
+     -478.43
+    ],
+    [
+     205.89,
+     -470.49
+    ],
+    [
+     193.47,
+     -464.38
+    ],
+    [
+     180.19,
+     -460.24
+    ],
+    [
+     150.19,
+     -453.24
+    ],
+    [
+     122.01,
+     -448.16
+    ],
+    [
+     93.66,
+     -444.15
+    ],
+    [
+     65.15,
+     -441.23
+    ],
+    [
+     49.12,
+     -440.0
+    ],
+    [
+     40.47,
+     -439.37
+    ],
+    [
+     4.47,
+     -439.91
+    ],
+    [
+     0.27,
+     -439.53
+    ],
+    [
+     -3.47,
+     -437.39
+    ],
+    [
+     -4.85,
+     -433.57
+    ],
+    [
+     -6.77,
+     -425.69
+    ]
+   ]
+  },
+  {
+   "id": "way/433585981",
+   "class": "residential",
+   "name": "شارع مسجد الإخلاص التقوى",
+   "centreline": [
+    [
+     107.28,
+     -512.0
+    ],
+    [
+     104.84,
+     -493.76
+    ],
+    [
+     103.29,
+     -486.93
+    ],
+    [
+     99.63,
+     -480.91
+    ],
+    [
+     94.2,
+     -476.29
+    ],
+    [
+     75.24,
+     -463.0
+    ],
+    [
+     70.77,
+     -458.64
+    ],
+    [
+     67.5,
+     -453.38
+    ],
+    [
+     65.6,
+     -447.54
+    ],
+    [
+     65.15,
+     -441.23
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

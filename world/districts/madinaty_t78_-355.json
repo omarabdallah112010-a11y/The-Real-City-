@@ -1,0 +1,144 @@
+{
+ "id": "madinaty_t78_-355",
+ "builder": "osm",
+ "name": "Madinaty tile 78,-355",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.60899981,
+  "lat": 30.06095635
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Madinaty tile 78,-355",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinaty",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   78,
+   -355
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/1561127758",
+   "class": "motorway",
+   "name": "الطريق الدائري الأوسطى",
+   "centreline": [
+    [
+     -241.53,
+     -512.0
+    ],
+    [
+     47.63,
+     142.76
+    ],
+    [
+     88.0,
+     234.76
+    ],
+    [
+     218.01,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1561127759",
+   "class": "motorway",
+   "name": "الطريق الدائري الأوسطى",
+   "centreline": [
+    [
+     234.51,
+     512.0
+    ],
+    [
+     96.4,
+     208.92
+    ],
+    [
+     -55.5,
+     -135.3
+    ],
+    [
+     -141.59,
+     -343.58
+    ],
+    [
+     -218.27,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1561127760",
+   "class": "trunk",
+   "name": "الطريق الدائري الأوسطى الجانبي",
+   "centreline": [
+    [
+     260.57,
+     512.0
+    ],
+    [
+     236.72,
+     463.08
+    ],
+    [
+     197.27,
+     379.22
+    ],
+    [
+     166.09,
+     309.57
+    ],
+    [
+     129.98,
+     231.27
+    ],
+    [
+     95.07,
+     152.71
+    ],
+    [
+     72.55,
+     103.35
+    ],
+    [
+     17.78,
+     -14.37
+    ],
+    [
+     -22.06,
+     -107.13
+    ],
+    [
+     -63.11,
+     -211.4
+    ],
+    [
+     -134.63,
+     -375.01
+    ],
+    [
+     -196.22,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

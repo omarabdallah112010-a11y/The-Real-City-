@@ -1,0 +1,129 @@
+{
+ "id": "town006_t107_-452",
+ "builder": "osm",
+ "name": "town006 tile 107,-452",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.90786598,
+  "lat": 30.95323495
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town006 tile 107,-452",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town006",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   107,
+   -452
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/396286782",
+   "class": "unclassified",
+   "name": "شارع المقابر",
+   "centreline": [
+    [
+     -512.0,
+     -248.76
+    ],
+    [
+     -502.04,
+     -248.77
+    ],
+    [
+     -478.29,
+     -248.78
+    ],
+    [
+     -448.18,
+     -248.8
+    ],
+    [
+     -440.38,
+     -248.8
+    ],
+    [
+     -324.98,
+     -249.58
+    ],
+    [
+     -280.38,
+     -249.52
+    ],
+    [
+     -195.0,
+     -247.62
+    ],
+    [
+     -181.57,
+     -247.7
+    ],
+    [
+     -168.22,
+     -248.92
+    ],
+    [
+     -155.02,
+     -251.29
+    ],
+    [
+     -144.72,
+     -253.69
+    ],
+    [
+     -134.49,
+     -256.4
+    ],
+    [
+     -124.35,
+     -259.39
+    ]
+   ]
+  },
+  {
+   "id": "way/760213828",
+   "class": "residential",
+   "name": "شارع مسجد عبد العال الغالى",
+   "centreline": [
+    [
+     -512.0,
+     -469.01
+    ],
+    [
+     -468.05,
+     -469.11
+    ],
+    [
+     -462.78,
+     -469.28
+    ],
+    [
+     -457.57,
+     -470.1
+    ],
+    [
+     -452.5,
+     -471.53
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

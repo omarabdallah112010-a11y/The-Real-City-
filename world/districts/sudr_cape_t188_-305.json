@@ -1,0 +1,116 @@
+{
+ "id": "sudr_cape_t188_-305",
+ "builder": "osm",
+ "name": "Sudr Cape tile 188,-305",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.74263012,
+  "lat": 29.60101892
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sudr Cape tile 188,-305",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sudr_cape",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   188,
+   -305
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/88830590",
+   "class": "residential",
+   "name": "شارع المساكن",
+   "centreline": [
+    [
+     -484.36,
+     512.0
+    ],
+    [
+     -512.0,
+     485.14
+    ]
+   ]
+  },
+  {
+   "id": "way/88830591",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -299.28,
+     512.0
+    ],
+    [
+     -102.66,
+     315.88
+    ],
+    [
+     -30.6,
+     240.6
+    ],
+    [
+     34.39,
+     174.56
+    ],
+    [
+     115.89,
+     91.74
+    ]
+   ]
+  },
+  {
+   "id": "way/771885276",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -505.3
+    ],
+    [
+     -467.33,
+     -464.5
+    ],
+    [
+     -331.22,
+     -331.87
+    ],
+    [
+     -195.16,
+     -203.76
+    ],
+    [
+     -21.8,
+     -40.07
+    ],
+    [
+     75.88,
+     52.87
+    ],
+    [
+     115.89,
+     91.74
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

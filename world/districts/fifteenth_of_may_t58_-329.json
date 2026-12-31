@@ -1,0 +1,247 @@
+{
+ "id": "fifteenth_of_may_t58_-329",
+ "builder": "osm",
+ "name": "Fifteenth Of May tile 58,-329",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.40288521,
+  "lat": 29.82178889
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fifteenth Of May tile 58,-329",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fifteenth_of_may",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   58,
+   -329
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/245491419",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -438.89,
+     512.0
+    ],
+    [
+     -436.59,
+     504.52
+    ],
+    [
+     -432.59,
+     487.95
+    ],
+    [
+     -427.54,
+     469.3
+    ],
+    [
+     -425.94,
+     458.16
+    ],
+    [
+     -424.61,
+     447.27
+    ],
+    [
+     -424.34,
+     436.39
+    ],
+    [
+     -423.54,
+     417.16
+    ]
+   ]
+  },
+  {
+   "id": "way/245491422",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -423.54,
+     417.16
+    ],
+    [
+     -423.8,
+     400.67
+    ],
+    [
+     -424.34,
+     389.76
+    ],
+    [
+     -425.42,
+     365.13
+    ],
+    [
+     -429.86,
+     275.2
+    ],
+    [
+     -436.55,
+     145.4
+    ],
+    [
+     -435.23,
+     1.43
+    ],
+    [
+     -429.66,
+     -38.18
+    ],
+    [
+     -418.77,
+     -62.99
+    ],
+    [
+     -398.97,
+     -94.1
+    ]
+   ]
+  },
+  {
+   "id": "way/889481912",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -155.84
+    ],
+    [
+     -505.09,
+     -162.53
+    ],
+    [
+     -497.09,
+     -172.37
+    ],
+    [
+     -490.42,
+     -183.77
+    ],
+    [
+     -465.11,
+     -237.9
+    ],
+    [
+     -460.05,
+     -253.44
+    ],
+    [
+     -457.64,
+     -271.83
+    ],
+    [
+     -456.85,
+     -299.55
+    ],
+    [
+     -460.84,
+     -323.64
+    ],
+    [
+     -464.85,
+     -351.62
+    ],
+    [
+     -467.51,
+     -378.04
+    ],
+    [
+     -466.97,
+     -406.02
+    ],
+    [
+     -460.32,
+     -427.78
+    ],
+    [
+     -450.18,
+     -464.04
+    ],
+    [
+     -447.52,
+     -482.69
+    ],
+    [
+     -445.0,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1443529308",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -476.23
+    ],
+    [
+     219.8,
+     -425.6
+    ],
+    [
+     213.08,
+     -424.85
+    ],
+    [
+     208.29,
+     -424.55
+    ],
+    [
+     203.81,
+     -424.84
+    ],
+    [
+     201.22,
+     -425.24
+    ],
+    [
+     198.48,
+     -426.34
+    ],
+    [
+     196.0,
+     -427.91
+    ],
+    [
+     193.85,
+     -429.9
+    ],
+    [
+     191.55,
+     -432.44
+    ],
+    [
+     133.85,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

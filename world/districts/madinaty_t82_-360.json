@@ -1,0 +1,157 @@
+{
+ "id": "madinaty_t82_-360",
+ "builder": "osm",
+ "name": "Madinaty tile 82,-360",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.65022273,
+  "lat": 30.10695009
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Madinaty tile 82,-360",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinaty",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   82,
+   -360
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "footway": 1
+ },
+ "roads": [
+  {
+   "id": "way/371477207",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     109.88
+    ],
+    [
+     -490.26,
+     115.4
+    ],
+    [
+     -483.14,
+     116.91
+    ],
+    [
+     -469.7,
+     118.69
+    ],
+    [
+     -451.69,
+     121.49
+    ],
+    [
+     -434.4,
+     123.99
+    ],
+    [
+     -415.73,
+     126.11
+    ],
+    [
+     -396.94,
+     127.05
+    ],
+    [
+     -381.01,
+     127.84
+    ],
+    [
+     -351.13,
+     129.26
+    ],
+    [
+     -326.4,
+     127.6
+    ],
+    [
+     -280.9,
+     122.77
+    ],
+    [
+     -247.78,
+     117.16
+    ],
+    [
+     -170.62,
+     102.96
+    ],
+    [
+     -159.2,
+     102.09
+    ],
+    [
+     -114.66,
+     101.2
+    ],
+    [
+     -101.28,
+     102.4
+    ],
+    [
+     -87.97,
+     104.22
+    ],
+    [
+     -74.77,
+     106.63
+    ],
+    [
+     -62.53,
+     109.94
+    ],
+    [
+     -55.11,
+     112.54
+    ],
+    [
+     -46.0,
+     116.58
+    ],
+    [
+     -32.59,
+     122.0
+    ]
+   ]
+  },
+  {
+   "id": "way/683705688",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     507.19
+    ],
+    [
+     -509.8,
+     511.88
+    ],
+    [
+     -509.76,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

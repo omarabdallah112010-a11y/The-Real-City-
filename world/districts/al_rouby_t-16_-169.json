@@ -1,0 +1,97 @@
+{
+ "id": "al_rouby_t-16_-169",
+ "builder": "osm",
+ "name": "Al rouby tile -16,-169",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.64026118,
+  "lat": 28.34998912
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al rouby tile -16,-169",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_rouby",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -16,
+   -169
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/248369817",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     140.69,
+     512.0
+    ],
+    [
+     127.83,
+     508.14
+    ],
+    [
+     -2.22,
+     472.68
+    ],
+    [
+     -78.37,
+     451.69
+    ],
+    [
+     -88.97,
+     450.33
+    ],
+    [
+     -96.03,
+     450.08
+    ],
+    [
+     -111.49,
+     452.3
+    ],
+    [
+     -161.59,
+     461.37
+    ],
+    [
+     -184.12,
+     465.44
+    ],
+    [
+     -255.14,
+     480.02
+    ],
+    [
+     -266.74,
+     482.78
+    ],
+    [
+     -347.22,
+     504.79
+    ],
+    [
+     -378.62,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

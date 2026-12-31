@@ -1,0 +1,53 @@
+{
+ "id": "ab_ghlib_t13_-375",
+ "builder": "osm",
+ "name": "Abū Ghālib tile 13,-375",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.93912736,
+  "lat": 30.24493132
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abū Ghālib tile 13,-375",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ab_ghlib",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   13,
+   -375
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/433733398",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -108.54
+    ],
+    [
+     498.52,
+     -96.76
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

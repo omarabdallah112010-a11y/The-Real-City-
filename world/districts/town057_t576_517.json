@@ -1,0 +1,132 @@
+{
+ "id": "town057_t576_517",
+ "builder": "osm",
+ "name": "town057 tile 576,517",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 36.74125339,
+  "lat": 22.03964765
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town057 tile 576,517",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town057",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   576,
+   517
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [
+  {
+   "id": "way/1076816621",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -41.1,
+     -121.86
+    ],
+    [
+     -45.76,
+     -120.63
+    ],
+    [
+     -47.58,
+     -128.1
+    ],
+    [
+     -42.92,
+     -129.33
+    ]
+   ]
+  },
+  {
+   "id": "way/1076816622",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -16.82,
+     -135.74
+    ],
+    [
+     -21.48,
+     -134.51
+    ],
+    [
+     -23.3,
+     -141.99
+    ],
+    [
+     -18.64,
+     -143.21
+    ]
+   ]
+  },
+  {
+   "id": "way/1076816623",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     -45.3,
+     -143.83
+    ],
+    [
+     -47.5,
+     -143.65
+    ],
+    [
+     -47.83,
+     -147.91
+    ],
+    [
+     -45.63,
+     -148.08
+    ]
+   ]
+  },
+  {
+   "id": "way/1076816624",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     4.5,
+     -218.09
+    ],
+    [
+     4.62,
+     -213.15
+    ],
+    [
+     -1.34,
+     -212.99
+    ],
+    [
+     -1.46,
+     -217.94
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

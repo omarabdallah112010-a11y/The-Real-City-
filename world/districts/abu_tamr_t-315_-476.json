@@ -1,0 +1,226 @@
+{
+ "id": "abu_tamr_t-315_-476",
+ "builder": "osm",
+ "name": "Abu Tamr tile -315,-476",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.55884789,
+  "lat": 31.17400492
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Tamr tile -315,-476",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_tamr",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -315,
+   -476
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "trunk": 2,
+  "secondary": 4
+ },
+ "roads": [
+  {
+   "id": "way/410089443",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     73.34,
+     -512.0
+    ],
+    [
+     74.12,
+     -508.93
+    ],
+    [
+     74.33,
+     -505.27
+    ],
+    [
+     73.85,
+     -501.64
+    ],
+    [
+     73.22,
+     -498.53
+    ],
+    [
+     72.21,
+     -495.51
+    ],
+    [
+     70.83,
+     -492.64
+    ],
+    [
+     19.0,
+     -378.97
+    ]
+   ]
+  },
+  {
+   "id": "way/643955902",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     501.78,
+     -460.37
+    ],
+    [
+     462.4,
+     -480.2
+    ]
+   ]
+  },
+  {
+   "id": "way/643955910",
+   "class": "trunk",
+   "name": "الطريق الساحلى الدولى",
+   "centreline": [
+    [
+     451.47,
+     -453.47
+    ],
+    [
+     486.01,
+     -433.95
+    ]
+   ]
+  },
+  {
+   "id": "way/1220236023",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     431.11,
+     -414.15
+    ],
+    [
+     453.68,
+     -401.85
+    ]
+   ]
+  },
+  {
+   "id": "way/1351799373",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     435.07,
+     -422.23
+    ],
+    [
+     356.87,
+     -463.49
+    ],
+    [
+     321.42,
+     -483.16
+    ],
+    [
+     285.62,
+     -502.23
+    ],
+    [
+     266.48,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1351799374",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     456.5,
+     -410.43
+    ],
+    [
+     435.07,
+     -422.23
+    ]
+   ]
+  },
+  {
+   "id": "way/1351799376",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     247.64,
+     -512.0
+    ],
+    [
+     282.21,
+     -494.61
+    ],
+    [
+     317.61,
+     -476.03
+    ],
+    [
+     352.68,
+     -456.88
+    ],
+    [
+     431.11,
+     -414.15
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/643955929",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     33.94,
+     -373.5
+    ],
+    [
+     43.76,
+     -368.51
+    ],
+    [
+     37.76,
+     -357.67
+    ],
+    [
+     33.09,
+     -360.05
+    ],
+    [
+     29.41,
+     -353.43
+    ],
+    [
+     24.27,
+     -356.04
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

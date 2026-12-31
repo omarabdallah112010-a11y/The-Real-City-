@@ -1,0 +1,109 @@
+{
+ "id": "town031_t82_-338",
+ "builder": "osm",
+ "name": "town031 tile 82,-338",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.65022273,
+  "lat": 29.90457762
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town031 tile 82,-338",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town031",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   82,
+   -338
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 1,
+  "motorway_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/174820841",
+   "class": "motorway",
+   "name": "طريق القطامية, العين السخنه",
+   "centreline": [
+    [
+     512.0,
+     -270.06
+    ],
+    [
+     487.9,
+     -270.3
+    ],
+    [
+     360.86,
+     -273.51
+    ],
+    [
+     262.72,
+     -280.81
+    ],
+    [
+     186.12,
+     -293.21
+    ],
+    [
+     110.57,
+     -310.59
+    ],
+    [
+     36.37,
+     -332.87
+    ],
+    [
+     -36.1,
+     -359.94
+    ],
+    [
+     -106.54,
+     -391.69
+    ],
+    [
+     -174.61,
+     -427.95
+    ],
+    [
+     -336.39,
+     -510.12
+    ],
+    [
+     -340.11,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1201008798",
+   "class": "motorway_link",
+   "name": "",
+   "centreline": [
+    [
+     -336.39,
+     -510.12
+    ],
+    [
+     -337.81,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

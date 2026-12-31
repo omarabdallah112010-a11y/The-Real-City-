@@ -1,0 +1,307 @@
+{
+ "id": "al_roda_t94_-488",
+ "builder": "osm",
+ "name": "Al Roda tile 94,-488",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.77389149,
+  "lat": 31.2843899
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Al Roda tile 94,-488",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_roda",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   94,
+   -488
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 7,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/738496891",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     466.44,
+     187.48
+    ],
+    [
+     438.45,
+     187.48
+    ]
+   ]
+  },
+  {
+   "id": "way/738496892",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     484.16,
+     186.72
+    ],
+    [
+     466.44,
+     187.48
+    ]
+   ]
+  },
+  {
+   "id": "way/738496898",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     438.45,
+     187.48
+    ],
+    [
+     427.76,
+     188.0
+    ],
+    [
+     345.18,
+     188.25
+    ],
+    [
+     253.23,
+     188.13
+    ],
+    [
+     46.81,
+     189.4
+    ],
+    [
+     -168.53,
+     188.13
+    ],
+    [
+     -446.49,
+     187.87
+    ]
+   ]
+  },
+  {
+   "id": "way/741048929",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     494.28,
+     512.0
+    ],
+    [
+     494.55,
+     501.48
+    ],
+    [
+     496.68,
+     449.17
+    ],
+    [
+     494.55,
+     370.07
+    ],
+    [
+     491.62,
+     273.1
+    ],
+    [
+     489.22,
+     219.77
+    ],
+    [
+     484.16,
+     186.72
+    ],
+    [
+     479.89,
+     158.79
+    ],
+    [
+     479.1,
+     135.56
+    ],
+    [
+     481.22,
+     110.55
+    ],
+    [
+     485.23,
+     88.1
+    ],
+    [
+     488.95,
+     67.94
+    ],
+    [
+     496.15,
+     46.51
+    ],
+    [
+     511.34,
+     13.08
+    ],
+    [
+     512.0,
+     11.89
+    ]
+   ]
+  },
+  {
+   "id": "way/768561651",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -130.15
+    ],
+    [
+     -509.66,
+     -137.86
+    ],
+    [
+     -509.46,
+     -140.15
+    ],
+    [
+     -510.0,
+     -141.62
+    ],
+    [
+     -511.65,
+     -142.63
+    ],
+    [
+     -512.0,
+     -142.6
+    ]
+   ]
+  },
+  {
+   "id": "way/768566251",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     188.04
+    ],
+    [
+     -446.49,
+     187.87
+    ]
+   ]
+  },
+  {
+   "id": "way/768566252",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -63.14
+    ],
+    [
+     -493.67,
+     -116.8
+    ],
+    [
+     -454.76,
+     -244.12
+    ],
+    [
+     -443.16,
+     -284.58
+    ],
+    [
+     -431.84,
+     -316.59
+    ],
+    [
+     -426.24,
+     -332.67
+    ],
+    [
+     -420.38,
+     -358.44
+    ],
+    [
+     -414.79,
+     -383.7
+    ],
+    [
+     -378.81,
+     -509.24
+    ],
+    [
+     -377.99,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/768566253",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -354.72
+    ],
+    [
+     -459.02,
+     -334.2
+    ],
+    [
+     -456.02,
+     -331.97
+    ],
+    [
+     -454.56,
+     -329.74
+    ],
+    [
+     -454.02,
+     -326.36
+    ],
+    [
+     -461.56,
+     -295.8
+    ],
+    [
+     -460.89,
+     -293.25
+    ],
+    [
+     -459.16,
+     -291.08
+    ],
+    [
+     -443.16,
+     -284.58
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

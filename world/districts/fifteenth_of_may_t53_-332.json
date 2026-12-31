@@ -1,0 +1,68 @@
+{
+ "id": "fifteenth_of_may_t53_-332",
+ "builder": "osm",
+ "name": "Fifteenth Of May tile 53,-332",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.35135656,
+  "lat": 29.84938513
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Fifteenth Of May tile 53,-332",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fifteenth_of_may",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   53,
+   -332
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/680112197",
+   "class": "residential",
+   "name": "شارع 212",
+   "centreline": [
+    [
+     504.46,
+     368.23
+    ],
+    [
+     512.0,
+     371.19
+    ]
+   ]
+  },
+  {
+   "id": "way/680891878",
+   "class": "residential",
+   "name": "شارع 211",
+   "centreline": [
+    [
+     512.0,
+     451.22
+    ],
+    [
+     471.94,
+     427.53
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

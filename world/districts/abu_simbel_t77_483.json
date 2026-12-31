@@ -1,0 +1,109 @@
+{
+ "id": "abu_simbel_t77_483",
+ "builder": "osm",
+ "name": "Abu Simbel tile 77,483",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.59869408,
+  "lat": 22.3524051
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Abu Simbel tile 77,483",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_simbel",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   77,
+   483
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/1009867860",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -160.45,
+     345.74
+    ],
+    [
+     -140.46,
+     346.28
+    ],
+    [
+     -100.48,
+     360.64
+    ],
+    [
+     -65.3,
+     372.52
+    ],
+    [
+     -20.53,
+     377.22
+    ],
+    [
+     31.71,
+     374.46
+    ],
+    [
+     122.59,
+     365.9
+    ],
+    [
+     255.58,
+     355.12
+    ],
+    [
+     365.64,
+     346.0
+    ],
+    [
+     488.24,
+     333.3
+    ],
+    [
+     512.0,
+     328.29
+    ]
+   ]
+  },
+  {
+   "id": "way/1009867862",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     444.8,
+     444.6
+    ],
+    [
+     487.17,
+     465.58
+    ],
+    [
+     512.0,
+     474.66
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

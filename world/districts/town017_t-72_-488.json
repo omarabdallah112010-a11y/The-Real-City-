@@ -1,0 +1,296 @@
+{
+ "id": "town017_t-72_-488",
+ "builder": "osm",
+ "name": "town017 tile -72,-488",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.0631403,
+  "lat": 31.2843899
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town017 tile -72,-488",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town017",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -72,
+   -488
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2,
+  "residential": 5
+ },
+ "roads": [
+  {
+   "id": "way/652236204",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -278.14
+    ],
+    [
+     -486.14,
+     -224.23
+    ],
+    [
+     -452.68,
+     -155.71
+    ],
+    [
+     -371.54,
+     18.95
+    ]
+   ]
+  },
+  {
+   "id": "way/652236205",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -371.54,
+     18.95
+    ],
+    [
+     -503.17,
+     78.89
+    ],
+    [
+     -508.12,
+     80.13
+    ],
+    [
+     -510.65,
+     79.1
+    ],
+    [
+     -512.0,
+     77.89
+    ]
+   ]
+  },
+  {
+   "id": "way/652282882",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -471.5
+    ],
+    [
+     -449.09,
+     -501.07
+    ],
+    [
+     -424.47,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/689979798",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     374.32
+    ],
+    [
+     -464.15,
+     402.6
+    ],
+    [
+     -451.15,
+     409.93
+    ],
+    [
+     -448.96,
+     410.58
+    ],
+    [
+     -447.09,
+     410.38
+    ],
+    [
+     -444.5,
+     410.38
+    ],
+    [
+     -440.69,
+     411.15
+    ],
+    [
+     -383.53,
+     443.43
+    ],
+    [
+     -330.56,
+     473.41
+    ],
+    [
+     -286.12,
+     499.95
+    ],
+    [
+     -265.43,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/691681229",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -454.48,
+     -512.0
+    ],
+    [
+     -449.09,
+     -501.07
+    ]
+   ]
+  },
+  {
+   "id": "way/859435634",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     15.91,
+     512.0
+    ],
+    [
+     27.43,
+     494.34
+    ],
+    [
+     83.93,
+     402.35
+    ],
+    [
+     100.36,
+     376.11
+    ],
+    [
+     100.39,
+     374.87
+    ],
+    [
+     99.79,
+     373.11
+    ],
+    [
+     98.41,
+     371.45
+    ],
+    [
+     61.81,
+     349.4
+    ],
+    [
+     -46.93,
+     288.41
+    ],
+    [
+     -93.83,
+     260.21
+    ],
+    [
+     -181.78,
+     209.81
+    ],
+    [
+     -231.22,
+     179.32
+    ],
+    [
+     -292.92,
+     146.53
+    ],
+    [
+     -326.23,
+     125.1
+    ],
+    [
+     -391.8,
+     89.63
+    ],
+    [
+     -416.71,
+     74.71
+    ],
+    [
+     -430.67,
+     64.42
+    ]
+   ]
+  },
+  {
+   "id": "way/1575354010",
+   "class": "residential",
+   "name": "طريق عزبة المنشية الصغرى",
+   "centreline": [
+    [
+     -512.0,
+     99.39
+    ],
+    [
+     -492.08,
+     90.59
+    ],
+    [
+     -461.55,
+     77.42
+    ],
+    [
+     -430.67,
+     64.42
+    ],
+    [
+     -418.84,
+     58.54
+    ],
+    [
+     -409.46,
+     52.97
+    ],
+    [
+     -399.65,
+     48.11
+    ],
+    [
+     -283.05,
+     -5.04
+    ],
+    [
+     -245.35,
+     -23.79
+    ],
+    [
+     -75.18,
+     -100.34
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "priority": 20
+}

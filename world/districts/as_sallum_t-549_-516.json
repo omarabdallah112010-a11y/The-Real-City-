@@ -1,0 +1,310 @@
+{
+ "id": "as_sallum_t-549_-516",
+ "builder": "osm",
+ "name": "As Sallum tile -549,-516",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.14730706,
+  "lat": 31.54195486
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, As Sallum tile -549,-516",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, as_sallum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -549,
+   -516
+  ]
+ ],
+ "road_class_counts": {
+  "path": 6,
+  "residential": 4
+ },
+ "roads": [
+  {
+   "id": "way/415115280",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     320.48,
+     -502.04
+    ],
+    [
+     311.56,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/415115306",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     423.93,
+     -424.61
+    ],
+    [
+     439.54,
+     -454.59
+    ]
+   ]
+  },
+  {
+   "id": "way/415115311",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     391.03,
+     -512.0
+    ],
+    [
+     395.4,
+     -505.04
+    ]
+   ]
+  },
+  {
+   "id": "way/415115397",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     259.29,
+     -469.0
+    ],
+    [
+     301.94,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/415115403",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     407.89,
+     -395.63
+    ],
+    [
+     423.93,
+     -424.61
+    ]
+   ]
+  },
+  {
+   "id": "way/415115476",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     213.9,
+     -505.54
+    ],
+    [
+     259.29,
+     -469.0
+    ]
+   ]
+  },
+  {
+   "id": "way/415115690",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     259.29,
+     -469.0
+    ],
+    [
+     227.7,
+     -445.97
+    ],
+    [
+     212.24,
+     -435.29
+    ],
+    [
+     195.73,
+     -426.51
+    ],
+    [
+     181.33,
+     -421.29
+    ],
+    [
+     164.81,
+     -418.11
+    ]
+   ]
+  },
+  {
+   "id": "way/415115780",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     389.61,
+     -471.16
+    ],
+    [
+     367.09,
+     -510.61
+    ],
+    [
+     366.87,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/771935120",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     423.93,
+     -424.61
+    ],
+    [
+     389.61,
+     -471.16
+    ]
+   ]
+  },
+  {
+   "id": "way/771944927",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -323.2
+    ],
+    [
+     455.03,
+     -264.54
+    ],
+    [
+     400.14,
+     -201.44
+    ],
+    [
+     332.71,
+     -123.83
+    ],
+    [
+     163.48,
+     69.83
+    ],
+    [
+     134.02,
+     104.18
+    ],
+    [
+     128.97,
+     113.6
+    ],
+    [
+     127.37,
+     122.76
+    ],
+    [
+     126.43,
+     162.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/104137855",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     316.22,
+     -491.0
+    ],
+    [
+     326.21,
+     -479.74
+    ],
+    [
+     315.14,
+     -470.8
+    ],
+    [
+     305.16,
+     -482.06
+    ]
+   ]
+  },
+  {
+   "id": "way/104137899",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     355.26,
+     -485.34
+    ],
+    [
+     363.14,
+     -475.86
+    ],
+    [
+     372.97,
+     -483.31
+    ],
+    [
+     365.09,
+     -492.79
+    ]
+   ]
+  },
+  {
+   "id": "way/104137912",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     278.42,
+     -467.97
+    ],
+    [
+     288.38,
+     -455.27
+    ],
+    [
+     263.93,
+     -437.78
+    ],
+    [
+     253.96,
+     -450.48
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}
