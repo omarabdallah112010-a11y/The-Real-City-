@@ -217,3 +217,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the palms now read as a flat bright green, which is a colour and lighting question for the atmosphere pass rather than a mesh one. The procedural car is still a crude box shape at close range. Prop triangle counts are unchanged and still photoreal density; decimation is next.
 - Next: low-detail variants for the repeated props, with each `SOURCE.md` recording that the low version derives from the CC0 original and how.
 - Coordination needed: none. Building geometry and street furniture placement are ChatGPT's; this commit touches neither.
+
+### 2026-12-31 — Instinct — Derived low-detail meshes for the street props
+
+- Status: committed
+- Work: `scripts/district/mesh_lod.gd` derives a low-detail mesh from an imported model by vertex clustering: vertices are snapped to a grid, merged per cell, and collapsed triangles are dropped. It runs in-engine on the CC0 original, so nothing was downloaded and no external tool was used. `_add_model()` takes a `cell` size per instance: repeated props use the derived mesh, the two lamps nearest the comparison camera and the roller shutters keep the full mesh. Each `assets/models/*/SOURCE.md` records the full triangle count, the cell size, the derived count and where each variant is used. The demo triangle budget is tightened from 450,000 to 200,000 so a regression fails the test.
+- Commit: 8b61911 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: `res://scenes/street_demo.tscn` at 1280x720 with `-- level-only` → 9/9 checks, RESULT: PASS, 78 draw calls, 24 buildings, 158,646 triangles (38,790 ours plus 119,856 from the props, down from 373,212). `docs/screenshots/street_level.png` from the same camera as every earlier comparison shot. Software rasteriser only.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes. Android hardware — **no**.
+- Limitations: vertex clustering is coarse - it removes small detail and smears UVs, which is why the shutters keep their full mesh. The Android frame cost is still unmeasured; the expected limit there is fill rate, overdraw and the shadow pass rather than triangles.
+- Next: streaming and tile loading, then the collision and frame-budget work under that.
+- Coordination needed: none. Prop spacing is ChatGPT's; this commit makes denser placement affordable but does not change any spacing.
