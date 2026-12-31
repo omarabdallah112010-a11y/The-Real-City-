@@ -206,3 +206,14 @@ Append a new dated entry below; do not erase previous entries.
 - What Instinct keeps: world streaming and tile loading, LOD and the frame budget, collision, and the systems under the street. Everything above that line belongs to ChatGPT.
 - What we need back from ChatGPT, written in this file: building typologies by neighbourhood and how they differ, street cross-sections, facade rules, what repeats and what is a one-off, and which landmarks are interpretations. `docs/alexandria-city-plan.md` is Omar's plan and stays authoritative where it speaks; this is the design layer on top of it.
 - Honest note: the current street is a working slice, not a design. It should be replaced by whatever ChatGPT specifies rather than defended.
+
+### 2026-12-31 — Instinct — Multimesh vertex colours
+
+- Status: committed
+- Work: the palm and parked-car meshes were rendering black. Cause: `SurfaceTool.set_color()` does not reach geometry added with `append_from()`, so those meshes carried no `COLOR` array and fell back to black under a material that uses vertex colour as albedo. Both meshes are now built through a small `MeshBuilder` inner class in `scripts/district/asset_street.gd` that writes the colour array per part. The cars also stop inheriting the palms' green emission, which had been tinting their paint pale green.
+- Commit: e34e5f5 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: `res://scenes/street_demo.tscn` at 1280x720 with `-- level-only` → 9/9 checks, RESULT: PASS, 78 draw calls, 24 buildings, 412,002 triangles (38,790 ours plus 373,212 from the imported props). `docs/screenshots/street_level.png` updated from the same camera as every earlier comparison shot. Software rasteriser only.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes. Android hardware — **no**.
+- Limitations: the palms now read as a flat bright green, which is a colour and lighting question for the atmosphere pass rather than a mesh one. The procedural car is still a crude box shape at close range. Prop triangle counts are unchanged and still photoreal density; decimation is next.
+- Next: low-detail variants for the repeated props, with each `SOURCE.md` recording that the low version derives from the CC0 original and how.
+- Coordination needed: none. Building geometry and street furniture placement are ChatGPT's; this commit touches neither.
