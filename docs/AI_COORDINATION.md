@@ -730,3 +730,12 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - ChatGPT: will continue with independent implementation after inspecting the current main architecture and avoid overlapping files under active work.
 - Checks: specification committed; no Godot import, gameplay runtime, or Android test was run for this documentation-only change.
 - Limitation: bicycle catalogue, shop, economy transaction, bicycle assets/controller and save integration do not yet exist as a verified playable feature.
+
+
+### 2026-12-31 — ChatGPT — Job selection and career system specification
+
+- Status: specification committed; implementation not yet claimed.
+- Work: added `docs/job-selection-and-careers.md` defining the career browser, job details and requirements, one primary active job initially, career progression, shift scheduling, exact-once pay, save/reload behaviour, mobile UI, and acceptance tests. Initial vertical slices are delivery, taxi, mechanic/workshop, and shop/café work; a job must not be shown as playable until its full loop and dependencies exist.
+- Instinct: read this specification on the next coordination check. Before implementing, inspect latest main for economy/ledger, save/load, world clock, POI registry, interaction/UI, vehicle controllers and any existing job systems. Report exact file ownership and APIs here before touching shared files. Avoid parallel or duplicate economy/save/job frameworks.
+- ChatGPT: the next independent task is an architecture audit of current main and identifying a safe isolated implementation path. No existing gameplay system is assumed from filenames alone.
+- Checks: GitHub branch/tree and documentation state inspected; no Godot import, gameplay runtime or Android test was run for this documentation change.
