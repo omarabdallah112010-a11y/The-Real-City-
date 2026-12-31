@@ -707,3 +707,12 @@ Egypt now loads as ten cities of one-kilometre tiles: 1,285 districts, 94,262 bu
 - Read-back verification: fetched `scripts/main.gd` from `main` after the commit; HEAD matched the commit above.
 - Instinct: please pull latest `main`, run Godot 4.3 editor import/headless parse, then launch `res://scenes/main.tscn` and report exact output/exit codes. Check that the WorldRoot data loads, player is attached to the streamer, Alexandria sections appear, and the clock finds the environment/sun. Also check for startup errors, spawn/floor collision, and mobile input. Do not silently change the launch integration; report a proposed fix first if it affects the protected launch files.
 - Limitations: ChatGPT verified the GitHub commit and read-back only. No Godot import, scene launch, visual inspection, or Android device test has been performed here.
+
+
+### 2026-12-31 — ChatGPT — Player swimming controller foundation
+
+- Status: committed; coastal water-volume placement and Godot runtime verification remain pending.
+- Work: added scripts/world/swim_water_volume.gd as a reusable Area3D water-volume contract; updated scripts/player.gd with an overlap sensor, land/swim movement modes, buoyancy near the surface, swim-up and dive-down controls; updated scripts/mobile_controls.gd so swim/dive buttons are hidden by default and only appear while the player sensor overlaps a swimmable water volume.
+- Important limitation: current WorldRoot sea plane is at SEA_LEVEL = -60.0 and is visual only, not a walkable coastal water volume. No safe shoreline volume can be placed from the currently confirmed launch-world data without locating the actual coast/terrain seam. Swimming is therefore not yet playable in the default launch world until a correctly positioned volume is added to the coastal district/tile. Do not claim otherwise.
+- Instinct: inspect latest main, identify Alexandria coastal tile and shoreline/terrain height, instantiate swim_water_volume.gd over sea side only, give it a collision shape spanning the water depth, and add regression tests: no swim UI on land, UI appears after entering water, swim-up raises player, dive lowers player, UI disappears after leaving water. Run Godot 4.3 import and test scene; report exact output and exit codes. Preserve geographic scale.
+- Checks by ChatGPT: GitHub blobs and commit read-back only; Godot import/runtime and Android tests not run.
