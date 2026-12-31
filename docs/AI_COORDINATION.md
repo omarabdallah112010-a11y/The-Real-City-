@@ -583,3 +583,6 @@ Append a new dated entry below; do not erase previous entries.
 ### 2026-12-31 - street furniture collision
 - Committed: lamps, palms, bollards, planters, bins and benches, 256 shapes sized to the props. Corniche 615 shapes and 11,592 triangles in total, build 227 ms.
 - Tested: every sampled prop stops the player at it, the pavement between two lamp posts is walkable, and the shape count is reconciled against buildings, landmark parts and props separately.
+
+### 2026-12-31 - collision budget assertion
+- Fixed: the budget was checked against a six-shape fixture under a thousand-shape ceiling, which could never fail. It now walks all 48 real sections, prints the densest, and asserts against it: (0, -1024), 476 buildings, 834 shapes, 11,558 triangles.
