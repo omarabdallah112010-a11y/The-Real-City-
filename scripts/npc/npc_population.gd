@@ -71,11 +71,14 @@ func _update_population() -> void:
 		var npc := child as CityNPC
 		if npc == null or npc.is_queued_for_deletion():
 			continue
-		if npc.global_position.distance_to(player.global_position) > despawn_radius:
+		var distance := npc.global_position.distance_to(player.global_position)
+		if distance > despawn_radius:
 			npc.queue_free()
 			_despawned_total += 1
 		else:
 			active_npcs.append(npc)
+			if distance <= 8.0:
+				npc.react_to_player(player.global_position)
 
 	var missing := maxi(max_active_npcs - active_npcs.size(), 0)
 	var attempts := mini(spawn_attempts_per_update, missing * 3)

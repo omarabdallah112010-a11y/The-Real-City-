@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 			if _state_timer <= 0.0:
 				_choose_destination()
 		BrainState.WALKING:
-			_walk_toward_destination(delta)
+			_walk_toward_destination()
 
 	move_and_slide()
 
@@ -64,6 +64,7 @@ func configure(role: StringName, seed_value: int) -> void:
 			walk_speed = 1.7
 		_:
 			walk_speed = 1.55
+	_apply_role_appearance()
 
 
 func set_home_position(position: Vector3) -> void:
@@ -71,13 +72,15 @@ func set_home_position(position: Vector3) -> void:
 
 
 func react_to_player(player_position: Vector3) -> void:
+	if _state != BrainState.PAUSED:
+		return
 	var direction := player_position - global_position
 	direction.y = 0.0
 	if direction.length_squared() <= 64.0 and direction.length_squared() > 0.01:
 		look_at(global_position + direction, Vector3.UP)
 
 
-func _walk_toward_destination(delta: float) -> void:
+func _walk_toward_destination() -> void:
 	var offset := _destination - global_position
 	offset.y = 0.0
 	if offset.length_squared() <= 0.36:
@@ -113,3 +116,19 @@ func _has_horizontal_obstacle() -> bool:
 		if absf(collision.get_normal().y) < 0.65:
 			return true
 	return false
+
+
+func _apply_role_appearance() -> void:
+	var body_visual := get_node_or_null("BodyVisual") as MeshInstance3D
+	if body_visual == null:
+		return
+	var material := StandardMaterial3D.new()
+	material.roughness = 0.82
+	match npc_role:
+		&"worker":
+			material.albedo_color = Color("#b87935")
+		&"visitor":
+			material.albedo_color = Color("#536fa8")
+		_:
+			material.albedo_color = Color("#168f9b")
+	body_visual.material_override = material
