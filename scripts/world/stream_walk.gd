@@ -60,7 +60,19 @@ func _ready() -> void:
 	# from the Cairo spawn: the corniche tile toward the OSM central tile, so the
 	# crossing is between two districts built by two different builders.
 	var seam_walk := OS.has_environment("OSM_WALK")
-	if seam_walk:
+	# OSM_WALK=tx,tz starts the walk at that tile, so the same crossing can be
+	# measured on a corridor block rather than on the Cairo spawn. The corridor is
+	# a district covering four tiles, and until this walk it had never been loaded
+	# by the streamer at all.
+	var corridor_walk := OS.has_environment("OSM_WALK")
+	var corridor_spec := OS.get_environment("OSM_WALK")
+	if corridor_walk and corridor_spec.contains(","):
+		var parts := corridor_spec.split(",")
+		var tx := int(parts[0])
+		var tz := int(parts[1])
+		player.global_position = Vector3((float(tx) + 0.5) * TILE, 0.0, (float(tz) + 0.5) * TILE)
+		seam_walk = false
+	elif seam_walk:
 		player.global_position = Vector3(-87552.0, 0.0, -491008.0)
 		_walk_direction = Vector3(-0.707, 0.0, 0.707)
 	else:
@@ -74,6 +86,12 @@ func _ready() -> void:
 
 	var start_tile := _tile_of(player.global_position)
 	print("[walk] start tile %s, spawn %.0f, %.0f" % [start_tile, world.spawn_point.x, world.spawn_point.z])
+	if world.districts != null:
+		for probe in [start_tile, start_tile + Vector2i(1, 0), start_tile + Vector2i(2, 0)]:
+			var section: Dictionary = world.districts.section_for(probe)
+			print("[walk] tile %s is %s (section %s, %d tiles in the district)" % [
+				probe, String(section.get("id", "unowned")), str(section.get("offset_m", Vector2.ZERO)),
+				int(section.get("tile_count", 0))])
 
 	var loads_before: int = world.streamer.loads_total
 	var unloads_before: int = world.streamer.unloads_total
@@ -88,6 +106,15 @@ func _ready() -> void:
 	print("[walk] chunk loads=%d unloads=%d during the walk" % [loads_after - loads_before, unloads_after - unloads_before])
 	print("[perf] worst frame %.2f ms | p99 %.2f ms | median %.2f ms | mean %.2f ms | frames over %.1f ms: %d of %d" % [
 		_worst(), _percentile(0.99), _percentile(0.5), _mean(), FRAME_BUDGET_MS, _over(FRAME_BUDGET_MS), samples.size()])
+	# Where the worst frame happened, not just how bad it was: a cold first
+	# bubble and a recurring load cost are different problems, and the index is
+	# what tells them apart.
+	var worst_index := 0
+	for i in range(samples.size()):
+		if float(samples[i]) > float(samples[worst_index]):
+			worst_index = i
+	print("[perf] the worst frame was number %d of %d, %.1f m into the walk" % [
+		worst_index, samples.size(), float(worst_index) * STEP_M])
 	print("[perf] frames over %.1f ms: %d | over %.1f ms: %d | over %.1f ms: %d" % [
 		FRAME_BUDGET_MS, _over(FRAME_BUDGET_MS), HITCH_MS, _over(HITCH_MS), 50.0, _over(50.0)])
 	if not boundary_frames.is_empty():

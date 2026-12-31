@@ -45,6 +45,10 @@ PRIORITY = os.environ.get("PRIORITY", "").strip()
 EXCLUDE_TILES = {tuple(int(v) for v in pair.split(","))
                  for pair in os.environ.get("EXCLUDE_TILES", "").split(";") if pair.strip()}
 TILE_M = 1024.0
+# A corridor district covers a block of tiles rather than one, because almost
+# nothing out there is a building. The splitter names its files block_<bx>_<bz>
+# and this is how many tiles on a side that block is; an area's tiles stay at 1.
+CELL_TILES = int(os.environ.get("CELL_TILES", "1"))
 
 M_PER_DEG_LON = EARTH_RADIUS_M * DEG_TO_RAD * math.cos(math.radians(ORIGIN_LAT))
 M_PER_DEG_LAT = EARTH_RADIUS_M * DEG_TO_RAD
@@ -348,14 +352,18 @@ def main():
         # back a fraction of a millimetre on the wrong side. The first is a bug
         # that has to be clipped away, the second is arithmetic, and a district
         # that refuses to build leaves a hole in the world for either.
-        match = re.search(r"tile_(-?\d+)_(-?\d+)_", os.path.basename(SRC))
+        match = re.search(r"(tile|block)_(-?\d+)_(-?\d+)_", os.path.basename(SRC))
         if match:
-            tx0 = tx1 = int(match.group(1))
-            tz0 = tz1 = int(match.group(2))
+            cell = CELL_TILES if match.group(1) == "block" else 1
+            tx0 = int(match.group(2)) * cell
+            tz0 = int(match.group(3)) * cell
+            tx1 = tx0 + cell - 1
+            tz1 = tz0 + cell - 1
         else:
+            cell = 1
             tx0 = tx1 = math.floor(((min(xs) + max(xs)) * 0.5) / TILE_M)
             tz0 = tz1 = math.floor(((min(zs) + max(zs)) * 0.5) / TILE_M)
-        rect = (tx0 * TILE_M, tz0 * TILE_M, (tx0 + 1) * TILE_M, (tz0 + 1) * TILE_M)
+        rect = (tx0 * TILE_M, tz0 * TILE_M, (tx1 + 1) * TILE_M, (tz1 + 1) * TILE_M)
         trimmed_buildings = 0
         kept_buildings = []
         for building in buildings:
@@ -386,12 +394,11 @@ def main():
         if trimmed_buildings or trimmed_roads:
             print("[convert] clipped to the tile: %d buildings and %d road pieces touched the boundary" % (
                 trimmed_buildings, trimmed_roads))
-        origin_x = (tx0 + 0.5) * TILE_M
-        origin_x = (tx0 + 0.5) * TILE_M
-        origin_z = (tz0 + 0.5) * TILE_M
+        origin_x = (tx0 + tx1 + 1) * 0.5 * TILE_M
+        origin_z = (tz0 + tz1 + 1) * 0.5 * TILE_M
         world_centre_x = round(origin_x, 6)
         world_centre_z = round(origin_z, 6)
-        extent_x = extent_z = TILE_M
+        extent_x = extent_z = (tx1 - tx0 + 1) * TILE_M
     else:
         # Full precision for the shift itself: rounding the origin first flips
         # ties in the per-point rounding below, and one flipped tie moves the
@@ -434,8 +441,8 @@ def main():
         # The tile is the extent, not the buildings: that is what makes coverage
         # exactly one tile. Geometry that reached past the edge would mean the
         # splitter's clip leaked, so it is an error, not something to absorb.
-        assert max(abs(min_x), abs(max_x)) <= TILE_M * 0.5 + 0.05, "tile district leaks past its tile in x"
-        assert max(abs(min_z), abs(max_z)) <= TILE_M * 0.5 + 0.05, "tile district leaks past its tile in z"
+        assert max(abs(min_x), abs(max_x)) <= extent_x * 0.5 + 0.05, "tile district leaks past its cell in x"
+        assert max(abs(min_z), abs(max_z)) <= extent_x * 0.5 + 0.05, "tile district leaks past its cell in z"
     else:
         extent_x, extent_z = max_x - min_x, max_z - min_z
     if EXCLUDE_TILES:

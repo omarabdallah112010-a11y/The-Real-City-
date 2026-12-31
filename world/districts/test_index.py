@@ -9,13 +9,30 @@ that disagrees with the anchor it was computed from.
 
     python3 world/districts/test_index.py
 """
-import importlib.util, json, math, os, subprocess, sys, tempfile
+import importlib.util, json, math, os, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GENERATOR = os.path.join(HERE, "build_index.py")
 TILE = 1024.0
 CHECKS = []
 FAILURES = []
+
+
+def _load(path):
+    """Read a JSON file, retrying a transient IO error.
+
+    The volume this repo lives on answers EIO on bulk reads and succeeds on the
+    next attempt. A check that dies on a transient read reports nothing, which is
+    worse than either passing or failing.
+    """
+    for attempt in range(3):
+        try:
+            with open(path) as handle:
+                return json.load(handle)
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(0.2)
 
 
 def check(condition, label):
@@ -247,14 +264,14 @@ def test_no_orphan_district_files():
     if not os.path.exists(manifest_path):
         check(False, "the manifest exists at %s" % manifest_path)
         return
-    manifest = json.load(open(manifest_path))
+    manifest = _load(manifest_path)
     listed = set()
     owners = {}
     for region in manifest.get("regions", []):
         path = region["file"].replace("res://", "")
         if not os.path.exists(path):
             path = os.path.join(here, os.path.basename(region["file"]))
-        data = json.load(open(path))
+        data = _load(path)
         for entry in data["districts"]:
             listed.add(entry["id"])
             for tile in entry["tiles"]:
@@ -264,7 +281,7 @@ def test_no_orphan_district_files():
     for name in os.listdir(here):
         if not name.endswith(".json") or name == "index.json" or name.startswith("index_"):
             continue
-        on_disk.add(json.load(open(os.path.join(here, name))).get("id", name[:-5]))
+        on_disk.add(_load(os.path.join(here, name)).get("id", name[:-5]))
 
     orphans = sorted(on_disk - listed)
     check(orphans == sorted(AUTHORED_NOT_STREAMED),
@@ -280,7 +297,7 @@ def test_no_orphan_district_files():
     generator = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(generator)
     for district_id in sorted(AUTHORED_NOT_STREAMED & on_disk):
-        data = json.load(open(os.path.join(here, district_id + ".json")))
+        data = _load(os.path.join(here, district_id + ".json"))
         extent = data.get("extent_m", {})
         if not extent and "size_m" in data:
             extent = {"x": float(data["size_m"]), "z": float(data["size_m"])}

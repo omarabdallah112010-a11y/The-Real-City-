@@ -131,10 +131,17 @@ class Splitter(osmium.SimpleHandler):
     contains it. One pass, all the cities.
     """
 
-    def __init__(self, cities):
+    def __init__(self, cities, block=1, owned=None):
         super().__init__()
         # cities: [(name, (x, z) centre or None, radius_m)]
         self.cities = cities
+        # A cell is one tile for an area and a block of tiles for the corridor.
+        # The corridor's ground is not a circle, so its cells are owned by being
+        # on the list it was given rather than by being inside a radius: two
+        # rules, each with its own test, both counted the same way.
+        self.size = TILE * block
+        self.block = block
+        self.owned = owned
         self.centres = {name: (centre, radius_m) for name, centre, radius_m in cities}
         self.tiles = {name: {} for name, _, _ in cities}
         # Tiles a way reached that lie wholly outside the area's circle. A way is
@@ -187,12 +194,32 @@ class Splitter(osmium.SimpleHandler):
         world = [to_world(p[0], p[1]) for p in geometry]
         xs = [p[0] for p in world]
         zs = [p[1] for p in world]
-        tx0 = int(math.floor(min(xs) / TILE))
-        tx1 = int(math.floor(max(xs) / TILE))
-        tz0 = int(math.floor(min(zs) / TILE))
-        tz1 = int(math.floor(max(zs) / TILE))
+        tx0 = int(math.floor(min(xs) / self.size))
+        tx1 = int(math.floor(max(xs) / self.size))
+        tz0 = int(math.floor(min(zs) / self.size))
+        tz1 = int(math.floor(max(zs) / self.size))
+        if self.owned is not None:
+            # The corridor owns a listed set of cells, so a way whose bounding box
+            # touches none of them is not the corridor's business. Without this the
+            # pass clips every building in Egypt against the block list and takes
+            # three times as long as the areas do.
+            near = False
+            for tx in range(tx0, tx1 + 1):
+                for tz in range(tz0, tz1 + 1):
+                    if (tx, tz) in self.owned:
+                        near = True
+                        break
+                if near:
+                    break
+            if not near:
+                self.skipped += 1
+                return
         for name in wanted:
             self._split_into(name, w, tags, world, closed, tx0, tx1, tz0, tz1)
+
+    def rect(self, cell):
+        size = self.size
+        return (cell[0] * size, cell[1] * size, (cell[0] + 1) * size, (cell[1] + 1) * size)
 
     def _split_into(self, name, w, tags, world, closed, tx0, tx1, tz0, tz1):
         pieces = 0
@@ -215,8 +242,11 @@ class Splitter(osmium.SimpleHandler):
         for tx in range(tx0, tx1 + 1):
             for tz in range(tz0, tz1 + 1):
                 tile = (tx, tz)
-                rect = tile_rect(tile)
-                outside = centre is not None and rect_distance(rect, centre) > radius_m
+                rect = self.rect(tile)
+                if self.owned is not None:
+                    outside = tile not in self.owned
+                else:
+                    outside = centre is not None and rect_distance(rect, centre) > radius_m
                 if "building" in tags:
                     clipped = clip_polygon(world, rect)
                     if len(clipped) < 3:
@@ -265,11 +295,20 @@ def main():
                         help="areas.json to merge each area's centre, radius and tiles into")
     parser.add_argument("--radius-km", type=float, default=None)
     parser.add_argument("--limit-tiles", type=int, default=0)
+    parser.add_argument("--corridor", default=None,
+                        help="JSON block list from find_corridor.py: write the blocks on the list")
+    parser.add_argument("--block", type=int, default=2,
+                        help="tiles per side of a corridor block (2 = 2 km)")
     args = parser.parse_args()
 
     radius_m = (args.radius_km or 6.0) * 1000.0
     centre_latlon = {}
-    if args.cities:
+    owned = None
+    if args.corridor:
+        with open(args.corridor) as handle:
+            owned = {(int(b[0]), int(b[1])) for b in json.load(handle)["blocks"]}
+        cities = [("corridor", None, 0.0)]
+    elif args.cities:
         with open(args.cities) as handle:
             listed = json.load(handle)
         cities = []
@@ -285,7 +324,7 @@ def main():
 
     stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.path.getmtime(args.pbf)))
     started = time.time()
-    splitter = Splitter(cities)
+    splitter = Splitter(cities, block=args.block if args.corridor else 1, owned=owned)
     splitter.apply_file(args.pbf, locations=True)
     elapsed = time.time() - started
 
@@ -298,19 +337,20 @@ def main():
         if args.limit_tiles:
             tiles = tiles[:args.limit_tiles]
         elements = 0
+        stem = "block" if args.corridor else "tile"
         for tile in tiles:
             payload = {"version": 0.6, "generator": "split_pbf.py", "elements": splitter.tiles[name][tile]}
-            path = os.path.join(out_dir, "tile_%d_%d_%s.json" % (tile[0], tile[1], stamp_date))
+            path = os.path.join(out_dir, "%s_%d_%d_%s.json" % (stem, tile[0], tile[1], stamp_date))
             with open(path, "w") as handle:
                 json.dump(payload, handle)
             elements += len(splitter.tiles[name][tile])
             box = {
-                "south": ORIGIN_LAT - (tile[1] + 1) * TILE / M_PER_DEG_LAT,
-                "west": ORIGIN_LON + tile[0] * TILE / M_PER_DEG_LON,
-                "north": ORIGIN_LAT - tile[1] * TILE / M_PER_DEG_LAT,
-                "east": ORIGIN_LON + (tile[0] + 1) * TILE / M_PER_DEG_LON,
+                "south": ORIGIN_LAT - (tile[1] + 1) * splitter.size / M_PER_DEG_LAT,
+                "west": ORIGIN_LON + tile[0] * splitter.size / M_PER_DEG_LON,
+                "north": ORIGIN_LAT - tile[1] * splitter.size / M_PER_DEG_LAT,
+                "east": ORIGIN_LON + (tile[0] + 1) * splitter.size / M_PER_DEG_LON,
             }
-            with open(os.path.join(out_dir, "tile_%d_%d_%s.meta.json" % (tile[0], tile[1], stamp_date)), "w") as handle:
+            with open(os.path.join(out_dir, "%s_%d_%d_%s.meta.json" % (stem, tile[0], tile[1], stamp_date)), "w") as handle:
                 json.dump({"source_timestamp": stamp, "bounding_box_wgs84": box, "city": name}, handle)
         totals.append((name, len(tiles), elements))
         if args.manifest:
@@ -341,23 +381,40 @@ def main():
     print("[split] wrote %d cities, %d tiles, %d elements, into %s" % (
         len(totals), written_tiles, written_elements, args.out))
     dropped = sum(len(tiles) for tiles in splitter.outside.values())
-    print("[split] dropped %d tiles that lay wholly outside the area's circle" % dropped)
+    if owned is None:
+        print("[split] dropped %d tiles that lay wholly outside the area's circle" % dropped)
+    else:
+        # For the corridor the interesting number is the list, not the country:
+        # how much of the ground it asked for had anything on it. Counting the
+        # blocks it declined would count most of Egypt and read as a loss.
+        print("[split] %d of %d listed blocks carry content; %d listed blocks are empty" % (
+            written_tiles, len(owned), len(owned) - written_tiles))
     # The same rule, checked from the other side: a tile that reached the disk must
     # overlap the circle it was filed under. The drop above and this check are one
     # rule stated twice, so a future change to either side fails here rather than
     # quietly filing a road fifty kilometres from the city that owns it.
     stray = []
-    for name, _centre, _radius in cities:
-        centre, radius_m = splitter.centres[name]
-        if centre is None:
-            continue
-        for tile in splitter.tiles[name]:
-            if rect_distance(tile_rect(tile), centre) > radius_m:
-                stray.append((name, tile))
-    if stray:
-        print("[split] FAIL %d written tiles lie outside their area's circle, first %s" % (
-            len(stray), stray[0]))
-        sys.exit(1)
+    if owned is not None:
+        for name, _centre, _radius in cities:
+            for block in splitter.tiles[name]:
+                if block not in owned:
+                    stray.append((name, block))
+        if stray:
+            print("[split] FAIL %d written blocks are not on the corridor's list, first %s" % (
+                len(stray), stray[0]))
+            sys.exit(1)
+    else:
+        for name, _centre, _radius in cities:
+            centre, radius_m = splitter.centres[name]
+            if centre is None:
+                continue
+            for tile in splitter.tiles[name]:
+                if rect_distance(tile_rect(tile), centre) > radius_m:
+                    stray.append((name, tile))
+        if stray:
+            print("[split] FAIL %d written tiles lie outside their area's circle, first %s" % (
+                len(stray), stray[0]))
+            sys.exit(1)
     # The check that matters: what the pass kept against what reached the disk.
     # A streaming version of this tool lost five sixths of the world and reported
     # success because nothing compared the two numbers. Any future change to how

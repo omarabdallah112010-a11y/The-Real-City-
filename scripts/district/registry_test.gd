@@ -247,16 +247,39 @@ func _check_section_sums() -> void:
 	# sized so the whole walk is about three hundred districts. OSM_FULL_SUMS=1
 	# runs every one of them.
 	var all_ids: Array = registry.ids()
-	var stride := 1
-	if not OS.has_environment("OSM_FULL_SUMS"):
-		stride = maxi(1, int(ceil(float(all_ids.size()) / 300.0)))
+	# Sample per area, not by a stride across the whole list. The country is now
+	# mostly corridor, and a global stride spent most of its sample on sparse
+	# blocks: it walked 295 districts and found 7,490 buildings, so the check that
+	# the walk finds the country's buildings failed on a world that was fine. Four
+	# districts from every area keeps every city represented however big the
+	# sparse half grows.
+	var by_area := {}
+	for district_id in all_ids:
+		var label := String(district_id)
+		var cut := label.rfind("_t")
+		if cut > 0:
+			label = label.substr(0, cut)
+		if not by_area.has(label):
+			by_area[label] = []
+		by_area[label].append(district_id)
+	var sample_ids: Array = []
+	if OS.has_environment("OSM_FULL_SUMS"):
+		sample_ids = all_ids
+	else:
+		for label in by_area.keys():
+			var ids: Array = by_area[label]
+			var step := maxi(1, int(ceil(float(ids.size()) / 4.0)))
+			for i in range(0, ids.size(), step):
+				sample_ids.append(ids[i])
+	var stride := sample_ids.size()
 	var per_area := {}
 	var checked := 0
 	var mismatches := 0
+	var convention_mismatches := 0
 	var total_declared := 0
 	var total_placed := 0
-	for index in range(0, all_ids.size(), stride):
-		var district_id = all_ids[index]
+	for index in range(0, sample_ids.size()):
+		var district_id = sample_ids[index]
 		var data: Dictionary = registry.load_district(String(district_id))
 		if String(data.get("builder", "")) != "osm":
 			continue
@@ -276,6 +299,23 @@ func _check_section_sums() -> void:
 			builder.free()
 		var declared: int = data["buildings"].size()
 		var outside := _buildings_outside(district_id, data, registry)
+		# The convention that this district exists to exercise: the key a section
+		# is built under is the key its buildings are bucketed under. A district
+		# anchored exactly on a tile boundary is where those two disagreed, so
+		# count what the builder would actually build from every section it will
+		# be asked for and hold it against what the district declares.
+		if outside == 0:
+			var probe = osm.new()
+			var reachable := 0
+			for section in sections_by_district.get(String(district_id), []):
+				probe.set_section(section["offset_m"], 1024.0)
+				var buckets: Dictionary = probe._buckets_for(data)
+				reachable += (buckets.get(probe._section_key(data), {}).get("buildings", []) as Array).size()
+			probe.free()
+			if reachable != declared:
+				convention_mismatches += 1
+				_ok(false, "%s: its sections reach %d of %d declared buildings" % [
+					String(district_id), reachable, declared])
 		var area := String(district_id)
 		var marker := area.rfind("_t")
 		if marker > 0:
@@ -304,6 +344,8 @@ func _check_section_sums() -> void:
 	print("[registry] %d of %d districts over %d areas (stride %d): %d declared, %d placed, %d mismatched" % [
 		checked, registry.ids().size(), areas.size(), stride, total_declared, total_placed, mismatches])
 	_ok(mismatches == 0, "every district accounts for its buildings (%d mismatched)" % mismatches)
+	_ok(convention_mismatches == 0,
+		"a section's key reaches the buildings its district declares (%d districts disagree)" % convention_mismatches)
 	_ok(checked >= 250, "the walk looked at enough districts to mean something (%d)" % checked)
 	_ok(total_declared > 10000, "the walk found the country's buildings (%d declared in the sample)" % total_declared)
 

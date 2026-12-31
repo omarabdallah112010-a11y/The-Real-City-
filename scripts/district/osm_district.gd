@@ -156,7 +156,7 @@ func build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = null) ->
 	var buckets := _buckets_for(district)
 	var t3 := Time.get_ticks_usec()
 	if section_enabled:
-		var key := Vector2i(roundi(section_offset.x / section_size), roundi(section_offset.y / section_size))
+		var key := _section_key(district)
 		var bucket: Dictionary = buckets.get(key, {})
 		_build_roads(bucket.get("roads", []))
 		_build_buildings(bucket.get("buildings", []))
@@ -187,6 +187,40 @@ static func warm_buckets(district: Dictionary) -> void:
 ## Which section a point in district-local metres belongs to, measured from the
 ## exact anchor. Without an anchor the district's origin is its home tile centre,
 ## which is the rule the authored corniche still uses.
+## The anchor, its home tile and whether there is one, from one place, so the
+## bucketing and the section key cannot disagree about where the district starts.
+func _anchor_of(district: Dictionary, size: float) -> Array:
+	var anchor := Vector2.ZERO
+	var have_anchor := false
+	if district.has("anchor_lonlat"):
+		var anchor_data: Dictionary = district["anchor_lonlat"]
+		if anchor_data.has("lon") and anchor_data.has("lat"):
+			anchor = Geo.lonlat_to_world(float(anchor_data["lon"]), float(anchor_data["lat"]))
+			have_anchor = true
+	var home := Vector2i(floori(anchor.x / size), floori(anchor.y / size)) if have_anchor else Vector2i.ZERO
+	return [anchor, home, have_anchor]
+
+
+## The section a builder was asked to build, keyed by the same rule that keys the
+## buildings belonging to it.
+##
+## Deriving it from roundi(offset / size) instead put a section and its buildings
+## on opposite sides of a tile boundary whenever the anchor sits on one. A 2 km
+## corridor block's anchor is exactly on a 1 km boundary by construction, and in
+## float32 the anchor 66559.9995 becomes 66560.0, so the builder's home tile came
+## out one to the east of the index's while the section key was still derived from
+## the offset: two of every four corridor sections looked up a bucket that was
+## never created, placed none of their buildings, and counted none of them as
+## outside. One rule, one key.
+func _section_key(district: Dictionary) -> Vector2i:
+	var size := section_size if section_size > 0.0 else 1024.0
+	var parts := _anchor_of(district, size)
+	return _bucket_of(section_offset, parts[0], parts[1], size, parts[2])
+
+
+## Which section a point in district-local metres belongs to, measured from the
+## exact anchor. Without an anchor the district's origin is its home tile centre,
+## which is the rule the authored corniche still uses.
 func _bucket_of(point: Vector2, anchor: Vector2, home: Vector2i, size: float, have_anchor: bool) -> Vector2i:
 	if not have_anchor:
 		return Vector2i(floori((point.x + size * 0.5) / size), floori((point.y + size * 0.5) / size))
@@ -205,14 +239,10 @@ func _buckets_for(district: Dictionary) -> Dictionary:
 	# the home tile centre. Bucketing from the tile centre put 1,819 of central
 	# Alexandria's 5,983 buildings into sections that were never asked for, so
 	# they were silently dropped.
-	var anchor := Vector2.ZERO
-	var have_anchor := false
-	if district.has("anchor_lonlat"):
-		var anchor_data: Dictionary = district["anchor_lonlat"]
-		if anchor_data.has("lon") and anchor_data.has("lat"):
-			anchor = Geo.lonlat_to_world(float(anchor_data["lon"]), float(anchor_data["lat"]))
-			have_anchor = true
-	var home := Vector2i(floori(anchor.x / size), floori(anchor.y / size)) if have_anchor else Vector2i.ZERO
+	var anchor_parts := _anchor_of(district, size)
+	var anchor: Vector2 = anchor_parts[0]
+	var home: Vector2i = anchor_parts[1]
+	var have_anchor: bool = anchor_parts[2]
 	var half := size * 0.5
 	var buckets: Dictionary = {}
 	var all_roads: Array = []

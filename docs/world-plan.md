@@ -434,7 +434,33 @@ steps, and every step is a script in `world/osm` or `world/districts`.
    `content` anchor. `EXCLUDE_TILES="tx,tz;tx,tz"` drops what a higher-priority
    district owns, for a hand-run district that overlaps a city.
 
-4. **Rebuild the index and check it.**
+4. **Join the areas with strips along the roads between them.** The corridor has
+   no centre to split around, so its extent comes from the map.
+   `world/osm/find_corridor.py` routes the shortest major-road path between each
+   pair of neighbouring areas - each area's three nearest, unioned, 200 pairs over
+   107 areas - and owns the tiles that path passes through, dilated by one tile.
+   A route starts on a major road on or beside the area's own ground, and two
+   areas have no such road at all (al_lewa_sobeih, bedouin_village), so their 8
+   pairs are reported unjoined rather than padded towards.
+
+   The corridor's own districts are 2 km blocks: almost nothing out there is a
+   building, and a 1 km tile buys detail nobody sees. Against the 6,000 tiles the
+   areas own, the strips are 24,284 tiles at 1 km and 7,369 blocks at 2 km, of
+   which 6,085 carry content. The districts are built with priority -1 so every
+   authored district keeps its ground and the corridor yields where they meet.
+
+   ```
+   python3 world/osm/find_corridor.py --pbf egypt-latest.osm.pbf \
+       --manifest world/osm/areas.json --out world/osm/corridor.json --block 2
+   python3 world/osm/build_corridor.py --pbf egypt-latest.osm.pbf
+   ```
+
+   `corridor.json` is committed: it is 7,369 block coordinates, small enough to
+   read, and it is the thing the run is checked against. `build_corridor.py`
+   splits the extract in batches and converts each block, and every split pass
+   prints kept against written.
+
+5. **Rebuild the index and check it.**
 
    ```
    python3 world/districts/build_index.py      # writes world/districts/index.json

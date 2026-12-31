@@ -42,7 +42,8 @@ Validation, all of which fails the build rather than the game:
   * a district's anchor must fall inside its own extent
   * no two districts of the same priority may claim the same tile
 """
-import json, math, os, sys
+import json, math, os, sys, time
+from concurrent.futures import ThreadPoolExecutor
 
 DISTRICT_DIR = os.environ.get("DISTRICT_DIR", "world/districts")
 INDEX = os.environ.get("INDEX_PATH", os.path.join(DISTRICT_DIR, "index.json"))
@@ -118,14 +119,45 @@ def main():
     problems = []
     spanning = []
     files = []
+    names = []
     for name in sorted(os.listdir(DISTRICT_DIR)):
         # index.json is the manifest and index_<area>.json are this script's own
         # output; scanning either back in parses generated output as districts.
         if not name.endswith(".json") or name == "index.json" or name.startswith("index_"):
             continue
-        with open(os.path.join(DISTRICT_DIR, name)) as handle:
-            peek = json.load(handle)
-        files.append((int(peek.get("priority", 0)), name, peek))
+        names.append(name)
+    # Reading twelve thousand districts is a wait, not a calculation: the whole
+    # scan is file IO, and on the volume this repo lives on it took longer than
+    # the rest of the build put together. Threads keep the order (map preserves
+    # it) and the parse is the same parse.
+    def peek_one(name):
+        # Only what the index is computed from. A district's geometry is most of
+        # its file, and holding twelve thousand of those to sort them by priority
+        # is what made this build run out of memory the first time the corridor
+        # doubled the count.
+        # The volume this repo lives on throws EIO on bulk reads and answers on
+        # the next attempt. A build that dies on a transient read is a build that
+        # has to be babysat; three attempts turn it back into a build.
+        for attempt in range(3):
+            try:
+                with open(os.path.join(DISTRICT_DIR, name)) as handle:
+                    data = json.load(handle)
+                break
+            except OSError:
+                if attempt == 2:
+                    raise
+                time.sleep(0.2)
+        return (int(data.get("priority", 0)), name, {
+            "id": data.get("id", name[:-5]),
+            "builder": data.get("builder"),
+            "anchor_lonlat": data.get("anchor_lonlat", {}),
+            "extent_m": data.get("extent_m", {}),
+            "size_m": data.get("size_m"),
+            "tiles": data.get("tiles"),
+            "priority": data.get("priority", 0),
+        })
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        files = list(pool.map(peek_one, names))
     # Highest priority first, so an authored district claims its tiles before a
     # generated one that happens to cover the same ground.
     files.sort(key=lambda item: (-item[0], item[1]))
