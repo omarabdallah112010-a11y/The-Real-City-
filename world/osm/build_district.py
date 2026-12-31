@@ -93,11 +93,10 @@ def coverage_tiles(world_centre_x, world_centre_z, width, depth):
     """Every tile the district's box touches, in the generator's own rule.
 
     The rule is owned by world/districts/build_index.py: the anchor picks the
-    home tile, and the box is centred on that tile's centre because that is
-    where the streamer places the district. It is duplicated here only so a
-    regenerated district file carries the same tiles the committed one does;
-    the generator validates these against its own computation and fails the
-    build if the two ever drift apart.
+    home tile, and the box is centred on the exact projected source-geometry
+    centre. It is duplicated here only so a regenerated district file carries
+    the same tiles the committed one does; the generator validates these
+    against its own computation and fails if the two ever drift apart.
     """
     home_x = math.floor(world_centre_x / 1024.0)
     home_z = math.floor(world_centre_z / 1024.0)
