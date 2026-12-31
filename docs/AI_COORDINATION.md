@@ -134,3 +134,13 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: stone/wall surfaces are still procedural; the pavement texture is 1k stretched over a 12 m wide strip, so it repeats about every 6 m and will need a larger tile or a second detail texture. Poly Haven has no separate licence file inside the download, so `SOURCE.md` is the licence record.
 - Next: stone/wall PBR set, then CC0 glTF models (buildings, car, palm) from Quaternius/ambientCG with per-pack licence files.
 - Coordination needed: none.
+
+### 2026-12-31 — Instinct — Street stage 1 and visual direction
+
+- Status: committed
+- Work: fixed the four defects in the asset-built street: the cyan bands (cause was ambient light sourced entirely from a saturated sky, not a UV or ORM bug), visible tiling on road and pavement, black palms, and flat facades. The street's asphalt is now a real CC0 PBR set, Poly Haven `asphalt_02`, CC0 1.0, with `SOURCE.md` in `assets/textures/asphalt_02` as the licence record.
+- Commit: 6197942
+- Checks: 14/14 checks pass in `scenes/district_test.tscn` including a new check that fails when the player is not visible in the rendered frame; cyan pixel count 1061 before, 0 after, measured by scanning the saved PNG; triangles 33,506 and 69 draw calls including the shadow pass, inside the 120k / 120 budget. Rendered on the software rasteriser only, no Android device.
+- Limitations: roofs blow out in the overview shot, buildings beyond ~40 m still read as boxes, the road grain still repeats subtly. Procedural primitives have hit their ceiling.
+- Next: stage 2, real CC0 assets with per-pack licence files, then lighting and atmosphere, then street-level detail, then moving people and traffic.
+- Coordination needed: the `main.gd` / `main.tscn` change that removes the 180x180 ground plate and instances WorldRoot is prepared and tested but NOT committed, waiting on Omar's explicit approval. NPC files under `scripts/npc` and `scenes/npc` are untouched.
