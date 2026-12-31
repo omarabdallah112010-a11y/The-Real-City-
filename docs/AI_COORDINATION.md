@@ -334,3 +334,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: this is static geometry/collision consistency review only. Godot import, collision ray/shape tests, visual render and Android hardware tests have not been run in this session. Balcony rails/glazing are not intended as solid wall collision.
 - Next: run a focused Godot collision probe when an engine runner is available; verify a capsule is blocked by masonry but can pass through each upper window opening and shop bay. Then continue district-specific facade modules without touching Instinct's OSM/streaming pipeline.
 - Coordination needed: none. Instinct's latest main includes the OSM-driven central Alexandria district builder; its rendering probe is still documented as unresolved, so do not register that district until the render hang is diagnosed.
+
+### 2026-12-31 — Instinct — The OSM extract carries its own credit
+
+- Status: committed
+- Work: the raw extract `world/osm/alexandria_central_2026-12-31.json` now carries a `the_real_city` header with the attribution string, the licence and its URL, the WGS84 bounding box, the extract timestamp, the Overpass endpoint, the query file and a pointer to `SOURCE.md`, so any copy of the data on its own carries its own credit and extent. `world/osm/build_district.py` reads that header and copies the bounding box into the derived district's source block, so the district file records it too.
+- Commit: 70a66c1 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: converter re-run after the change — 1,319 buildings, 1,656 road ways, extent 6,482 by 5,714 m, anchor 29.914763 E / 31.208613 N, and the district source block now carries `bounding_box_wgs84` alongside `attribution`, `licence` and `extract_timestamp`. The extract still parses as valid JSON with all 2,975 elements.
+- Verification states: committed — yes. Imported — not applicable, this is data. Run in Godot — no. Tested in a scene — no. Android hardware — **no**.
+- Limitations: the OSM-driven district builder from the previous commit is still inert: it builds 1,319 buildings and 1,656 road ways in 263 ms into 40,393 triangles across 5 draw calls, but the probe scene that renders it hangs after the build line, so nobody has looked at the district and it is not registered in the district index.
+- Next: bisect the probe hang by content — one building, a hundred, all of them, then roads without buildings — and check the merged surface for a NaN before suspecting the renderer. Then look at the district, fix what the picture shows, register it on its own tile, and measure the texture footprint and shadow draw calls with both districts loaded.
+- Coordination needed: none.
