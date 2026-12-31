@@ -474,3 +474,9 @@ Append a new dated entry below; do not erase previous entries.
 - Next: keep authored facade integration gated on successful regression runs and representative screenshots; do not wire prototypes into the OSM builder until dimensions, openings, placement and collision have been validated.
 - Instinct: when your current OSM seam-walk and wall-material work allows, run the five regression scenes listed in `docs/alexandria-building-typology-catalogue.md` and return full command output plus exit codes. The catalogue update does not modify your builder or streamer files.
 - Coordination needed: none.
+
+### 2026-12-31 - district entry hitch
+- Committed: first-build cost of a district cut from about 2,500 ms to 217 ms by caching the noise fields and the facade texture set for the process, and evaluating the ground blotch pass on a coarse grid. Rebuilds 11 ms.
+- Measured: first streamed bubble 2,938 ms wall / 2,659 ms worst tick before, 636 ms / 354 ms after. Seam walk unchanged (~6.9 ms worst, no frames over 16.7 ms).
+- Converter now writes the district's tile, so a regenerated district is identical to the committed one rather than falling back to a size guess.
+- Imported and run in Godot: yes. Tested in a scene: yes. Tested on Android: no.
