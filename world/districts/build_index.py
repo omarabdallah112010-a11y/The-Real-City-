@@ -9,17 +9,26 @@ A district declares:
   anchor_lonlat and extent_m, from which its tile coverage is computed here
   tiles        optional; computed from the anchor and extent and written back if absent
 
+A district may span more than one tile. It is still authored once, as one file,
+but it is built a tile at a time: the index records which tiles it covers and
+where each of those tiles sits relative to the district's own origin, so the
+streamer can build, keep and free one section per tile exactly as it does for a
+single-tile district. A district that covered six tiles and built as one node
+would put the whole city into the frame the first time any part of it was
+needed, which is the hitch this project already spent a session removing.
+
+The district's local origin is the centre of its home tile, which is where the
+streamer places it today. Section offsets are therefore whole tiles.
+
 Validation, all of which fails the build rather than the game:
   * a district must name a builder from BUILDERS
   * a district's anchor must fall inside its own extent
   * no two districts may claim the same tile
-  * a district spanning more than one tile is refused for now, because the
-    streamer still builds one district per tile
 """
 import json, math, os, sys
 
-DISTRICT_DIR = "world/districts"
-INDEX = os.path.join(DISTRICT_DIR, "index.json")
+DISTRICT_DIR = os.environ.get("DISTRICT_DIR", "world/districts")
+INDEX = os.environ.get("INDEX_PATH", os.path.join(DISTRICT_DIR, "index.json"))
 TILE = 1024.0
 EARTH_RADIUS_M = 6378137.0
 DEG_TO_RAD = 0.017453292519943295
@@ -34,23 +43,45 @@ def world_of(lon, lat):
     return ((lon - ORIGIN_LON) * M_PER_DEG_LON, -(lat - ORIGIN_LAT) * M_PER_DEG_LAT)
 
 
-def tiles_for(anchor, extent):
-    """The tile a district occupies.
+def coverage(anchor, extent):
+    """Every tile the district's box touches, plus its home tile and origin.
 
-    A district is built in its own tile's local frame and placed there by the
-    streamer, so it occupies exactly the tile its anchor falls in. `tiles` is a
-    list rather than a single value because a district larger than a tile is a
-    thing that will exist; the streamer does not support it yet and the check in
-    main() says so rather than half-building it.
+    The anchor decides which tile is the district's home; the box is centred on
+    that tile's centre, because that is where the streamer places the district
+    and therefore where its local origin already is. Centring the box on the
+    anchor's own world position instead would report four tiles for a district
+    whose geometry sits inside one, and the streamer would build sections that
+    contain nothing.
+
+    A box edge sitting exactly on a tile boundary must not claim the tile beyond
+    it, hence the epsilon: without it a 1024 m district reports two tiles along
+    each axis it fills exactly.
     """
     x, z = world_of(float(anchor["lon"]), float(anchor["lat"]))
-    return [[math.floor(x / TILE), math.floor(z / TILE)]], (x, z)
+    width = float(extent.get("x", TILE))
+    depth = float(extent.get("z", TILE))
+    home = (math.floor(x / TILE), math.floor(z / TILE))
+    origin = ((home[0] + 0.5) * TILE, (home[1] + 0.5) * TILE)
+    eps = 1e-6
+    tx0 = math.floor((origin[0] - width * 0.5) / TILE)
+    tx1 = math.floor((origin[0] + width * 0.5 - eps) / TILE)
+    tz0 = math.floor((origin[1] - depth * 0.5) / TILE)
+    tz1 = math.floor((origin[1] + depth * 0.5 - eps) / TILE)
+    tiles = [[tx, tz] for tz in range(tz0, tz1 + 1) for tx in range(tx0, tx1 + 1)]
+    sections = []
+    for tile in tiles:
+        centre_x = (tile[0] + 0.5) * TILE
+        centre_z = (tile[1] + 0.5) * TILE
+        sections.append({"tile": tile,
+                         "offset_m": [centre_x - origin[0], centre_z - origin[1]]})
+    return tiles, list(home), origin, sections
 
 
 def main():
     entries = []
     claimed = {}
     problems = []
+    spanning = []
     for name in sorted(os.listdir(DISTRICT_DIR)):
         if not name.endswith(".json") or name == "index.json":
             continue
@@ -68,39 +99,46 @@ def main():
         extent = data.get("extent_m", {})
         if not extent and "size_m" in data:
             extent = {"x": float(data["size_m"]), "z": float(data["size_m"])}
-        tiles, centre = tiles_for(anchor, extent)
+        tiles, home, origin, sections = coverage(anchor, extent)
         stored = data.get("tiles")
         if stored is not None and [[int(t[0]), int(t[1])] for t in stored] != tiles:
             problems.append("%s: stored tiles %s do not match the tiles computed from its anchor %s; tiles are computed, not authored" % (
                 district_id, stored, tiles))
-            continue
-        width = float(extent.get("x", TILE))
-        depth = float(extent.get("z", TILE))
-        if width > TILE or depth > TILE:
-            problems.append("%s: extent %.0f x %.0f m does not fit the %.0f m tile it is anchored to; the streamer builds one district per tile" % (
-                district_id, width, depth, TILE))
             continue
         for tile in tiles:
             key = (tile[0], tile[1])
             if key in claimed:
                 problems.append("%s: tile %s already claimed by %s" % (district_id, key, claimed[key]))
             claimed[key] = district_id
-        entries.append({"id": district_id, "tiles": tiles, "builder": builder,
-                        "file": "res://" + path.replace(os.sep, "/")})
+        if len(tiles) > 1:
+            spanning.append((district_id, len(tiles)))
+        entries.append({
+            "id": district_id,
+            "builder": builder,
+            "file": "res://" + os.path.relpath(path, os.getcwd()).replace(os.sep, "/"),
+            "origin_m": [origin[0], origin[1]],
+            "extent_m": {"x": float(extent.get("x", TILE)), "z": float(extent.get("z", TILE))},
+            "home_tile": home,
+            "tiles": tiles,
+            "sections": sections,
+        })
     if problems:
         for problem in problems:
             print("[index] ERROR %s" % problem)
         sys.exit(1)
     index = {
-        "format": "the-real-city/districts/2",
-        "note": "Generated by world/districts/build_index.py from the district files. Do not edit by hand. A district is added by adding a file.",
+        "format": "the-real-city/districts/3",
+        "note": "Generated by world/districts/build_index.py from the district files. Do not edit by hand. A district is added by adding a file. A district may cover several tiles; it is built one section per tile.",
         "districts": entries,
     }
     json.dump(index, open(INDEX, "w"), indent=2, ensure_ascii=False)
     open(INDEX, "a").write("\n")
     print("[index] wrote %d districts: %s" % (len(entries), ", ".join(e["id"] for e in entries)))
     for entry in entries:
-        print("[index]   %-22s builder=%-9s tiles=%s" % (entry["id"], entry["builder"], entry["tiles"]))
+        print("[index]   %-22s builder=%-9s tiles=%d home=%s" % (
+            entry["id"], entry["builder"], len(entry["tiles"]), entry["home_tile"]))
+    for district_id, count in spanning:
+        print("[index] %s spans %d tiles and is built one section per tile" % (district_id, count))
 
 
 if __name__ == "__main__":

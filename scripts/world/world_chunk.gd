@@ -357,7 +357,11 @@ func _district_flatten() -> float:
 	if districts == null or districts.by_tile.is_empty():
 		return 0.0
 	var best := 0.0
-	for district_coords in districts.by_tile.keys():
+	# Every tile a district covers, not only the tile it is built from: a district
+	# spanning several tiles needs the ground flattened around all of them or the
+	# procedural terrain steps up through its outer sections.
+	var district_tiles: Array = districts.covered_tiles() if districts.has_method("covered_tiles") else districts.by_tile.keys()
+	for district_coords in district_tiles:
 		var distance: int = maxi(absi(district_coords.x - coords.x), absi(district_coords.y - coords.y))
 		if distance == 0:
 			return 1.0

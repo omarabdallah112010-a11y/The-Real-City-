@@ -1,0 +1,132 @@
+extends SceneTree
+
+## Headless checks for the district index and the registry that reads it.
+##
+##   godot --headless --path . -s res://scripts/district/registry_test.gd
+##
+## What it is for: a district may cover several tiles, and the streamer has to
+## build one section per tile. If the registry hands out the whole district for
+## every covered tile, the same geometry is built once per tile: duplicated draw
+## calls nobody notices until a big district lands. So the checks here are about
+## which tile resolves to what, not about how many districts were read.
+
+const Registry := preload("res://scripts/district/district_registry.gd")
+
+const FIXTURE_INDEX := "user://fixture_index.json"
+const FIXTURE_DISTRICT := "user://fixture_district.json"
+const LEGACY_INDEX := "user://legacy_index.json"
+const TILE := 1024.0
+
+var checks := 0
+var failures: PackedStringArray = PackedStringArray()
+
+
+func _init() -> void:
+	_check_real_index()
+	_check_multi_tile_fixture()
+	_check_format_two_still_loads()
+	print("[registry] %d checks, %d failures" % [checks, failures.size()])
+	for failure in failures:
+		print("[registry] FAIL %s" % failure)
+	print("[registry] %s" % ("PASS" if failures.is_empty() else "FAIL"))
+	quit(0 if failures.is_empty() else 1)
+
+
+func _ok(condition: bool, label: String) -> void:
+	checks += 1
+	if condition:
+		print("[registry] ok   %s" % label)
+	else:
+		failures.append(label)
+
+
+func _check_real_index() -> void:
+	var registry = Registry.new()
+	_ok(registry.load_all(), "the committed index loads")
+	_ok(registry.load_errors.is_empty(), "the committed index loads without errors: %s" % str(registry.load_errors))
+	_ok(registry.ids().size() == 2, "two districts are indexed")
+	_ok(registry.section_count() == 2, "each single-tile district contributes one section")
+	_ok(registry.multi_tile_ids().is_empty(), "neither committed district spans more than one tile")
+	for coords in registry.by_tile.keys():
+		var section: Dictionary = registry.section_for(coords)
+		_ok(not section.is_empty(), "the home tile %s resolves to a section" % str(coords))
+		if not section.is_empty():
+			_ok(section["offset_m"] == Vector2.ZERO, "home section %s sits at the district origin" % str(coords))
+			_ok(registry.tiles_of(String(section["id"])).size() == 1, "district %s covers one tile" % String(section["id"]))
+
+
+func _check_multi_tile_fixture() -> void:
+	# A district 2048 m on a side, anchored inside one tile: it covers 2x2 tiles.
+	var home := Vector2i(-87, -479)
+	var district := {
+		"id": "fixture_wide",
+		"builder": "corniche",
+		"anchor_lonlat": {"lon": 29.9, "lat": 31.2},
+		"extent_m": {"x": TILE * 2.0, "z": TILE * 2.0},
+	}
+	_write_json(FIXTURE_DISTRICT, district)
+	var origin := Vector2((float(home.x) + 0.5) * TILE, (float(home.y) + 0.5) * TILE)
+	var tiles: Array = []
+	var sections: Array = []
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			var tile := [home.x + dx, home.y + dz]
+			var centre := Vector2((float(tile[0]) + 0.5) * TILE, (float(tile[1]) + 0.5) * TILE)
+			tiles.append(tile)
+			sections.append({"tile": tile, "offset_m": [centre.x - origin.x, centre.y - origin.y]})
+	_write_json(FIXTURE_INDEX, {
+		"format": "the-real-city/districts/3",
+		"districts": [{
+			"id": "fixture_wide",
+			"builder": "corniche",
+			"file": FIXTURE_DISTRICT,
+			"origin_m": [origin.x, origin.y],
+			"extent_m": {"x": TILE * 2.0, "z": TILE * 2.0},
+			"home_tile": [home.x, home.y],
+			"tiles": tiles,
+			"sections": sections,
+		}],
+	})
+	var registry = Registry.new()
+	_ok(registry.load_all(FIXTURE_INDEX), "a multi-tile index loads")
+	_ok(registry.section_count() == 9, "the 2x2 district contributes nine tile sections, got %d" % registry.section_count())
+	_ok(registry.multi_tile_ids().size() == 1, "the fixture reports itself as spanning tiles")
+	_ok(registry.has_tile(home), "the home tile is still the tile the chunk builds")
+	# The other eight tiles must resolve to a section, and must not be home tiles:
+	# if they were, the streamer would build the whole district once per tile.
+	var wrong := 0
+	var missing := 0
+	for tile in tiles:
+		var coords := Vector2i(int(tile[0]), int(tile[1]))
+		if not registry.has_section(coords):
+			missing += 1
+		if coords != home and registry.has_tile(coords):
+			wrong += 1
+	_ok(missing == 0, "every covered tile resolves to a section (%d missing)" % missing)
+	_ok(wrong == 0, "only the home tile builds the district (%d neighbours would duplicate it)" % wrong)
+	var far: Dictionary = registry.section_for(Vector2i(home.x + 1, home.y))
+	_ok(far["offset_m"] == Vector2(TILE, 0.0), "a neighbour section carries its tile offset, got %s" % str(far.get("offset_m", "none")))
+	_ok(String(far["id"]) == "fixture_wide", "a neighbour section names its district")
+	_ok(registry.tiles_of("fixture_wide").size() == 9, "tiles_of reports all nine tiles")
+
+
+func _check_format_two_still_loads() -> void:
+	_write_json(LEGACY_INDEX, {
+		"format": "the-real-city/districts/2",
+		"districts": [{
+			"id": "fixture_wide",
+			"builder": "corniche",
+			"file": FIXTURE_DISTRICT,
+			"tiles": [[-87, -479]],
+		}],
+	})
+	var registry = Registry.new()
+	_ok(registry.load_all(LEGACY_INDEX), "a format 2 index still loads")
+	_ok(registry.section_count() == 1, "a format 2 entry is one section")
+	_ok(registry.has_section(Vector2i(-87, -479)), "its only tile resolves")
+
+
+func _write_json(path: String, data: Dictionary) -> void:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(data, "  "))
+	file.close()
