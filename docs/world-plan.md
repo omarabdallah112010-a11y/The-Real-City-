@@ -32,10 +32,12 @@ bubble bigger.
 ## 2. Coordinate system
 
 * One world unit = one metre. `+X` east, `-Z` north, `+Y` up.
-* Local equirectangular projection centred on 30.8°E, 26.8°N
-  (`scripts/world/geo_project.gd`). Error against true geodesic distance stays
-  under 1% across Egypt, which is invisible at this scale; it is documented so
-  nobody later mistakes it for a real projection.
+* Legacy local equirectangular projection centred on 30.8°E, 26.8°N
+  (`scripts/world/geo_project.gd`). At Alexandria (~31.2°N), its fixed
+  longitude scale makes east-west distances about 4.35% too long. Strict 1:1
+  Alexandria distance accuracy is **not yet achieved**. The required migration
+  and acceptance tests are in
+  `docs/geographic-scale-and-continuity-contract.md`.
 * Egypt's landmass as data: `world/data/egypt_outline.json`, 2 rings
   (mainland + Sinai, exactly as the source splits them at the Suez Canal),
   465 points, bounding box 1,212 km × 1,077 km, area 1,004,026 km² against the
