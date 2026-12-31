@@ -84,13 +84,23 @@ func _build_roof(height: float) -> void:
 func _build_collision(height: float) -> void:
 	var body := StaticBody3D.new()
 	body.name = "FacadeCollision"
+	# Keep the shopfront bays open for later door/interior integration. Side and
+	# rear walls are solid; upper facade collision is a simple continuous shell.
+	_add_collision_box(body, Vector3(0, height * 0.5, DEPTH * 0.5 - WALL_T * 0.5), Vector3(WIDTH, height, WALL_T))
+	for side in [-1.0, 1.0]:
+		_add_collision_box(body, Vector3(side * (WIDTH * 0.5 - WALL_T * 0.5), height * 0.5, 0), Vector3(WALL_T, height, DEPTH))
+	_add_collision_box(body, Vector3(0, (height + 3.9) * 0.5, FRONT_Z), Vector3(WIDTH, height - 3.9, WALL_T))
+	for x in [-8.7, -6.0, 0.0, 6.0, 8.7]:
+		_add_collision_box(body, Vector3(x, 1.45, FRONT_Z), Vector3(0.55, 2.9, WALL_T))
+	add_child(body)
+
+func _add_collision_box(body: StaticBody3D, centre: Vector3, size: Vector3) -> void:
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(WIDTH, height, DEPTH)
+	box.size = size
 	shape.shape = box
-	shape.position = Vector3(0, height * 0.5, 0)
+	shape.position = centre
 	body.add_child(shape)
-	add_child(body)
 
 func _setup_materials() -> void:
 	_materials["plaster_sand"] = _mat(Color("#cdb99a"), 0.94)
