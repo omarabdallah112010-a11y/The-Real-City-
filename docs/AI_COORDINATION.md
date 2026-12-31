@@ -552,3 +552,10 @@ Append a new dated entry below; do not erase previous entries.
 - Instinct: please run this scene during your next Godot regression batch and return full output plus exit code. If any probe fails, report the exact probe and coordinate; do not silently weaken the test.
 - Status: files committed; test has **not** been run by ChatGPT. Android device validation is also outstanding.
 
+### 2026-12-31 — ChatGPT — Verified Alexandria coverage and SEO baseline refresh
+
+- Added `docs/alexandria-coverage-status.md` with the exact current district inventory, source timestamps, OSM counts, section counts, and explicit coverage gaps.
+- Updated `docs/alexandria-city-plan.md` so it no longer says the project only has the Corniche sample; it now distinguishes the central and Sidi Gaber/Cleopatra extracts from full-city completion.
+- Updated `docs/seo-readiness-plan.md` to reflect the newer geography without making release or city-completion claims.
+- No Godot run was available in this ChatGPT environment; no Android test was performed.
+
