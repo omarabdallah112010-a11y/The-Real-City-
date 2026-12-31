@@ -649,3 +649,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: the ground texture is per-section noise, uniform enough not to read as a seam but not one continuous surface. The densest tile builds in 90 ms, so entering it will hitch once.
 - Next: Cairo, as the same script pointed at a different centre.
 - Coordination needed: none.
+
+### 2026-12-31 — Instinct — Cairo, a seam check that can see a missing tile, and one ground surface
+
+- Status: committed
+- Work: Cairo loads the same way Alexandria does — 148 one-kilometre tiles, 34,628 buildings, 37,286 road ways — so both cities together are 253 districts, 257 sections, 53,040 buildings and 1,361,928 triangles, with the index loading in 25 ms. Nothing in the pipeline was sized for one city: split, convert, index and load all scale with tiles, and the per-tile ceiling holds for Cairo too. Stale declarations are gone: alexandria_central declared 5,983 buildings and built none across the tiles the city leaves it, so it is out of the index and kept as a reference file; Sidi Gaber is regenerated so its declaration matches what it builds; the corniche stays superseded with its priority note. The seam check was rebuilt to take its boundary list from `world/osm/areas.json`, the manifest written when an area is split, rather than from the districts being checked — so a tile that fails to generate now fails the check instead of deleting its boundaries from it — and it catches roads that stop short of a boundary. The ground is one surface across tiles: its texture is mapped from world position rather than per plate, because 1024 m does not divide by the 60 m repeat and per-plate UVs put a phase jump at every boundary.
+- Commit: (local; lands upstream under a new SHA when the patch is applied)
+- Checks: index 24.95 ms for 257 sections, 0.099 ms per district. Seam check: 436 boundaries, 6,789 boundary endpoints, 6,789 paired, and it fails when a tile is missing or an endpoint stops short. Registry 1,040 checks, section streaming 25, collision 27, all passing. Cairo's densest tile is below Alexandria's 3,137 shapes and 32,938 triangles, so the ceiling holds.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes. Android hardware — **no**.
+- Limitations: `test_seam.py` exits 1 on one real case — a closed footway loop clipped into pieces loses its closedness, so one piece ends 0.79 m inside a boundary and the check cannot distinguish it from a road stopping in the middle of nowhere. The fix is to carry the closed flag through the splitter. The densest tile builds in 90 ms, so entering it hitches once, and at Cairo's density the question of whether a dense tile should be one section or several becomes real.
+- Next: carry the closed flag through the splitter, then the remaining Egyptian cities.
+- Coordination needed: none.
