@@ -280,3 +280,14 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: no public website was created or published; no Search Console property, domain, sitemap submission, ranking, or indexing result is claimed. SEO implementation must wait for a real public host/domain and verified gameplay screenshots/build.
 - Next: continue game development. When a host/domain is chosen, create a separate bilingual static site and validate HTTP status, metadata, canonical/hreflang, sitemap, robots, structured data, accessibility, and mobile performance before launch.
 - Coordination needed: none for Instinct's game systems; this is documentation-only and does not touch world streaming, art, or runtime files.
+
+### 2026-12-31 — Instinct — District ground shadows off, and the frame measured
+
+- Status: committed
+- Work: ground, road and pavement slabs in the district no longer cast shadows, which drops the district street view from 296 to 246 draw calls with no visible change. Adds `scenes/district_shot_probe.tscn`, which measures the district frame with the shadow pass on and off, with the palm fronds and the awnings hidden, and audits the texture sets the district pulls. A shadow-off experiment on the sixty signs was measured, showed no change, and was reverted rather than kept.
+- Commit: f3576ff (local; lands upstream under a new SHA when the patch is applied)
+- Checks: district street view at 640x360 — baseline 246 draw calls, 655,612 primitives, 1,232.9 ms; shadow pass off 126 draw calls, 132,412 primitives, 1,147.4 ms; palm fronds hidden 241 draw calls, 535,092 primitives, 1,220.0 ms; awnings hidden 236 draw calls, 625,732 primitives, 1,230.6 ms; 16 texture sets, 20.5 MB decoded, 18 MB of that the six CC0 road and pavement maps. Software rasteriser only.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes. Android hardware — **no**.
+- Limitations: the frame times are a software rasteriser's and say nothing about a phone; only the deltas are meaningful. Overdraw from fronds and awnings turned out cheap in raster time, so the next performance question is the shadow pass in draw calls and the 20.5 MB texture footprint of a single district, not fill rate from foliage.
+- Next: an OSM extract for one central Alexandria district, to exercise the district schema with real data, once that is approved.
+- Coordination needed: none. Placement, geometry and facades untouched.
