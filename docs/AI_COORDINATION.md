@@ -631,3 +631,10 @@ Append a new dated entry below; do not erase previous entries.
 - It went red when the real 6 km district arrived, not with the anchor work. The walk leaves the corniche tile and crosses into central's sections, which now hold 476 and 488 buildings each where a generated tile used to hold none.
 - Every seam number quoted in earlier entries — the 6.90 ms median, the 7.29 ms p99, "zero frames over budget" — describes a world that no longer exists. Those numbers were true when they were measured and they are not true now. A log that keeps quoting them is worse than one with no numbers, because people believe it.
 - Open, not guessed at: whether the walk fails because the world got heavier and the streaming can no longer hold the budget, or because it now traverses a district it was never designed to traverse and is measuring something new. Those are different problems with different fixes.
+
+### 2026-12-31 - district sections were rebuilt every frame
+- Found: every resident district section was rebuilt four times a frame, from the day districts became real. The chunk carries a `lod` field, the district build forces it to DETAIL, and the streamer's distance comparison kept deciding the same section should be COARSE. 960 rebuilds in 240 frames standing still, 51 ms of streamer time per frame.
+- Fixed: district sections are skipped by the LOD queue and the building LOD pass, and at most one district section is built per frame so the entry cost is one section rather than four.
+- Measured after: standing still inside the real district 6.89 ms median CPU frame, streamer 0.03 ms, 0 rebuilds; seam walk median 6.90, p99 7.32, worst 25.5, PASS.
+- Guarded: district_rebuild_test.tscn asserts zero rebuilds over 240 frames standing still, walking, and after, because a frame-time assertion would have gone green if the rebuilds had merely been cheap.
+- Lesson for whoever writes the next test: this was live for hours and only surfaced when a distribution check ran on a world ten times larger. Every seam number in the log before today describes a world with one small district.
