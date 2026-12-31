@@ -662,3 +662,5 @@ Append a new dated entry below; do not erase previous entries.
 - Coordination needed: none.
 
 Sidi Gaber now builds exactly the 1,002 buildings it declares, which makes it the last district in the index whose numbers reconcile. The seam check is green across both cities - 436 tile boundaries, 6,789 road crossings, all paired - so a new seam failure is a new failure. A 5,000-district index was measured at 479 ms and 1.4 MB, which puts the point where the index should split per region at roughly 2,000 to 3,000 districts.
+
+Egypt now loads as ten cities of one-kilometre tiles: 1,285 districts, 94,262 buildings and 2.66 million triangles, built from one pass over the map. The seam check runs across all ten - 2,217 tile boundaries, 18,820 road crossings, every one paired - and a district that cannot fit its own tile is clipped to it rather than left out of the world.
