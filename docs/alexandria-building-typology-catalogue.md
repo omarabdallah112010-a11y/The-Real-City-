@@ -8,6 +8,7 @@ This catalogue records the authored facade families currently available as stand
 | Heritage mixed-use | `AlexandriaHeritageFacade` | Selected older central streets around Mansheya, Attarin, Anfoushi and Bahary | Narrow shopfront, timber shutters, stone trim, irregular older-street rhythm |
 | Coastal villa | `AlexandriaCoastalVilla` | Lower-rise coastal residential parcels in Agami / Bitash and selected villa pockets | Two floors, large windows, central entry, balconies and pergola |
 | Contemporary apartment | `AlexandriaModernApartment` | Selected newer mid-rise residential blocks around Smouha / Roushdy | Six floors, central vehicle portal, glazed bays, alternating balconies, solar collectors |
+| Everyday walk-up | `AlexandriaEverydayWalkup` | Dense mixed-income residential side streets, including selected Sidi Bishr / Miami corridors | Four floors, one shopfront, separate residential entry, two upper window bays, alternating balconies / AC units |
 
 ## Placement policy
 - These are reusable authored families, not address-accurate scans or a substitute for OSM footprints.
