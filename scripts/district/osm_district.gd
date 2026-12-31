@@ -69,6 +69,18 @@ var _tools: Dictionary = {}
 var _tool_material: Dictionary = {}
 var _chunk_slot: Dictionary = {}
 var _built_per_material: Dictionary = {}
+# A section is built in steps so a frame never pays for a whole one. A village
+# block in the corridor is 800 buildings and 5,600 road pieces: 250 ms in one
+# frame on this machine, and the first time a player drove out of a city the
+# whole column cost 1,314 ms. The loops below are the same loops; they carry a
+# cursor and a deadline and stop when the budget runs out.
+var _setup_usec := 0
+var _phase := 0                  ## 0 not started, 1 roads, 2 buildings, 3 done
+var _road_i := 0
+var _building_i := 0
+var _deadline_usec := 0          ## 0 means no budget
+var _section_roads: Array = []
+var _section_buildings: Array = []
 ## One merged surface per material can carry 60,000 vertices; splitting it into
 ## chunks keeps each submitted mesh small. This is also the test for the render
 ## hang recorded at the top of the file.
@@ -144,10 +156,26 @@ func _in_section(point: Vector2) -> bool:
 		and point.y >= section_offset.y - half and point.y < section_offset.y + half
 
 
-func build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = null) -> void:
+## Build the whole section in one call. Every caller that does not care about
+## frames - the tests, the probes, the authored districts - keeps this path, and
+## it is the same code the streamer runs when it has a budget to respect.
+func build(district: Dictionary, p_ground_y: float = 0.0, font: Font = null) -> void:
+	begin_build(district, p_ground_y, font)
+	while not step_build(0):
+		pass
+
+
+## Prepare a section: materials, ground and the buckets its pieces come from.
+## Separated from the loops so a caller can start one section and finish it over
+## several frames without paying for the setup twice.
+func begin_build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = null) -> void:
 	_data = district
 	ground_y = p_ground_y
 	position.y = ground_y
+	_phase = 1
+	_road_i = 0
+	_building_i = 0
+	_deadline_usec = 0
 	var t0 := Time.get_ticks_usec()
 	_setup_materials()
 	var t1 := Time.get_ticks_usec()
@@ -158,20 +186,54 @@ func build(district: Dictionary, p_ground_y: float = 0.0, _font: Font = null) ->
 	if section_enabled:
 		var key := _section_key(district)
 		var bucket: Dictionary = buckets.get(key, {})
-		_build_roads(bucket.get("roads", []))
-		_build_buildings(bucket.get("buildings", []))
+		_section_roads = bucket.get("roads", [])
+		_section_buildings = bucket.get("buildings", [])
 	else:
-		_build_roads(buckets.get("all_roads", []))
-		_build_buildings(district.get("buildings", []))
-	var t4 := Time.get_ticks_usec()
-	_commit()
+		_section_roads = buckets.get("all_roads", [])
+		_section_buildings = district.get("buildings", [])
+	_setup_usec = t3 - t0
 	if OS.has_environment("OSM_TIMING"):
-		print("[osm] materials=%.0f ground=%.0f buckets=%.0f geometry=%.0f commit=%.0f ms (buildings=%d)" % [
-			float(t1 - t0) / 1000.0, float(t2 - t1) / 1000.0, float(t3 - t2) / 1000.0,
-			float(t4 - t3) / 1000.0, float(Time.get_ticks_usec() - t4) / 1000.0, building_count])
+		print("[osm] materials=%.0f ground=%.0f buckets=%.0f ms" % [
+			float(t1 - t0) / 1000.0, float(t2 - t1) / 1000.0, float(t3 - t2) / 1000.0])
 
 
-## Bucket every footprint by the tile its centroid falls in, and every road
+## Continue a section's build until it is done or the budget runs out. Returns
+## true when the section is complete and committed. A budget of 0 means "no
+## budget": finish it in this call.
+func step_build(budget_usec: int) -> bool:
+	if _phase == 0:
+		return false
+	if _phase == 3:
+		# Already committed. Committing a SurfaceTool twice returns a null mesh,
+		# and asking a null mesh for its surface count is an engine error, so a
+		# second step on a finished section must be a no-op.
+		return true
+	var started := Time.get_ticks_usec()
+	_deadline_usec = started + budget_usec if budget_usec > 0 else 0
+	if _phase == 1:
+		_road_i = _build_roads(_section_roads, _road_i)
+		if _road_i < _section_roads.size():
+			return false
+		_phase = 2
+	if _phase == 2:
+		_building_i = _build_buildings(_section_buildings, _building_i)
+		if _building_i < _section_buildings.size():
+			return false
+		_phase = 3
+	_commit()
+	var spent := Time.get_ticks_usec() - started
+	if OS.has_environment("OSM_TIMING"):
+		print("[osm] geometry=%.0f ms (buildings=%d, roads=%d, section %s)" % [
+			float(spent) / 1000.0, building_count, road_count, str(section_offset)])
+	_phase = 3
+	return true
+
+
+func _out_of_budget() -> bool:
+	return _deadline_usec > 0 and Time.get_ticks_usec() >= _deadline_usec
+
+
+## Bucket every footprint by the tile its centroid falls in## Bucket every footprint by the tile its centroid falls in, and every road
 ## segment by the tile its midpoint falls in. The tile grid here is the
 ## district's own: its origin is the centre of its home tile, so local metres
 ## map to a tile index by adding half a tile and dividing.
@@ -400,9 +462,15 @@ func _build_ground() -> void:
 ## A ribbon of quads along each centreline, width from the road class. Segments
 ## are joined square rather than mitred: at this scale it reads, and a proper
 ## join belongs with the real road builder.
-func _build_roads(segments: Array) -> void:
+func _build_roads(segments: Array, start: int = 0) -> int:
 	var tool := _tool("road")
+	var cursor := start - 1
 	for segment in segments:
+		cursor += 1
+		if cursor < start:
+			continue
+		if _out_of_budget():
+			return cursor
 		var a: Vector2 = segment.get("a", Vector2.ZERO)
 		var b: Vector2 = segment.get("b", Vector2.ZERO)
 		var width := float(ROAD_WIDTH.get(String(segment.get("class", "residential")), 6.0))
@@ -434,13 +502,20 @@ func _build_roads(segments: Array) -> void:
 		triangle_count += 2
 		if road_count % ROADS_PER_CHUNK == 0:
 			_advance("road")
+	return segments.size()
 
 
 ## One extruded prism per footprint: floor from the polygon, walls as quads, roof
 ## as the same polygon at height.
-func _build_buildings(buildings: Array) -> void:
+func _build_buildings(buildings: Array, start: int = 0) -> int:
 	var keys := ["wall_a", "wall_b", "wall_c"]
+	var cursor := start - 1
 	for building in buildings:
+		cursor += 1
+		if cursor < start:
+			continue
+		if _out_of_budget():
+			return cursor
 		var outline: Array = building.get("outline", [])
 		if outline.size() < 3:
 			continue
@@ -510,6 +585,7 @@ func _build_buildings(buildings: Array) -> void:
 			triangle_count += 2
 		triangle_count += indices.size() / 3
 		building_count += 1
+	return buildings.size()
 
 
 ## One static body per section, holding one shape per footprint or per convex
@@ -568,7 +644,7 @@ func _commit() -> void:
 	for key in _tools.keys():
 		var tool: SurfaceTool = _tools[key]
 		var mesh: ArrayMesh = tool.commit()
-		if mesh.get_surface_count() == 0:
+		if mesh == null or mesh.get_surface_count() == 0:
 			continue
 		mesh.surface_set_material(0, _materials[String(_tool_material[key])])
 		var node := MeshInstance3D.new()

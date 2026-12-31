@@ -43,6 +43,11 @@ var off_land_tiles_seen: int = 0
 var peak_loaded: int = 0
 var last_tick_usec: int = 0
 var max_tick_usec: int = 0
+## How much of a district section one frame may build. A corridor block that
+## swallowed a village is 250 ms built whole; at this budget it arrives over a
+## handful of frames instead, and the section is not attached until it is whole.
+const DISTRICT_STEP_USEC := 6000
+var _incomplete: Array = []
 var total_build_usec: int = 0
 var last_lod_counts := {0: 0, 1: 0, 2: 0}
 
@@ -158,6 +163,26 @@ func _process_queues() -> void:
 		# section and lets the budget spread the rest.
 		if districts != null and districts.has_section(coords):
 			break
+	# Sections that were too big for one frame finish here, a budgeted slice at a
+	# time. The load is counted when the section is whole, not when it starts.
+	if not _incomplete.is_empty():
+		var step_budget := DISTRICT_STEP_USEC
+		var still: Array = []
+		for coords in _incomplete:
+			var chunk = chunks.get(coords)
+			if chunk == null:
+				continue
+			if step_budget <= 0:
+				still.append(coords)
+				continue
+			var t0 := Time.get_ticks_usec()
+			var done: bool = chunk.step_district(step_budget)
+			step_budget -= Time.get_ticks_usec() - t0
+			if done:
+				loads_total += 1
+			else:
+				still.append(coords)
+		_incomplete = still
 
 
 func _build_chunk(coords: Vector2i, count_as_load: bool = true) -> void:
@@ -167,16 +192,20 @@ func _build_chunk(coords: Vector2i, count_as_load: bool = true) -> void:
 	var region: Dictionary = regions.region_for_world(tile_center(coords)) if regions != null else {}
 	var level := _lod_for_distance(player.global_position.distance_to(tile_center(coords)), -1)
 	chunk.districts = districts
+	chunk.district_step_usec = DISTRICT_STEP_USEC
 	chunk.build(coords, world_seed, region, level)
 	add_child(chunk)
 	chunks[coords] = chunk
-	if count_as_load:
+	if chunk.pending_district:
+		_incomplete.append(coords)
+	elif count_as_load:
 		loads_total += 1
 	total_build_usec += chunk.build_usec
 	peak_loaded = maxi(peak_loaded, chunks.size())
 
 
 func _free_chunk(coords: Vector2i, count_as_unload: bool = true) -> void:
+	_incomplete.erase(coords)
 	var chunk = chunks.get(coords)
 	if chunk == null:
 		return

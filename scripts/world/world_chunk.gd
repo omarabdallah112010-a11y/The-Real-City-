@@ -41,6 +41,42 @@ var building_lod: int = -1
 var triangle_count: int = 0
 var building_count: int = 0
 var build_usec: int = 0
+## How much of a district section one call may build. Set by the streamer.
+var district_step_usec: int = 0
+## A section too big for one frame is finished over several. The chunk reports
+## pending_district until the last piece is committed, and the builder is only
+## attached then, so nothing pops in half-built.
+var pending_district: bool = false
+var _pending_builder = null
+var _pending_section_id := ""
+var _pending_data: Dictionary = {}
+
+
+func step_district(budget_usec: int) -> bool:
+	if _pending_builder == null:
+		return true
+	if _pending_builder.step_build(budget_usec):
+		_finish_district()
+		return true
+	return false
+
+
+func _finish_district() -> void:
+	var builder = _pending_builder
+	add_child(builder)
+	if districts != null and districts.has_method("note_section_loaded"):
+		districts.note_section_loaded(_pending_section_id)
+	triangle_count = builder.triangle_count
+	building_count = builder.building_count
+	district_buildings = builder.building_count
+	district_signs = builder.sign_count
+	district_batches = builder.batch_count
+	district_landmarks = builder.landmark_count
+	ground_color = Color(String(_pending_data.get("palette", {}).get("pavement", "#cdc5b4")))
+	building_lod = 0
+	_pending_builder = null
+	_pending_data = {}
+	pending_district = false
 var region_id: String = ""
 var biome: String = "desert"
 var ground_color := Color("#c9b98f")
@@ -146,18 +182,17 @@ func _build_district(p_coords: Vector2i, p_world_seed: int, section: Dictionary)
 	elif offset != Vector2.ZERO:
 		push_error("district %s has a non-zero section offset but builder %s cannot build sections" % [
 			district_id, String(district_data.get("builder", "?"))])
-	builder.build(district_data, GROUND_OFFSET + FOOT_STAND_OFFSET, font)
-	add_child(builder)
-	if districts.has_method("note_section_loaded"):
-		districts.note_section_loaded(String(section.get("id", "")))
-	triangle_count = builder.triangle_count
-	building_count = builder.building_count
-	district_buildings = builder.building_count
-	district_signs = builder.sign_count
-	district_batches = builder.batch_count
-	district_landmarks = builder.landmark_count
-	ground_color = Color(String(district_data.get("palette", {}).get("pavement", "#cdc5b4")))
-	building_lod = 0
+	builder.begin_build(district_data, GROUND_OFFSET + FOOT_STAND_OFFSET, font)
+	_pending_builder = builder
+	_pending_section_id = String(section.get("id", ""))
+	_pending_data = district_data
+	# One step here pays for the setup and the first slice; the rest lands in the
+	# next frames through step_district. With a budget of 0 it finishes now, which
+	# is what the probes and the tests get.
+	if builder.step_build(district_step_usec):
+		_finish_district()
+	else:
+		pending_district = true
 
 
 func lod_name() -> String:
