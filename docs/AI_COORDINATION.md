@@ -660,3 +660,5 @@ Append a new dated entry below; do not erase previous entries.
 - Limitations: `test_seam.py` exits 1 on one real case — a closed footway loop clipped into pieces loses its closedness, so one piece ends 0.79 m inside a boundary and the check cannot distinguish it from a road stopping in the middle of nowhere. The fix is to carry the closed flag through the splitter. The densest tile builds in 90 ms, so entering it hitches once, and at Cairo's density the question of whether a dense tile should be one section or several becomes real.
 - Next: carry the closed flag through the splitter, then the remaining Egyptian cities.
 - Coordination needed: none.
+
+Sidi Gaber now builds exactly the 1,002 buildings it declares, which makes it the last district in the index whose numbers reconcile. The seam check is green across both cities - 436 tile boundaries, 6,789 road crossings, all paired - so a new seam failure is a new failure. A 5,000-district index was measured at 479 ms and 1.4 MB, which puts the point where the index should split per region at roughly 2,000 to 3,000 districts.
