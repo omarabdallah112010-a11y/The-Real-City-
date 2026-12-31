@@ -41,7 +41,6 @@ func _build_ground(_height: float) -> void:
 		_add_box("plaster", Vector3(spec[0], 1.42, FRONT_Z - WALL_T * 0.5), Vector3(spec[1], 2.84, WALL_T))
 	_add_box("glass", Vector3(-3.4, 1.40, FRONT_Z + 0.16), Vector3(4.35, 2.25, 0.10))
 	_add_box("timber", Vector3(3.0, 1.38, FRONT_Z + 0.12), Vector3(1.48, 2.48, 0.12))
-	_add_box("glass", Vector3(4.65, 1.40, FRONT_Z + 0.16), Vector3(0.78, 2.18, 0.10))
 	_add_box("metal", Vector3(-3.4, 2.66, FRONT_Z - 0.34), Vector3(4.75, 0.12, 0.72))
 	_add_box("stone", Vector3(0, 2.98, FRONT_Z - 0.12), Vector3(WIDTH + 0.22, 0.22, 0.28))
 	_add_box("sign", Vector3(-3.4, 3.20, FRONT_Z - 0.16), Vector3(4.65, 0.36, 0.22))
@@ -125,7 +124,6 @@ func _setup_materials() -> void:
 	_materials["roof"] = _mat(Color("#938b7f"), 0.98)
 	_materials["tank"] = _mat(Color("#a4aaa8"), 0.76, 0.08)
 	_materials["sign"] = _mat(Color("#a56d4c"), 0.90)
-	_materials["garage"] = _mat(Color("#20272a"), 0.96)
 
 func _mat(color: Color, roughness: float, metallic: float = 0.0) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
