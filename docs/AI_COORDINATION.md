@@ -586,3 +586,14 @@ Append a new dated entry below; do not erase previous entries.
 
 ### 2026-12-31 - collision budget assertion
 - Fixed: the budget was checked against a six-shape fixture under a thousand-shape ceiling, which could never fail. It now walks all 48 real sections, prints the densest, and asserts against it: (0, -1024), 476 buildings, 834 shapes, 11,558 triangles.
+
+### 2026-12-31 — Instinct — Districts load lazily, format 4
+
+- Status: committed
+- Work: the index carried metadata but `load_all()` parsed every district's full file and kept it — 4.3 MB and about 53 ms for the real central district, held for the life of the process and referenced from every section record, which at a few hundred districts is minutes and gigabytes. Format 4 keeps the index to metadata: a section record carries id, builder, file, tile, home tile, tile count and offset, and no payload. The registry parses a district when a section first needs it, holds it while sections use it, and releases it when the last one is freed, with the streamer telling it when a section loads and when one goes. Surface sets stay eager, being small and shared; per-district bucketing moved to first use inside `osm_district.gd`, keyed by district.
+- Commit: 87d1c13 (local; lands upstream under a new SHA when the patch is applied)
+- Checks: `cache_stats()` reports districts and bytes held, and the registry test asserts the shape rather than trusting it — nothing loaded after the index, one district and its 4.3 MB after one load, still held after one of two sections frees, gone after the second. Registry 35 checks, section streaming 21, OSM collision 24, index 27, all passing. Formats 2 and 3 still load.
+- Verification states: committed — yes. Imported — yes. Run in Godot — yes. Tested in a scene — yes. Android hardware — **no**.
+- Limitations: the cache is released on section free, not on a timer, so a district held by a section that never frees stays in memory; nothing yet bounds the cache when many districts are touched in one walk. The splitter's 1 km clip left one unmatched road endpoint out of 87, unexplained until the city run says whether it is a real dead end or a dropped piece.
+- Next: clip, convert and index Alexandria from the split tiles, then Cairo as the same loop over the same file.
+- Coordination needed: none.
