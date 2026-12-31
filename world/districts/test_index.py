@@ -9,7 +9,7 @@ that disagrees with the anchor it was computed from.
 
     python3 world/districts/test_index.py
 """
-import json, math, os, subprocess, sys, tempfile
+import importlib.util, json, math, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GENERATOR = os.path.join(HERE, "build_index.py")
@@ -233,6 +233,76 @@ def test_stored_tiles_must_match():
     check("do not match" in out, "the failure names the mismatch")
 
 
+# The authored corniche is data, not streamed ground: the city districts outrank
+# it for its tile, so the manifest does not name it. It is read by path from the
+# collision suites, the demo street, the shot probe and the texture audit, so it
+# has to exist - and nothing else may sit outside the manifest unaccounted for.
+AUTHORED_NOT_STREAMED = {"alexandria_corniche"}
+
+
+def test_no_orphan_district_files():
+    """Every district file is either named by the manifest or declared here."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    manifest_path = os.path.join(here, "index.json")
+    if not os.path.exists(manifest_path):
+        check(False, "the manifest exists at %s" % manifest_path)
+        return
+    manifest = json.load(open(manifest_path))
+    listed = set()
+    owners = {}
+    for region in manifest.get("regions", []):
+        path = region["file"].replace("res://", "")
+        if not os.path.exists(path):
+            path = os.path.join(here, os.path.basename(region["file"]))
+        data = json.load(open(path))
+        for entry in data["districts"]:
+            listed.add(entry["id"])
+            for tile in entry["tiles"]:
+                owners[(int(tile[0]), int(tile[1]))] = entry["id"]
+
+    on_disk = set()
+    for name in os.listdir(here):
+        if not name.endswith(".json") or name == "index.json" or name.startswith("index_"):
+            continue
+        on_disk.add(json.load(open(os.path.join(here, name))).get("id", name[:-5]))
+
+    orphans = sorted(on_disk - listed)
+    check(orphans == sorted(AUTHORED_NOT_STREAMED),
+          "the only district files the manifest does not name are the authored, unstreamed ones (%s)"
+          % (", ".join(orphans) if orphans else "none"))
+    check(not (set(AUTHORED_NOT_STREAMED) - on_disk),
+          "the authored districts the manifest does not name still have their files (%s)"
+          % (", ".join(sorted(set(AUTHORED_NOT_STREAMED) - on_disk)) or "all present"))
+
+    # The reason it is out of the manifest has to be true as well: every tile it
+    # computes to must be owned by a district that outranks it.
+    spec = importlib.util.spec_from_file_location("build_index", GENERATOR)
+    generator = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generator)
+    for district_id in sorted(AUTHORED_NOT_STREAMED & on_disk):
+        data = json.load(open(os.path.join(here, district_id + ".json")))
+        extent = data.get("extent_m", {})
+        if not extent and "size_m" in data:
+            extent = {"x": float(data["size_m"]), "z": float(data["size_m"])}
+        tiles, _home, _origin, _sections = generator.coverage(data["anchor_lonlat"], extent, True)
+        outranked = [t for t in tiles
+                     if owners.get((int(t[0]), int(t[1]))) not in (None, district_id)
+                     and _priority(here, owners[(int(t[0]), int(t[1]))]) > float(data.get("priority", 0))]
+        check(len(outranked) == len(tiles),
+              "%s is out of the manifest because every tile it covers is outranked (%d of %d)"
+              % (district_id, len(outranked), len(tiles)))
+
+
+def _priority(here, district_id):
+    for name in os.listdir(here):
+        if not name.endswith(".json") or name.startswith("index"):
+            continue
+        data = json.load(open(os.path.join(here, name)))
+        if data.get("id", name[:-5]) == district_id:
+            return float(data.get("priority", 0))
+    return 0.0
+
+
 def main():
     test_single_tile()
     test_single_tile_noncenter_anchor()
@@ -242,6 +312,7 @@ def main():
     test_partial_yield_keeps_the_rest()
     test_overlap_is_refused()
     test_stored_tiles_must_match()
+    test_no_orphan_district_files()
     print("[index-test] %d checks, %d failures" % (len(CHECKS), len(FAILURES)))
     print("[index-test] %s" % ("PASS" if not FAILURES else "FAIL"))
     sys.exit(0 if not FAILURES else 1)
