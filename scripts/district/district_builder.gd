@@ -850,6 +850,8 @@ func _library(origin: Vector3) -> void:
 	# The plinth is a solid base and the disc sits tilted on it; both get a shape,
 	# the ribs do not, being decoration on the disc's face.
 	_landmark_box(origin + Vector3(0.0, base_y + 0.8, 0.0), Vector3(96.0, 1.6, 78.0))
+	# The reflecting pool is a solid edge with no path through the water.
+	_landmark_box(origin + Vector3(0.0, base_y + 1.0, -52.0), Vector3(70.0, 0.4, 18.0))
 	_landmark_cylinder(origin + Vector3(0.0, base_y + 12.0, 0.0), 34.0, 16.0, Basis(Vector3.RIGHT, deg_to_rad(24.0)))
 	landmark_count += 1
 
