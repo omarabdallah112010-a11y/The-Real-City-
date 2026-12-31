@@ -91,10 +91,16 @@ The authored rollout should cover, at minimum, the following connected areas. Na
 
 ## Status
 
-- Existing authored sample: Alexandria Corniche, approximately 1 km², implemented in `world/districts/alexandria_corniche.json`.
-- City-wide authoritative geometry: not yet imported.
-- Full city road/building coverage: not yet implemented.
-- Android performance for the full Alexandria footprint: not yet measured.
+Snapshot: 2026-12-31. The project now contains more than the original Corniche sample:
+
+- Authored Corniche sample: approximately 1 km², implemented in `world/districts/alexandria_corniche.json`.
+- Central Alexandria OSM extract: approximately 6.03 × 6.36 km, 5,983 buildings and 6,584 road ways, represented by 48 streamed sections in `world/districts/index.json`.
+- Sidi Gaber/Cleopatra OSM extract: approximately 1.93 × 0.695 km, 1,016 buildings and 426 road ways, represented by 3 streamed sections.
+- The two OSM extracts record their source query, capture timestamp and ODbL attribution in their district JSON files.
+- Full Alexandria coverage from the western districts through Abu Qir and the southern Lake Mariout edge: **not yet implemented or verified**. The current districts are separate patches; continuous city-wide connectivity is not established.
+- Android performance for the complete Alexandria footprint: not yet measured.
+
+See `docs/alexandria-coverage-status.md` for the verified inventory, limitations and next geographic milestones.
 
 
 ## Verified local places, shops and everyday commerce
