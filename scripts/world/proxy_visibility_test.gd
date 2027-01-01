@@ -19,6 +19,7 @@ const BoundaryScript := preload("res://scripts/world/egypt_boundary.gd")
 const RegionScript := preload("res://scripts/world/region_data.gd")
 const RegistryScript := preload("res://scripts/district/district_registry.gd")
 const StreamerScript := preload("res://scripts/world/world_streamer.gd")
+const WorldChunkScript := preload("res://scripts/world/world_chunk.gd")
 
 ## Tile (23,-445), Delta farmland, in its north-east quadrant.
 const PLAYER := Vector3(24564.0, 0.0, -455168.0)
@@ -91,7 +92,7 @@ func _ready() -> void:
 		var visible: bool = chunk.proxy_visible()
 		if int(chunk.building_count) > 0 and not is_district:
 			with_proxies += 1
-			if centre_distance <= WorldChunk.PROXY_NEAR_RADIUS_M:
+			if centre_distance <= WorldChunkScript.PROXY_NEAR_RADIUS_M:
 				old_rule_would_draw += 1
 			if visible:
 				drawn += 1
@@ -112,7 +113,7 @@ func _ready() -> void:
 		"none" if drawn == 0 else "%.0f m at tile %s" % [closest_drawn, str(closest_drawn_tile)],
 		"none" if closest_hidden == INF else "%.0f m" % closest_hidden])
 	print("[proxy] near radius %.0f m; %d of the %d chunks with boxes were inside it by tile centre" % [
-		WorldChunk.PROXY_NEAR_RADIUS_M, old_rule_would_draw, with_proxies])
+		WorldChunkScript.PROXY_NEAR_RADIUS_M, old_rule_would_draw, with_proxies])
 
 	# A test that finds nothing has not tested anything: this is the control the
 	# plan asks for, and it is the first check on purpose.
@@ -120,9 +121,9 @@ func _ready() -> void:
 		with_proxies >= 2, "(%d chunks, %d boxes in the nearest)" % [
 			with_proxies, _nearest_box_count()])
 	_check("no procedural box is drawn inside the near radius",
-		drawn == 0 or closest_drawn > WorldChunk.PROXY_NEAR_RADIUS_M,
+		drawn == 0 or closest_drawn > WorldChunkScript.PROXY_NEAR_RADIUS_M,
 		"(nearest drawn %s, radius %.0f m)" % [
-			"none" if drawn == 0 else "%.0f m" % closest_drawn, WorldChunk.PROXY_NEAR_RADIUS_M])
+			"none" if drawn == 0 else "%.0f m" % closest_drawn, WorldChunkScript.PROXY_NEAR_RADIUS_M])
 	_check("procedural boxes are still drawn beyond the near radius",
 		drawn >= 1, "(%d chunks drawn, nearest %.0f m)" % [
 			drawn, 0.0 if drawn == 0 else closest_drawn])
