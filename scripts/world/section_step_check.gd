@@ -26,10 +26,11 @@ const ChunkScript := preload("res://scripts/world/world_chunk.gd")
 const OUT := "/downloads/section_step_check.log"
 const TILE := 1024.0
 const HALF := TILE * 0.5
-## Dense Alexandria (2,952 buildings), a 602-building town tile and a 40-building
-## village tile, so the check covers sections that need many slices and sections
-## that need none.
-const DEFAULT_TILES := ["-81,-481", "30,-248", "-263,-467"]
+## Dense Alexandria (2,952 buildings), a 602-building town tile, a 40-building
+## village tile that fits in one slice, and two sections of multi-tile corridor
+## districts, whose offsets are not zero and whose geometry does not fill the
+## tile. Alexandria is the tile the defect was reported on.
+const DEFAULT_TILES := ["-81,-481", "30,-248", "-263,-467", "-79,-481", "-117,-458"]
 
 var _log: FileAccess = null
 var checks := 0

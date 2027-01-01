@@ -861,8 +861,9 @@ the same section twice in one process, once whole and once in 6 ms slices, and
 compares buildings, triangles, vertices, mesh count and the four edges of the wall
 extent. Proved red on the unfixed builder (10 of 17 checks failing, including
 `wall geometry reaches as far sliced as whole (x -512..373 z -512..30 vs x
--512..512 z -512..512)`), green after (17 checks, 0 failures), on three tiles:
-2,952 buildings, 602, and 40. `scenes/chunk_step_probe.tscn` is the same idea with
+-512..512 z -512..512)`), green after (all checks, 0 failures), on five sections:
+2,952 buildings, 602, 40, and two sections of multi-tile corridor districts
+(782 buildings and 511, both with non-zero section offsets, both red before). `scenes/chunk_step_probe.tscn` is the same idea with
 the numbers printed rather than asserted.
 
 **How much of the world:** every section that needed more than one slice lost
