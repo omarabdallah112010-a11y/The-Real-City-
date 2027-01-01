@@ -169,7 +169,13 @@ static func _quad(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3,
 
 static func _strip(tool: SurfaceTool, a: Vector3, b: Vector3, width: float,
 		normal: Vector3, colour: Color) -> int:
-	var side := Vector3.UP.cross(b - a).normalized() * width * 0.5
+	var direction := b - a
+	var side := Vector3.UP.cross(direction)
+	# Vertical mullions, balcony posts and AC vents need a horizontal width
+	# axis; UP x vertical is zero, so derive it from the facade normal instead.
+	if side.length_squared() < 0.000001:
+		side = normal.cross(direction)
+	side = side.normalized() * width * 0.5
 	return _quad(tool, a - side, a + side, b + side, b - side, normal, colour)
 
 
