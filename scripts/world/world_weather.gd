@@ -111,7 +111,7 @@ func _apply_values(ambient_energy: float, sun_energy: float, fog_density: float,
 		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 		env.ambient_light_energy = ambient_energy
 		env.ambient_light_color = ambient_color
-		env.fog_enabled = fog_density > 0.0 or _base_fog_enabled
+		env.fog_enabled = current_weather != Weather.CLEAR or _base_fog_enabled or _transition_elapsed < transition_seconds
 		env.fog_density = fog_density
 		env.fog_light_color = fog_color
 	if _sun != null:

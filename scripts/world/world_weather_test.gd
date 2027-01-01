@@ -1,7 +1,7 @@
 extends Node3D
 
 const WeatherScript := preload("res://scripts/world/world_weather.gd")
-const EXPECTED_CHECKS := 10
+const EXPECTED_CHECKS := 11
 
 var checks := 0
 var failures: PackedStringArray = PackedStringArray()
@@ -40,7 +40,7 @@ func _ready() -> void:
 	_expect(environment_node.environment.ambient_light_energy < 0.8, "rain darkens ambient lighting")
 	weather.set_weather(WeatherScript.Weather.CLEAR, true)
 	_expect(is_equal_approx(environment_node.environment.ambient_light_energy, 0.8)
-		and is_equal_approx(sun.light_energy, 1.4), "clear weather restores baseline lighting")
+		and is_equal_approx(sun.light_energy, 1.4) and not environment_node.environment.fog_enabled, "clear weather restores baseline lighting and fog state")
 
 	print("[weather] checks=%d/%d failures=%d" % [checks, EXPECTED_CHECKS, failures.size()])
 	for failure in failures:

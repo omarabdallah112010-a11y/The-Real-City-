@@ -1009,3 +1009,9 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Extended the Alexandria world-root spawn regression to verify that the weather controller is attached and resolves both live environment and sun nodes. Added the spawn regression scene to the headless workflow.
 - Files: `scripts/world/world_root.gd`, `scripts/world/world_root_spawn_test.gd`, `.github/workflows/godot-regression.yml`.
 - Scope: this integration is in `WorldRoot`; it does not change protected `scripts/main.gd` or `scenes/main.tscn`. Confirm that the production entry scene instantiates `WorldRoot` before claiming the feature is present in the shipping gameplay path.
+
+
+### 2027-01-01 — ChatGPT — Weather clear-state restoration correction
+- Corrected the clear-weather transition so a baseline environment with fog disabled does not accidentally enable fog merely because Godot retains a non-zero fog-density setting. Fog remains enabled during a fade-out and returns to its original disabled state at completion.
+- Extended the weather regression to assert that the original fog-enabled state is restored (11 checks total).
+- Validation remains pending in the new Godot workflow run; no pass is claimed.
