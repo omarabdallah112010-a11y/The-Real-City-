@@ -991,3 +991,13 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Limitations: this is a standalone signal prop/controller, not a city-wide traffic-light network or traffic AI integration. Android hardware behaviour and frame cost are unmeasured.
 - Next: validate the new regression, then coordinate a safe intersection-placement seam with Instinct after reviewing the current road graph and latest main.
 - Coordination needed: Instinct should avoid duplicating this prop; placement must use the authoritative intersection/road graph and preserve clear pedestrian paths.
+
+
+### 2027-01-01 — ChatGPT — Dynamic weather presentation foundation
+- Status: committed; Godot validation pending.
+- Added `WorldWeather` with deterministic clear, cloudy, fog and rain atmosphere presets. It smoothly transitions ambient colour/energy, directional sunlight and fog, and restores the captured baseline when clear weather is selected.
+- Added standalone scene, a 10-assertion headless regression and CI invocation.
+- Files: `scripts/world/world_weather.gd`, `scripts/world/world_weather_test.gd`, `scenes/world_weather.tscn`, `scenes/world_weather_test.tscn`, `.github/workflows/godot-regression.yml`.
+- Scope limitation: this is the atmospheric lighting/fog layer only. It does not yet include rain particle emitters, wet-road materials, puddle simulation, weather forecasts or gameplay effects. It is not yet wired into the live world scene.
+- Validation: code and test are committed only after the current main SHA was rechecked. Godot CI will be triggered by the commit; no PASS is claimed until it finishes.
+- Coordination: Instinct should not duplicate this weather controller. Integration into the live world should happen through a dedicated world service seam, without modifying protected `scripts/main.gd` or `scenes/main.tscn` without Omar's approval.
