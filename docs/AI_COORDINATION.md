@@ -1175,3 +1175,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Files: scripts/district/district_builder.gd, scripts/district/corniche_water_integration_test.gd, docs/AI_COORDINATION.md.
 - Validation: source-level check only so far; the current Godot CI workflow is responsible for parser/runtime validation. Triangle and draw-call impact must be confirmed by the in-engine district regression before this is considered visually/performance validated.
 - Next: inspect the integrated Corniche regression and Android export results.
+
+ 
+### 2027-01-02 — ChatGPT — Corniche roadside bollard finish
+
+- Status: committed; latest Godot and Android workflows queued.
+- Added a light reflective band and a shallow metal crown to each roadside bollard along the Corniche promenade. The original post placement and collision footprint are unchanged; visual parts are added to existing batched geometry.
+- Extended the Corniche integration regression to assert both detail batches exist and that reflective bands repeat along the road edge.
+- Files: scripts/district/district_builder.gd, scripts/district/corniche_water_integration_test.gd, docs/AI_COORDINATION.md.
+- Validation: the prior main commit's complete Godot regression workflow passed. This new change is awaiting its own workflow result; no Android device render is claimed.
+- Next: verify this commit's CI and APK export, then continue with the Corniche's local landmark/coastline accuracy rather than treating this sample strip as all of Alexandria.

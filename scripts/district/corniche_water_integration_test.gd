@@ -59,6 +59,11 @@ func _ready() -> void:
 		"sea-facing benches use separate timber slats")
 	_expect(district._batches.has("BenchArmrests") and district._batches.has("BenchArmSupports"),
 		"benches include armrests and structural supports")
+	_expect(district._batches.has("BollardReflectiveBands") and district._batches.has("BollardCaps"),
+		"roadside bollards include reflective bands and metal caps")
+	if district._batches.has("BollardReflectiveBands"):
+		_expect(district._batches["BollardReflectiveBands"]["xforms"].size() >= 120,
+			"reflective bollard bands repeat along the Corniche road edge")
 
 	print("[corniche-integration] %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures:

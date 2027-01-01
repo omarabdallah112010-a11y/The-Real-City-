@@ -435,7 +435,14 @@ func _build_promenade() -> void:
 	# Bollards along the road edge, planters and bins along the promenade.
 	x = -480.0
 	while x < 480.0:
-		_box("Bollards", Vector3(x, 0.45, promenade_south - 1.1), Vector3(0.22, 0.9, 0.22), Color("#2b3a3f"))
+		var bollard_pos := Vector3(x, 0.45, promenade_south - 1.1)
+		_box("Bollards", bollard_pos, Vector3(0.22, 0.9, 0.22), Color("#2b3a3f"))
+		# A pale reflective band and a shallow metal crown make the roadside
+		# safety posts legible in daylight and under the Corniche lamps.
+		_box("BollardReflectiveBands", bollard_pos + Vector3(0.0, 0.18, 0.0),
+			Vector3(0.235, 0.12, 0.235), Color("#d8d1b8"))
+		_box("BollardCaps", bollard_pos + Vector3(0.0, 0.47, 0.0),
+			Vector3(0.25, 0.06, 0.25), Color("#71818a"))
 		_prop_box(Vector3(x, base_y + 0.45, promenade_south - 1.1), Vector3(0.22, 0.9, 0.22))
 		x += 8.0
 	x = -460.0
