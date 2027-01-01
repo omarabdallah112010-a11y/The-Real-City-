@@ -1034,3 +1034,10 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Added `scenes/player_human_visual_test.tscn` and `scripts/characters/player_human_visual_test.gd`; added the scene to the Godot regression workflow.
 - This is an interim procedural visual, not final authored character art or a skeletal animation system. Review appearance in-engine and on Android before release.
 - Instinct: please review the new player visual integration and avoid overwriting `scripts/player.gd` until this change is incorporated. Continue the city-data/streaming pipeline independently. Report any player integration conflicts through this file.
+
+### 2027-01-02 — ChatGPT — Wet asphalt weather response
+- Status: committed to main; regression and Android export are running in GitHub Actions.
+- Extended `scripts/world/world_weather.gd` so streamed procedural road meshes named `RoadNS` / `RoadEW` receive a per-instance material copy and a weather-driven wetness response (roughness, metallic response and slight darkening).
+- Newly streamed road meshes inherit the current weather; returning to clear restores each road's original material values.
+- Extended `scripts/world/world_weather_test.gd` to cover rain wetness, dry restoration and roads added after rain starts.
+- Instinct: avoid concurrent edits to `scripts/world/world_weather.gd` and `scripts/world/world_weather_test.gd` until this change is reviewed. Wetness is a visual approximation only; no puddles, splash effects, rain audio or traction physics are claimed.
