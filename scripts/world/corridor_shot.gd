@@ -183,6 +183,22 @@ func _ready() -> void:
 				"verts": (mi.mesh as ArrayMesh).surface_get_array_len(0) if mi.mesh is ArrayMesh and mi.mesh.get_surface_count() > 0 else -1})
 		items.sort_custom(func(a, b): return a["d"] < b["d"])
 		print("[bounds] camera %s" % str(cam))
+		# Is the player's chunk still building? A frame taken mid-build is a frame
+		# of half a district, and that is a different finding from a district that
+		# finished and drew nothing.
+		var ptile: Vector2i = world.streamer.world_to_tile(Vector3(x, 0.0, z))
+		if world.streamer.chunks.has(ptile):
+			var pc = world.streamer.chunks[ptile]
+			var pverts := 0
+			var pnodes := 0
+			for node in _all_meshes(pc):
+				pnodes += 1
+				if (node as MeshInstance3D).mesh is ArrayMesh and (node as MeshInstance3D).mesh.get_surface_count() > 0:
+					pverts += (node as MeshInstance3D).mesh.surface_get_array_len(0)
+			print("[bounds] player chunk %s: pending_district=%s build_part=%s meshes=%d verts=%d district=%s" % [
+				str(ptile), str(pc.pending_district), String(pc.build_part), pnodes, pverts, String(pc.district_id)])
+		else:
+			print("[bounds] player chunk %s is not in the streamer" % str(ptile))
 		for item in items.slice(0, 12):
 			print("[bounds] %7.1f m  %-58s centre %s size %s verts %d" % [
 				item["d"], item["name"], str(item["centre"]), str(item["size"]), item["verts"]])
