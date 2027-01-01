@@ -161,11 +161,14 @@ func _check_spawn() -> void:
 		"(loaded %d, expected %d)" % [stats["loaded"], expected])
 	_check("at least one full-detail tile at the player", int(stats["lod_detail"]) >= 1,
 		"(detail %d)" % stats["lod_detail"])
-	_check("far tiles fall back to stand-ins", int(stats["lod_standin"]) >= 1,
-		"(standin %d)" % stats["lod_standin"])
-	_check("detail tiles cost more triangles than stand-in tiles",
-		_detail_triangles() > _standin_triangles(),
-		"(detail %d vs standin %d per tile)" % [_detail_triangles(), _standin_triangles()])
+	# Cairo is districts all the way out to the edge of the bubble now that the
+	# areas cover 724 more tiles, so there is no procedural far tile left to fall
+	# back to here. That is the world, not the streaming: the stand-in tier is
+	# checked where procedural terrain still is, in the desert at Farafra.
+	_check("a dense-city spawn is district chunks to the edge of the bubble",
+		int(stats["lod_detail"]) == int(stats["loaded"]) and int(stats["lod_standin"]) == 0,
+		"(detail %d, coarse %d, standin %d of %d loaded)"
+		% [stats["lod_detail"], stats["lod_coarse"], stats["lod_standin"], stats["loaded"]])
 	_check("buildings are drawn through MultiMesh", int(stats["buildings"]) > 0,
 		"(%d instances across %d chunks)" % [stats["buildings"], stats["loaded"]])
 
@@ -181,9 +184,12 @@ func _check_hysteresis() -> void:
 	print("[stream] after +300 m in X: tile=%s loaded=%d loads=%d unloads=%d" % [
 		str(world.streamer.center_tile()), after_small["loaded"],
 		after_small["loads_total"], after_small["unloads_total"]])
+	# chunk_loads_total, not loads_total: the latter also counts a district section
+	# finishing its stepped build, so it was still climbing from the spawn and read
+	# as three new chunks for a move that loaded none.
 	_check("a 300 m move inside a tile loads nothing new",
-		int(after_small["loads_total"]) == int(before["loads_total"]),
-		"(%d -> %d)" % [before["loads_total"], after_small["loads_total"]])
+		int(after_small["chunk_loads_total"]) == int(before["chunk_loads_total"]),
+		"(%d -> %d chunks)" % [before["chunk_loads_total"], after_small["chunk_loads_total"]])
 
 	world.streamer.player.global_position = start + Vector3(1024.0, 0.0, 0.0)
 	await _frames(MOVE_FRAMES)
@@ -221,6 +227,15 @@ func _check_teleport() -> void:
 		"(%d of %d still loaded)" % [still_loaded, previous.size()])
 	_check("the new position has its own bubble", int(stats["loaded"]) == 25,
 		"(loaded %d)" % stats["loaded"])
+	# The desert is where the procedural tiers still are, so the stand-in fallback
+	# and the triangle ordering are checked here rather than in the city.
+	_check("far desert tiles fall back to stand-ins", int(stats["lod_standin"]) >= 1,
+		"(detail %d, coarse %d, standin %d)"
+		% [stats["lod_detail"], stats["lod_coarse"], stats["lod_standin"]])
+	_check("detail tiles cost more triangles than stand-in tiles",
+		_detail_triangles() > 0 and _standin_triangles() > 0
+			and _detail_triangles() > _standin_triangles(),
+		"(detail %d vs standin %d per tile)" % [_detail_triangles(), _standin_triangles()])
 
 
 func _check_sea() -> void:

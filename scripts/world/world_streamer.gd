@@ -37,6 +37,11 @@ var districts = null
 
 var chunks: Dictionary = {}            ## Vector2i -> WorldChunk
 var loads_total: int = 0
+## Chunks loaded, counted apart from loads_total: that one also counts a district
+## section finishing its stepped build, so it keeps climbing for a while after a
+## bubble is complete. A test that asks "did this move load anything new" needs the
+## chunk count, not a counter that is still catching up on section completions.
+var chunk_loads_total: int = 0
 var unloads_total: int = 0
 var lod_rebuilds_total: int = 0
 var off_land_tiles_seen: int = 0
@@ -229,6 +234,7 @@ func _build_chunk(coords: Vector2i, count_as_load: bool = true) -> void:
 		_incomplete.append(coords)
 	elif count_as_load:
 		loads_total += 1
+		chunk_loads_total += 1
 	total_build_usec += chunk.build_usec
 	peak_loaded = maxi(peak_loaded, chunks.size())
 
@@ -328,6 +334,7 @@ func get_stats() -> Dictionary:
 		"loaded": chunks.size(),
 		"loads_total": loads_total,
 		"unloads_total": unloads_total,
+		"chunk_loads_total": chunk_loads_total,
 		"lod_rebuilds_total": lod_rebuilds_total,
 		"peak_loaded": peak_loaded,
 		"off_land_tiles_seen": off_land_tiles_seen,

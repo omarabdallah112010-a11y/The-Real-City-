@@ -675,10 +675,36 @@ The view fills in faster as well as more smoothly: the work was redundant, not
 deferred, so nothing was traded away. The stream walk improved with it - worst
 frame 12.74 ms against 46.35 ms before, 0 frames over budget against 4.
 
-`scenes/world_test.tscn` has three failures that predate this change and are not
-caused by it: "far tiles fall back to stand-ins (standin 0)", "detail tiles cost
-more triangles than stand-in tiles", and "a 300 m move inside a tile loads
-nothing new (6 -> 9)". They were reproduced on the tree without this change. The
-first two are the same fact - the Alexandria bubble no longer contains any
-stand-in chunk now that the areas cover 724 more tiles - so the test's model of
-the world is out of date, not the streaming.
+`scenes/world_test.tscn` had three failures that predated this change and were
+reproduced without it, and all three were the test's model of the world, not the
+streaming:
+
+* "far tiles fall back to stand-ins (standin 0)" and "detail tiles cost more
+  triangles than stand-in tiles" described a Cairo bubble that no longer exists.
+  With the areas covering 724 more tiles, the whole 5x5 bubble at Cairo is
+  district chunks (detail 25 of 25), so there is no procedural far tile left to
+  fall back to there. The check now asserts exactly that, and the stand-in
+  fallback and the triangle ordering are checked at Farafra, where the desert
+  still is: detail 9, coarse 4, standin 12 of 25.
+* "a 300 m move inside a tile loads nothing new (6 -> 9)" compared
+  `loads_total`, which also counts a district section finishing its stepped
+  build, so it was still climbing from the spawn and read as three new chunks for
+  a move that loaded none. The streamer now also counts `chunk_loads_total`, and
+  the check uses that.
+
+The walk's WARN band stays where it is, at FAIL over 50 ms and WARN 33.3-50 ms,
+because the evidence does not support tightening it to 33.3. Four crossings
+measured after the spawn fix, worst frame each:
+
+| crossing | worst frame | frames over budget |
+| --- | --- | --- |
+| corridor 66,2 | 10.27 ms | 0 |
+| Delta 23,-445 | 18.95 ms | 2 |
+| Delta 30,-440 | 25.51 ms | 8 |
+| Alexandria -80,-479 | 48.10 ms | 4 |
+
+Alexandria is the one that matters: the walk crosses from alexandria_t-80_-479
+into alexandria_sidigaber, a hand-made district covering six tiles, and the frame
+that starts that section is 48 ms. A 33.3 ms FAIL line would fail a real crossing
+on real content, so the band stays at 50 and the six-tile section start is its own
+piece of work.

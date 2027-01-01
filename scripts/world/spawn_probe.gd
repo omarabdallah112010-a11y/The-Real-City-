@@ -61,8 +61,10 @@ func _ready() -> void:
 	var total := float(Time.get_ticks_usec() - started) / 1000.0
 	times.sort()
 	var p99: float = times[int(maxi(0, times.size() - 1 - int(times.size() * 0.01)))] if not times.is_empty() else 0.0
-	_line(log, "tile %s | chunks %d of %d | complete in %.1f ms over %d frames | worst %.1f ms | p99 %.1f ms | >50 ms %d | >33.3 ms %d | wall %.1f ms | max chunk build %.1f ms (%s at %s)"
-		% [spec, streamer.loads_total, wanted, complete_at, frames, worst, p99, over50, over33, total,
+	var stats: Dictionary = streamer.get_stats()
+	_line(log, "tile %s | chunks %d of %d (detail %d coarse %d standin %d) | complete in %.1f ms over %d frames | worst %.1f ms | p99 %.1f ms | >50 ms %d | >33.3 ms %d | wall %.1f ms | max chunk build %.1f ms (%s at %s)"
+		% [spec, streamer.loads_total, wanted, stats["lod_detail"], stats["lod_coarse"], stats["lod_standin"],
+		   complete_at, frames, worst, p99, over50, over33, total,
 		   float(streamer.max_chunk_build_usec) / 1000.0, streamer.max_chunk_build_part, str(streamer.max_chunk_build_coords)])
 	get_tree().quit(0 if over50 == 0 else 2)
 
