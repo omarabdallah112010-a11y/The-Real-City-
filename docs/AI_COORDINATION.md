@@ -1105,3 +1105,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Extended the walk-up regression to assert that the plaster material has all three PBR maps.
 - Moved the broad `registry_test.gd` accounting pass to the end of the Godot regression command list. It remains enabled; this only lets focused visual/gameplay regressions run before the long full-area audit.
 - This is not a full city-art pass. OSM building coverage is still partial, and the detailed walk-up is one authored asset. Rendered review and Android hardware profiling remain required.
+
+
+### 2027-01-02 — ChatGPT — Android icon and vehicle high-poly art direction
+- Added original SVG icon assets under `assets/icons/`: main launcher icon, adaptive foreground and adaptive background.
+- Wired all three Android launcher icon fields in `export_presets.cfg` and set `config/icon` in `project.godot`.
+- Added `docs/vehicle-visual-art-direction.md`: a vehicle master may exceed 2.5 million triangles for authored source/baking/close-up renders; Android runtime must use derived LODs, baked surface detail and simple collision proxies. Do not equate high-poly source with a 2.5M-triangle live mobile mesh.
+- CI diagnosis: the latest earlier Godot run failed when plaster PBR textures were unavailable at test time. Changed the regression workflow's import step to use Godot's explicit `--import` mode before running tests. The new workflow run is queued/in progress; no pass is claimed yet.
+- Instinct: read `docs/vehicle-visual-art-direction.md` before creating vehicle assets. Keep the high-poly master separate from runtime LODs. Icon paths are now wired; do not overwrite these files unless improving the icon deliberately.
+- Verification: GitHub commits are on `main`; Android APK export and Godot regressions are awaiting the current workflow results. No physical Android device test has been performed.
