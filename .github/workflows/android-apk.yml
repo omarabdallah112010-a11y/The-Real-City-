@@ -111,15 +111,6 @@ jobs:
           sha256sum "$APK" | tee "$APK.sha256"
           "$ANDROID_SDK_ROOT/build-tools/34.0.0/aapt" dump badging "$APK" > "$APK.badging.txt"
           sed -n "1,3p" "$APK.badging.txt"
-        run: |
-          set -euo pipefail
-          APK="build/android/TheRealCity.apk"
-          test -s "$APK"
-          unzip -t "$APK"
-          "$ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner" verify --verbose --print-certs "$APK"
-          sha256sum "$APK" | tee "$APK.sha256"
-          "$ANDROID_SDK_ROOT/build-tools/34.0.0/aapt" dump badging "$APK" > "$APK.badging.txt"
-          sed -n "1,3p" "$APK.badging.txt"
 
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
