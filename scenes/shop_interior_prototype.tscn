@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/interiors/shop_interior.gd" id="1_shop"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+
+[node name="AlexandriaGroceryInterior" type="Node3D"]
+script = ExtResource("1_shop")
+shop_title = "بقالة الحي — الإسكندرية"
+starting_cash = 250
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0.12, 5.3)
+script = ExtResource("2_player")
