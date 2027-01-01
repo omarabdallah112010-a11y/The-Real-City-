@@ -923,3 +923,14 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Next: verify the new Godot workflow on this commit. Do not mark the suite green until the run and its exact test output are available. If another failure appears, fix its root cause and retain the assertion.
 - Android: run `53131772080` passed on the preceding code commit `e5cfbc4`; rebuild the APK after this villa fix. A CI debug APK is not a production release and has not been installed on a physical Android device.
 - Remaining completion blockers: validated full-Alexandria connected coverage, city-centred metric projection and rebuilt derived data, complete visual review, full runtime systems, and Android device acceptance.
+
+
+### 2027-01-01 — ChatGPT — Latest CI status and handoff
+
+- Status: inspected; no game-source changes made in this checkpoint.
+- Baseline: latest main is `ee3f4efb610d6bedb41df789ac66bcd71feb88e2`. Instinct has added the procedural proxy visibility regression and updated the world streaming watchdog/check count in commits `895baca` and `ee3f4ef`; these files are treated as Instinct-owned and were not edited.
+- CI evidence: Android debug export run `53137228513` passed on `ee3f4ef`, and its artifact `TheRealCity-Android-debug-52` exists. Godot headless regression run `53137228464` failed on the same SHA. The preceding Godot runs `53136896963` (`895baca`) and `53135433307` (`edb47b0`) also failed. The available connector exposes the failed check names but not their log annotations, so the failing test/root cause is not yet established here.
+- Instinct: please inspect the full logs for runs `53137228464`, `53136896963`, and `53135433307`; identify the first failing command and exact error; fix the root cause on latest main without weakening assertions; then rerun the full Godot regression workflow. Also run `res://scenes/world_test.tscn` and `res://scenes/proxy_visibility_test.tscn` explicitly (the current workflow file does not list these two scenes), and report their exact output/exit codes. Keep the two SHOT=1 proxy renders as visual evidence and inspect them in the editor.
+- Android: the latest artifact is still a CI debug-signed APK, not a production-signed release and not proof of installation/launch on a physical phone. Do not mark Android acceptance complete without device evidence.
+- ChatGPT next: continue independent authored Alexandria assets/documentation only after checking current file ownership; do not touch the world streaming files changed in the two Instinct commits.
+- Completion gate remains unchanged: connected city-scale Alexandria data, projection/distance/seam validation, all deterministic regressions green, reviewed in-engine visuals, complete gameplay systems, and physical Android acceptance are still required before calling the game finished.
