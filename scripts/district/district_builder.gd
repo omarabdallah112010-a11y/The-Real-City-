@@ -448,11 +448,25 @@ func _build_promenade() -> void:
 			Vector3(0.25, 0.06, 0.25), Color("#71818a"))
 		_prop_box(Vector3(x, base_y + 0.45, promenade_south - 1.1), Vector3(0.22, 0.9, 0.22))
 		x += 8.0
+	var shrub := SphereMesh.new()
+	shrub.radius = 1.0
+	shrub.height = 1.25
+	shrub.radial_segments = 8
+	shrub.rings = 4
 	x = -460.0
 	while x < 470.0:
 		_box("Planters", Vector3(x, 0.45, sea_edge + 15.0), Vector3(2.6, 0.8, 1.1), Color("#b9b1a0"))
 		_prop_box(Vector3(x, base_y + 0.45, sea_edge + 15.0), Vector3(2.6, 0.8, 1.1))
 		_box("PlanterTops", Vector3(x, 0.92, sea_edge + 15.0), Vector3(2.3, 0.35, 0.85), Color("#3f6f3a"))
+		# Three low-poly shrub crowns break up the flat green planter surface.
+		for shrub_index in range(3):
+			var shrub_x := x + float(shrub_index - 1) * 0.68
+			var shrub_z := sea_edge + 15.0 + (0.12 if shrub_index == 1 else -0.08)
+			var shrub_scale := Vector3(0.34, 0.28, 0.34)
+			_add("PlanterShrubs", shrub,
+				Transform3D(Basis().scaled(shrub_scale),
+					Vector3(shrub_x, base_y + 1.28, shrub_z)),
+				Color("#477d43") if shrub_index != 1 else Color("#5b8d4c"), 48)
 		_box("Bins", Vector3(x + 4.5, 0.55, sea_edge + 15.0), Vector3(0.5, 0.9, 0.5), Color("#2f3a33"))
 		_prop_box(Vector3(x + 4.5, base_y + 0.55, sea_edge + 15.0), Vector3(0.5, 0.9, 0.5))
 		x += 46.0

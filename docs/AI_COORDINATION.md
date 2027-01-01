@@ -1195,3 +1195,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Files: scripts/district/district_builder.gd, scripts/district/corniche_water_integration_test.gd, docs/AI_COORDINATION.md.
 - Validation: the prior commit's Godot regression and Android debug APK export both passed. This refinement awaits fresh CI and is not yet visually reviewed on a physical Android device.
 - Next: verify current build results and continue improving the Corniche street furniture and geographically accurate Alexandria environment.
+
+ 
+### 2027-01-02 — ChatGPT — Corniche planter vegetation
+
+- Status: committed; fresh Godot and Android validation queued.
+- Replaced the flat green planter-top appearance with three low-poly shrub crowns per planter. A shared SphereMesh is instanced through the existing MultiMesh batch, avoiding one scene node per plant.
+- Extended the Corniche integration regression to assert the shrub batch exists and that the repeated clusters cover the promenade.
+- Files: scripts/district/district_builder.gd, scripts/district/corniche_water_integration_test.gd, docs/AI_COORDINATION.md.
+- Validation: source-level change only at commit time; Godot import and the complete regression suite must pass before treating it as validated. No physical-device visual review is claimed.
+- Next: verify current Godot and APK workflows; then prioritise geographic alignment and real Alexandria coverage over adding more generic props.

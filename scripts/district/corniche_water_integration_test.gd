@@ -69,6 +69,11 @@ func _ready() -> void:
 	if district._batches.has("LampHeadDiffusers"):
 		_expect(is_equal_approx(district._batches["LampHeadDiffusers"]["emissive"], 3.8),
 			"lamp diffusers retain the authored night-time emissive intensity")
+	_expect(district._batches.has("PlanterShrubs"),
+		"planters contain separate low-poly shrub crowns")
+	if district._batches.has("PlanterShrubs"):
+		_expect(district._batches["PlanterShrubs"]["xforms"].size() >= 60,
+			"shrub clusters repeat along the Corniche promenade")
 
 	print("[corniche-integration] %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures:
