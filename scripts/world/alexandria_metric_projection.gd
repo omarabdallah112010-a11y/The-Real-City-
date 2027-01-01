@@ -19,7 +19,7 @@ const K0 := 0.9996
 const LON0_DEG := 30.0
 const LAT0_DEG := 31.2
 const DEG := PI / 180.0
-const E1 := (1.0 - sqrt(1.0 - E2)) / (1.0 + sqrt(1.0 - E2))
+const E1 := 0.0016792203863836958
 
 
 static func projection_id() -> String:
@@ -79,7 +79,7 @@ static func lonlat_to_world3(lon_deg: float, lat_deg: float, height_m: float = 0
 
 
 static func world_to_lonlat(world: Vector3) -> Vector2:
-	var x := world.x / K0
+	var x := world.x
 	var y := -world.z / K0 + _origin_meridional_arc()
 	var m := y
 	var mu := m / (A * (1.0 - E2 / 4.0 - 3.0 * E2 * E2 / 64.0 - 5.0 * E2 * E2 * E2 / 256.0))
