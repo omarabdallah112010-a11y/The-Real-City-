@@ -94,7 +94,9 @@ func _build_collision(height: float) -> void:
 	# Upper floor piers and horizontal masonry bands.
 	var base := FLOOR_H
 	var y := base + 1.72
-	for spec in [[-7.45, 1.1], [-1.95, 1.0], [1.95, 1.0], [7.45, 1.1]]:
+	# Match the visible upper-floor masonry panels exactly. The previous narrow
+	# inner collision piers left the broad central rendered wall non-solid.
+	for spec in [[-6.94, 2.12], [0.0, 5.05], [6.94, 2.12]]:
 		_add_collision_box(body, Vector3(spec[0], y, FRONT_Z - WALL_T * 0.5), Vector3(spec[1], 2.62, WALL_T))
 	_add_collision_box(body, Vector3(0, base + 0.18, FRONT_Z - WALL_T * 0.5), Vector3(WIDTH, 0.36, WALL_T))
 	_add_collision_box(body, Vector3(0, base + 3.08, FRONT_Z - WALL_T * 0.5), Vector3(WIDTH, 0.34, WALL_T))
