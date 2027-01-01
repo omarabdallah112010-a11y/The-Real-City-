@@ -365,6 +365,19 @@ func _build_promenade() -> void:
 	_slab("Promenade", Vector3(0.0, 0.05, (sea_edge + promenade_south) * 0.5),
 		Vector3(TILE_SIZE, 0.3, length), concrete, Vector2(48.0, length / 21.0), paving)
 
+	# Fine recessed joints divide the long promenade into believable stone slabs.
+	# They are batched as MultiMesh instances, so added detail costs one draw call.
+	var joint_color := paving.darkened(0.24)
+	var joint_x := -510.0
+	while joint_x <= 510.0:
+		_box("PromenadeCrossJoints",
+			Vector3(joint_x, 0.205, (sea_edge + promenade_south) * 0.5),
+			Vector3(0.025, 0.01, length - 0.8), joint_color)
+		joint_x += 4.0
+	for joint_z in [sea_edge + length / 3.0, sea_edge + length * 2.0 / 3.0]:
+		_box("PromenadeLongJoints", Vector3(0.0, 0.205, joint_z),
+			Vector3(TILE_SIZE - 1.0, 0.01, 0.025), joint_color)
+
 	# Sea railing: top rail, mid rail, posts and a kick plate.
 	var rail := _color("railing", "#1d3b46")
 	_box("SeaRailTop", Vector3(0.0, 1.12, sea_edge + 1.2), Vector3(TILE_SIZE, 0.09, 0.09), rail)
@@ -427,13 +440,26 @@ func _build_promenade() -> void:
 		_prop_box(Vector3(x + 4.5, base_y + 0.55, sea_edge + 15.0), Vector3(0.5, 0.9, 0.5))
 		x += 46.0
 
-	# Benches facing the sea.
+	# Slatted timber-and-metal benches facing the sea. Separate slats catch
+	# highlights and read as furniture instead of one solid rectangular block.
 	x = -455.0
 	while x < 470.0:
 		var origin := Vector3(x, 0.2, sea_edge + 20.0)
-		_box("BenchSeat", origin + Vector3(0.0, 0.45, 0.0), Vector3(2.0, 0.1, 0.5), _color("shutter", "#5f4630"))
-		_box("BenchBack", origin + Vector3(0.0, 0.75, 0.25), Vector3(2.0, 0.5, 0.08), _color("shutter", "#5f4630"))
-		_box("BenchLegs", origin + Vector3(0.0, 0.2, 0.0), Vector3(1.8, 0.4, 0.4), _color("lamp_pole", "#33393f"))
+		var timber := _color("shutter", "#5f4630")
+		var frame := _color("lamp_pole", "#33393f")
+		for slat in range(5):
+			_box("BenchSeatSlats", origin + Vector3(0.0, 0.45, -0.16 + float(slat) * 0.08),
+				Vector3(2.0, 0.075, 0.065), timber)
+		for slat in range(3):
+			_box("BenchBackSlats", origin + Vector3(0.0, 0.60 + float(slat) * 0.15, 0.25),
+				Vector3(2.0, 0.105, 0.075), timber)
+		for side in [-1.0, 1.0]:
+			_box("BenchLegs", origin + Vector3(side * 0.78, 0.22, 0.0),
+				Vector3(0.12, 0.44, 0.42), frame)
+			_box("BenchArmSupports", origin + Vector3(side * 0.88, 0.53, 0.02),
+				Vector3(0.09, 0.36, 0.09), frame)
+			_box("BenchArmrests", origin + Vector3(side * 0.88, 0.73, 0.02),
+				Vector3(0.11, 0.09, 0.58), frame)
 		_prop_box(origin + Vector3(0.0, base_y + 0.5, 0.1), Vector3(2.0, 1.0, 0.6))
 		x += 52.0
 

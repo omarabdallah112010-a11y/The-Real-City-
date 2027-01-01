@@ -40,6 +40,21 @@ func _ready() -> void:
 	_expect(district.triangle_count == 32772,
 		"district triangle accounting includes the water plane and shallow band (%d)" % district.triangle_count)
 
+	# Exercise the authored promenade builder as well as the water integration.
+	district._static_box = BoxMesh.new()
+	district._static_box.size = Vector3.ONE
+	district._rng.seed = 424242
+	district._build_promenade()
+	_expect(district._batches.has("PromenadeCrossJoints"),
+		"promenade stone joints are generated")
+	if district._batches.has("PromenadeCrossJoints"):
+		_expect(district._batches["PromenadeCrossJoints"]["xforms"].size() >= 250,
+			"stone joints cover the full kilometre promenade")
+	_expect(district._batches.has("BenchSeatSlats") and district._batches.has("BenchBackSlats"),
+		"sea-facing benches use separate timber slats")
+	_expect(district._batches.has("BenchArmrests") and district._batches.has("BenchArmSupports"),
+		"benches include armrests and structural supports")
+
 	print("[corniche-integration] %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures:
 		print("[corniche-integration] FAIL %s" % failure)

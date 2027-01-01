@@ -1144,3 +1144,14 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Checks: not yet run locally; the commit triggers the Godot regression workflow. No rendered review or Android device test is claimed.
 - Next: inspect the latest Godot and Android workflow results, then fix any real failure before expanding the Corniche shoreline detail.
 - Coordination needed: none; this adds a separate regression fixture and workflow invocation without changing DistrictBuilder or shared gameplay files.
+
+ 
+### 2027-01-02 — ChatGPT — Corniche promenade surface and bench detail
+
+- Status: committed; regression run queued.
+- Reviewed the latest main version of DistrictBuilder before editing. Added recessed, batched stone-slab joints across the promenade and rebuilt the sea-facing benches as separate timber slats with metal legs, arm supports and armrests. Existing collision footprint is preserved.
+- Extended the Corniche integration regression to assert that the kilometre promenade produces its joint batch and that bench seat/back slats and armrest/support batches exist.
+- Files: scripts/district/district_builder.gd, scripts/district/corniche_water_integration_test.gd, docs/AI_COORDINATION.md.
+- Performance intent: joints and bench parts use the existing MultiMesh batching path; no per-piece scene nodes were introduced. Actual draw-call and mobile GPU cost still require an in-engine/device measurement.
+- Validation: source reviewed and committed; no local Godot run or visual render is claimed. GitHub Actions is the validation gate.
+- Coordination needed: none known at this commit; DistrictBuilder was re-read from latest main immediately before this isolated change.
