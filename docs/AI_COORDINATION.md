@@ -1165,3 +1165,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Files: scripts/world/world_weather.gd, scripts/world/world_weather_test.gd, docs/AI_COORDINATION.md.
 - Validation: arithmetic checked against the actual interpolation formula; Godot CI is the required runtime validation. No local Godot or Android-device test is claimed.
 - Next: inspect the newest regression run, then continue Corniche environment detailing.
+
+ 
+### 2027-01-02 — ChatGPT — Corniche sea-railing balusters
+
+- Status: committed; regression run queued.
+- Added closely spaced vertical iron balusters between the existing top, middle and kick rails. The balusters are batched through the existing MultiMesh path and do not create individual scene nodes.
+- Extended the Corniche integration test to assert that the full kilometre railing receives the baluster batch.
+- Files: scripts/district/district_builder.gd, scripts/district/corniche_water_integration_test.gd, docs/AI_COORDINATION.md.
+- Validation: source-level check only so far; the current Godot CI workflow is responsible for parser/runtime validation. Triangle and draw-call impact must be confirmed by the in-engine district regression before this is considered visually/performance validated.
+- Next: inspect the integrated Corniche regression and Android export results.

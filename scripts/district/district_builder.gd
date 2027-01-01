@@ -386,6 +386,13 @@ func _build_promenade() -> void:
 	for i in range(int(TILE_SIZE / 3.2)):
 		_box("SeaRailPosts", Vector3(-TILE_SIZE * 0.5 + 1.6 + float(i) * 3.2, 0.56, sea_edge + 1.2),
 			Vector3(0.1, 1.12, 0.1), rail)
+	# Closely spaced vertical iron balusters fill the railing bays. They share
+	# one MultiMesh batch, avoiding a separate draw call for every spindle.
+	var baluster_x := -510.0
+	while baluster_x <= 510.0:
+		_box("SeaRailBalusters", Vector3(baluster_x, 0.68, sea_edge + 1.2),
+			Vector3(0.045, 0.78, 0.045), rail)
+		baluster_x += 0.8
 
 	# Kerbs.
 	_slab("CurbNorth", Vector3(0.0, 0.2, promenade_south), Vector3(TILE_SIZE, 0.42, 0.55),

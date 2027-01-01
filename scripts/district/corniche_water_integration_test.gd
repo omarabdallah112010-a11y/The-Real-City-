@@ -45,6 +45,11 @@ func _ready() -> void:
 	district._static_box.size = Vector3.ONE
 	district._rng.seed = 424242
 	district._build_promenade()
+	_expect(district._batches.has("SeaRailBalusters"),
+		"the sea railing has closely spaced vertical iron balusters")
+	if district._batches.has("SeaRailBalusters"):
+		_expect(district._batches["SeaRailBalusters"]["xforms"].size() >= 1200,
+			"balusters fill the full kilometre sea railing")
 	_expect(district._batches.has("PromenadeCrossJoints"),
 		"promenade stone joints are generated")
 	if district._batches.has("PromenadeCrossJoints"):
