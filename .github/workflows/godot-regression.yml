@@ -1,0 +1,53 @@
+name: Godot headless regressions
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/godot-regression.yml"
+      - "project.godot"
+      - "scripts/**"
+      - "scenes/**"
+      - "world/**"
+      - "assets/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  headless-regressions:
+    name: Import project and run deterministic regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT_SILENCE_ROOT_WARNING: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 \
+            https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip \
+            -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT="$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64"
+          chmod +x "$GODOT"
+          echo "GODOT_BIN=$GODOT" >> "$GITHUB_ENV"
+          "$GODOT" --version
+
+      - name: Import project resources
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --editor --path . --quit
+
+      - name: Run selector, vehicle catalogue and registry regressions
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --path . --script res://scripts/district/alexandria_facade_selector_test.gd
+          "$GODOT_BIN" --headless --path . --script res://scripts/vehicles/vehicle_catalogue_test.gd
+          "$GODOT_BIN" --headless --path . --script res://scripts/district/registry_test.gd
