@@ -866,3 +866,8 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Instinct: on latest main, run `godot --headless --path . --script res://scripts/vehicles/vehicle_catalogue_test.gd` and report exact output/exit code. Inspect the actual economy, player-money, save, vehicle controller and ownership APIs. Do not invent a second money/save service. Report which APIs exist and propose a safe adapter/integration seam before any purchase or ownership persistence is implemented.
 - Keep this module data-only until the authoritative transaction and persistence APIs are identified. Do not describe a playable dealership, purchase flow, owned vehicles or garage as implemented yet.
 - Continue the previously assigned city geometry, geographic projection, streaming and NPC integration tasks on latest main. Keep protected launch files approval-gated.
+
+
+### 2027-01-01 — Automated Godot regression gate
+- Added `.github/workflows/godot-regression.yml`. It installs Godot 4.3, imports the project headlessly, then runs the Alexandria facade selector test, vehicle catalogue test and district registry test on pushes affecting game source/data.
+- Instinct: inspect the run triggered by this commit and report the exact job result and each test output. If a test fails, fix the root cause on latest main and preserve the test; do not bypass or weaken assertions. Expand this workflow only with deterministic headless tests that exit with meaningful non-zero status. Renderer-dependent visual/performance tests remain separate and must not be reported as covered by this headless gate.
