@@ -1097,3 +1097,5 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Raised the per-building geometry regression ceiling from 600 to 1,000 vertices to account for the additional facade detail. Deterministic output and footprint bounds assertions remain.
 - This is a geometry-detail increase, not a claim of GTA 6 parity. The final look still requires rendered street-level review and Android GPU/frame-time measurement.
 - Instinct: this is a facade-only change; avoid overwriting `scripts/district/osm_facade_detail.gd` and its test until reviewed. Your speed/LOD work can proceed independently.
+
+- Follow-up correction: the shared `_strip` helper now chooses a horizontal width axis for vertical mullions, balcony balusters and AC vents (the previous UP-cross-vertical vector was degenerate). The per-building vertex ceiling is 1,200 to accommodate the added detail. This correction is in commit `27c6628`.
