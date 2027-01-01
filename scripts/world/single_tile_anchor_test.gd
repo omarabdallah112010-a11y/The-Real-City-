@@ -63,8 +63,12 @@ func _ready() -> void:
 	var district_node := chunk.get_node_or_null("District") as Node3D
 	_expect(district_node != null, "the streamed OSM builder is created")
 	if district_node != null:
-		_expect(district_node.global_position.distance_to(GEOGRAPHIC_ANCHOR) <= 0.001,
-			"district local origin lands at the exact geographic anchor")
+		var district_origin := district_node.global_position
+		_expect(Vector2(district_origin.x, district_origin.z).distance_to(
+			Vector2(GEOGRAPHIC_ANCHOR.x, GEOGRAPHIC_ANCHOR.z)) <= 0.001,
+			"district local origin lands at the exact geographic anchor in X/Z")
+		_expect(is_equal_approx(district_origin.y, 0.12),
+			"district keeps the 0.12 m player foot-standing offset")
 		var ground := district_node.get_node_or_null("Ground") as Node3D
 		_expect(ground != null, "the one-tile ground surface is created")
 		if ground != null:
