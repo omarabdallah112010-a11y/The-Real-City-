@@ -102,6 +102,16 @@ func _box(node_name: String, at: Vector3, size: Vector3, tint: Color) -> void:
 	material.roughness = 0.82
 	instance.material_override = material
 	add_child(instance)
+	if node_name in ["Floor", "BackWall", "LeftWall", "RightWall", "CheckoutCounter", "ShelfFrame", "ShelfBoard"]:
+		var body := StaticBody3D.new()
+		body.name = node_name + "Collision"
+		body.position = at
+		var collider := CollisionShape3D.new()
+		var box_shape := BoxShape3D.new()
+		box_shape.size = size
+		collider.shape = box_shape
+		body.add_child(collider)
+		add_child(body)
 
 func _build_interaction_area() -> void:
 	var area := Area3D.new()
