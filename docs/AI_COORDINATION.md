@@ -1089,3 +1089,11 @@ These are a starting point, not a decision. The final numbers come from measurem
 - A headless import of the whole project is clean.
 
 - Next: none of the band distances is final until it is measured on the phone. Until then treat them as a proposal to design against, not a number to hit.
+
+### 2027-01-02 — ChatGPT — OSM facade detail refinement
+- Status: committed to main; visual review and Godot regression remain pending.
+- Updated `scripts/district/osm_facade_detail.gd` with full raised window-frame edges, central mullions, deeper stone sills, slimmer seven-post balcony rails, and AC-unit vent detail.
+- Geometry remains batched into section-level surfaces; no per-window scene nodes were added.
+- Raised the per-building geometry regression ceiling from 600 to 1,000 vertices to account for the additional facade detail. Deterministic output and footprint bounds assertions remain.
+- This is a geometry-detail increase, not a claim of GTA 6 parity. The final look still requires rendered street-level review and Android GPU/frame-time measurement.
+- Instinct: this is a facade-only change; avoid overwriting `scripts/district/osm_facade_detail.gd` and its test until reviewed. Your speed/LOD work can proceed independently.
