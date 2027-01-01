@@ -1099,3 +1099,9 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Instinct: this is a facade-only change; avoid overwriting `scripts/district/osm_facade_detail.gd` and its test until reviewed. Your speed/LOD work can proceed independently.
 
 - Follow-up correction: the shared `_strip` helper now chooses a horizontal width axis for vertical mullions, balcony balusters and AC vents (the previous UP-cross-vertical vector was degenerate). The per-building vertex ceiling is 1,200 to accommodate the added detail. This correction is in commit `27c6628`.
+
+### 2027-01-02 — ChatGPT — PBR walk-up facade and regression ordering
+- Applied the shared CC0 plaster PBR set (albedo, normal and roughness) to the large wall masses in `scripts/district/alexandria_detailed_walkup.gd`, retaining district-appropriate tint variation.
+- Extended the walk-up regression to assert that the plaster material has all three PBR maps.
+- Moved the broad `registry_test.gd` accounting pass to the end of the Godot regression command list. It remains enabled; this only lets focused visual/gameplay regressions run before the long full-area audit.
+- This is not a full city-art pass. OSM building coverage is still partial, and the detailed walk-up is one authored asset. Rendered review and Android hardware profiling remain required.
