@@ -150,6 +150,11 @@ func _ready() -> void:
 
 
 func _shots() -> void:
+	# The test builds a bare streamer, not WorldRoot, so there is no sun and no
+	# sky: the first attempt at these frames came out as black geometry on the
+	# clear colour, which proves nothing about a white placeholder box. Same light
+	# and ambient as WorldRoot so the frames match what the player sees.
+	_build_lighting()
 	var camera := Camera3D.new()
 	camera.name = "ShotCamera"
 	camera.fov = 65.0
@@ -204,3 +209,44 @@ func _check(label: String, condition: bool, detail: String = "") -> void:
 	else:
 		print("[FAIL] %s %s" % [label, detail])
 		failures.append(label)
+
+## Sun and sky for the frames only; the checks do not depend on either.
+func _build_lighting() -> void:
+	var world := WorldEnvironment.new()
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color("#2f6cae")
+	sky_material.sky_horizon_color = Color("#f0cfa4")
+	sky_material.sky_curve = 0.12
+	sky_material.ground_bottom_color = Color("#6b5f4c")
+	sky_material.ground_horizon_color = Color("#e2c39a")
+	sky.sky_material = sky_material
+	environment.sky = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color("#a9a49a")
+	environment.ambient_light_sky_contribution = 0.25
+	environment.ambient_light_energy = 0.555
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
+	environment.tonemap_exposure = 1.05
+	environment.tonemap_white = 6.0
+	environment.adjustment_enabled = true
+	environment.adjustment_contrast = 1.18
+	environment.adjustment_saturation = 1.06
+	world.environment = environment
+	add_child(world)
+	var sun := DirectionalLight3D.new()
+	sun.name = "Sun"
+	sun.rotation_degrees = Vector3(-14.0, -58.0, 0.0)
+	sun.light_color = Color("#ffd2a1")
+	sun.light_energy = 2.3
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_max_distance = 160.0
+	sun.shadow_bias = 0.04
+	sun.shadow_normal_bias = 1.6
+	sun.shadow_blur = 1.4
+	sun.shadow_opacity = 0.9
+	add_child(sun)
