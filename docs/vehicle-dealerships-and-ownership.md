@@ -68,3 +68,17 @@ Insufficient funds, unavailable stock, invalid item IDs, failed save or failed s
 ## Integration and coordination
 
 Before implementation, inspect the latest main branch and identify actual economy/player money, save, shop/interaction, owned-vehicle registry, vehicle controller, garage and animation APIs. Coordinate with contributors actively editing these systems. Keep bicycle, motorcycle and car assets/controllers modular where possible. Do not edit protected launch files without showing Omar the diff and receiving explicit approval.
+
+
+## 2027-01-01 implementation checkpoint
+
+A first isolated, data-only catalogue now exists:
+- `scripts/vehicles/vehicle_catalogue.gd` — eight fictional entries across bicycles, motorcycles and cars, stable IDs, Arabic/English display names, placeholder game prices and class-specific baseline specifications.
+- `scripts/vehicles/vehicle_catalogue_test.gd` — regression checks for catalogue validity, class/category filtering, lookup behaviour and defensive-copy isolation.
+
+This is not yet a playable dealership or ownership system. No money is charged, no vehicle is spawned, and no ownership is saved. The repository did not expose an authoritative economy/save/vehicle-ownership API during this inspection, so the module intentionally avoids inventing parallel persistence or transaction systems.
+
+Godot test command:
+`godot --headless --path . --script res://scripts/vehicles/vehicle_catalogue_test.gd`
+
+Integration gate: Instinct should inspect current player/economy/save/vehicle work on latest main, run the test command, and report the exact existing service APIs or confirm which are still absent. Then propose the smallest integration path before adding purchase/ownership writes. Prices are placeholders for later balancing, not real-world prices.
