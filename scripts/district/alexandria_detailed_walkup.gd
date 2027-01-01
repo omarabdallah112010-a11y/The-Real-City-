@@ -10,6 +10,7 @@ const FLOORS := 5
 const WIDTH := 15.8
 const DEPTH := 11.6
 const FRONT := -DEPTH * 0.5
+const StreetContent := preload("res://scripts/district/street_content.gd")
 
 var _box := BoxMesh.new()
 var _tools: Dictionary = {}
@@ -110,10 +111,13 @@ func _add_collision(body: StaticBody3D, centre: Vector3, size: Vector3) -> void:
 	body.add_child(shape)
 
 func _setup_materials() -> void:
+	# Use the shared CC0 plaster PBR set on the large wall masses. The
+	# albedo, normal and roughness maps give close facades real surface response
+	# instead of a single flat colour; tint variation keeps the building local.
 	_materials = {
-		"plaster": _mat("#c9bba5", 0.95),
-		"plaster_light": _mat("#ded2bd", 0.91),
-		"plaster_warm": _mat("#bca88e", 0.96),
+		"plaster": StreetContent.wall_material(Color("#c9bba5"), 3.2, false),
+		"plaster_light": StreetContent.wall_material(Color("#ded2bd"), 3.8, false),
+		"plaster_warm": StreetContent.wall_material(Color("#bca88e"), 3.4, false),
 		"stone": _mat("#a99b87", 0.86),
 		"stone_light": _mat("#e1d5c1", 0.84),
 		"reveal": _mat("#5d5a53", 0.94),
