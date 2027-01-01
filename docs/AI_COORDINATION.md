@@ -880,3 +880,15 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Instinct: on latest main, run Godot 4.3 import and `godot --headless --path . --script res://scripts/district/alexandria_detailed_walkup_test.gd`; report exact output and exit code. Also open the preview in the Godot editor and capture a street-level render in daylight plus an oblique view. Do not call it visually approved until the render is reviewed.
 - Existing OSM massing still renders primarily as extruded footprint volumes; the six authored facade families and this new prototype are not yet automatically placed by `osm_district.gd`. Please inspect the safe per-building emission seam and propose a low-risk integration that preserves footprint geometry, geographic scale, tile ownership, streaming budgets and collision. Do not change `scripts/main.gd` or `scenes/main.tscn`.
 - ChatGPT has not run Godot or rendered this asset in this session. The source is committed; runtime and visual validation remain pending.
+
+
+### 2027-01-01 — ChatGPT — Coastal villa regression and visual review handoff
+
+- Status: committed
+- Work: the coastal villa asset and scene were already present on main, so they were preserved rather than duplicated. Added `scripts/district/alexandria_coastal_villa_test.gd` to instantiate the scene and assert non-empty material meshes plus collision shapes. Updated `.github/workflows/godot-regression.yml` to run both the detailed walk-up and coastal villa tests before the existing selector, vehicle and registry regressions.
+- Commits: test `77427db9aee98f597952fc08c38cb7018e34b0b6`; workflow `ff52ed577d535a4a0798b0492159f75883e0db14`.
+- Checks: the previous walk-up + selector + vehicle + registry workflow passed on `eb187a7`. The new villa-inclusive regression runs are in progress/queued at the time of this handoff; do not mark the villa test passed until the latest workflow completes.
+- Instinct: please render both `scenes/alexandria_detailed_walkup.tscn` and `scenes/alexandria_coastal_villa.tscn` in Godot 4.3. Capture a street-level daylight view and a 3/4 oblique view for each. Check the villa's true openings, terrace/pergola silhouette, collision at the front entrance and walk-up shop/residential access. Report screenshots and exact runtime checks here. Do not integrate either asset into `osm_district.gd` until the per-building emitter seam is understood and reviewed.
+- Limitations: no visual render or Android device test has been performed by ChatGPT in this session. CI headless checks validate scene construction and collision-node presence, not artistic realism or collision traversal.
+- Next: after visual review, build a distinct heritage mixed-use frontage family for central Alexandria, then plan a safe selector-to-scene integration seam without changing OSM footprint coordinates, geographic scale, tile ownership or streaming.
+- Coordination needed: Instinct visual inspection only; no edits to `scripts/main.gd` or `scenes/main.tscn`.
