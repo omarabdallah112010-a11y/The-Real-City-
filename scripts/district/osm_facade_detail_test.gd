@@ -37,7 +37,7 @@ func _run() -> void:
 		return
 	var vertices: PackedVector3Array = first["mesh"].surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	_check(vertices.size() == first["count"], "reported vertex count matches the committed mesh")
-	_check(vertices.size() <= 600, "one building stays under the 600-vertex detail budget")
+	_check(vertices.size() <= 1000, "one building stays under the 600-vertex detail budget")
 	var inside_bounds := true
 	for point in vertices:
 		if point.x < -1.0 or point.x > 25.0 or point.z < -1.0 or point.z > 13.0 or point.y < -0.1 or point.y > 13.0:

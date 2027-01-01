@@ -122,8 +122,18 @@ static func append_building(tool: SurfaceTool, polygon: PackedVector2Array,
 				var g3 := p3 + tangent * inset - Vector3.UP * 0.10 + normal * 0.012
 				var glass := GLASS_LIGHT if (seed_value + bay + floor_index) % 4 == 0 else GLASS_DARK
 				emitted += _quad(tool, g0, g1, g2, g3, normal, glass)
+				# Full raised perimeter, central mullion and stone sill add depth
+				# without creating a separate node for each window.
+				var trim_width := 0.055 if seed_value % 3 == 0 else 0.075
+				var trim_colour := FRAME if seed_value % 2 == 0 else Color("#b8aa96")
+				emitted += _strip(tool, g0, g1, trim_width, normal, trim_colour)
+				emitted += _strip(tool, g1, g2, trim_width, normal, trim_colour)
+				emitted += _strip(tool, g2, g3, trim_width, normal, trim_colour)
+				emitted += _strip(tool, g3, g0, trim_width, normal, trim_colour)
 				emitted += _strip(tool, (g0 + g1) * 0.5, (g3 + g2) * 0.5,
 					0.045, normal, FRAME)
+				emitted += _strip(tool, p0 - Vector3.UP * 0.07,
+					p1 - Vector3.UP * 0.07, 0.11, normal, BALCONY_STONE)
 
 				if not industrial and floor_index > 0 and bay_width >= 5.5 and (seed_value + edge_index + floor_index + bay) % 4 == 0:
 					emitted += _add_balcony(tool, origin, tangent, normal,
@@ -175,11 +185,18 @@ static func _add_balcony(tool: SurfaceTool, origin: Vector3, tangent: Vector3,
 	var front_right := back_right + normal * depth
 	var emitted := _quad(tool, back_left, back_right, front_right, front_left,
 		Vector3.UP, BALCONY_STONE)
-	var rail_bottom := front_left + Vector3.UP * 0.10
-	var rail_top_left := rail_bottom + Vector3.UP * 0.92
-	var rail_top_right := front_right + Vector3.UP * 1.02
-	emitted += _quad(tool, rail_bottom, front_right + Vector3.UP * 0.10,
-		rail_top_right, rail_top_left, normal, METAL)
+	var rail_bottom_left := front_left + Vector3.UP * 0.10
+	var rail_bottom_right := front_right + Vector3.UP * 0.10
+	var rail_top_left := front_left + Vector3.UP * 0.98
+	var rail_top_right := front_right + Vector3.UP * 0.98
+	emitted += _strip(tool, rail_bottom_left, rail_bottom_right, 0.055, normal, METAL)
+	emitted += _strip(tool, rail_top_left, rail_top_right, 0.075, normal, METAL)
+	# Slim individual balusters replace the solid rail panel.
+	for post in range(7):
+		var along := float(post) / 6.0
+		var bottom := rail_bottom_left.lerp(rail_bottom_right, along)
+		var top := rail_top_left.lerp(rail_top_right, along)
+		emitted += _strip(tool, bottom, top, 0.045, normal, METAL)
 	return emitted
 
 
@@ -195,4 +212,10 @@ static func _add_ac_unit(tool: SurfaceTool, origin: Vector3, tangent: Vector3,
 	var emitted := _quad(tool, p0, p1, p2, p3, normal, AC_BODY)
 	emitted += _strip(tool, p0 + Vector3.UP * 0.035, p1 + Vector3.UP * 0.035,
 		0.035, normal, METAL)
+	for vent in range(3):
+		var offset := -0.07 + float(vent) * 0.07
+		emitted += _strip(tool,
+			centre + tangent * (offset - 0.012) - Vector3.UP * 0.11,
+			centre + tangent * (offset - 0.012) + Vector3.UP * 0.11,
+			0.018, normal, Color("#657174"))
 	return emitted
