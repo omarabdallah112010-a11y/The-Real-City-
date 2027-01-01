@@ -45,9 +45,10 @@ jobs:
           set -euo pipefail
           "$GODOT_BIN" --headless --editor --path . --quit
 
-      - name: Run selector, vehicle catalogue and registry regressions
+      - name: Run facade, selector, vehicle catalogue and registry regressions
         run: |
           set -euo pipefail
+          "$GODOT_BIN" --headless --path . --script res://scripts/district/alexandria_detailed_walkup_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/district/alexandria_facade_selector_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/vehicles/vehicle_catalogue_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/district/registry_test.gd
