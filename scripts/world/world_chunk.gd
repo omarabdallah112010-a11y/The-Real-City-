@@ -480,7 +480,10 @@ func _add_roads(amplitude: float) -> void:
 		node.mesh = mesh
 		node.material_override = asphalt
 		add_child(node)
-		triangle_count += (DETAIL_CELLS * 2) * (2 * 2)
+		# Count the triangles the strip actually holds instead of a formula that has
+		# to be kept in step with it: the formula here was twice the real number and
+		# nothing compared it against the meshes.
+		triangle_count += int(mesh.get_faces().size() / 3)
 
 
 ## One road of the cross as a strip that follows the terrain. `axis` 0 runs north
