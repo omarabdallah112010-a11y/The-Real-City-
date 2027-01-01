@@ -233,6 +233,12 @@ xvfb-run -a -s "-screen 0 1280x720x24" godot --path . \
 # streaming seams: frame-time distribution across tile boundaries
 OSM_WALK=1 godot --headless --path . res://scenes/stream_walk.tscn
 
+# what a spawn costs: time to a complete view and the worst frame on the way
+SPAWN_TILE=23,-445 godot --headless --path . res://scenes/spawn_probe.tscn
+
+# where one chunk's build time goes, part by part
+CHUNK_TILE=23,-445 godot --headless --path . res://scenes/chunk_probe.tscn
+
 # districts: index and registry, then sections, then collision
 python3 world/districts/test_index.py
 godot --headless --path . -s res://scripts/district/registry_test.gd
@@ -627,3 +633,52 @@ tree that is rendering 25 chunks is almost certainly walking a different tree -
 started before the world root was added, or from a root that does not hold it -
 and one line of root identity says which. Until then, treat any count it prints
 as unverified.
+
+## 12. The spawn freeze, and what it was
+
+Spawning in the Delta cost 9.2 s to a complete view with a worst frame around
+3 s, while driving afterwards was fine (worst 93 ms). The district path was not
+the cause: corridor_t12_-222 builds in 3.7 ms and the 808-building
+corridor_t30_-173 in 108.7 ms, linear in content. The cost was in the procedural
+tier, in `_build_detail` on a chunk with no district data, and it was one line
+away from the code that draws the terrain.
+
+`_height_at` asks `_district_flatten()` how far this chunk should be pulled flat
+toward an authored district, and `_district_flatten()` walked every district tile
+in the world to answer. The terrain surface asks `_height_at` once per height
+sample: 25 × 25 = 625 samples per chunk at DETAIL_CELLS = 24, each walking the
+19,000 tiles the districts cover. That is 12 million distance checks to answer a
+question whose answer depends only on the chunk's own coordinates and a district
+set that does not change during a build.
+
+It is now computed once per build and cached on the chunk. Measured on tile
+(23,-445) with `scenes/chunk_probe.tscn`:
+
+| part | before | after |
+| --- | --- | --- |
+| terrain | 2,437.7 ms | 4.2 ms |
+| roads | 45.0 ms | 0.1 ms |
+| buildings | 42.4 ms | 0.1 ms |
+| whole chunk | 2,525.2 ms | 11.0 ms |
+
+And the spawn itself, with `scenes/spawn_probe.tscn`, 25 chunks at
+`load_radius_tiles = 2`:
+
+| spawn tile | time to complete | worst frame | frames over 50 ms |
+| --- | --- | --- | --- |
+| 23,-445 (Delta), before | 4,907.3 ms | 2,438.8 ms | 3 |
+| 23,-445 (Delta), after | 80.5 ms | 18.4 ms | 0 |
+| -82,-479 (Alexandria), after | 825.5 ms | 38.4 ms | 0 |
+| 25,-500 (desert), after | 98.0 ms | 33.0 ms | 0 |
+
+The view fills in faster as well as more smoothly: the work was redundant, not
+deferred, so nothing was traded away. The stream walk improved with it - worst
+frame 12.74 ms against 46.35 ms before, 0 frames over budget against 4.
+
+`scenes/world_test.tscn` has three failures that predate this change and are not
+caused by it: "far tiles fall back to stand-ins (standin 0)", "detail tiles cost
+more triangles than stand-in tiles", and "a 300 m move inside a tile loads
+nothing new (6 -> 9)". They were reproduced on the tree without this change. The
+first two are the same fact - the Alexandria bubble no longer contains any
+stand-in chunk now that the areas cover 724 more tiles - so the test's model of
+the world is out of date, not the streaming.

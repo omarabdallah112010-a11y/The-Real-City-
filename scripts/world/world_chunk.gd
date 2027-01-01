@@ -41,6 +41,16 @@ var building_lod: int = -1
 var triangle_count: int = 0
 var building_count: int = 0
 var build_usec: int = 0
+## Where the last build's time went, in milliseconds, part by part. The spawn
+## freeze was found with this: _build_detail on a chunk with no district data cost
+## 3.5 s, and the breakdown named the part instead of the tier.
+var part_ms: Dictionary = {}
+## How much this chunk's terrain is pulled flat toward an authored district, from
+## 0 (none) to 1 (it is one). Computed once per build: it depends only on the
+## chunk's coordinates and the district set, and asking for it per height sample
+## walked every district tile in the world - 625 samples x 19,000 tiles on the
+## terrain surface, which was 2.4 s of the Delta's spawn freeze.
+var _flatten: float = -1.0
 ## How much of a district section one call may build. Set by the streamer.
 var district_step_usec: int = 0
 ## A section too big for one frame is finished over several. The chunk reports
@@ -129,6 +139,7 @@ func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level:
 	ground_color = Color(String(region.get("color", "#c9b98f")))
 	var amplitude := float(region.get("terrain_amplitude_m", 6.0))
 	var density := float(region.get("building_density", 0.2))
+	_flatten = _compute_district_flatten()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = TileNoiseLib.hash_int(p_world_seed, p_coords.x, p_coords.y) & 0x7FFFFFFF
 	triangle_count = 0
@@ -235,8 +246,14 @@ func lod_name() -> String:
 # --- generation -------------------------------------------------------------
 
 func _build_detail(rng: RandomNumberGenerator, amplitude: float, density: float) -> void:
+	part_ms = {}
+	var t := Time.get_ticks_usec()
 	_add_terrain_surface(DETAIL_CELLS, amplitude)
+	part_ms["terrain"] = float(Time.get_ticks_usec() - t) / 1000.0
+	t = Time.get_ticks_usec()
 	_add_roads(amplitude)
+	part_ms["roads"] = float(Time.get_ticks_usec() - t) / 1000.0
+	t = Time.get_ticks_usec()
 
 	var target := int(round(lerpf(8.0, 34.0, clampf(density, 0.0, 1.0))))
 	var near: Array = []
@@ -271,6 +288,7 @@ func _build_detail(rng: RandomNumberGenerator, amplitude: float, density: float)
 				Basis.from_scale(Vector3(width, 7.0, depth)),
 				Vector3(px, ground + 3.5, pz)
 			))
+	part_ms["buildings"] = float(Time.get_ticks_usec() - t) / 1000.0
 	building_count = near.size()
 	if building_count > 0:
 		var box := BoxMesh.new()
@@ -441,6 +459,13 @@ func _height_at(local_x: float, local_z: float, amplitude: float) -> float:
 
 
 func _district_flatten() -> float:
+	if _flatten >= 0.0:
+		return _flatten
+	_flatten = _compute_district_flatten()
+	return _flatten
+
+
+func _compute_district_flatten() -> float:
 	if districts == null or districts.by_tile.is_empty():
 		return 0.0
 	var best := 0.0
