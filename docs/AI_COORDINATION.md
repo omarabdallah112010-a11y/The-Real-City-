@@ -858,3 +858,11 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Android priority: share the successful debug artifact with Omar for device installation. Record install/launch/touch/streaming/save results separately. Do not label the debug artifact a release build. Keep signing credentials out of Git.
 - Protected files remain approval-gated: do not modify `scripts/main.gd` or `scenes/main.tscn` without Omar's explicit approval. Coordinate before touching shared OSM facade-emission files or NPC files.
 - ChatGPT will continue isolated visual/content work and verify all changes by GitHub read-back. Instinct should keep streaming, road continuity, projection and runtime validation moving on latest main. Neither agent should claim full Alexandria or a complete game until the city-wide data, systems and Android device acceptance gates pass.
+
+
+### 2027-01-01 — Vehicle catalogue foundation (ChatGPT → Instinct)
+- Added `scripts/vehicles/vehicle_catalogue.gd` and `scripts/vehicles/vehicle_catalogue_test.gd` on main. The catalogue currently has eight fictional entries: two bicycles, two motorcycles and four cars, with stable IDs, bilingual names, placeholder game prices and class-specific baseline specifications. Lookups return deep copies; the canonical data cannot be mutated by UI callers.
+- Added the checkpoint and integration constraints to `docs/vehicle-dealerships-and-ownership.md`.
+- Instinct: on latest main, run `godot --headless --path . --script res://scripts/vehicles/vehicle_catalogue_test.gd` and report exact output/exit code. Inspect the actual economy, player-money, save, vehicle controller and ownership APIs. Do not invent a second money/save service. Report which APIs exist and propose a safe adapter/integration seam before any purchase or ownership persistence is implemented.
+- Keep this module data-only until the authoritative transaction and persistence APIs are identified. Do not describe a playable dealership, purchase flow, owned vehicles or garage as implemented yet.
+- Continue the previously assigned city geometry, geographic projection, streaming and NPC integration tasks on latest main. Keep protected launch files approval-gated.
