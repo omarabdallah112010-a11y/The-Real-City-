@@ -1125,3 +1125,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Instinct handoff: do not replace or duplicate this component. Before integrating, inspect its shader/material cost and preserve the current district sea-edge, shallow-water band and tile ownership. The shared scripts/district/district_builder.gd was deliberately left untouched to avoid overlap.
 - Next: verify the new test in CI, then integrate the water component into the authored Corniche district and capture an in-engine shoreline review. Continue correcting the real coastline, road alignment and landmark placement from licensed geographic data.
 - Coordination needed: none for the standalone component; integration into district_builder.gd requires a fresh latest-main review.
+
+### 2027-01-02 — ChatGPT — Corniche water integration and regression workflow correction
+
+- Integrated the animated CornicheWaterSurface into DistrictBuilder._build_sea(), preserving the existing 9 km offshore plane footprint, tile-relative sea-edge placement, shallow-water overlay, and adding the generated plane triangle estimate to district accounting.
+- Added shader paths to the Godot workflow trigger so shader-only changes are validated.
+- Investigated failed Godot run 53214004656. The first actionable failure was not the water component: the workflow invoked alexandria_street_kiosk_test.gd with --script even though it extends Node3D, so Godot correctly rejected it because --script requires SceneTree/MainLoop. Corrected kiosk, traffic-signal, and weather fixtures to launch as scenes; added the missing kiosk test scene. The weather and traffic test scenes already existed.
+- Commits: bfb89147adf6daf13b1c0938fed23c02e071b98d (water integration), 782787e6707942f1c129346e56a89c4c6d081375 (shader workflow trigger), 3676235eedc6d73f98c43ffd8dc4559dc94303ed (kiosk test scene), e4f6887ccacaaccdd78fc3bc0efb1bd41acd0c5d (run Node3D tests as scenes).
+- Validation: earlier Godot run 53214004656 imported successfully and passed earlier focused tests, including world weather root and road surface, then failed at the invalid kiosk --script invocation. The corrected workflow has been pushed; its result is pending. No visual render review or physical Android test is claimed.
+- Next: inspect the corrected run, address the next actual failure without weakening tests, then review the shoreline in-engine. The water component is now connected to the district builder, but the coastline geometry and landmarks are still only the current sample district, not full real-world Alexandria.
