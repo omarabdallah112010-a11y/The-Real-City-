@@ -197,6 +197,23 @@ func _ready() -> void:
 					pverts += (node as MeshInstance3D).mesh.surface_get_array_len(0)
 			print("[bounds] player chunk %s: pending_district=%s build_part=%s meshes=%d verts=%d district=%s" % [
 				str(ptile), str(pc.pending_district), String(pc.build_part), pnodes, pverts, String(pc.district_id)])
+			# Every mesh of the player's chunk, written to a file: the question is
+			# whether the geometry near the camera exists once, twice or not at all,
+			# and that is read off the list rather than guessed from a frame.
+			if OS.has_environment("SHOT_CHUNK_LIST"):
+				var out := FileAccess.open("/downloads/chunk_meshes.log", FileAccess.WRITE)
+				if out != null:
+					for node in _all_meshes(pc):
+						var mi2 := node as MeshInstance3D
+						if mi2.mesh == null:
+							continue
+						var b2: AABB = mi2.global_transform * mi2.mesh.get_aabb()
+						var v2 := (mi2.mesh as ArrayMesh).surface_get_array_len(0) if mi2.mesh is ArrayMesh and mi2.mesh.get_surface_count() > 0 else -1
+						out.store_line("%s verts %d centre %.1f %.1f %.1f size %.1f %.1f %.1f" % [
+							String(mi2.name), v2, b2.get_center().x, b2.get_center().y, b2.get_center().z,
+							b2.size.x, b2.size.y, b2.size.z])
+					out.close()
+					print("[bounds] wrote chunk_meshes.log")
 		else:
 			print("[bounds] player chunk %s is not in the streamer" % str(ptile))
 		for item in items.slice(0, 12):
