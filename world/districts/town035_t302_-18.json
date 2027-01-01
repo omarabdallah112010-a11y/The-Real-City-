@@ -1,0 +1,271 @@
+{
+ "id": "town035_t302_-18",
+ "builder": "osm",
+ "name": "town035 tile 302,-18",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.91748335,
+  "lat": 26.9609781
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town035 tile 302,-18",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town035",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   302,
+   -18
+  ]
+ ],
+ "road_class_counts": {
+  "service": 2
+ },
+ "roads": [
+  {
+   "id": "way/43545451",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -501.77
+    ],
+    [
+     -492.48,
+     -502.99
+    ],
+    [
+     -311.42,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/413477267",
+   "class": "service",
+   "name": "النبيلة جراند باى مكادى",
+   "centreline": [
+    [
+     224.86,
+     -512.0
+    ],
+    [
+     235.24,
+     -498.42
+    ],
+    [
+     241.16,
+     -489.79
+    ],
+    [
+     245.52,
+     -482.33
+    ],
+    [
+     249.57,
+     -474.68
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/587290788",
+   "kind": "beach",
+   "outline": [
+    [
+     278.36,
+     -512.0
+    ],
+    [
+     283.9,
+     -474.08
+    ],
+    [
+     307.58,
+     -457.09
+    ],
+    [
+     344.74,
+     -456.31
+    ],
+    [
+     355.0,
+     -478.13
+    ],
+    [
+     351.37,
+     -492.43
+    ],
+    [
+     332.11,
+     -505.38
+    ],
+    [
+     324.52,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/591170415",
+   "kind": "construction",
+   "outline": [
+    [
+     324.6,
+     -157.37
+    ],
+    [
+     366.61,
+     22.53
+    ],
+    [
+     433.67,
+     43.51
+    ],
+    [
+     512.0,
+     42.08
+    ]
+   ]
+  },
+  {
+   "id": "way/591170415",
+   "kind": "construction",
+   "outline": [
+    [
+     512.0,
+     -258.6
+    ],
+    [
+     370.66,
+     -250.96
+    ],
+    [
+     324.6,
+     -157.37
+    ]
+   ]
+  },
+  {
+   "id": "way/591170416",
+   "kind": "construction",
+   "outline": [
+    [
+     133.88,
+     137.06
+    ],
+    [
+     142.76,
+     208.06
+    ],
+    [
+     236.07,
+     195.96
+    ],
+    [
+     219.91,
+     124.96
+    ]
+   ]
+  },
+  {
+   "id": "way/591170417",
+   "kind": "construction",
+   "outline": [
+    [
+     -160.36,
+     -465.07
+    ],
+    [
+     -141.01,
+     -333.39
+    ],
+    [
+     -50.28,
+     -306.71
+    ],
+    [
+     31.3,
+     -321.1
+    ],
+    [
+     105.5,
+     -354.81
+    ],
+    [
+     87.22,
+     -382.91
+    ],
+    [
+     18.65,
+     -489.3
+    ],
+    [
+     -27.78,
+     -504.4
+    ],
+    [
+     -76.3,
+     -502.3
+    ]
+   ]
+  },
+  {
+   "id": "way/1173995748",
+   "kind": "cliff",
+   "outline": [
+    [
+     254.23,
+     -195.51
+    ],
+    [
+     271.08,
+     -239.53
+    ],
+    [
+     308.43,
+     -249.31
+    ],
+    [
+     316.69,
+     -302.81
+    ],
+    [
+     322.51,
+     -373.73
+    ],
+    [
+     330.16,
+     -390.85
+    ],
+    [
+     341.18,
+     -402.46
+    ],
+    [
+     346.38,
+     -412.25
+    ],
+    [
+     345.47,
+     -425.4
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

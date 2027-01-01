@@ -1,0 +1,252 @@
+{
+ "id": "town031_t77_-339",
+ "builder": "osm",
+ "name": "town031 tile 77,-339",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.59869408,
+  "lat": 29.91377637
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town031 tile 77,-339",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town031",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   77,
+   -339
+  ]
+ ],
+ "road_class_counts": {
+  "service": 3,
+  "unclassified": 3
+ },
+ "roads": [
+  {
+   "id": "way/678439176",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     405.22,
+     -512.0
+    ],
+    [
+     427.77,
+     -343.48
+    ],
+    [
+     463.87,
+     -73.53
+    ]
+   ]
+  },
+  {
+   "id": "way/678439177",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     149.04,
+     -512.0
+    ],
+    [
+     177.03,
+     -310.31
+    ],
+    [
+     202.01,
+     -142.35
+    ],
+    [
+     216.94,
+     -69.5
+    ],
+    [
+     223.6,
+     -41.55
+    ]
+   ]
+  },
+  {
+   "id": "way/678439183",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -106.6,
+     -512.0
+    ],
+    [
+     -73.54,
+     -277.63
+    ],
+    [
+     -45.18,
+     -67.56
+    ],
+    [
+     -42.91,
+     -50.22
+    ],
+    [
+     -39.32,
+     -37.15
+    ],
+    [
+     -34.39,
+     -26.93
+    ],
+    [
+     -25.86,
+     -18.38
+    ],
+    [
+     -13.87,
+     -12.69
+    ],
+    [
+     2.13,
+     -13.21
+    ],
+    [
+     223.6,
+     -41.55
+    ],
+    [
+     334.73,
+     -56.18
+    ],
+    [
+     388.3,
+     -63.38
+    ],
+    [
+     463.87,
+     -73.53
+    ],
+    [
+     512.0,
+     -80.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1067241984",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     388.3,
+     -63.38
+    ],
+    [
+     409.29,
+     28.24
+    ],
+    [
+     477.12,
+     324.14
+    ]
+   ]
+  },
+  {
+   "id": "way/1175788622",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     409.29,
+     28.24
+    ],
+    [
+     327.27,
+     39.33
+    ],
+    [
+     219.33,
+     54.34
+    ],
+    [
+     183.36,
+     60.81
+    ]
+   ]
+  },
+  {
+   "id": "way/1176016040",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     427.77,
+     -343.48
+    ],
+    [
+     177.03,
+     -310.31
+    ],
+    [
+     -73.54,
+     -277.63
+    ],
+    [
+     -203.35,
+     -259.59
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/647388017",
+   "kind": "cemetery",
+   "outline": [
+    [
+     -21.9,
+     512.0
+    ],
+    [
+     -111.67,
+     1.99
+    ],
+    [
+     -512.0,
+     37.9
+    ]
+   ]
+  },
+  {
+   "id": "way/1162583225",
+   "kind": "sand",
+   "outline": [
+    [
+     -21.9,
+     512.0
+    ],
+    [
+     -111.67,
+     1.99
+    ],
+    [
+     -512.0,
+     37.9
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

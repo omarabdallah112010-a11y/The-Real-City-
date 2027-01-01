@@ -1,0 +1,84 @@
+{
+ "id": "town044_t326_-465",
+ "builder": "osm",
+ "name": "town044 tile 326,-465",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.16482087,
+  "lat": 31.07281868
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town044 tile 326,-465",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town044",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   326,
+   -465
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1010712385",
+   "kind": "military",
+   "outline": [
+    [
+     -512.0,
+     -88.75
+    ],
+    [
+     -483.42,
+     7.99
+    ],
+    [
+     -350.72,
+     -28.78
+    ],
+    [
+     -393.7,
+     -174.96
+    ],
+    [
+     -270.8,
+     -198.27
+    ],
+    [
+     -253.51,
+     -210.38
+    ],
+    [
+     -244.64,
+     -224.29
+    ],
+    [
+     -260.06,
+     -276.74
+    ],
+    [
+     30.61,
+     -358.36
+    ],
+    [
+     -12.28,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

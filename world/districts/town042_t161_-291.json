@@ -1,0 +1,122 @@
+{
+ "id": "town042_t161_-291",
+ "builder": "osm",
+ "name": "town042 tile 161,-291",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.46437541,
+  "lat": 29.47223644
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town042 tile 161,-291",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town042",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   161,
+   -291
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/488277752",
+   "class": "unclassified",
+   "name": "طريق ساحل السخنة Sukhna Coast Road",
+   "centreline": [
+    [
+     -512.0,
+     346.44
+    ],
+    [
+     -487.12,
+     369.12
+    ],
+    [
+     -427.54,
+     462.62
+    ],
+    [
+     -396.4,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/751773330",
+   "class": "trunk",
+   "name": "طريق العين السخنه, الزعفرانه",
+   "centreline": [
+    [
+     -489.29,
+     512.0
+    ],
+    [
+     -512.0,
+     501.04
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/666812061",
+   "kind": "coastline",
+   "outline": [
+    [
+     -370.32,
+     512.0
+    ],
+    [
+     -380.42,
+     491.87
+    ],
+    [
+     -394.28,
+     460.41
+    ],
+    [
+     -404.94,
+     412.32
+    ],
+    [
+     -430.53,
+     363.18
+    ],
+    [
+     -450.24,
+     331.21
+    ],
+    [
+     -476.9,
+     307.3
+    ],
+    [
+     -508.35,
+     288.85
+    ],
+    [
+     -512.0,
+     286.75
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

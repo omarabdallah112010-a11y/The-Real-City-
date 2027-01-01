@@ -1,0 +1,252 @@
+{
+ "id": "ab_ghlib_t11_-376",
+ "builder": "osm",
+ "name": "ab_ghlib tile 11,-376",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.9185159,
+  "lat": 30.25413007
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, ab_ghlib tile 11,-376",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ab_ghlib",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   11,
+   -376
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "track": 1,
+  "residential": 4,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/98738083",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -77.56
+    ],
+    [
+     -473.85,
+     -109.74
+    ]
+   ]
+  },
+  {
+   "id": "way/98738087",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -62.97,
+     -512.0
+    ],
+    [
+     -107.32,
+     -469.52
+    ]
+   ]
+  },
+  {
+   "id": "way/738500005",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -107.32,
+     -469.52
+    ],
+    [
+     -57.89,
+     -421.16
+    ],
+    [
+     -22.31,
+     -383.12
+    ],
+    [
+     56.71,
+     -303.82
+    ],
+    [
+     95.29,
+     -263.59
+    ],
+    [
+     132.26,
+     -226.96
+    ],
+    [
+     187.7,
+     -164.68
+    ],
+    [
+     236.47,
+     -117.35
+    ],
+    [
+     337.08,
+     -14.7
+    ],
+    [
+     426.1,
+     73.0
+    ],
+    [
+     476.46,
+     29.27
+    ],
+    [
+     512.0,
+     -5.21
+    ]
+   ]
+  },
+  {
+   "id": "way/738500006",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     54.5,
+     433.76
+    ],
+    [
+     140.66,
+     351.81
+    ],
+    [
+     202.49,
+     292.22
+    ],
+    [
+     243.8,
+     249.93
+    ],
+    [
+     292.97,
+     203.05
+    ],
+    [
+     339.48,
+     154.75
+    ],
+    [
+     403.98,
+     92.34
+    ],
+    [
+     426.1,
+     73.0
+    ]
+   ]
+  },
+  {
+   "id": "way/745781772",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     426.1,
+     73.0
+    ],
+    [
+     443.68,
+     91.18
+    ],
+    [
+     471.93,
+     121.61
+    ],
+    [
+     512.0,
+     161.7
+    ]
+   ]
+  },
+  {
+   "id": "way/746543410",
+   "class": "tertiary",
+   "name": "طريق الخطاطبه, برقاش",
+   "centreline": [
+    [
+     -512.0,
+     -148.96
+    ],
+    [
+     -473.85,
+     -109.74
+    ],
+    [
+     -307.15,
+     63.38
+    ],
+    [
+     8.47,
+     386.62
+    ],
+    [
+     54.5,
+     433.76
+    ],
+    [
+     119.87,
+     500.62
+    ],
+    [
+     130.92,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/762405635",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -107.32,
+     -469.52
+    ],
+    [
+     -160.7,
+     -417.74
+    ],
+    [
+     -310.41,
+     -268.74
+    ],
+    [
+     -368.37,
+     -209.16
+    ],
+    [
+     -473.85,
+     -109.74
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

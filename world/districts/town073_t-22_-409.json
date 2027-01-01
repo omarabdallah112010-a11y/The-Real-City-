@@ -1,0 +1,144 @@
+{
+ "id": "town073_t-22_-409",
+ "builder": "osm",
+ "name": "town073 tile -22,-409",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.5784268,
+  "lat": 30.55768877
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town073 tile -22,-409",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town073",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -22,
+   -409
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/255866015",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     106.17,
+     -512.0
+    ],
+    [
+     107.99,
+     -444.44
+    ]
+   ]
+  },
+  {
+   "id": "way/1505181664",
+   "class": "secondary",
+   "name": "طريق الرست",
+   "centreline": [
+    [
+     -512.0,
+     -499.7
+    ],
+    [
+     -478.2,
+     -497.28
+    ],
+    [
+     9.65,
+     -454.21
+    ],
+    [
+     107.99,
+     -444.44
+    ],
+    [
+     455.39,
+     -415.51
+    ],
+    [
+     512.0,
+     -410.66
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/251092901",
+   "kind": "military",
+   "outline": [
+    [
+     -512.0,
+     -221.78
+    ],
+    [
+     -509.84,
+     -259.27
+    ],
+    [
+     -501.08,
+     -351.28
+    ],
+    [
+     -494.64,
+     -429.53
+    ],
+    [
+     -491.41,
+     -469.76
+    ],
+    [
+     -512.0,
+     -471.67
+    ]
+   ]
+  },
+  {
+   "id": "way/251114051",
+   "kind": "farmland",
+   "outline": [
+    [
+     -512.0,
+     -322.03
+    ],
+    [
+     -511.49,
+     -327.17
+    ],
+    [
+     -504.54,
+     -432.25
+    ],
+    [
+     -503.71,
+     -463.87
+    ],
+    [
+     -512.0,
+     -464.54
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

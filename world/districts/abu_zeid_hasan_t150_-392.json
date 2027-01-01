@@ -1,0 +1,104 @@
+{
+ "id": "abu_zeid_hasan_t150_-392",
+ "builder": "osm",
+ "name": "abu_zeid_hasan tile 150,-392",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.35101238,
+  "lat": 30.40131004
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, abu_zeid_hasan tile 150,-392",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_zeid_hasan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   150,
+   -392
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/14305422",
+   "kind": "coastline",
+   "outline": [
+    [
+     -512.0,
+     330.35
+    ],
+    [
+     -474.28,
+     301.19
+    ],
+    [
+     -417.79,
+     239.37
+    ],
+    [
+     -375.14,
+     163.67
+    ],
+    [
+     -353.29,
+     65.29
+    ],
+    [
+     -353.83,
+     -15.06
+    ],
+    [
+     -366.61,
+     -78.93
+    ],
+    [
+     -374.08,
+     -140.74
+    ],
+    [
+     -364.48,
+     -234.47
+    ],
+    [
+     -371.41,
+     -289.58
+    ],
+    [
+     -387.94,
+     -321.51
+    ],
+    [
+     -419.91,
+     -344.17
+    ],
+    [
+     -448.7,
+     -365.8
+    ],
+    [
+     -479.08,
+     -413.19
+    ],
+    [
+     -512.0,
+     -449.27
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

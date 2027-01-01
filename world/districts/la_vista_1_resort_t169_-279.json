@@ -1,0 +1,68 @@
+{
+ "id": "la_vista_1_resort_t169_-279",
+ "builder": "osm",
+ "name": "la_vista_1_resort tile 169,-279",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.54682125,
+  "lat": 29.36185146
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, la_vista_1_resort tile 169,-279",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, la_vista_1_resort",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   169,
+   -279
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1346422004",
+   "kind": "quarry",
+   "outline": [
+    [
+     188.81,
+     -512.0
+    ],
+    [
+     144.38,
+     -379.62
+    ],
+    [
+     40.97,
+     -226.57
+    ],
+    [
+     213.86,
+     -75.11
+    ],
+    [
+     368.98,
+     281.46
+    ],
+    [
+     512.0,
+     386.91
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

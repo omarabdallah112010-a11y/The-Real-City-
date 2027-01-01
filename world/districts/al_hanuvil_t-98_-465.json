@@ -1,0 +1,84 @@
+{
+ "id": "al_hanuvil_t-98_-465",
+ "builder": "osm",
+ "name": "al_hanuvil tile -98,-465",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.79519132,
+  "lat": 31.07281868
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, al_hanuvil tile -98,-465",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_hanuvil",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -98,
+   -465
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1203938149",
+   "kind": "water",
+   "outline": [
+    [
+     512.0,
+     213.05
+    ],
+    [
+     371.37,
+     82.75
+    ],
+    [
+     358.79,
+     93.17
+    ],
+    [
+     350.04,
+     82.66
+    ],
+    [
+     358.28,
+     69.22
+    ],
+    [
+     42.08,
+     -224.8
+    ],
+    [
+     27.82,
+     -212.38
+    ],
+    [
+     18.15,
+     -223.29
+    ],
+    [
+     27.27,
+     -238.65
+    ],
+    [
+     -271.08,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

@@ -1,0 +1,95 @@
+{
+ "id": "bedouin_village_t273_-29",
+ "builder": "osm",
+ "name": "bedouin_village tile 273,-29",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.61861717,
+  "lat": 27.06216433
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, bedouin_village tile 273,-29",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, bedouin_village",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   273,
+   -29
+  ]
+ ],
+ "road_class_counts": {
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/1019993264",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     226.39,
+     512.0
+    ],
+    [
+     224.57,
+     502.27
+    ],
+    [
+     245.15,
+     418.36
+    ],
+    [
+     222.45,
+     339.18
+    ],
+    [
+     222.57,
+     242.88
+    ],
+    [
+     230.45,
+     158.5
+    ],
+    [
+     216.02,
+     71.4
+    ],
+    [
+     200.18,
+     -4.12
+    ],
+    [
+     196.68,
+     -109.12
+    ],
+    [
+     215.57,
+     -249.95
+    ],
+    [
+     231.43,
+     -338.67
+    ],
+    [
+     153.83,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

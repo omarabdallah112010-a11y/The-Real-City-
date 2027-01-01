@@ -1,0 +1,56 @@
+{
+ "id": "suez_t172_-339",
+ "builder": "osm",
+ "name": "Suez tile 172,-339",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.57773844,
+  "lat": 29.91377637
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 172,-339",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   172,
+   -339
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/665467156",
+   "kind": "coastline",
+   "outline": [
+    [
+     -33.02,
+     -512.0
+    ],
+    [
+     110.55,
+     -441.79
+    ],
+    [
+     512.0,
+     -178.38
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

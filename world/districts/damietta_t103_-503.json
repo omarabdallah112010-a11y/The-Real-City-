@@ -1,0 +1,224 @@
+{
+ "id": "damietta_t103_-503",
+ "builder": "osm",
+ "name": "Damietta tile 103,-503",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.86664306,
+  "lat": 31.42237113
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 103,-503",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   103,
+   -503
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/749475056",
+   "kind": "river",
+   "centreline": [
+    [
+     -357.66,
+     512.0
+    ],
+    [
+     -323.67,
+     411.65
+    ],
+    [
+     -284.65,
+     275.86
+    ],
+    [
+     -271.4,
+     132.8
+    ],
+    [
+     -248.19,
+     30.09
+    ],
+    [
+     -212.8,
+     -8.23
+    ]
+   ]
+  },
+  {
+   "id": "way/749475057",
+   "kind": "river",
+   "centreline": [
+    [
+     421.55,
+     500.53
+    ],
+    [
+     466.53,
+     461.39
+    ],
+    [
+     502.3,
+     424.7
+    ],
+    [
+     512.0,
+     413.44
+    ]
+   ]
+  },
+  {
+   "id": "way/749475057",
+   "kind": "river",
+   "centreline": [
+    [
+     512.0,
+     265.56
+    ],
+    [
+     472.45,
+     236.3
+    ],
+    [
+     468.24,
+     217.6
+    ],
+    [
+     484.6,
+     197.21
+    ],
+    [
+     512.0,
+     166.26
+    ]
+   ]
+  },
+  {
+   "id": "way/749475057",
+   "kind": "river",
+   "centreline": [
+    [
+     512.0,
+     -424.16
+    ],
+    [
+     502.3,
+     -444.51
+    ],
+    [
+     512.0,
+     -450.54
+    ]
+   ]
+  },
+  {
+   "id": "way/749475061",
+   "kind": "stream",
+   "centreline": [
+    [
+     315.04,
+     -512.0
+    ],
+    [
+     339.62,
+     -458.32
+    ],
+    [
+     374.83,
+     -366.76
+    ]
+   ]
+  },
+  {
+   "id": "way/749475065",
+   "kind": "river",
+   "centreline": [
+    [
+     427.14,
+     512.0
+    ],
+    [
+     421.55,
+     500.53
+    ],
+    [
+     278.91,
+     382.3
+    ],
+    [
+     118.58,
+     268.91
+    ],
+    [
+     34.95,
+     181.67
+    ],
+    [
+     -212.8,
+     -8.23
+    ]
+   ]
+  },
+  {
+   "id": "way/749475067",
+   "kind": "river",
+   "centreline": [
+    [
+     502.3,
+     -444.51
+    ],
+    [
+     416.21,
+     -391.46
+    ],
+    [
+     374.83,
+     -366.76
+    ],
+    [
+     334.35,
+     -342.59
+    ],
+    [
+     248.21,
+     -305.9
+    ],
+    [
+     192.72,
+     -290.41
+    ],
+    [
+     151.84,
+     -286.33
+    ],
+    [
+     0.84,
+     -176.22
+    ],
+    [
+     -212.8,
+     -8.23
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

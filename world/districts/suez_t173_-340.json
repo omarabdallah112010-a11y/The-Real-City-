@@ -1,0 +1,249 @@
+{
+ "id": "suez_t173_-340",
+ "builder": "osm",
+ "name": "Suez tile 173,-340",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.58804417,
+  "lat": 29.92297512
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 173,-340",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   173,
+   -340
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "footway": 1
+ },
+ "roads": [
+  {
+   "id": "way/419097947",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     464.84,
+     433.88
+    ],
+    [
+     480.46,
+     449.33
+    ],
+    [
+     489.16,
+     458.64
+    ],
+    [
+     498.63,
+     471.67
+    ],
+    [
+     507.18,
+     485.82
+    ],
+    [
+     512.0,
+     495.31
+    ]
+   ]
+  },
+  {
+   "id": "way/773129734",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     443.18,
+     427.55
+    ],
+    [
+     444.82,
+     430.82
+    ],
+    [
+     447.33,
+     433.57
+    ],
+    [
+     450.52,
+     435.54
+    ],
+    [
+     454.14,
+     436.61
+    ],
+    [
+     457.91,
+     436.68
+    ],
+    [
+     461.57,
+     435.74
+    ],
+    [
+     464.84,
+     433.88
+    ],
+    [
+     467.43,
+     431.25
+    ],
+    [
+     469.2,
+     428.05
+    ],
+    [
+     470.03,
+     424.5
+    ],
+    [
+     469.83,
+     420.87
+    ],
+    [
+     468.64,
+     417.42
+    ],
+    [
+     466.53,
+     414.41
+    ],
+    [
+     463.67,
+     412.06
+    ],
+    [
+     460.26,
+     410.56
+    ],
+    [
+     456.55,
+     409.99
+    ],
+    [
+     452.84,
+     410.41
+    ],
+    [
+     449.37,
+     411.8
+    ],
+    [
+     446.41,
+     414.02
+    ],
+    [
+     444.18,
+     416.95
+    ],
+    [
+     442.85,
+     420.34
+    ],
+    [
+     442.5,
+     423.97
+    ],
+    [
+     443.18,
+     427.55
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "id": "way/989856524",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     444.82,
+     430.82
+    ],
+    [
+     356.2,
+     490.09
+    ]
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "way/784596302",
+   "kind": "yes",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     512.0,
+     457.03
+    ],
+    [
+     503.93,
+     441.84
+    ],
+    [
+     512.0,
+     437.79
+    ]
+   ]
+  }
+ ],
+ "ground": [
+  {
+   "id": "way/210209240",
+   "kind": "industrial",
+   "outline": [
+    [
+     368.69,
+     512.0
+    ],
+    [
+     322.0,
+     445.73
+    ],
+    [
+     200.79,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/210209242",
+   "kind": "residential",
+   "outline": [
+    [
+     512.0,
+     343.46
+    ],
+    [
+     322.0,
+     445.73
+    ],
+    [
+     368.69,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

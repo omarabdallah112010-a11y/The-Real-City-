@@ -1,0 +1,103 @@
+{
+ "id": "ash_shalatin_t458_397",
+ "builder": "osm",
+ "name": "ash_shalatin tile 458,397",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 35.52517724,
+  "lat": 23.14349747
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, ash_shalatin tile 458,397",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ash_shalatin",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   458,
+   397
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/414475538",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     225.74
+    ],
+    [
+     485.17,
+     241.36
+    ],
+    [
+     450.65,
+     260.03
+    ],
+    [
+     416.81,
+     275.13
+    ]
+   ]
+  },
+  {
+   "id": "way/896147158",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     227.76,
+     -512.0
+    ],
+    [
+     246.86,
+     -443.11
+    ],
+    [
+     281.29,
+     -306.79
+    ],
+    [
+     312.61,
+     -169.92
+    ],
+    [
+     326.46,
+     -108.28
+    ],
+    [
+     379.77,
+     114.24
+    ],
+    [
+     416.81,
+     275.13
+    ],
+    [
+     474.57,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

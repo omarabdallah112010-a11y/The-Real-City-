@@ -1,0 +1,55 @@
+{
+ "id": "ash_shalatin_t463_397",
+ "builder": "osm",
+ "name": "ash_shalatin tile 463,397",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 35.57670589,
+  "lat": 23.14349747
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, ash_shalatin tile 463,397",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ash_shalatin",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   463,
+   397
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/250255707",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     453.36
+    ],
+    [
+     420.81,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

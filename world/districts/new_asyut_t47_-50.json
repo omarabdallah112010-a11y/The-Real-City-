@@ -1,0 +1,56 @@
+{
+ "id": "new_asyut_t47_-50",
+ "builder": "osm",
+ "name": "new_asyut tile 47,-50",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.28952218,
+  "lat": 27.25533805
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, new_asyut tile 47,-50",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, new_asyut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   47,
+   -50
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/612043464",
+   "kind": "industrial",
+   "outline": [
+    [
+     512.0,
+     -442.32
+    ],
+    [
+     430.8,
+     -433.64
+    ],
+    [
+     422.43,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

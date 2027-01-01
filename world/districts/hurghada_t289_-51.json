@@ -1,0 +1,74 @@
+{
+ "id": "hurghada_t289_-51",
+ "builder": "osm",
+ "name": "Hurghada tile 289,-51",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.78350886,
+  "lat": 27.2645368
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Hurghada tile 289,-51",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, hurghada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   289,
+   -51
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/99872564",
+   "kind": "residential",
+   "outline": [
+    [
+     158.22,
+     -307.2
+    ],
+    [
+     203.94,
+     -481.38
+    ],
+    [
+     224.88,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/99872564",
+   "kind": "residential",
+   "outline": [
+    [
+     512.0,
+     -174.99
+    ],
+    [
+     327.16,
+     -194.36
+    ],
+    [
+     158.22,
+     -307.2
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

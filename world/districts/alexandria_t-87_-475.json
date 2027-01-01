@@ -1,0 +1,79 @@
+{
+ "id": "alexandria_t-87_-475",
+ "builder": "osm",
+ "name": "Alexandria_city tile -87,-475",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.90855435,
+  "lat": 31.16480617
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria_city tile -87,-475",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, alexandria_city",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -87,
+   -475
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1201046247",
+   "kind": "water",
+   "outline": [
+    [
+     -512.0,
+     511.16
+    ],
+    [
+     -412.11,
+     501.02
+    ],
+    [
+     -318.54,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/657006162",
+   "kind": "canal",
+   "centreline": [
+    [
+     -410.65,
+     -512.0
+    ],
+    [
+     -490.18,
+     -436.68
+    ],
+    [
+     -505.64,
+     -421.35
+    ],
+    [
+     -512.0,
+     -416.59
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,164 @@
+{
+ "id": "hurghada_t287_-46",
+ "builder": "osm",
+ "name": "Hurghada tile 287,-46",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.7628974,
+  "lat": 27.21854306
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Hurghada tile 287,-46",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, hurghada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   287,
+   -46
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "service": 3,
+  "path": 1
+ },
+ "roads": [
+  {
+   "id": "way/4420324",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     512.0,
+     125.01
+    ],
+    [
+     222.96,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/99872533",
+   "class": "trunk",
+   "name": "الطريق الدائري",
+   "centreline": [
+    [
+     241.76,
+     512.0
+    ],
+    [
+     277.92,
+     463.3
+    ],
+    [
+     285.9,
+     452.21
+    ],
+    [
+     506.37,
+     159.83
+    ],
+    [
+     512.0,
+     152.29
+    ]
+   ]
+  },
+  {
+   "id": "way/99888398",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     277.92,
+     463.3
+    ],
+    [
+     343.76,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/99888472",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     365.75,
+     512.0
+    ],
+    [
+     285.9,
+     452.21
+    ]
+   ]
+  },
+  {
+   "id": "way/497515499",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     241.1
+    ],
+    [
+     -486.78,
+     260.81
+    ],
+    [
+     -456.93,
+     283.64
+    ],
+    [
+     -436.14,
+     303.29
+    ],
+    [
+     -411.9,
+     326.92
+    ],
+    [
+     -336.2,
+     410.56
+    ],
+    [
+     -238.74,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/678890217",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     506.37,
+     159.83
+    ],
+    [
+     512.0,
+     169.22
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

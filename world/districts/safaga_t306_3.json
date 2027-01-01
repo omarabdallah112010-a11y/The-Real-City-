@@ -1,0 +1,152 @@
+{
+ "id": "safaga_t306_3",
+ "builder": "osm",
+ "name": "Safaga tile 306,3",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.95870627,
+  "lat": 26.76780438
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 306,3",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   306,
+   3
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/4700706",
+   "kind": "coastline",
+   "outline": [
+    [
+     512.0,
+     -343.37
+    ],
+    [
+     488.42,
+     -328.76
+    ],
+    [
+     441.52,
+     -300.24
+    ],
+    [
+     387.95,
+     -263.99
+    ],
+    [
+     294.94,
+     -209.87
+    ],
+    [
+     263.49,
+     -192.27
+    ],
+    [
+     245.37,
+     -175.74
+    ],
+    [
+     224.58,
+     -134.16
+    ],
+    [
+     188.86,
+     -97.37
+    ],
+    [
+     167.01,
+     -68.05
+    ],
+    [
+     151.02,
+     -36.06
+    ],
+    [
+     136.63,
+     23.65
+    ],
+    [
+     140.89,
+     86.04
+    ],
+    [
+     160.09,
+     147.35
+    ],
+    [
+     191.53,
+     252.39
+    ],
+    [
+     219.78,
+     340.9
+    ],
+    [
+     233.64,
+     369.42
+    ],
+    [
+     258.42,
+     396.89
+    ],
+    [
+     266.15,
+     420.87
+    ],
+    [
+     266.42,
+     437.67
+    ],
+    [
+     270.69,
+     453.94
+    ],
+    [
+     278.42,
+     465.14
+    ],
+    [
+     294.14,
+     472.33
+    ],
+    [
+     313.59,
+     473.66
+    ],
+    [
+     325.32,
+     480.6
+    ],
+    [
+     335.18,
+     503.79
+    ],
+    [
+     337.2,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

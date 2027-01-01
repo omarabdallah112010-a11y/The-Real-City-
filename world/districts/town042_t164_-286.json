@@ -1,0 +1,158 @@
+{
+ "id": "town042_t164_-286",
+ "builder": "osm",
+ "name": "town042 tile 164,-286",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.4952926,
+  "lat": 29.4262427
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town042 tile 164,-286",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town042",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   164,
+   -286
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/751773332",
+   "class": "trunk",
+   "name": "طريق العين السخنه, الزعفرانه",
+   "centreline": [
+    [
+     361.92,
+     -512.0
+    ],
+    [
+     375.2,
+     -427.78
+    ],
+    [
+     390.65,
+     -358.34
+    ],
+    [
+     408.25,
+     -303.74
+    ],
+    [
+     426.63,
+     -263.94
+    ],
+    [
+     443.96,
+     -231.69
+    ],
+    [
+     459.42,
+     -207.77
+    ],
+    [
+     478.34,
+     -183.32
+    ],
+    [
+     508.98,
+     -149.26
+    ],
+    [
+     512.0,
+     -145.58
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/666812061",
+   "kind": "coastline",
+   "outline": [
+    [
+     512.0,
+     -222.46
+    ],
+    [
+     484.47,
+     -250.41
+    ],
+    [
+     449.69,
+     -295.15
+    ],
+    [
+     436.23,
+     -311.27
+    ],
+    [
+     426.23,
+     -333.38
+    ],
+    [
+     417.84,
+     -372.91
+    ],
+    [
+     412.64,
+     -402.68
+    ],
+    [
+     415.71,
+     -417.11
+    ],
+    [
+     421.84,
+     -422.97
+    ],
+    [
+     426.37,
+     -425.04
+    ],
+    [
+     428.77,
+     -429.59
+    ],
+    [
+     431.16,
+     -444.68
+    ],
+    [
+     435.44,
+     -457.42
+    ],
+    [
+     448.75,
+     -477.06
+    ],
+    [
+     450.71,
+     -481.5
+    ],
+    [
+     453.52,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

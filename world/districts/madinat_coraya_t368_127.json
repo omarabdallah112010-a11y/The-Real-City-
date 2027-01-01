@@ -1,0 +1,90 @@
+{
+ "id": "madinat_coraya_t368_127",
+ "builder": "osm",
+ "name": "madinat_coraya tile 368,127",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.59766153,
+  "lat": 25.62715957
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, madinat_coraya tile 368,127",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinat_coraya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   368,
+   127
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/477487726",
+   "kind": "reef",
+   "outline": [
+    [
+     -512.0,
+     393.86
+    ],
+    [
+     -510.4,
+     392.22
+    ],
+    [
+     -438.98,
+     386.3
+    ],
+    [
+     -372.88,
+     410.52
+    ],
+    [
+     -343.57,
+     456.29
+    ],
+    [
+     -362.11,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/477487726",
+   "kind": "reef",
+   "outline": [
+    [
+     -79.01,
+     512.0
+    ],
+    [
+     -160.74,
+     359.37
+    ],
+    [
+     -251.89,
+     259.76
+    ],
+    [
+     -512.0,
+     86.33
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

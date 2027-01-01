@@ -1,0 +1,128 @@
+{
+ "id": "quseir_t341_80",
+ "builder": "osm",
+ "name": "Quseir tile 341,80",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.31940682,
+  "lat": 26.05950074
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Quseir tile 341,80",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, quseir",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   341,
+   80
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/32141104",
+   "kind": "coastline",
+   "outline": [
+    [
+     -374.0,
+     512.0
+    ],
+    [
+     -374.78,
+     500.24
+    ],
+    [
+     -381.71,
+     455.98
+    ],
+    [
+     -389.7,
+     420.3
+    ],
+    [
+     -389.97,
+     400.19
+    ],
+    [
+     -380.38,
+     372.56
+    ],
+    [
+     -380.64,
+     346.54
+    ],
+    [
+     -383.57,
+     307.65
+    ],
+    [
+     -392.54,
+     260.0
+    ],
+    [
+     -403.29,
+     192.04
+    ],
+    [
+     -409.96,
+     123.64
+    ],
+    [
+     -414.49,
+     81.79
+    ],
+    [
+     -443.28,
+     -4.84
+    ],
+    [
+     -451.8,
+     -31.93
+    ],
+    [
+     -455.53,
+     -67.34
+    ],
+    [
+     -455.0,
+     -81.29
+    ],
+    [
+     -466.73,
+     -105.69
+    ],
+    [
+     -472.59,
+     -127.16
+    ],
+    [
+     -476.58,
+     -155.05
+    ],
+    [
+     -491.78,
+     -176.5
+    ],
+    [
+     -512.0,
+     -201.35
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

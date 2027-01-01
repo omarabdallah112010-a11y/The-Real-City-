@@ -29,10 +29,34 @@
   ]
  ],
  "road_class_counts": {
-  "unclassified": 2,
+  "unclassified": 3,
+  "service": 1,
   "residential": 1
  },
  "roads": [
+  {
+   "id": "way/745881554",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     336.52,
+     512.0
+    ],
+    [
+     374.06,
+     423.26
+    ],
+    [
+     466.54,
+     200.21
+    ],
+    [
+     512.0,
+     90.82
+    ]
+   ]
+  },
   {
    "id": "way/745892780",
    "class": "unclassified",
@@ -152,6 +176,29 @@
    ]
   },
   {
+   "id": "way/748628076",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -473.18,
+     221.04
+    ],
+    [
+     -309.81,
+     313.92
+    ],
+    [
+     -109.38,
+     428.14
+    ],
+    [
+     35.54,
+     512.0
+    ]
+   ]
+  },
+  {
    "id": "way/1015815581",
    "class": "residential",
    "name": "",
@@ -180,5 +227,7 @@
   }
  ],
  "buildings": [],
+ "ground": [],
+ "canals": [],
  "priority": 20
 }

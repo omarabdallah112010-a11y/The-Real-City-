@@ -1,0 +1,134 @@
+{
+ "id": "town042_t159_-289",
+ "builder": "osm",
+ "name": "town042 tile 159,-289",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.44376395,
+  "lat": 29.45383894
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town042 tile 159,-289",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town042",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   159,
+   -289
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/640315660",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -320.14,
+     -512.0
+    ],
+    [
+     -240.91,
+     -464.53
+    ],
+    [
+     -122.7,
+     -350.92
+    ],
+    [
+     25.61,
+     -212.35
+    ],
+    [
+     154.6,
+     -101.59
+    ],
+    [
+     309.71,
+     13.33
+    ],
+    [
+     389.13,
+     70.53
+    ],
+    [
+     470.68,
+     119.15
+    ],
+    [
+     496.0,
+     129.55
+    ],
+    [
+     512.0,
+     134.45
+    ]
+   ]
+  },
+  {
+   "id": "way/640315665",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     120.38
+    ],
+    [
+     510.67,
+     119.92
+    ],
+    [
+     480.68,
+     107.96
+    ],
+    [
+     411.78,
+     69.75
+    ],
+    [
+     341.96,
+     21.65
+    ],
+    [
+     218.56,
+     -74.03
+    ],
+    [
+     -37.69,
+     -290.22
+    ],
+    [
+     -149.36,
+     -399.67
+    ],
+    [
+     -239.3,
+     -482.73
+    ],
+    [
+     -289.27,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

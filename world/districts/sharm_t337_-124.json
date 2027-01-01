@@ -1,0 +1,135 @@
+{
+ "id": "sharm_t337_-124",
+ "builder": "osm",
+ "name": "Sharm tile 337,-124",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.2781839,
+  "lat": 27.93604544
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 337,-124",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   337,
+   -124
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/673009525",
+   "kind": "bare_rock",
+   "outline": [
+    [
+     341.27,
+     -512.0
+    ],
+    [
+     367.82,
+     -278.37
+    ],
+    [
+     242.03,
+     -155.98
+    ],
+    [
+     453.11,
+     109.92
+    ],
+    [
+     512.0,
+     163.0
+    ]
+   ]
+  },
+  {
+   "id": "way/673009525",
+   "kind": "bare_rock",
+   "outline": [
+    [
+     275.14,
+     512.0
+    ],
+    [
+     154.62,
+     380.05
+    ],
+    [
+     -82.04,
+     202.77
+    ],
+    [
+     -297.38,
+     -179.19
+    ],
+    [
+     -266.32,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/25726822",
+   "kind": "stream",
+   "centreline": [
+    [
+     -328.82,
+     -512.0
+    ],
+    [
+     -393.31,
+     158.32
+    ],
+    [
+     -368.14,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/210217943",
+   "kind": "dam",
+   "centreline": [
+    [
+     -438.15,
+     247.17
+    ],
+    [
+     -344.51,
+     244.74
+    ],
+    [
+     -353.07,
+     260.04
+    ],
+    [
+     -434.47,
+     261.4
+    ],
+    [
+     -438.15,
+     247.17
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

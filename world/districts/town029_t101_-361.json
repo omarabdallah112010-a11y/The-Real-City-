@@ -1,0 +1,55 @@
+{
+ "id": "town029_t101_-361",
+ "builder": "osm",
+ "name": "town029 tile 101,-361",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.8460316,
+  "lat": 30.11614884
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town029 tile 101,-361",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town029",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   101,
+   -361
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/1298131866",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     60.63
+    ],
+    [
+     512.0,
+     -76.84
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

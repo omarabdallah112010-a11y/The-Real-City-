@@ -1,0 +1,120 @@
+{
+ "id": "portsaid_t139_-485",
+ "builder": "osm",
+ "name": "Portsaid tile 139,-485",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.23764934,
+  "lat": 31.25679365
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Portsaid tile 139,-485",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, portsaid",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   139,
+   -485
+  ]
+ ],
+ "road_class_counts": {
+  "service": 4
+ },
+ "roads": [
+  {
+   "id": "way/97518834",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -453.32,
+     -502.98
+    ],
+    [
+     -447.9,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/97518843",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -453.32,
+     -502.98
+    ],
+    [
+     -469.73,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/97518849",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -457.68
+    ],
+    [
+     -489.48,
+     -445.13
+    ],
+    [
+     -483.57,
+     -443.27
+    ],
+    [
+     -477.36,
+     -444.1
+    ],
+    [
+     -469.9,
+     -446.02
+    ],
+    [
+     -465.5,
+     -449.97
+    ],
+    [
+     -429.01,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/670141421",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -453.32,
+     -502.98
+    ],
+    [
+     -478.72,
+     -459.49
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

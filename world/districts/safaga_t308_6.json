@@ -1,0 +1,158 @@
+{
+ "id": "safaga_t308_6",
+ "builder": "osm",
+ "name": "Safaga tile 308,6",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.97931773,
+  "lat": 26.74020813
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 308,6",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   308,
+   6
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/4700706",
+   "kind": "coastline",
+   "outline": [
+    [
+     -142.82,
+     -512.0
+    ],
+    [
+     -142.54,
+     -508.31
+    ],
+    [
+     -146.81,
+     -464.86
+    ],
+    [
+     -146.01,
+     -414.73
+    ],
+    [
+     -147.07,
+     -361.93
+    ],
+    [
+     -161.99,
+     -321.66
+    ],
+    [
+     -188.65,
+     -265.14
+    ],
+    [
+     -211.83,
+     -221.41
+    ],
+    [
+     -215.84,
+     -198.21
+    ],
+    [
+     -211.56,
+     -170.48
+    ],
+    [
+     -181.19,
+     -129.42
+    ],
+    [
+     -128.95,
+     -80.89
+    ],
+    [
+     -94.83,
+     -24.89
+    ],
+    [
+     -60.72,
+     76.97
+    ],
+    [
+     -40.47,
+     175.1
+    ],
+    [
+     -28.21,
+     221.5
+    ],
+    [
+     7.5,
+     280.16
+    ],
+    [
+     52.81,
+     374.03
+    ],
+    [
+     79.46,
+     408.69
+    ],
+    [
+     109.31,
+     433.23
+    ],
+    [
+     129.57,
+     455.09
+    ],
+    [
+     138.09,
+     485.49
+    ],
+    [
+     131.35,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1341402721",
+   "kind": "military",
+   "outline": [
+    [
+     -31.43,
+     -492.08
+    ],
+    [
+     -49.08,
+     -454.3
+    ],
+    [
+     -14.1,
+     -427.05
+    ],
+    [
+     6.64,
+     -468.55
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

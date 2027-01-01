@@ -1,0 +1,182 @@
+{
+ "id": "town071_t140_-386",
+ "builder": "osm",
+ "name": "town071 tile 140,-386",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.24795507,
+  "lat": 30.34611755
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town071 tile 140,-386",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town071",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   140,
+   -386
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/702580267",
+   "kind": "farmland",
+   "outline": [
+    [
+     512.0,
+     34.77
+    ],
+    [
+     496.5,
+     43.06
+    ],
+    [
+     364.51,
+     66.56
+    ],
+    [
+     231.65,
+     48.32
+    ],
+    [
+     111.65,
+     -9.78
+    ],
+    [
+     13.13,
+     -106.94
+    ],
+    [
+     -46.35,
+     -230.26
+    ],
+    [
+     -60.03,
+     -365.68
+    ],
+    [
+     -26.34,
+     -497.78
+    ],
+    [
+     -16.69,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/702580268",
+   "kind": "farmland",
+   "outline": [
+    [
+     408.32,
+     512.0
+    ],
+    [
+     403.3,
+     462.27
+    ],
+    [
+     436.99,
+     330.16
+    ],
+    [
+     512.0,
+     219.64
+    ]
+   ]
+  },
+  {
+   "id": "way/702580269",
+   "kind": "farmland",
+   "outline": [
+    [
+     -321.57,
+     383.38
+    ],
+    [
+     -209.61,
+     300.92
+    ],
+    [
+     -75.67,
+     259.16
+    ],
+    [
+     65.01,
+     262.85
+    ],
+    [
+     196.41,
+     311.58
+    ],
+    [
+     299.29,
+     394.9
+    ],
+    [
+     369.47,
+     505.5
+    ],
+    [
+     371.03,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/702580271",
+   "kind": "farmland",
+   "outline": [
+    [
+     -71.55,
+     -512.0
+    ],
+    [
+     -66.16,
+     -489.49
+    ],
+    [
+     -79.03,
+     -360.34
+    ],
+    [
+     -133.65,
+     -241.82
+    ],
+    [
+     -224.38,
+     -146.21
+    ],
+    [
+     -341.8,
+     -83.41
+    ],
+    [
+     -473.79,
+     -59.91
+    ],
+    [
+     -512.0,
+     -65.15
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

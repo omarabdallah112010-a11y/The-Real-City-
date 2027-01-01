@@ -1,0 +1,96 @@
+{
+ "id": "minya_t-11_-145",
+ "builder": "osm",
+ "name": "Minya tile -11,-145",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.69178983,
+  "lat": 28.12921916
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile -11,-145",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -11,
+   -145
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/1590707166",
+   "kind": "canal",
+   "centreline": [
+    [
+     -420.05,
+     -512.0
+    ],
+    [
+     -450.34,
+     -317.98
+    ]
+   ]
+  },
+  {
+   "id": "way/1590707173",
+   "kind": "canal",
+   "centreline": [
+    [
+     474.2,
+     512.0
+    ],
+    [
+     512.0,
+     414.71
+    ]
+   ]
+  },
+  {
+   "id": "way/1590707177",
+   "kind": "canal",
+   "centreline": [
+    [
+     275.65,
+     512.0
+    ],
+    [
+     279.93,
+     217.2
+    ],
+    [
+     278.3,
+     183.33
+    ],
+    [
+     266.86,
+     149.85
+    ],
+    [
+     238.3,
+     101.46
+    ],
+    [
+     -139.86,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

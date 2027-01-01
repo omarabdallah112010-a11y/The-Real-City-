@@ -1,0 +1,162 @@
+{
+ "id": "matruh_t-348_-490",
+ "builder": "osm",
+ "name": "Matruh tile -348,-490",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.2187588,
+  "lat": 31.3027874
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -348,-490",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -348,
+   -490
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/591246191",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     109.82,
+     217.74
+    ],
+    [
+     148.44,
+     263.8
+    ],
+    [
+     180.85,
+     276.78
+    ],
+    [
+     228.33,
+     275.35
+    ],
+    [
+     297.69,
+     308.54
+    ],
+    [
+     361.0,
+     364.1
+    ],
+    [
+     394.92,
+     384.31
+    ],
+    [
+     492.17,
+     412.45
+    ],
+    [
+     512.0,
+     418.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/591246212",
+   "kind": "cliff",
+   "outline": [
+    [
+     258.52,
+     442.98
+    ],
+    [
+     183.38,
+     499.43
+    ],
+    [
+     -75.15,
+     500.21
+    ],
+    [
+     -147.05,
+     507.17
+    ],
+    [
+     -252.89,
+     479.33
+    ],
+    [
+     -295.63,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/591246214",
+   "kind": "cliff",
+   "outline": [
+    [
+     512.0,
+     436.67
+    ],
+    [
+     424.14,
+     435.25
+    ],
+    [
+     350.62,
+     415.14
+    ],
+    [
+     307.0,
+     379.57
+    ]
+   ]
+  },
+  {
+   "id": "way/591246215",
+   "kind": "military",
+   "outline": [
+    [
+     180.25,
+     512.0
+    ],
+    [
+     230.8,
+     497.4
+    ],
+    [
+     288.97,
+     392.99
+    ],
+    [
+     408.54,
+     448.67
+    ],
+    [
+     512.0,
+     474.99
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

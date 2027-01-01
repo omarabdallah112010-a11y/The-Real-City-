@@ -1,0 +1,109 @@
+{
+ "id": "sharm_t337_-125",
+ "builder": "osm",
+ "name": "Sharm tile 337,-125",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.2781839,
+  "lat": 27.94524419
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Sharm tile 337,-125",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sharm",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   337,
+   -125
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/673009525",
+   "kind": "bare_rock",
+   "outline": [
+    [
+     512.0,
+     253.28
+    ],
+    [
+     423.25,
+     287.7
+    ],
+    [
+     329.45,
+     407.98
+    ],
+    [
+     341.27,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/673009525",
+   "kind": "bare_rock",
+   "outline": [
+    [
+     -266.32,
+     512.0
+    ],
+    [
+     -248.35,
+     319.36
+    ],
+    [
+     -327.24,
+     -176.52
+    ],
+    [
+     -284.59,
+     -423.4
+    ],
+    [
+     -225.35,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/25726822",
+   "kind": "stream",
+   "centreline": [
+    [
+     -512.0,
+     -374.15
+    ],
+    [
+     -426.06,
+     -275.12
+    ],
+    [
+     -324.63,
+     468.41
+    ],
+    [
+     -328.82,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

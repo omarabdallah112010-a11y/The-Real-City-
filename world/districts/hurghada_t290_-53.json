@@ -1,0 +1,170 @@
+{
+ "id": "hurghada_t290_-53",
+ "builder": "osm",
+ "name": "Hurghada tile 290,-53",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.79381459,
+  "lat": 27.2829343
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Hurghada tile 290,-53",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, hurghada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   290,
+   -53
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1553136126",
+   "kind": "reef",
+   "outline": [
+    [
+     -347.57,
+     -512.0
+    ],
+    [
+     -340.4,
+     -486.63
+    ],
+    [
+     -298.83,
+     -385.8
+    ],
+    [
+     -262.05,
+     -261.61
+    ],
+    [
+     -227.4,
+     -174.57
+    ],
+    [
+     -185.83,
+     -74.26
+    ],
+    [
+     -149.58,
+     -25.44
+    ],
+    [
+     -82.96,
+     66.38
+    ],
+    [
+     -19.52,
+     150.77
+    ],
+    [
+     33.77,
+     201.19
+    ],
+    [
+     49.24,
+     210.74
+    ],
+    [
+     83.35,
+     210.74
+    ],
+    [
+     129.72,
+     210.22
+    ],
+    [
+     152.64,
+     217.11
+    ],
+    [
+     174.49,
+     227.73
+    ],
+    [
+     187.82,
+     242.59
+    ],
+    [
+     241.65,
+     329.63
+    ],
+    [
+     306.15,
+     418.26
+    ],
+    [
+     347.73,
+     478.77
+    ],
+    [
+     368.79,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1553136126",
+   "kind": "reef",
+   "outline": [
+    [
+     -249.82,
+     512.0
+    ],
+    [
+     -263.12,
+     470.28
+    ],
+    [
+     -284.43,
+     412.95
+    ],
+    [
+     -319.62,
+     347.14
+    ],
+    [
+     -317.48,
+     271.78
+    ],
+    [
+     -322.82,
+     218.7
+    ],
+    [
+     -314.29,
+     122.11
+    ],
+    [
+     -351.6,
+     34.01
+    ],
+    [
+     -460.33,
+     -201.63
+    ],
+    [
+     -512.0,
+     -292.83
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

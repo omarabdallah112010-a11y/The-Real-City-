@@ -1,0 +1,147 @@
+{
+ "id": "kharga_t-19_148",
+ "builder": "osm",
+ "name": "Kharga tile -19,148",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.60934399,
+  "lat": 25.43398585
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -19,148",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -19,
+   148
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/106103235",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     153.92,
+     512.0
+    ],
+    [
+     152.69,
+     500.83
+    ],
+    [
+     148.56,
+     471.37
+    ],
+    [
+     144.69,
+     443.87
+    ],
+    [
+     142.57,
+     434.56
+    ],
+    [
+     141.29,
+     431.9
+    ],
+    [
+     139.69,
+     429.1
+    ],
+    [
+     137.0,
+     425.88
+    ],
+    [
+     134.6,
+     423.44
+    ],
+    [
+     128.58,
+     418.38
+    ],
+    [
+     94.86,
+     392.09
+    ],
+    [
+     80.73,
+     380.63
+    ],
+    [
+     71.4,
+     372.68
+    ],
+    [
+     61.67,
+     365.26
+    ],
+    [
+     54.75,
+     361.35
+    ],
+    [
+     47.09,
+     359.33
+    ],
+    [
+     39.85,
+     358.69
+    ],
+    [
+     23.7,
+     358.39
+    ],
+    [
+     1.85,
+     359.19
+    ],
+    [
+     -12.95,
+     361.08
+    ],
+    [
+     -21.57,
+     362.83
+    ],
+    [
+     -30.53,
+     365.93
+    ],
+    [
+     -41.59,
+     371.6
+    ],
+    [
+     -72.25,
+     391.42
+    ],
+    [
+     -100.62,
+     410.7
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

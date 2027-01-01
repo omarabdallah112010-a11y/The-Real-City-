@@ -1,0 +1,341 @@
+{
+ "id": "al_nubaria_t-68_-423",
+ "builder": "osm",
+ "name": "al_nubaria tile -68,-423",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.10436322,
+  "lat": 30.68647125
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, al_nubaria tile -68,-423",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_nubaria",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -68,
+   -423
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/669092106",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -31.75,
+     -512.0
+    ],
+    [
+     146.42,
+     -325.0
+    ],
+    [
+     218.38,
+     -249.19
+    ],
+    [
+     271.68,
+     -192.12
+    ],
+    [
+     294.4,
+     -165.97
+    ],
+    [
+     310.26,
+     -146.61
+    ],
+    [
+     372.22,
+     -78.89
+    ],
+    [
+     396.94,
+     -48.46
+    ],
+    [
+     404.94,
+     -39.54
+    ],
+    [
+     410.53,
+     -35.56
+    ],
+    [
+     416.46,
+     -33.77
+    ],
+    [
+     422.86,
+     -32.93
+    ],
+    [
+     427.72,
+     -33.45
+    ],
+    [
+     433.32,
+     -35.49
+    ],
+    [
+     439.59,
+     -39.26
+    ],
+    [
+     446.41,
+     -44.26
+    ],
+    [
+     512.0,
+     -108.98
+    ]
+   ]
+  },
+  {
+   "id": "way/734530024",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     123.19,
+     512.0
+    ],
+    [
+     95.12,
+     483.97
+    ]
+   ]
+  },
+  {
+   "id": "way/758942774",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     95.12,
+     483.97
+    ],
+    [
+     88.99,
+     477.29
+    ],
+    [
+     69.53,
+     461.62
+    ],
+    [
+     65.67,
+     459.95
+    ],
+    [
+     62.74,
+     460.47
+    ],
+    [
+     60.07,
+     463.04
+    ],
+    [
+     59.8,
+     465.99
+    ],
+    [
+     60.87,
+     468.56
+    ],
+    [
+     94.35,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/669092103",
+   "kind": "drain",
+   "centreline": [
+    [
+     503.94,
+     -67.13
+    ],
+    [
+     512.0,
+     -58.43
+    ]
+   ]
+  },
+  {
+   "id": "way/669092104",
+   "kind": "drain",
+   "centreline": [
+    [
+     497.95,
+     -73.62
+    ],
+    [
+     503.94,
+     -67.13
+    ]
+   ]
+  },
+  {
+   "id": "way/669092105",
+   "kind": "drain",
+   "centreline": [
+    [
+     380.29,
+     -115.61
+    ],
+    [
+     440.25,
+     -54.5
+    ],
+    [
+     445.58,
+     -52.19
+    ],
+    [
+     451.44,
+     -53.98
+    ],
+    [
+     456.24,
+     -57.84
+    ],
+    [
+     461.83,
+     -64.77
+    ],
+    [
+     512.0,
+     -115.58
+    ]
+   ]
+  },
+  {
+   "id": "way/669092107",
+   "kind": "drain",
+   "centreline": [
+    [
+     337.37,
+     -135.13
+    ],
+    [
+     302.47,
+     -173.64
+    ],
+    [
+     235.04,
+     -245.28
+    ],
+    [
+     178.01,
+     -304.59
+    ]
+   ]
+  },
+  {
+   "id": "way/669092108",
+   "kind": "drain",
+   "centreline": [
+    [
+     354.97,
+     -114.06
+    ],
+    [
+     337.37,
+     -135.13
+    ]
+   ]
+  },
+  {
+   "id": "way/669092109",
+   "kind": "drain",
+   "centreline": [
+    [
+     426.39,
+     -39.09
+    ],
+    [
+     354.97,
+     -114.06
+    ]
+   ]
+  },
+  {
+   "id": "way/669092110",
+   "kind": "drain",
+   "centreline": [
+    [
+     438.92,
+     -26.77
+    ],
+    [
+     426.39,
+     -39.09
+    ]
+   ]
+  },
+  {
+   "id": "way/669092111",
+   "kind": "drain",
+   "centreline": [
+    [
+     444.25,
+     -21.64
+    ],
+    [
+     438.92,
+     -26.77
+    ]
+   ]
+  },
+  {
+   "id": "way/669092112",
+   "kind": "canal",
+   "centreline": [
+    [
+     -150.81,
+     512.0
+    ],
+    [
+     -14.42,
+     391.27
+    ],
+    [
+     444.25,
+     -21.64
+    ],
+    [
+     497.95,
+     -73.62
+    ],
+    [
+     512.0,
+     -87.34
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,142 @@
+{
+ "id": "qena_t181_65",
+ "builder": "osm",
+ "name": "Qena tile 181,65",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.67049001,
+  "lat": 26.19748197
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Qena tile 181,65",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, qena",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   181,
+   65
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/411534749",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     509.7
+    ],
+    [
+     -466.39,
+     420.63
+    ],
+    [
+     -425.89,
+     348.43
+    ],
+    [
+     -365.65,
+     238.18
+    ],
+    [
+     -329.28,
+     158.74
+    ],
+    [
+     -272.24,
+     15.01
+    ],
+    [
+     -219.47,
+     -118.95
+    ],
+    [
+     -160.98,
+     -265.23
+    ],
+    [
+     -106.48,
+     -419.94
+    ],
+    [
+     -68.5,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/411534977",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -329.28,
+     158.74
+    ],
+    [
+     -347.8,
+     154.72
+    ],
+    [
+     -359.65,
+     152.97
+    ],
+    [
+     -512.0,
+     136.19
+    ]
+   ]
+  },
+  {
+   "id": "way/766466183",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -106.48,
+     -419.94
+    ],
+    [
+     -106.74,
+     -457.72
+    ],
+    [
+     -107.27,
+     -475.39
+    ],
+    [
+     -109.14,
+     -491.47
+    ],
+    [
+     -112.87,
+     -507.27
+    ],
+    [
+     -114.38,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

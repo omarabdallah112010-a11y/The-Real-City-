@@ -1,0 +1,147 @@
+{
+ "id": "hurghada_t292_-44",
+ "builder": "osm",
+ "name": "Hurghada tile 292,-44",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.81442605,
+  "lat": 27.20014556
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Hurghada tile 292,-44",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, hurghada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   292,
+   -44
+  ]
+ ],
+ "road_class_counts": {
+  "service": 4
+ },
+ "roads": [
+  {
+   "id": "way/89546768",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -451.77,
+     440.42
+    ],
+    [
+     -512.0,
+     455.72
+    ]
+   ]
+  },
+  {
+   "id": "way/99885917",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -159.43,
+     -512.0
+    ],
+    [
+     -244.99,
+     -375.85
+    ],
+    [
+     -279.11,
+     -323.93
+    ],
+    [
+     -298.03,
+     -298.71
+    ],
+    [
+     -383.31,
+     -218.11
+    ],
+    [
+     -437.02,
+     -168.19
+    ],
+    [
+     -496.45,
+     -120.92
+    ],
+    [
+     -512.0,
+     -112.21
+    ]
+   ]
+  },
+  {
+   "id": "way/240108248",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -434.04,
+     512.0
+    ],
+    [
+     -451.77,
+     440.42
+    ],
+    [
+     -512.0,
+     288.51
+    ]
+   ]
+  },
+  {
+   "id": "way/1046872085",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     493.93
+    ],
+    [
+     502.3,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/99771288",
+   "kind": "residential",
+   "outline": [
+    [
+     -220.7,
+     -512.0
+    ],
+    [
+     -297.4,
+     -489.05
+    ],
+    [
+     -313.27,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

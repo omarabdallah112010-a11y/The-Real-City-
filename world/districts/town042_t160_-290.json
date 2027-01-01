@@ -1,0 +1,171 @@
+{
+ "id": "town042_t160_-290",
+ "builder": "osm",
+ "name": "town042 tile 160,-290",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.45406968,
+  "lat": 29.46303769
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town042 tile 160,-290",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town042",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   160,
+   -290
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/640315660",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -356.04,
+     512.0
+    ],
+    [
+     -370.49,
+     505.4
+    ],
+    [
+     -398.74,
+     488.24
+    ],
+    [
+     -424.19,
+     465.62
+    ],
+    [
+     -440.18,
+     450.15
+    ],
+    [
+     -462.57,
+     424.99
+    ],
+    [
+     -497.22,
+     376.52
+    ],
+    [
+     -512.0,
+     350.38
+    ]
+   ]
+  },
+  {
+   "id": "way/640315665",
+   "class": "primary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     381.49
+    ],
+    [
+     -484.69,
+     421.94
+    ],
+    [
+     -449.78,
+     461.07
+    ],
+    [
+     -413.66,
+     491.88
+    ],
+    [
+     -384.14,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/751773331",
+   "class": "trunk",
+   "name": "طريق العين السخنه, الزعفرانه",
+   "centreline": [
+    [
+     504.74,
+     -512.0
+    ],
+    [
+     512.0,
+     -508.31
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1374701597",
+   "kind": "construction",
+   "outline": [
+    [
+     512.0,
+     -472.46
+    ],
+    [
+     463.26,
+     -502.49
+    ],
+    [
+     355.92,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1374701597",
+   "kind": "construction",
+   "outline": [
+    [
+     -512.0,
+     76.0
+    ],
+    [
+     10.32,
+     112.21
+    ],
+    [
+     195.99,
+     257.66
+    ],
+    [
+     248.04,
+     363.31
+    ],
+    [
+     415.44,
+     401.74
+    ],
+    [
+     512.0,
+     346.92
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

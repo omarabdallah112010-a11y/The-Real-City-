@@ -1,0 +1,259 @@
+{
+ "id": "town067_t389_-285",
+ "builder": "osm",
+ "name": "town067 tile 389,-285",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.81408186,
+  "lat": 29.41704395
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town067 tile 389,-285",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town067",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   389,
+   -285
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/4423935",
+   "class": "trunk",
+   "name": "طريق نويبع, طابا",
+   "centreline": [
+    [
+     -512.0,
+     270.93
+    ],
+    [
+     -488.51,
+     222.88
+    ],
+    [
+     -410.62,
+     65.73
+    ],
+    [
+     -375.9,
+     -14.25
+    ],
+    [
+     -341.27,
+     -103.94
+    ],
+    [
+     -336.13,
+     -118.07
+    ],
+    [
+     -331.52,
+     -132.39
+    ],
+    [
+     -327.43,
+     -146.85
+    ],
+    [
+     -323.89,
+     -161.44
+    ],
+    [
+     -320.88,
+     -176.15
+    ],
+    [
+     -297.02,
+     -295.34
+    ],
+    [
+     -269.43,
+     -421.04
+    ],
+    [
+     -255.88,
+     -482.11
+    ],
+    [
+     -252.56,
+     -494.95
+    ],
+    [
+     -248.62,
+     -507.63
+    ],
+    [
+     -247.03,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/14406167",
+   "kind": "coastline",
+   "outline": [
+    [
+     500.56,
+     512.0
+    ],
+    [
+     498.91,
+     501.26
+    ],
+    [
+     498.51,
+     477.98
+    ],
+    [
+     489.99,
+     443.64
+    ],
+    [
+     477.73,
+     401.77
+    ],
+    [
+     470.0,
+     361.19
+    ],
+    [
+     465.47,
+     327.64
+    ],
+    [
+     461.47,
+     273.8
+    ],
+    [
+     481.45,
+     223.6
+    ],
+    [
+     504.91,
+     208.0
+    ],
+    [
+     512.0,
+     207.74
+    ]
+   ]
+  },
+  {
+   "id": "way/1363896995",
+   "kind": "residential",
+   "outline": [
+    [
+     492.64,
+     -512.0
+    ],
+    [
+     490.29,
+     -507.5
+    ],
+    [
+     491.3,
+     -505.55
+    ],
+    [
+     496.19,
+     -501.67
+    ],
+    [
+     498.84,
+     -496.19
+    ],
+    [
+     504.27,
+     -472.32
+    ],
+    [
+     505.01,
+     -466.8
+    ],
+    [
+     496.63,
+     -454.7
+    ],
+    [
+     491.26,
+     -435.09
+    ],
+    [
+     486.06,
+     -401.3
+    ],
+    [
+     475.07,
+     -362.77
+    ],
+    [
+     482.21,
+     -345.71
+    ],
+    [
+     493.87,
+     -320.73
+    ],
+    [
+     493.44,
+     -310.99
+    ],
+    [
+     490.6,
+     -292.23
+    ],
+    [
+     491.43,
+     -282.9
+    ],
+    [
+     502.72,
+     -278.08
+    ],
+    [
+     512.0,
+     -277.57
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/1216934547",
+   "kind": "stream",
+   "centreline": [
+    [
+     499.47,
+     -512.0
+    ],
+    [
+     507.23,
+     -371.62
+    ],
+    [
+     512.0,
+     -363.26
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,110 @@
+{
+ "id": "town009_t292_-34",
+ "builder": "osm",
+ "name": "town009 tile 292,-34",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.81442605,
+  "lat": 27.10815808
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town009 tile 292,-34",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town009",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   292,
+   -34
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/40351217",
+   "class": "primary",
+   "name": "شارع النصر",
+   "centreline": [
+    [
+     512.0,
+     8.73
+    ],
+    [
+     505.03,
+     -88.87
+    ],
+    [
+     491.77,
+     -189.22
+    ],
+    [
+     476.2,
+     -293.79
+    ],
+    [
+     458.46,
+     -409.02
+    ],
+    [
+     437.04,
+     -506.15
+    ],
+    [
+     435.68,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/754526349",
+   "class": "primary",
+   "name": "شارع النصر",
+   "centreline": [
+    [
+     362.5,
+     -512.0
+    ],
+    [
+     410.48,
+     -301.16
+    ],
+    [
+     426.37,
+     -188.97
+    ],
+    [
+     432.6,
+     -124.88
+    ],
+    [
+     448.07,
+     106.33
+    ],
+    [
+     469.63,
+     430.26
+    ],
+    [
+     475.72,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

@@ -1,0 +1,212 @@
+{
+ "id": "ash_shalatin_t464_401",
+ "builder": "osm",
+ "name": "ash_shalatin tile 464,401",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 35.58701162,
+  "lat": 23.10670247
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, ash_shalatin tile 464,401",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ash_shalatin",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   464,
+   401
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/250255172",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     510.35,
+     -512.0
+    ],
+    [
+     453.79,
+     -424.95
+    ],
+    [
+     415.1,
+     -366.59
+    ],
+    [
+     299.07,
+     -186.03
+    ],
+    [
+     197.39,
+     -29.52
+    ],
+    [
+     179.67,
+     -2.0
+    ],
+    [
+     151.89,
+     41.71
+    ],
+    [
+     120.79,
+     89.58
+    ],
+    [
+     94.67,
+     124.79
+    ],
+    [
+     66.81,
+     157.67
+    ],
+    [
+     54.48,
+     171.26
+    ],
+    [
+     36.03,
+     189.18
+    ],
+    [
+     22.17,
+     201.13
+    ],
+    [
+     4.04,
+     215.07
+    ],
+    [
+     -32.93,
+     239.17
+    ],
+    [
+     -48.93,
+     249.33
+    ],
+    [
+     -71.64,
+     262.17
+    ],
+    [
+     -110.09,
+     281.87
+    ],
+    [
+     -170.19,
+     309.61
+    ],
+    [
+     -370.8,
+     398.45
+    ],
+    [
+     -436.43,
+     428.67
+    ],
+    [
+     -475.34,
+     444.18
+    ],
+    [
+     -512.0,
+     455.12
+    ]
+   ]
+  },
+  {
+   "id": "way/774662932",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     -475.34,
+     444.18
+    ],
+    [
+     -450.35,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1007316088",
+   "kind": "residential",
+   "outline": [
+    [
+     -512.0,
+     -48.93
+    ],
+    [
+     -467.72,
+     -33.1
+    ],
+    [
+     -448.57,
+     6.38
+    ],
+    [
+     -498.66,
+     82.27
+    ],
+    [
+     -436.78,
+     164.25
+    ],
+    [
+     -475.08,
+     200.68
+    ],
+    [
+     -512.0,
+     189.46
+    ]
+   ]
+  },
+  {
+   "id": "way/1007316088",
+   "kind": "residential",
+   "outline": [
+    [
+     -512.0,
+     370.26
+    ],
+    [
+     -469.19,
+     366.15
+    ],
+    [
+     -385.22,
+     496.7
+    ],
+    [
+     -403.39,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

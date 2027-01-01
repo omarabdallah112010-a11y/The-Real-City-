@@ -1,0 +1,74 @@
+{
+ "id": "kharga_t-21_141",
+ "builder": "osm",
+ "name": "Kharga tile -21,141",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.58873253,
+  "lat": 25.49837709
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -21,141",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -21,
+   141
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2
+ },
+ "roads": [
+  {
+   "id": "way/30472830",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     512.0,
+     -306.18
+    ],
+    [
+     -184.61,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/874763222",
+   "class": "trunk",
+   "name": "طريق اسيوط, الخارجه",
+   "centreline": [
+    [
+     -161.99,
+     512.0
+    ],
+    [
+     380.26,
+     -129.12
+    ],
+    [
+     512.0,
+     -283.45
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

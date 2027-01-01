@@ -1,0 +1,165 @@
+{
+ "id": "town003_t-52_-405",
+ "builder": "osm",
+ "name": "town003 tile -52,-405",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.2692549,
+  "lat": 30.52089377
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town003 tile -52,-405",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town003",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -52,
+   -405
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2,
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/98526993",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     453.74
+    ],
+    [
+     474.21,
+     432.96
+    ],
+    [
+     246.88,
+     302.16
+    ],
+    [
+     23.14,
+     174.59
+    ],
+    [
+     -185.47,
+     55.62
+    ],
+    [
+     -389.35,
+     -61.54
+    ],
+    [
+     -512.0,
+     -131.86
+    ]
+   ]
+  },
+  {
+   "id": "way/98543919",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     45.68,
+     -512.0
+    ],
+    [
+     182.65,
+     -464.38
+    ],
+    [
+     253.08,
+     -440.14
+    ],
+    [
+     457.16,
+     -370.57
+    ],
+    [
+     512.0,
+     -351.6
+    ]
+   ]
+  },
+  {
+   "id": "way/742966031",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     22.64
+    ],
+    [
+     487.67,
+     14.08
+    ],
+    [
+     318.1,
+     -43.22
+    ],
+    [
+     172.52,
+     -94.13
+    ],
+    [
+     4.48,
+     -152.84
+    ],
+    [
+     -251.63,
+     -240.3
+    ],
+    [
+     -405.94,
+     -293.8
+    ],
+    [
+     -512.0,
+     -331.28
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/98575119",
+   "kind": "canal",
+   "centreline": [
+    [
+     512.0,
+     475.86
+    ],
+    [
+     167.45,
+     279.58
+    ],
+    [
+     -424.16,
+     -58.13
+    ],
+    [
+     -512.0,
+     -108.84
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

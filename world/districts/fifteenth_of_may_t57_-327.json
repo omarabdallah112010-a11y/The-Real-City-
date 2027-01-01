@@ -1,0 +1,110 @@
+{
+ "id": "fifteenth_of_may_t57_-327",
+ "builder": "osm",
+ "name": "fifteenth_of_may tile 57,-327",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.39257948,
+  "lat": 29.80339139
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, fifteenth_of_may tile 57,-327",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fifteenth_of_may",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   57,
+   -327
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/254257900",
+   "kind": "quarry",
+   "outline": [
+    [
+     -67.39,
+     405.41
+    ],
+    [
+     -229.63,
+     509.29
+    ],
+    [
+     -427.5,
+     416.96
+    ],
+    [
+     -512.0,
+     442.23
+    ]
+   ]
+  },
+  {
+   "id": "way/254257900",
+   "kind": "quarry",
+   "outline": [
+    [
+     512.0,
+     280.03
+    ],
+    [
+     413.94,
+     235.31
+    ],
+    [
+     242.66,
+     160.28
+    ],
+    [
+     36.73,
+     79.37
+    ],
+    [
+     -174.08,
+     13.85
+    ],
+    [
+     -306.23,
+     -16.58
+    ],
+    [
+     -465.53,
+     -46.24
+    ],
+    [
+     -453.67,
+     65.33
+    ],
+    [
+     -309.21,
+     178.82
+    ],
+    [
+     -158.84,
+     286.55
+    ],
+    [
+     -67.39,
+     405.41
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

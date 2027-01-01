@@ -1,0 +1,274 @@
+{
+ "id": "madinat_coraya_t367_127",
+ "builder": "osm",
+ "name": "madinat_coraya tile 367,127",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.5873558,
+  "lat": 25.62715957
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, madinat_coraya tile 367,127",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinat_coraya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   367,
+   127
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/26924779",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     -218.36,
+     512.0
+    ],
+    [
+     -240.36,
+     456.29
+    ],
+    [
+     -352.43,
+     161.5
+    ],
+    [
+     -416.52,
+     -9.72
+    ],
+    [
+     -428.11,
+     -39.0
+    ],
+    [
+     -440.11,
+     -77.56
+    ],
+    [
+     -448.64,
+     -108.38
+    ],
+    [
+     -454.9,
+     -138.0
+    ],
+    [
+     -462.09,
+     -185.51
+    ],
+    [
+     -479.15,
+     -349.99
+    ],
+    [
+     -494.2,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/477487726",
+   "kind": "reef",
+   "outline": [
+    [
+     -33.53,
+     -512.0
+    ],
+    [
+     -31.25,
+     -497.82
+    ],
+    [
+     -27.3,
+     -431.4
+    ],
+    [
+     -17.83,
+     -362.29
+    ],
+    [
+     11.66,
+     -216.14
+    ],
+    [
+     80.45,
+     -49.49
+    ],
+    [
+     158.56,
+     95.06
+    ],
+    [
+     269.14,
+     218.28
+    ],
+    [
+     422.05,
+     351.43
+    ],
+    [
+     436.98,
+     367.85
+    ],
+    [
+     448.44,
+     388.99
+    ],
+    [
+     449.5,
+     409.59
+    ],
+    [
+     440.71,
+     422.1
+    ],
+    [
+     427.25,
+     440.68
+    ],
+    [
+     423.79,
+     463.02
+    ],
+    [
+     428.85,
+     494.79
+    ],
+    [
+     435.51,
+     510.67
+    ],
+    [
+     467.76,
+     439.06
+    ],
+    [
+     512.0,
+     393.86
+    ]
+   ]
+  },
+  {
+   "id": "way/477487726",
+   "kind": "reef",
+   "outline": [
+    [
+     512.0,
+     86.33
+    ],
+    [
+     477.36,
+     63.24
+    ],
+    [
+     267.34,
+     -279.19
+    ],
+    [
+     201.2,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/665729520",
+   "kind": "coastline",
+   "outline": [
+    [
+     435.65,
+     512.0
+    ],
+    [
+     435.51,
+     510.67
+    ],
+    [
+     428.85,
+     494.79
+    ],
+    [
+     423.79,
+     463.02
+    ],
+    [
+     427.25,
+     440.68
+    ],
+    [
+     440.71,
+     422.1
+    ],
+    [
+     449.5,
+     409.59
+    ],
+    [
+     448.44,
+     388.99
+    ],
+    [
+     436.98,
+     367.85
+    ],
+    [
+     422.05,
+     351.43
+    ],
+    [
+     269.14,
+     218.28
+    ],
+    [
+     158.56,
+     95.06
+    ],
+    [
+     80.45,
+     -49.49
+    ],
+    [
+     11.66,
+     -216.14
+    ],
+    [
+     -17.83,
+     -362.29
+    ],
+    [
+     -27.3,
+     -431.4
+    ],
+    [
+     -31.25,
+     -497.82
+    ],
+    [
+     -33.53,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

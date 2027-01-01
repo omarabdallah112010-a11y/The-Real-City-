@@ -1,0 +1,158 @@
+{
+ "id": "town042_t165_-287",
+ "builder": "osm",
+ "name": "town042 tile 165,-287",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.50559833,
+  "lat": 29.43544145
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town042 tile 165,-287",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town042",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   165,
+   -287
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/666812061",
+   "kind": "coastline",
+   "outline": [
+    [
+     -512.0,
+     405.13
+    ],
+    [
+     -508.62,
+     402.61
+    ],
+    [
+     -495.69,
+     389.75
+    ],
+    [
+     -474.37,
+     345.8
+    ],
+    [
+     -469.04,
+     319.93
+    ],
+    [
+     -469.44,
+     287.03
+    ],
+    [
+     -474.51,
+     257.39
+    ],
+    [
+     -480.1,
+     210.31
+    ],
+    [
+     -482.76,
+     135.94
+    ],
+    [
+     -480.9,
+     90.43
+    ],
+    [
+     -480.77,
+     75.22
+    ],
+    [
+     -477.7,
+     61.83
+    ],
+    [
+     -466.38,
+     41.28
+    ],
+    [
+     -459.31,
+     17.88
+    ],
+    [
+     -469.87,
+     -7.05
+    ],
+    [
+     -504.81,
+     -72.71
+    ],
+    [
+     -512.0,
+     -88.85
+    ]
+   ]
+  },
+  {
+   "id": "way/666812061",
+   "kind": "coastline",
+   "outline": [
+    [
+     -512.0,
+     -230.94
+    ],
+    [
+     -505.39,
+     -232.22
+    ],
+    [
+     -487.57,
+     -227.25
+    ],
+    [
+     -471.7,
+     -209.14
+    ],
+    [
+     -460.07,
+     -208.35
+    ],
+    [
+     -447.67,
+     -215.92
+    ],
+    [
+     -445.73,
+     -229.9
+    ],
+    [
+     -458.91,
+     -264.3
+    ],
+    [
+     -505.45,
+     -326.13
+    ],
+    [
+     -512.0,
+     -332.74
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

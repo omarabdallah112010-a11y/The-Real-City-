@@ -1,0 +1,215 @@
+{
+ "id": "alexandria_t-87_-473",
+ "builder": "osm",
+ "name": "Alexandria_city tile -87,-473",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.90855435,
+  "lat": 31.14640867
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria_city tile -87,-473",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, alexandria_city",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -87,
+   -473
+  ]
+ ],
+ "road_class_counts": {
+  "motorway": 2
+ },
+ "roads": [
+  {
+   "id": "way/548987284",
+   "class": "motorway",
+   "name": "طريق القاهرة, الاسكندرية الصحراوي",
+   "centreline": [
+    [
+     512.0,
+     201.72
+    ],
+    [
+     228.79,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/555722807",
+   "class": "motorway",
+   "name": "طريق القاهرة, الاسكندرية الصحراوي",
+   "centreline": [
+    [
+     260.23,
+     512.0
+    ],
+    [
+     512.0,
+     236.9
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1201046247",
+   "kind": "water",
+   "outline": [
+    [
+     -37.4,
+     -512.0
+    ],
+    [
+     -113.62,
+     -463.08
+    ],
+    [
+     -281.75,
+     -462.48
+    ],
+    [
+     -512.0,
+     -498.82
+    ]
+   ]
+  },
+  {
+   "id": "way/1201046247",
+   "kind": "water",
+   "outline": [
+    [
+     -148.22,
+     512.0
+    ],
+    [
+     -131.63,
+     489.72
+    ],
+    [
+     -47.95,
+     374.73
+    ],
+    [
+     82.12,
+     238.26
+    ],
+    [
+     30.41,
+     217.31
+    ],
+    [
+     190.31,
+     44.05
+    ],
+    [
+     245.22,
+     -19.33
+    ],
+    [
+     306.52,
+     -74.01
+    ],
+    [
+     375.28,
+     -124.6
+    ],
+    [
+     447.23,
+     -190.54
+    ],
+    [
+     498.93,
+     -257.49
+    ],
+    [
+     512.0,
+     -261.94
+    ]
+   ]
+  },
+  {
+   "id": "way/1201057598",
+   "kind": "water",
+   "outline": [
+    [
+     -428.19,
+     -512.0
+    ],
+    [
+     -370.99,
+     -501.25
+    ],
+    [
+     -286.59,
+     -486.87
+    ],
+    [
+     -199.37,
+     -490.01
+    ],
+    [
+     -157.33,
+     -488.37
+    ],
+    [
+     -115.28,
+     -497.52
+    ],
+    [
+     -95.3,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1201057599",
+   "kind": "water",
+   "outline": [
+    [
+     512.0,
+     -235.51
+    ],
+    [
+     496.28,
+     -232.4
+    ],
+    [
+     338.51,
+     0.73
+    ],
+    [
+     216.01,
+     128.87
+    ],
+    [
+     -8.57,
+     361.13
+    ],
+    [
+     -100.45,
+     475.03
+    ],
+    [
+     -73.6,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

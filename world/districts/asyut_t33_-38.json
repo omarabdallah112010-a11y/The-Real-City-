@@ -1,0 +1,207 @@
+{
+ "id": "asyut_t33_-38",
+ "builder": "osm",
+ "name": "Asyut tile 33,-38",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.14524196,
+  "lat": 27.14495307
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Asyut tile 33,-38",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, asyut",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   33,
+   -38
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/751566693",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     166.15,
+     512.0
+    ],
+    [
+     166.88,
+     511.13
+    ],
+    [
+     176.75,
+     500.77
+    ],
+    [
+     182.08,
+     491.73
+    ],
+    [
+     186.07,
+     482.17
+    ],
+    [
+     190.33,
+     469.94
+    ],
+    [
+     194.07,
+     453.73
+    ],
+    [
+     198.33,
+     440.44
+    ],
+    [
+     202.59,
+     430.88
+    ],
+    [
+     215.12,
+     412.55
+    ],
+    [
+     227.65,
+     395.82
+    ],
+    [
+     237.51,
+     383.59
+    ],
+    [
+     243.64,
+     373.23
+    ],
+    [
+     251.64,
+     359.15
+    ],
+    [
+     292.41,
+     279.43
+    ],
+    [
+     298.81,
+     264.56
+    ],
+    [
+     301.74,
+     253.39
+    ],
+    [
+     304.14,
+     243.83
+    ],
+    [
+     306.0,
+     231.34
+    ],
+    [
+     309.47,
+     211.95
+    ],
+    [
+     313.46,
+     200.78
+    ],
+    [
+     320.4,
+     189.9
+    ],
+    [
+     329.19,
+     179.53
+    ],
+    [
+     339.85,
+     170.23
+    ],
+    [
+     351.85,
+     164.65
+    ],
+    [
+     361.43,
+     162.52
+    ],
+    [
+     373.96,
+     158.27
+    ],
+    [
+     381.16,
+     154.29
+    ],
+    [
+     388.35,
+     149.51
+    ],
+    [
+     395.29,
+     142.33
+    ],
+    [
+     401.42,
+     133.82
+    ],
+    [
+     404.88,
+     126.66
+    ],
+    [
+     410.48,
+     107.79
+    ],
+    [
+     414.21,
+     99.82
+    ],
+    [
+     419.53,
+     93.97
+    ],
+    [
+     427.26,
+     88.93
+    ],
+    [
+     440.85,
+     79.37
+    ],
+    [
+     486.7,
+     46.95
+    ],
+    [
+     509.61,
+     34.46
+    ],
+    [
+     512.0,
+     33.24
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

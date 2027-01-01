@@ -66,6 +66,28 @@ def clip_segment(a, b, rect):
     return ((a[0] + dx * t0, a[1] + dz * t0), (a[0] + dx * t1, a[1] + dz * t1))
 
 
+def _touches_owned_tiles(owned, tx0, tx1, tz0, tz1):
+    """Does any tile of this way's bounding box belong to the area?
+
+    A grid lookup against the owned set, not a distance to the polyline. The
+    shorter side of the comparison is the one walked: a long way's bounding box
+    visits thousands of tiles it never touches, and the owned set is a few
+    hundred, so the set is walked when the box is the bigger of the two.
+    """
+    if not owned:
+        return False
+    if (tx1 - tx0 + 1) * (tz1 - tz0 + 1) <= len(owned):
+        for tx in range(tx0, tx1 + 1):
+            for tz in range(tz0, tz1 + 1):
+                if (tx, tz) in owned:
+                    return True
+        return False
+    for tx, tz in owned:
+        if tx0 <= tx <= tx1 and tz0 <= tz <= tz1:
+            return True
+    return False
+
+
 def rect_distance(rect, point):
     """How far a rectangle is from a point, zero when the point is inside it."""
     min_x, min_z, max_x, max_z = rect
@@ -131,7 +153,7 @@ class Splitter(osmium.SimpleHandler):
     contains it. One pass, all the cities.
     """
 
-    def __init__(self, cities, block=1, owned=None):
+    def __init__(self, cities, block=1, owned=None, area_tiles=None):
         super().__init__()
         # cities: [(name, (x, z) centre or None, radius_m)]
         self.cities = cities
@@ -142,15 +164,29 @@ class Splitter(osmium.SimpleHandler):
         self.size = TILE * block
         self.block = block
         self.owned = owned
+        # The tiles each area owns: every tile that overlaps its circle, worked
+        # out once as a grid lookup. A way belongs to an area when it touches one
+        # of those tiles, and it is written only into them. Testing the polyline
+        # against the circle instead - by centroid, or by distance to the nearest
+        # segment - is a different rule: it drops the roads that arrive along a
+        # tile the area owns at its edge but whose middle sits outside the
+        # circle, which is how 1,502 corridor roads stopped dead at an area's
+        # tile edge.
+        self.area_tiles = area_tiles
+        # Pieces dropped in tiles that lie inside the area's circle. An owned set
+        # that is not the circle's own tiles cuts a road in the middle of an
+        # area, and the seam check only looks at edges, so it would never see it.
+        # The pass refuses to exit 0 if this is not zero.
+        self.dropped_inside = {name: set() for name, _, _ in cities}
+        self.dropped_inside_pieces = 0
         self.centres = {name: (centre, radius_m) for name, centre, radius_m in cities}
         self.tiles = {name: {} for name, _, _ in cities}
-        # Tiles a way reached that lie wholly outside the area's circle. A way is
-        # tested against the circles by its centroid, so a fifty-kilometre road
-        # whose middle sits inside a city used to carry every tile it touched into
-        # that city - 562 districts of one road piece each, up to 60 km from the
-        # city they were filed under, and ground no later area could claim without
-        # colliding. Counted per area and reported, because a dropped tile that is
-        # not counted is a tile that went missing.
+        # Tiles a way reached that the area does not own. A way is kept when it
+        # touches a tile the area owns and written only into those tiles, so a
+        # fifty-kilometre road that crosses a city still cannot carry the country
+        # with it: the pieces outside the owned set are dropped here, per area and
+        # counted, because a dropped tile that is not counted is a tile that went
+        # missing.
         self.outside = {name: set() for name, _, _ in cities}
         # What the pass kept, counted where it is kept rather than where it is
         # written. A writer that loses elements cannot be trusted to report how
@@ -189,13 +225,6 @@ class Splitter(osmium.SimpleHandler):
         cx = sum(p[0] for p in geometry) / len(geometry)
         cz = sum(p[1] for p in geometry) / len(geometry)
         x, z = to_world(cx, cz)
-        wanted = []
-        for name, centre, radius_m in self.cities:
-            if centre is None or math.hypot(x - centre[0], z - centre[1]) <= radius_m:
-                wanted.append(name)
-        if not wanted:
-            self.skipped += 1
-            return
         # Cut into every tile the way touches, not only the one its centroid
         # falls in: a road that stops at a tile edge and a wall missing from the
         # neighbouring tile are the two artefacts a player sees first.
@@ -206,6 +235,18 @@ class Splitter(osmium.SimpleHandler):
         tx1 = int(math.floor(max(xs) / self.size))
         tz0 = int(math.floor(min(zs) / self.size))
         tz1 = int(math.floor(max(zs) / self.size))
+        wanted = []
+        if self.area_tiles is not None:
+            for name, centre, radius_m in self.cities:
+                if _touches_owned_tiles(self.area_tiles.get(name), tx0, tx1, tz0, tz1):
+                    wanted.append(name)
+        else:
+            for name, centre, radius_m in self.cities:
+                if centre is None or math.hypot(x - centre[0], z - centre[1]) <= radius_m:
+                    wanted.append(name)
+        if not wanted:
+            self.skipped += 1
+            return
         if self.owned is not None:
             # The corridor owns a listed set of cells, so a way whose bounding box
             # touches none of them is not the corridor's business. Without this the
@@ -243,6 +284,10 @@ class Splitter(osmium.SimpleHandler):
                 # is a piece to lose - the bounding box of a long way visits
                 # hundreds of tiles it never touches.
                 self.outside[name].add(tile)
+                if self.area_tiles is not None and centre is not None \
+                        and rect_distance(rect, centre) <= radius_m:
+                    self.dropped_inside_pieces += 1
+                    self.dropped_inside[name].add(tile)
                 return
             self._emit(name, tile, w, tags, points, closed)
             pieces += 1
@@ -251,7 +296,9 @@ class Splitter(osmium.SimpleHandler):
             for tz in range(tz0, tz1 + 1):
                 tile = (tx, tz)
                 rect = self.rect(tile)
-                if self.owned is not None:
+                if self.area_tiles is not None:
+                    outside = tile not in (self.area_tiles.get(name) or ())
+                elif self.owned is not None:
                     outside = tile not in self.owned
                 else:
                     outside = centre is not None and rect_distance(rect, centre) > radius_m
@@ -330,9 +377,31 @@ def main():
     else:
         cities = [("area", None, 0.0)]
 
+    # Every tile an area's circle overlaps is a tile the area owns, worked out
+    # once here rather than by measuring each way against the circle. The corridor
+    # brings its own list of cells instead.
+    area_tiles = None
+    if owned is None and any(centre is not None for _n, centre, _r in cities):
+        area_tiles = {}
+        for name, centre, radius_m in cities:
+            if centre is None:
+                continue
+            cx, cz = centre
+            lo_x = int(math.floor((cx - radius_m) / TILE))
+            hi_x = int(math.floor((cx + radius_m) / TILE))
+            lo_z = int(math.floor((cz - radius_m) / TILE))
+            hi_z = int(math.floor((cz + radius_m) / TILE))
+            area_tiles[name] = {
+                (tx, tz)
+                for tx in range(lo_x, hi_x + 1)
+                for tz in range(lo_z, hi_z + 1)
+                if rect_distance(tile_rect((tx, tz)), centre) <= radius_m
+            }
+
     stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.path.getmtime(args.pbf)))
     started = time.time()
-    splitter = Splitter(cities, block=args.block if args.corridor else 1, owned=owned)
+    splitter = Splitter(cities, block=args.block if args.corridor else 1, owned=owned,
+                        area_tiles=area_tiles)
     splitter.apply_file(args.pbf, locations=True)
     elapsed = time.time() - started
 
@@ -371,12 +440,16 @@ def main():
             if os.path.exists(args.manifest):
                 with open(args.manifest) as handle:
                     manifest = json.load(handle)
-            manifest.setdefault("areas", {})[name] = {
+            # Update the entry rather than replacing it: the manifest also
+            # carries district_prefix, which this pass does not know and must not
+            # erase.
+            entry = manifest.setdefault("areas", {}).setdefault(name, {})
+            entry.update({
                 "centre": [centre_latlon[name][0], centre_latlon[name][1]],
                 "radius_km": radius_m / 1000.0,
                 "tiles": [[t[0], t[1]] for t in tiles],
                 "tile_count": len(tiles),
-            }
+            })
             with open(args.manifest, "w") as handle:
                 json.dump(manifest, handle, indent=1)
         print("[split] %s: %d tiles, %d elements" % (name, len(tiles), elements))
@@ -391,6 +464,10 @@ def main():
     dropped = sum(len(tiles) for tiles in splitter.outside.values())
     if owned is None:
         print("[split] dropped %d tiles that lay wholly outside the area's circle" % dropped)
+        inside_pieces = splitter.dropped_inside_pieces
+        inside_tiles = sum(len(v) for v in splitter.dropped_inside.values())
+        print("[split] dropped %d pieces in %d tiles that lie inside the circle"
+              % (inside_pieces, inside_tiles))
     else:
         # For the corridor the interesting number is the list, not the country:
         # how much of the ground it asked for had anything on it. Counting the

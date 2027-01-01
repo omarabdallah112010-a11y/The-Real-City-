@@ -1,0 +1,60 @@
+{
+ "id": "saint_catherine_t308_-193",
+ "builder": "osm",
+ "name": "saint_catherine tile 308,-193",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.97931773,
+  "lat": 28.57075909
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, saint_catherine tile 308,-193",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saint_catherine",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   308,
+   -193
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/540272932",
+   "kind": "valley",
+   "outline": [
+    [
+     -512.0,
+     -414.99
+    ],
+    [
+     -499.13,
+     -423.2
+    ],
+    [
+     -461.02,
+     -466.46
+    ],
+    [
+     -430.04,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

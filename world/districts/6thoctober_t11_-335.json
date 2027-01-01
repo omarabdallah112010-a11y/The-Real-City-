@@ -31,9 +31,9 @@
  "road_class_counts": {
   "footway": 20,
   "residential": 5,
+  "construction": 4,
   "unclassified": 2,
   "service": 31,
-  "construction": 3,
   "secondary": 1
  },
  "roads": [
@@ -92,6 +92,21 @@
     [
      26.45,
      -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/417403152",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -326.29
+    ],
+    [
+     -512.0,
+     11.72
     ]
    ]
   },
@@ -2168,5 +2183,66 @@
   }
  ],
  "buildings": [],
+ "ground": [
+  {
+   "id": "way/533259412",
+   "kind": "residential",
+   "outline": [
+    [
+     -450.46,
+     -170.03
+    ],
+    [
+     2.09,
+     -319.79
+    ],
+    [
+     61.45,
+     -341.1
+    ],
+    [
+     512.0,
+     -488.51
+    ]
+   ]
+  },
+  {
+   "id": "way/544160918",
+   "kind": "construction",
+   "outline": [
+    [
+     -33.35,
+     512.0
+    ],
+    [
+     -328.87,
+     -36.36
+    ],
+    [
+     -512.0,
+     25.39
+    ]
+   ]
+  },
+  {
+   "id": "way/544160922",
+   "kind": "scree",
+   "outline": [
+    [
+     512.0,
+     -276.43
+    ],
+    [
+     -267.82,
+     -28.99
+    ],
+    [
+     43.07,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
  "priority": 20
 }

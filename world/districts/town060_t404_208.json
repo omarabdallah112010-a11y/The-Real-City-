@@ -1,0 +1,139 @@
+{
+ "id": "town060_t404_208",
+ "builder": "osm",
+ "name": "town060 tile 404,208",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.96866781,
+  "lat": 24.88206094
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town060 tile 404,208",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town060",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   404,
+   208
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/89844714",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     341.53,
+     -512.0
+    ],
+    [
+     347.46,
+     -441.71
+    ],
+    [
+     355.18,
+     -369.5
+    ],
+    [
+     360.51,
+     -300.46
+    ],
+    [
+     376.63,
+     -142.14
+    ],
+    [
+     381.66,
+     -91.99
+    ],
+    [
+     384.82,
+     -36.85
+    ],
+    [
+     388.76,
+     7.44
+    ],
+    [
+     392.16,
+     50.71
+    ],
+    [
+     396.47,
+     93.9
+    ],
+    [
+     413.08,
+     290.78
+    ],
+    [
+     415.12,
+     310.75
+    ],
+    [
+     417.81,
+     330.66
+    ],
+    [
+     423.67,
+     360.31
+    ],
+    [
+     438.73,
+     427.56
+    ],
+    [
+     444.09,
+     453.61
+    ],
+    [
+     451.07,
+     479.27
+    ],
+    [
+     459.65,
+     504.43
+    ],
+    [
+     462.34,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1389874935",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     381.66,
+     -91.99
+    ],
+    [
+     512.0,
+     -83.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

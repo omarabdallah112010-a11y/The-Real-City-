@@ -1,0 +1,37 @@
+{
+ "id": "sudr_cape_t182_-306",
+ "builder": "osm",
+ "name": "sudr_cape tile 182,-306",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.68079574,
+  "lat": 29.61021767
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, sudr_cape tile 182,-306",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sudr_cape",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   182,
+   -306
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

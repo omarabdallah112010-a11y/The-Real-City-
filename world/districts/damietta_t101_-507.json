@@ -1,0 +1,88 @@
+{
+ "id": "damietta_t101_-507",
+ "builder": "osm",
+ "name": "Damietta tile 101,-507",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.8460316,
+  "lat": 31.45916612
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 101,-507",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   101,
+   -507
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/171967412",
+   "kind": "canal",
+   "centreline": [
+    [
+     512.0,
+     -332.21
+    ],
+    [
+     496.06,
+     -342.72
+    ],
+    [
+     466.6,
+     -360.7
+    ],
+    [
+     425.56,
+     -378.02
+    ],
+    [
+     392.51,
+     -387.7
+    ],
+    [
+     368.0,
+     -398.4
+    ],
+    [
+     359.6,
+     -405.37
+    ],
+    [
+     348.06,
+     -428.01
+    ],
+    [
+     338.68,
+     -457.99
+    ],
+    [
+     333.88,
+     -508.42
+    ],
+    [
+     332.73,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

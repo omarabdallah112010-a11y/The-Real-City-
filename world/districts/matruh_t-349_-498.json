@@ -1,0 +1,144 @@
+{
+ "id": "matruh_t-349_-498",
+ "builder": "osm",
+ "name": "Matruh tile -349,-498",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.20845307,
+  "lat": 31.37637738
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Matruh tile -349,-498",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, matruh",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -349,
+   -498
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/612347450",
+   "kind": "coastline",
+   "outline": [
+    [
+     210.12,
+     512.0
+    ],
+    [
+     169.89,
+     488.75
+    ],
+    [
+     83.01,
+     463.77
+    ],
+    [
+     16.38,
+     443.37
+    ],
+    [
+     0.12,
+     442.35
+    ],
+    [
+     -26.8,
+     460.19
+    ],
+    [
+     -40.66,
+     472.18
+    ],
+    [
+     -54.51,
+     473.45
+    ],
+    [
+     -68.37,
+     466.32
+    ],
+    [
+     -176.57,
+     431.13
+    ],
+    [
+     -214.95,
+     425.78
+    ],
+    [
+     -271.71,
+     412.53
+    ],
+    [
+     -294.64,
+     404.62
+    ],
+    [
+     -313.82,
+     388.56
+    ],
+    [
+     -325.82,
+     373.52
+    ],
+    [
+     -338.35,
+     355.68
+    ],
+    [
+     -343.94,
+     351.59
+    ],
+    [
+     -371.66,
+     350.58
+    ],
+    [
+     -384.18,
+     349.3
+    ],
+    [
+     -402.84,
+     354.15
+    ],
+    [
+     -417.5,
+     361.8
+    ],
+    [
+     -431.09,
+     378.11
+    ],
+    [
+     -464.14,
+     381.42
+    ],
+    [
+     -508.12,
+     384.23
+    ],
+    [
+     -512.0,
+     384.12
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

@@ -1,0 +1,110 @@
+{
+ "id": "naqada_t183_95",
+ "builder": "osm",
+ "name": "naqada tile 183,95",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.69110147,
+  "lat": 25.92151952
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, naqada tile 183,95",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, naqada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   183,
+   95
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/434642267",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -159.94
+    ],
+    [
+     497.84,
+     -164.93
+    ],
+    [
+     455.14,
+     -181.08
+    ],
+    [
+     412.82,
+     -198.24
+    ]
+   ]
+  },
+  {
+   "id": "way/1194269412",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     413.06
+    ],
+    [
+     490.61,
+     405.86
+    ],
+    [
+     488.33,
+     405.34
+    ],
+    [
+     485.72,
+     405.16
+    ],
+    [
+     483.14,
+     405.67
+    ],
+    [
+     480.79,
+     406.83
+    ],
+    [
+     478.81,
+     408.58
+    ],
+    [
+     477.35,
+     410.77
+    ],
+    [
+     476.43,
+     412.93
+    ],
+    [
+     452.93,
+     466.95
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

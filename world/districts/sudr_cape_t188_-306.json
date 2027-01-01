@@ -1,0 +1,130 @@
+{
+ "id": "sudr_cape_t188_-306",
+ "builder": "osm",
+ "name": "sudr_cape tile 188,-306",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.74263012,
+  "lat": 29.61021767
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, sudr_cape tile 188,-306",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sudr_cape",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   188,
+   -306
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/724344261",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     207.49,
+     512.0
+    ],
+    [
+     -81.05,
+     240.28
+    ],
+    [
+     -89.76,
+     234.97
+    ],
+    [
+     -101.75,
+     231.99
+    ],
+    [
+     -116.54,
+     229.9
+    ],
+    [
+     -130.14,
+     230.16
+    ],
+    [
+     -148.39,
+     237.7
+    ],
+    [
+     -160.25,
+     244.19
+    ],
+    [
+     -169.57,
+     250.93
+    ],
+    [
+     -361.73,
+     446.8
+    ],
+    [
+     -424.9,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/702924844",
+   "kind": "stream",
+   "centreline": [
+    [
+     512.0,
+     -470.46
+    ],
+    [
+     323.73,
+     -379.74
+    ],
+    [
+     215.0,
+     -319.51
+    ],
+    [
+     101.99,
+     -230.22
+    ],
+    [
+     -40.86,
+     -161.68
+    ],
+    [
+     -283.91,
+     -62.01
+    ],
+    [
+     -401.18,
+     2.37
+    ],
+    [
+     -512.0,
+     -1.63
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

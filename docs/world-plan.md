@@ -406,13 +406,26 @@ steps, and every step is a script in `world/osm` or `world/districts`.
    `world/osm/areas/` holds the areas that live in the repo's own scratch space;
    the split output is a build artefact and is gitignored either way.
 
-   A way is tested against a circle by its centroid, so a fifty-kilometre road
-   whose middle sits inside a city used to carry every tile it touched into that
-   city. A tile now belongs to an area only if it overlaps the circle, and the
-   tiles that fall outside are dropped and counted. The first run of that rule
-   found 562 districts that were one road piece each, up to 60 km from the city
-   they were filed under, with no buildings in any of them; they are gone, and
-   the check refuses to exit 0 if a written tile still lies outside its circle.
+   An area owns every tile its circle overlaps, worked out once as a grid. A way
+   belongs to an area when its polyline touches one of those tiles, and it is
+   written only into them, so a fifty-kilometre road that crosses a city cannot
+   carry the country with it: the pieces outside the owned set are dropped and
+   counted, and the check refuses to exit 0 if a written tile still lies outside
+   its circle.
+
+   Contact with the owned tiles, not with the circle, is the rule because of what
+   the circle test did at the edge. A road arriving along a tile the area owns -
+   one that overlaps the circle at a corner while its middle sits outside it -
+   failed a centroid or segment-distance test, so the road came in from the
+   corridor and stopped dead at the area's tile edge. Measured on 2026-12-31:
+   the circle test joined 1 of the 1,502 corridor roads that ended there; contact
+   with the owned tiles keeps the road, and the seam check counts what still does
+   not join.
+
+   The pass also refuses to exit 0 if it drops a piece in a tile that lies inside
+   the circle. An owned set smaller than the circle's own tiles cuts roads in the
+   middle of an area, and the seam check only looks at edges, so nothing else
+   would ever see it.
 
    Towns are split the same way at a smaller radius, and in batches: one pass
    holds every area's tiles in memory before it writes, and the whole country at

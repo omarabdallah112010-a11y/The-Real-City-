@@ -1,0 +1,173 @@
+{
+ "id": "madinat_coraya_t372_132",
+ "builder": "osm",
+ "name": "madinat_coraya tile 372,132",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.63888445,
+  "lat": 25.58116582
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, madinat_coraya tile 372,132",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinat_coraya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   372,
+   132
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/981320639",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -459.24,
+     476.95
+    ],
+    [
+     -502.86,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/981320640",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -430.35,
+     512.0
+    ],
+    [
+     -459.24,
+     476.95
+    ],
+    [
+     -512.0,
+     410.46
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/650038980",
+   "kind": "reef",
+   "outline": [
+    [
+     -512.0,
+     6.05
+    ],
+    [
+     -409.93,
+     128.72
+    ],
+    [
+     -222.84,
+     511.69
+    ],
+    [
+     -222.57,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/650038980",
+   "kind": "reef",
+   "outline": [
+    [
+     -375.9,
+     512.0
+    ],
+    [
+     -390.09,
+     493.15
+    ],
+    [
+     -474.16,
+     360.87
+    ],
+    [
+     -503.25,
+     300.87
+    ],
+    [
+     -505.71,
+     273.06
+    ],
+    [
+     -497.01,
+     197.84
+    ],
+    [
+     -506.15,
+     161.3
+    ],
+    [
+     -512.0,
+     153.93
+    ]
+   ]
+  },
+  {
+   "id": "way/665785085",
+   "kind": "coastline",
+   "outline": [
+    [
+     -375.9,
+     512.0
+    ],
+    [
+     -390.09,
+     493.15
+    ],
+    [
+     -474.16,
+     360.87
+    ],
+    [
+     -503.25,
+     300.87
+    ],
+    [
+     -505.71,
+     273.06
+    ],
+    [
+     -497.01,
+     197.84
+    ],
+    [
+     -506.15,
+     161.3
+    ],
+    [
+     -512.0,
+     153.93
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

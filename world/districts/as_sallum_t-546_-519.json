@@ -1,0 +1,152 @@
+{
+ "id": "as_sallum_t-546_-519",
+ "builder": "osm",
+ "name": "as_sallum tile -546,-519",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.17822425,
+  "lat": 31.5695511
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, as_sallum tile -546,-519",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, as_sallum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -546,
+   -519
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/100870131",
+   "kind": "coastline",
+   "outline": [
+    [
+     -512.0,
+     229.73
+    ],
+    [
+     -465.71,
+     208.01
+    ],
+    [
+     -334.3,
+     171.55
+    ],
+    [
+     -285.94,
+     165.75
+    ],
+    [
+     -215.97,
+     169.02
+    ],
+    [
+     -130.16,
+     164.44
+    ],
+    [
+     -55.0,
+     143.58
+    ],
+    [
+     -26.22,
+     143.58
+    ],
+    [
+     55.33,
+     153.24
+    ],
+    [
+     80.92,
+     145.61
+    ],
+    [
+     110.24,
+     122.21
+    ],
+    [
+     140.62,
+     78.96
+    ],
+    [
+     159.81,
+     1.63
+    ],
+    [
+     161.94,
+     -67.57
+    ],
+    [
+     156.07,
+     -111.83
+    ],
+    [
+     124.63,
+     -154.58
+    ],
+    [
+     96.91,
+     -179.5
+    ],
+    [
+     76.13,
+     -183.58
+    ],
+    [
+     52.67,
+     -181.03
+    ],
+    [
+     0.43,
+     -160.17
+    ],
+    [
+     -48.66,
+     -162.82
+    ],
+    [
+     -86.99,
+     -184.08
+    ],
+    [
+     -131.61,
+     -223.84
+    ],
+    [
+     -205.69,
+     -317.19
+    ],
+    [
+     -264.99,
+     -385.43
+    ],
+    [
+     -318.55,
+     -477.24
+    ],
+    [
+     -345.76,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

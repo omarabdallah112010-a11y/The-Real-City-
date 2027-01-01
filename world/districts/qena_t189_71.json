@@ -29,10 +29,11 @@
   ]
  ],
  "road_class_counts": {
-  "residential": 4,
+  "residential": 5,
   "path": 2,
   "track": 16,
-  "unclassified": 2
+  "unclassified": 2,
+  "trunk": 1
  },
  "roads": [
   {
@@ -556,6 +557,44 @@
    ]
   },
   {
+   "id": "way/419070997",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -336.43
+    ],
+    [
+     407.62,
+     -440.93
+    ],
+    [
+     338.9,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/831180028",
+   "class": "trunk",
+   "name": "طريق قنا, اسوان",
+   "centreline": [
+    [
+     512.0,
+     -413.2
+    ],
+    [
+     422.83,
+     -503.8
+    ],
+    [
+     414.62,
+     -512.0
+    ]
+   ]
+  },
+  {
    "id": "way/835793839",
    "class": "track",
    "name": "",
@@ -909,5 +948,7 @@
   }
  ],
  "buildings": [],
+ "ground": [],
+ "canals": [],
  "priority": 20
 }

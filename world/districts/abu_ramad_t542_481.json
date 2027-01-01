@@ -1,0 +1,64 @@
+{
+ "id": "abu_ramad_t542_481",
+ "builder": "osm",
+ "name": "abu_ramad tile 542,481",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 36.39085856,
+  "lat": 22.37080259
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, abu_ramad tile 542,481",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_ramad",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   542,
+   481
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/668057167",
+   "kind": "residential",
+   "outline": [
+    [
+     -64.11,
+     -197.97
+    ],
+    [
+     -128.08,
+     94.7
+    ],
+    [
+     3.04,
+     209.56
+    ],
+    [
+     148.02,
+     89.18
+    ],
+    [
+     201.32,
+     -142.76
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

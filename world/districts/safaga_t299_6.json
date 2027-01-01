@@ -1,0 +1,151 @@
+{
+ "id": "safaga_t299_6",
+ "builder": "osm",
+ "name": "Safaga tile 299,6",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.88656616,
+  "lat": 26.74020813
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 299,6",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   299,
+   6
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/641351693",
+   "class": "trunk",
+   "name": "طريق قنا, سفاجا",
+   "centreline": [
+    [
+     -68.07,
+     512.0
+    ],
+    [
+     -66.4,
+     489.1
+    ],
+    [
+     -66.46,
+     460.05
+    ],
+    [
+     -64.59,
+     410.59
+    ],
+    [
+     -59.81,
+     378.18
+    ],
+    [
+     -47.88,
+     343.46
+    ],
+    [
+     -31.47,
+     310.61
+    ],
+    [
+     -21.87,
+     295.09
+    ],
+    [
+     -10.82,
+     280.26
+    ],
+    [
+     11.93,
+     253.28
+    ],
+    [
+     37.58,
+     229.08
+    ],
+    [
+     65.84,
+     207.96
+    ],
+    [
+     96.32,
+     190.19
+    ],
+    [
+     142.08,
+     168.73
+    ],
+    [
+     211.2,
+     134.7
+    ],
+    [
+     246.91,
+     115.1
+    ],
+    [
+     285.81,
+     91.75
+    ],
+    [
+     327.96,
+     62.81
+    ],
+    [
+     359.95,
+     36.91
+    ],
+    [
+     390.52,
+     9.32
+    ],
+    [
+     419.5,
+     -19.92
+    ],
+    [
+     444.44,
+     -52.0
+    ],
+    [
+     467.68,
+     -85.36
+    ],
+    [
+     489.13,
+     -119.88
+    ],
+    [
+     509.16,
+     -156.88
+    ],
+    [
+     512.0,
+     -163.28
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

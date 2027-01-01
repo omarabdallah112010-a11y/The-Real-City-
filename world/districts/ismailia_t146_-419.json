@@ -1,0 +1,86 @@
+{
+ "id": "ismailia_t146_-419",
+ "builder": "osm",
+ "name": "Ismailia tile 146,-419",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.30978946,
+  "lat": 30.64967625
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 146,-419",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   146,
+   -419
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/706946351",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -235.75,
+     -295.67
+    ],
+    [
+     -229.62,
+     -301.58
+    ],
+    [
+     -226.15,
+     -309.03
+    ],
+    [
+     -224.3,
+     -332.15
+    ],
+    [
+     -215.55,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/706946352",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -321.51
+    ],
+    [
+     -242.15,
+     -293.35
+    ],
+    [
+     -235.75,
+     -295.67
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

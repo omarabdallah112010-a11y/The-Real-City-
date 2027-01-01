@@ -1,0 +1,118 @@
+{
+ "id": "town064_t214_246",
+ "builder": "osm",
+ "name": "town064 tile 214,246",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.0105791,
+  "lat": 24.53250849
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town064 tile 214,246",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town064",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   214,
+   246
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2,
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/769686786",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -237.41,
+     512.0
+    ],
+    [
+     -216.38,
+     502.44
+    ],
+    [
+     -159.88,
+     474.6
+    ]
+   ]
+  },
+  {
+   "id": "way/770335105",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     386.33,
+     378.98
+    ],
+    [
+     449.76,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/812807887",
+   "class": "tertiary",
+   "name": "طريق كوم امبو, نصر النوبه",
+   "centreline": [
+    [
+     100.61,
+     512.0
+    ],
+    [
+     138.88,
+     494.84
+    ],
+    [
+     175.85,
+     477.99
+    ],
+    [
+     239.28,
+     449.2
+    ],
+    [
+     279.72,
+     430.25
+    ],
+    [
+     324.96,
+     409.48
+    ],
+    [
+     386.33,
+     378.98
+    ],
+    [
+     448.56,
+     348.15
+    ],
+    [
+     512.0,
+     317.33
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

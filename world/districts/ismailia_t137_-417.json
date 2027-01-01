@@ -1,0 +1,233 @@
+{
+ "id": "ismailia_t137_-417",
+ "builder": "osm",
+ "name": "Ismailia tile 137,-417",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.21703788,
+  "lat": 30.63127875
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 137,-417",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   137,
+   -417
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/100106583",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     43.35
+    ],
+    [
+     -500.98,
+     43.62
+    ],
+    [
+     -349.87,
+     46.7
+    ],
+    [
+     -258.6,
+     49.02
+    ],
+    [
+     -174.78,
+     51.2
+    ],
+    [
+     -83.5,
+     52.62
+    ],
+    [
+     -5.15,
+     54.16
+    ],
+    [
+     96.66,
+     56.47
+    ],
+    [
+     191.54,
+     59.29
+    ],
+    [
+     343.85,
+     62.77
+    ],
+    [
+     506.69,
+     65.6
+    ],
+    [
+     512.0,
+     65.75
+    ]
+   ]
+  },
+  {
+   "id": "way/706925137",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -187.63,
+     512.0
+    ],
+    [
+     -187.57,
+     508.37
+    ],
+    [
+     -185.71,
+     428.94
+    ],
+    [
+     -185.04,
+     407.56
+    ],
+    [
+     -184.04,
+     392.14
+    ],
+    [
+     -182.24,
+     362.21
+    ],
+    [
+     -181.7,
+     345.0
+    ],
+    [
+     -181.08,
+     328.97
+    ],
+    [
+     -180.74,
+     304.75
+    ],
+    [
+     -180.84,
+     246.59
+    ],
+    [
+     -180.64,
+     219.68
+    ],
+    [
+     -180.37,
+     203.55
+    ],
+    [
+     -179.94,
+     181.3
+    ],
+    [
+     -179.56,
+     166.19
+    ],
+    [
+     -178.98,
+     149.61
+    ],
+    [
+     -175.58,
+     77.03
+    ],
+    [
+     -174.78,
+     51.2
+    ],
+    [
+     -173.11,
+     11.13
+    ],
+    [
+     -170.78,
+     -33.32
+    ],
+    [
+     -169.18,
+     -92.29
+    ],
+    [
+     -168.52,
+     -128.07
+    ],
+    [
+     -167.24,
+     -286.45
+    ],
+    [
+     -166.92,
+     -309.25
+    ],
+    [
+     -166.78,
+     -354.08
+    ],
+    [
+     -166.52,
+     -410.92
+    ],
+    [
+     -165.25,
+     -460.44
+    ],
+    [
+     -164.51,
+     -485.36
+    ],
+    [
+     -162.89,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1084613618",
+   "kind": "orchard",
+   "outline": [
+    [
+     -512.0,
+     448.2
+    ],
+    [
+     -407.58,
+     451.27
+    ],
+    [
+     -409.52,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

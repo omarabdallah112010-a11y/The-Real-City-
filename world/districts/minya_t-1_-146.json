@@ -1,0 +1,129 @@
+{
+ "id": "minya_t-1_-146",
+ "builder": "osm",
+ "name": "Minya tile -1,-146",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.79484713,
+  "lat": 28.13841791
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Minya tile -1,-146",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, minya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -1,
+   -146
+  ]
+ ],
+ "road_class_counts": {
+  "track": 3
+ },
+ "roads": [
+  {
+   "id": "way/899345780",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     423.34
+    ],
+    [
+     499.48,
+     418.23
+    ]
+   ]
+  },
+  {
+   "id": "way/899345780",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     499.48,
+     418.23
+    ],
+    [
+     481.48,
+     374.56
+    ],
+    [
+     484.74,
+     329.27
+    ],
+    [
+     512.0,
+     307.85
+    ]
+   ]
+  },
+  {
+   "id": "way/899345780",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -143.4
+    ],
+    [
+     411.07,
+     -293.44
+    ],
+    [
+     352.14,
+     -367.84
+    ],
+    [
+     267.0,
+     -364.6
+    ],
+    [
+     114.74,
+     -317.7
+    ],
+    [
+     44.34,
+     -340.35
+    ],
+    [
+     -26.06,
+     -335.49
+    ],
+    [
+     -109.55,
+     -316.08
+    ],
+    [
+     -160.3,
+     -366.22
+    ],
+    [
+     -176.68,
+     -443.85
+    ],
+    [
+     -173.05,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

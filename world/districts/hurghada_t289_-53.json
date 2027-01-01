@@ -1,0 +1,94 @@
+{
+ "id": "hurghada_t289_-53",
+ "builder": "osm",
+ "name": "Hurghada tile 289,-53",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.78350886,
+  "lat": 27.2829343
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Hurghada tile 289,-53",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, hurghada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   289,
+   -53
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/667599916",
+   "kind": "coastline",
+   "outline": [
+    [
+     -254.64,
+     512.0
+    ],
+    [
+     -274.5,
+     498.14
+    ],
+    [
+     -345.67,
+     460.46
+    ],
+    [
+     -370.45,
+     449.05
+    ],
+    [
+     -396.03,
+     442.94
+    ],
+    [
+     -449.61,
+     431.53
+    ],
+    [
+     -512.0,
+     406.91
+    ]
+   ]
+  },
+  {
+   "id": "way/1553136126",
+   "kind": "reef",
+   "outline": [
+    [
+     512.0,
+     -292.83
+    ],
+    [
+     493.31,
+     -325.82
+    ],
+    [
+     489.05,
+     -399.07
+    ],
+    [
+     512.0,
+     -440.15
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

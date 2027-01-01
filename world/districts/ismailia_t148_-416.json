@@ -1,0 +1,145 @@
+{
+ "id": "ismailia_t148_-416",
+ "builder": "osm",
+ "name": "Ismailia tile 148,-416",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.33040092,
+  "lat": 30.62208001
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 148,-416",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   148,
+   -416
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/702595293",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -364.76
+    ],
+    [
+     493.42,
+     -275.1
+    ],
+    [
+     462.5,
+     -125.18
+    ],
+    [
+     425.46,
+     51.34
+    ],
+    [
+     412.06,
+     114.9
+    ],
+    [
+     399.34,
+     175.06
+    ],
+    [
+     378.95,
+     272.12
+    ],
+    [
+     369.49,
+     314.83
+    ],
+    [
+     362.29,
+     348.24
+    ],
+    [
+     356.3,
+     375.09
+    ],
+    [
+     345.43,
+     421.19
+    ],
+    [
+     322.22,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/388530894",
+   "kind": "coastline",
+   "outline": [
+    [
+     -203.49,
+     -512.0
+    ],
+    [
+     -240.34,
+     -304.89
+    ],
+    [
+     -252.52,
+     -242.78
+    ],
+    [
+     -307.01,
+     13.17
+    ],
+    [
+     -362.14,
+     233.57
+    ],
+    [
+     -428.7,
+     449.55
+    ],
+    [
+     -449.59,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/5038117",
+   "kind": "canal",
+   "centreline": [
+    [
+     -445.51,
+     -512.0
+    ],
+    [
+     -512.0,
+     -212.6
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,71 @@
+{
+ "id": "ash_shalatin_t459_399",
+ "builder": "osm",
+ "name": "ash_shalatin tile 459,399",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 35.53548297,
+  "lat": 23.12509997
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, ash_shalatin tile 459,399",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ash_shalatin",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   459,
+   399
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/896147158",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     -303.76,
+     -512.0
+    ],
+    [
+     -274.05,
+     -389.86
+    ],
+    [
+     -151.45,
+     115.66
+    ],
+    [
+     -139.73,
+     157.68
+    ],
+    [
+     -125.57,
+     198.48
+    ],
+    [
+     -22.55,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

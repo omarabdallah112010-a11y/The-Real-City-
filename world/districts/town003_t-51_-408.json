@@ -1,0 +1,130 @@
+{
+ "id": "town003_t-51_-408",
+ "builder": "osm",
+ "name": "town003 tile -51,-408",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.27956063,
+  "lat": 30.54849002
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town003 tile -51,-408",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town003",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -51,
+   -408
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/741952602",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     265.68,
+     512.0
+    ],
+    [
+     193.18,
+     487.78
+    ],
+    [
+     -14.5,
+     416.94
+    ],
+    [
+     -238.24,
+     336.58
+    ],
+    [
+     -446.59,
+     263.94
+    ],
+    [
+     -449.59,
+     263.16
+    ],
+    [
+     -453.18,
+     263.67
+    ],
+    [
+     -455.38,
+     265.99
+    ],
+    [
+     -462.38,
+     285.15
+    ],
+    [
+     -484.36,
+     341.6
+    ],
+    [
+     -512.0,
+     420.61
+    ]
+   ]
+  },
+  {
+   "id": "way/741958365",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     67.17,
+     -512.0
+    ],
+    [
+     106.35,
+     -498.85
+    ],
+    [
+     241.48,
+     -453.48
+    ],
+    [
+     283.85,
+     -438.05
+    ],
+    [
+     341.29,
+     -416.97
+    ],
+    [
+     403.39,
+     -396.26
+    ],
+    [
+     490.94,
+     -364.51
+    ],
+    [
+     512.0,
+     -357.13
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

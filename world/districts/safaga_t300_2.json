@@ -1,0 +1,91 @@
+{
+ "id": "safaga_t300_2",
+ "builder": "osm",
+ "name": "Safaga tile 300,2",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.89687189,
+  "lat": 26.77700313
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 300,2",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   300,
+   2
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/641351695",
+   "class": "trunk",
+   "name": "طريق قنا, سفاجا",
+   "centreline": [
+    [
+     82.8,
+     512.0
+    ],
+    [
+     67.21,
+     502.9
+    ],
+    [
+     8.93,
+     471.04
+    ],
+    [
+     -65.24,
+     431.99
+    ],
+    [
+     -140.13,
+     392.94
+    ],
+    [
+     -216.35,
+     358.11
+    ],
+    [
+     -291.2,
+     324.84
+    ],
+    [
+     -353.88,
+     305.37
+    ],
+    [
+     -412.66,
+     287.45
+    ],
+    [
+     -475.8,
+     268.06
+    ],
+    [
+     -512.0,
+     256.57
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

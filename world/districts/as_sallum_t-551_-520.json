@@ -1,0 +1,91 @@
+{
+ "id": "as_sallum_t-551_-520",
+ "builder": "osm",
+ "name": "as_sallum tile -551,-520",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 25.1266956,
+  "lat": 31.57874985
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, as_sallum tile -551,-520",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, as_sallum",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -551,
+   -520
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/101123279",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     401.64,
+     512.0
+    ],
+    [
+     348.52,
+     389.31
+    ],
+    [
+     333.04,
+     357.68
+    ],
+    [
+     219.1,
+     112.29
+    ],
+    [
+     216.04,
+     105.37
+    ],
+    [
+     213.51,
+     98.26
+    ],
+    [
+     211.52,
+     90.98
+    ],
+    [
+     210.45,
+     85.73
+    ],
+    [
+     208.93,
+     80.59
+    ],
+    [
+     206.69,
+     74.97
+    ],
+    [
+     166.54,
+     -0.04
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

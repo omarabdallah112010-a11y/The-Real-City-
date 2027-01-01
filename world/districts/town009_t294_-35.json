@@ -1,0 +1,203 @@
+{
+ "id": "town009_t294_-35",
+ "builder": "osm",
+ "name": "town009 tile 294,-35",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.83503751,
+  "lat": 27.11735682
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town009 tile 294,-35",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town009",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   294,
+   -35
+  ]
+ ],
+ "road_class_counts": {
+  "footway": 2
+ },
+ "roads": [
+  {
+   "id": "way/721136212",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -454.16
+    ],
+    [
+     -484.2,
+     -450.74
+    ],
+    [
+     -440.2,
+     -471.19
+    ],
+    [
+     -439.93,
+     -476.43
+    ],
+    [
+     -436.37,
+     -476.02
+    ],
+    [
+     -408.17,
+     -473.03
+    ],
+    [
+     -408.41,
+     -467.08
+    ],
+    [
+     -399.94,
+     -466.25
+    ],
+    [
+     -390.81,
+     -488.23
+    ],
+    [
+     -382.14,
+     -509.13
+    ]
+   ]
+  },
+  {
+   "id": "way/721136217",
+   "class": "footway",
+   "name": "",
+   "centreline": [
+    [
+     -397.65,
+     -491.05
+    ],
+    [
+     -390.81,
+     -488.23
+    ],
+    [
+     -384.05,
+     -485.44
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/94131472",
+   "kind": "beach",
+   "outline": [
+    [
+     -512.0,
+     -433.09
+    ],
+    [
+     -471.54,
+     -447.33
+    ],
+    [
+     -451.63,
+     -456.13
+    ],
+    [
+     -452.23,
+     -477.09
+    ],
+    [
+     -464.73,
+     -469.55
+    ],
+    [
+     -489.64,
+     -480.64
+    ],
+    [
+     -504.27,
+     -500.8
+    ],
+    [
+     -506.16,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/667356084",
+   "kind": "coastline",
+   "outline": [
+    [
+     -512.0,
+     -429.95
+    ],
+    [
+     -474.37,
+     -445.71
+    ],
+    [
+     -471.54,
+     -447.33
+    ],
+    [
+     -451.63,
+     -456.13
+    ],
+    [
+     -442.23,
+     -463.63
+    ],
+    [
+     -435.7,
+     -468.96
+    ],
+    [
+     -438.63,
+     -485.98
+    ],
+    [
+     -445.03,
+     -483.19
+    ],
+    [
+     -452.23,
+     -477.09
+    ],
+    [
+     -464.73,
+     -469.55
+    ],
+    [
+     -489.64,
+     -480.64
+    ],
+    [
+     -504.27,
+     -500.8
+    ],
+    [
+     -506.16,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

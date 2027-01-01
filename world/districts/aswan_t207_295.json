@@ -1,0 +1,163 @@
+{
+ "id": "aswan_t207_295",
+ "builder": "osm",
+ "name": "Aswan tile 207,295",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.93843899,
+  "lat": 24.08176982
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Aswan tile 207,295",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, aswan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   207,
+   295
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/770019255",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     83.57,
+     512.0
+    ],
+    [
+     85.92,
+     430.66
+    ],
+    [
+     88.05,
+     384.19
+    ],
+    [
+     91.25,
+     339.48
+    ],
+    [
+     97.11,
+     281.42
+    ],
+    [
+     104.97,
+     222.67
+    ],
+    [
+     106.97,
+     208.49
+    ],
+    [
+     108.97,
+     189.55
+    ],
+    [
+     110.28,
+     170.54
+    ],
+    [
+     110.9,
+     151.5
+    ],
+    [
+     110.84,
+     132.44
+    ],
+    [
+     111.76,
+     99.87
+    ],
+    [
+     112.16,
+     88.89
+    ],
+    [
+     112.84,
+     77.93
+    ],
+    [
+     114.63,
+     58.99
+    ],
+    [
+     117.23,
+     40.17
+    ],
+    [
+     123.04,
+     2.35
+    ],
+    [
+     126.0,
+     -16.56
+    ],
+    [
+     129.62,
+     -35.34
+    ],
+    [
+     133.83,
+     -53.64
+    ],
+    [
+     138.67,
+     -71.78
+    ],
+    [
+     144.15,
+     -89.72
+    ],
+    [
+     153.08,
+     -116.58
+    ],
+    [
+     162.81,
+     -143.16
+    ],
+    [
+     185.19,
+     -206.4
+    ],
+    [
+     225.97,
+     -320.48
+    ],
+    [
+     259.28,
+     -414.65
+    ],
+    [
+     287.79,
+     -505.56
+    ],
+    [
+     289.94,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

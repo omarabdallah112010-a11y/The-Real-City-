@@ -1,0 +1,64 @@
+{
+ "id": "town043_t388_168",
+ "builder": "osm",
+ "name": "town043 tile 388,168",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.80377613,
+  "lat": 25.25001088
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town043 tile 388,168",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town043",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   388,
+   168
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/121336576",
+   "kind": "reef",
+   "outline": [
+    [
+     -512.0,
+     379.79
+    ],
+    [
+     -485.63,
+     289.81
+    ],
+    [
+     -505.89,
+     75.37
+    ],
+    [
+     -506.41,
+     -46.16
+    ],
+    [
+     -512.0,
+     -78.39
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

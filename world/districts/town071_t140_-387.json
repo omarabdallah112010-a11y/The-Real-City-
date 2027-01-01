@@ -1,0 +1,224 @@
+{
+ "id": "town071_t140_-387",
+ "builder": "osm",
+ "name": "town071 tile 140,-387",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.24795507,
+  "lat": 30.3553163
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town071 tile 140,-387",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town071",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   140,
+   -387
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/923124327",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -370.83
+    ],
+    [
+     455.23,
+     -287.47
+    ],
+    [
+     369.54,
+     -165.13
+    ],
+    [
+     357.6,
+     -148.65
+    ],
+    [
+     345.65,
+     -136.28
+    ],
+    [
+     326.89,
+     -124.73
+    ],
+    [
+     306.43,
+     -117.31
+    ],
+    [
+     -512.0,
+     114.71
+    ]
+   ]
+  },
+  {
+   "id": "way/923124328",
+   "class": "service",
+   "name": "",
+   "centreline": [
+    [
+     455.23,
+     -287.47
+    ],
+    [
+     512.0,
+     -251.14
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/702580267",
+   "kind": "farmland",
+   "outline": [
+    [
+     50.88,
+     412.46
+    ],
+    [
+     162.83,
+     330.02
+    ],
+    [
+     296.77,
+     288.26
+    ],
+    [
+     437.45,
+     291.96
+    ],
+    [
+     512.0,
+     319.59
+    ]
+   ]
+  },
+  {
+   "id": "way/702580271",
+   "kind": "farmland",
+   "outline": [
+    [
+     -512.0,
+     162.58
+    ],
+    [
+     -400.85,
+     165.49
+    ],
+    [
+     -269.45,
+     214.2
+    ],
+    [
+     -166.57,
+     297.52
+    ],
+    [
+     -96.39,
+     408.11
+    ],
+    [
+     -71.55,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/923124356",
+   "kind": "military",
+   "outline": [
+    [
+     92.25,
+     -30.31
+    ],
+    [
+     106.96,
+     -41.59
+    ],
+    [
+     129.77,
+     -44.04
+    ],
+    [
+     143.97,
+     -33.25
+    ],
+    [
+     175.92,
+     79.99
+    ],
+    [
+     127.24,
+     93.23
+    ],
+    [
+     90.22,
+     -15.12
+    ]
+   ]
+  },
+  {
+   "id": "way/986303579",
+   "kind": "farmland",
+   "outline": [
+    [
+     -512.0,
+     -422.33
+    ],
+    [
+     -502.34,
+     -408.18
+    ],
+    [
+     -424.24,
+     -350.34
+    ],
+    [
+     -330.85,
+     -320.43
+    ],
+    [
+     -232.49,
+     -321.76
+    ],
+    [
+     -141.42,
+     -353.43
+    ],
+    [
+     -65.78,
+     -411.77
+    ],
+    [
+     -13.64,
+     -490.6
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

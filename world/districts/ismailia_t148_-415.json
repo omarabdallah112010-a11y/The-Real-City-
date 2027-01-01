@@ -1,0 +1,180 @@
+{
+ "id": "ismailia_t148_-415",
+ "builder": "osm",
+ "name": "Ismailia tile 148,-415",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.33040092,
+  "lat": 30.61288126
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 148,-415",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   148,
+   -415
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 2,
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/689228435",
+   "class": "trunk",
+   "name": "نفق تحيا مصر",
+   "centreline": [
+    [
+     512.0,
+     88.8
+    ],
+    [
+     -512.0,
+     -99.49
+    ]
+   ]
+  },
+  {
+   "id": "way/689228436",
+   "class": "trunk",
+   "name": "نفق تحيا مصر",
+   "centreline": [
+    [
+     -512.0,
+     -76.37
+    ],
+    [
+     -120.54,
+     4.3
+    ],
+    [
+     512.0,
+     122.26
+    ]
+   ]
+  },
+  {
+   "id": "way/702595293",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     322.22,
+     -512.0
+    ],
+    [
+     321.78,
+     -510.28
+    ],
+    [
+     314.59,
+     -477.01
+    ],
+    [
+     302.2,
+     -425.49
+    ],
+    [
+     289.07,
+     -365.9
+    ],
+    [
+     282.48,
+     -332.2
+    ],
+    [
+     277.94,
+     -314.23
+    ],
+    [
+     272.88,
+     -292.64
+    ],
+    [
+     264.89,
+     -261.55
+    ],
+    [
+     256.49,
+     -230.32
+    ],
+    [
+     218.77,
+     -71.91
+    ],
+    [
+     192.93,
+     45.52
+    ],
+    [
+     168.14,
+     161.42
+    ],
+    [
+     107.38,
+     430.48
+    ],
+    [
+     88.37,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/388530894",
+   "kind": "coastline",
+   "outline": [
+    [
+     145.69,
+     512.0
+    ],
+    [
+     173.31,
+     381.34
+    ],
+    [
+     385.06,
+     -493.23
+    ],
+    [
+     388.87,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/411577627",
+   "kind": "canal",
+   "centreline": [
+    [
+     512.0,
+     -299.35
+    ],
+    [
+     339.39,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

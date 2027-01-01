@@ -1,0 +1,196 @@
+{
+ "id": "town019_t569_501",
+ "builder": "osm",
+ "name": "town019 tile 569,501",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 36.66911327,
+  "lat": 22.18682762
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town019 tile 569,501",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town019",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   569,
+   501
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "secondary": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/30175607",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     -512.0,
+     -44.77
+    ],
+    [
+     -388.2,
+     23.68
+    ],
+    [
+     -342.3,
+     56.78
+    ],
+    [
+     -315.07,
+     93.09
+    ],
+    [
+     -280.06,
+     165.72
+    ],
+    [
+     -255.16,
+     225.45
+    ],
+    [
+     -155.89,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/33182095",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -487.06,
+     -512.0
+    ],
+    [
+     -512.0,
+     -467.45
+    ]
+   ]
+  },
+  {
+   "id": "way/668057105",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -317.38
+    ],
+    [
+     -458.27,
+     -360.06
+    ],
+    [
+     -389.11,
+     -384.68
+    ],
+    [
+     -251.85,
+     -421.58
+    ],
+    [
+     -146.27,
+     -434.25
+    ],
+    [
+     -105.7,
+     -451.55
+    ],
+    [
+     -62.36,
+     -506.31
+    ],
+    [
+     -58.61,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/668056967",
+   "kind": "military",
+   "outline": [
+    [
+     337.37,
+     512.0
+    ],
+    [
+     397.32,
+     435.04
+    ],
+    [
+     335.09,
+     344.12
+    ],
+    [
+     258.01,
+     240.95
+    ],
+    [
+     84.28,
+     381.14
+    ],
+    [
+     -2.7,
+     454.48
+    ],
+    [
+     -25.86,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/668057110",
+   "kind": "military",
+   "outline": [
+    [
+     -512.0,
+     -268.85
+    ],
+    [
+     -511.06,
+     -268.98
+    ],
+    [
+     -502.72,
+     -263.79
+    ],
+    [
+     -482.71,
+     -289.15
+    ],
+    [
+     -485.49,
+     -312.22
+    ],
+    [
+     -512.0,
+     -334.17
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

@@ -1,0 +1,173 @@
+{
+ "id": "ismailia_t145_-411",
+ "builder": "osm",
+ "name": "Ismailia tile 145,-411",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.29948373,
+  "lat": 30.57608626
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 145,-411",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   145,
+   -411
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/336085833",
+   "kind": "coastline",
+   "outline": [
+    [
+     332.14,
+     -512.0
+    ],
+    [
+     44.6,
+     -108.65
+    ],
+    [
+     -17.54,
+     182.08
+    ],
+    [
+     42.89,
+     419.11
+    ],
+    [
+     127.96,
+     446.4
+    ],
+    [
+     256.08,
+     503.14
+    ]
+   ]
+  },
+  {
+   "id": "way/388530893",
+   "kind": "coastline",
+   "outline": [
+    [
+     256.08,
+     503.14
+    ],
+    [
+     265.8,
+     478.2
+    ],
+    [
+     325.7,
+     -6.56
+    ],
+    [
+     366.9,
+     -242.73
+    ],
+    [
+     420.51,
+     -474.95
+    ],
+    [
+     430.67,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1000820030",
+   "kind": "sand",
+   "outline": [
+    [
+     -17.54,
+     182.08
+    ],
+    [
+     42.89,
+     419.11
+    ],
+    [
+     127.96,
+     446.4
+    ],
+    [
+     256.08,
+     503.14
+    ],
+    [
+     265.8,
+     478.2
+    ],
+    [
+     325.7,
+     -6.56
+    ],
+    [
+     366.9,
+     -242.73
+    ],
+    [
+     420.51,
+     -474.95
+    ],
+    [
+     430.67,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1000820030",
+   "kind": "sand",
+   "outline": [
+    [
+     332.14,
+     -512.0
+    ],
+    [
+     44.6,
+     -108.65
+    ],
+    [
+     -17.54,
+     182.08
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/5038117",
+   "kind": "canal",
+   "centreline": [
+    [
+     512.0,
+     -327.38
+    ],
+    [
+     432.29,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

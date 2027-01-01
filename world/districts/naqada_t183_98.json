@@ -1,0 +1,90 @@
+{
+ "id": "naqada_t183_98",
+ "builder": "osm",
+ "name": "naqada tile 183,98",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.69110147,
+  "lat": 25.89392327
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, naqada tile 183,98",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, naqada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   183,
+   98
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2
+ },
+ "roads": [
+  {
+   "id": "way/888823441",
+   "class": "primary",
+   "name": "طريق قنا, الاقصر الصحراوى الغربى",
+   "centreline": [
+    [
+     -385.41,
+     512.0
+    ],
+    [
+     -76.39,
+     -440.56
+    ],
+    [
+     -52.92,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1194229730",
+   "class": "primary",
+   "name": "طريق قنا, الاقصر الصحراوى الغربى",
+   "centreline": [
+    [
+     -64.63,
+     -512.0
+    ],
+    [
+     -83.69,
+     -453.23
+    ],
+    [
+     -186.29,
+     -136.28
+    ],
+    [
+     -267.58,
+     113.25
+    ],
+    [
+     -362.19,
+     403.9
+    ],
+    [
+     -397.73,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

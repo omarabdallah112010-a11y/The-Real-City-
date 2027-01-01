@@ -1,0 +1,108 @@
+{
+ "id": "madinaty_t77_-358",
+ "builder": "osm",
+ "name": "madinaty tile 77,-358",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.59869408,
+  "lat": 30.08855259
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, madinaty tile 77,-358",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinaty",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   77,
+   -358
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1227541001",
+   "kind": "construction",
+   "outline": [
+    [
+     512.0,
+     -491.55
+    ],
+    [
+     499.45,
+     -491.35
+    ],
+    [
+     412.12,
+     -446.94
+    ],
+    [
+     321.73,
+     -462.05
+    ],
+    [
+     242.34,
+     -449.54
+    ],
+    [
+     173.61,
+     -393.84
+    ],
+    [
+     120.21,
+     -271.14
+    ],
+    [
+     1.44,
+     -180.86
+    ],
+    [
+     -22.3,
+     -90.19
+    ],
+    [
+     -0.23,
+     16.56
+    ],
+    [
+     -29.46,
+     78.75
+    ],
+    [
+     -35.25,
+     169.86
+    ],
+    [
+     -6.14,
+     262.68
+    ],
+    [
+     99.11,
+     347.96
+    ],
+    [
+     173.12,
+     463.51
+    ],
+    [
+     254.46,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

@@ -1,0 +1,150 @@
+{
+ "id": "town069_t338_-483",
+ "builder": "osm",
+ "name": "town069 tile 338,-483",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.28848963,
+  "lat": 31.23839616
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town069 tile 338,-483",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town069",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   338,
+   -483
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/31277141",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -373.85
+    ],
+    [
+     386.25,
+     -291.32
+    ],
+    [
+     302.44,
+     -236.3
+    ],
+    [
+     238.09,
+     -166.71
+    ],
+    [
+     6.8,
+     103.86
+    ],
+    [
+     -140.73,
+     306.62
+    ],
+    [
+     -277.19,
+     465.08
+    ],
+    [
+     -328.13,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/367678780",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -26.23
+    ],
+    [
+     74.61,
+     219.95
+    ],
+    [
+     11.88,
+     274.84
+    ],
+    [
+     -26.63,
+     325.76
+    ],
+    [
+     -97.66,
+     433.9
+    ],
+    [
+     -151.48,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1313327399",
+   "kind": "military",
+   "outline": [
+    [
+     -243.08,
+     512.0
+    ],
+    [
+     -155.96,
+     374.72
+    ],
+    [
+     18.92,
+     175.46
+    ],
+    [
+     109.34,
+     116.46
+    ],
+    [
+     145.11,
+     68.59
+    ],
+    [
+     326.94,
+     1.8
+    ],
+    [
+     437.23,
+     -86.14
+    ],
+    [
+     512.0,
+     -103.74
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

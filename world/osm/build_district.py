@@ -492,8 +492,24 @@ def main():
     xs = [p[0] for b in buildings for p in b["outline"]]
     zs = [p[1] for b in buildings for p in b["outline"]]
     if ORIGIN_MODE == "tile":
+        # Every kind of geometry counts toward the extent, not only roads and
+        # buildings: a tile whose only content is a canal or a field is still a
+        # tile the area owns, and a district has to exist for it. Counting roads
+        # alone crashed on the first stream-only tile the ground-and-canals split
+        # produced.
         xs += [p[0] for r in roads for p in r["centreline"]]
         zs += [p[1] for r in roads for p in r["centreline"]]
+        xs += [p[0] for c in canals for p in c["centreline"]]
+        zs += [p[1] for c in canals for p in c["centreline"]]
+        xs += [p[0] for g in ground for p in g["outline"]]
+        zs += [p[1] for g in ground for p in g["outline"]]
+    if not xs or not zs:
+        # A tile the area owns can still hold nothing the converter keeps: the
+        # first one here was six fragments of a salt pond, all below the minimum
+        # ground area. Coverage is one district per owned tile, so the district is
+        # written empty and anchored on the tile rather than skipped.
+        xs, zs = [0.0], [0.0]
+        print("[convert] %s has no kept geometry; writing it empty" % OUT)
     min_x, max_x = min(xs), max(xs)
     min_z, max_z = min(zs), max(zs)
     if ORIGIN_MODE == "tile":

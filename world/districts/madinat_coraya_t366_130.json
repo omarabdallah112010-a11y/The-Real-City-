@@ -1,0 +1,190 @@
+{
+ "id": "madinat_coraya_t366_130",
+ "builder": "osm",
+ "name": "madinat_coraya tile 366,130",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.57705007,
+  "lat": 25.59956332
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, madinat_coraya tile 366,130",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinat_coraya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   366,
+   130
+  ]
+ ],
+ "road_class_counts": {
+  "track": 2
+ },
+ "roads": [
+  {
+   "id": "way/130043953",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     337.74,
+     512.0
+    ],
+    [
+     512.0,
+     417.16
+    ]
+   ]
+  },
+  {
+   "id": "way/477487728",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -253.7
+    ],
+    [
+     506.2,
+     -248.25
+    ],
+    [
+     491.28,
+     -232.03
+    ],
+    [
+     478.49,
+     -213.79
+    ],
+    [
+     444.91,
+     -158.58
+    ],
+    [
+     409.46,
+     -104.59
+    ],
+    [
+     403.6,
+     -96.11
+    ],
+    [
+     390.14,
+     -83.47
+    ],
+    [
+     377.35,
+     -72.82
+    ],
+    [
+     334.44,
+     -47.24
+    ],
+    [
+     280.33,
+     -13.45
+    ],
+    [
+     252.22,
+     0.55
+    ],
+    [
+     226.1,
+     7.83
+    ],
+    [
+     179.46,
+     21.29
+    ],
+    [
+     133.23,
+     42.56
+    ],
+    [
+     104.98,
+     58.99
+    ],
+    [
+     41.41,
+     101.8
+    ],
+    [
+     -14.42,
+     140.32
+    ],
+    [
+     -50.14,
+     166.7
+    ],
+    [
+     -89.31,
+     201.02
+    ],
+    [
+     -120.36,
+     229.98
+    ],
+    [
+     -159.14,
+     266.19
+    ],
+    [
+     -191.79,
+     301.07
+    ],
+    [
+     -217.1,
+     331.09
+    ],
+    [
+     -235.76,
+     354.38
+    ],
+    [
+     -251.75,
+     373.63
+    ],
+    [
+     -272.41,
+     395.04
+    ],
+    [
+     -300.25,
+     419.41
+    ],
+    [
+     -350.23,
+     456.57
+    ],
+    [
+     -386.34,
+     477.97
+    ],
+    [
+     -421.25,
+     498.98
+    ],
+    [
+     -449.22,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

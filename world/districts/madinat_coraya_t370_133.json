@@ -1,0 +1,212 @@
+{
+ "id": "madinat_coraya_t370_133",
+ "builder": "osm",
+ "name": "madinat_coraya tile 370,133",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.61827299,
+  "lat": 25.57196707
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, madinat_coraya tile 370,133",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, madinat_coraya",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   370,
+   133
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1,
+  "track": 3
+ },
+ "roads": [
+  {
+   "id": "way/129801796",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     318.04
+    ],
+    [
+     374.79,
+     476.02
+    ],
+    [
+     354.75,
+     497.93
+    ],
+    [
+     340.86,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/129801797",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -48.97
+    ],
+    [
+     341.77,
+     47.9
+    ],
+    [
+     198.91,
+     74.83
+    ],
+    [
+     36.34,
+     59.21
+    ],
+    [
+     -5.24,
+     85.07
+    ],
+    [
+     -140.09,
+     165.33
+    ],
+    [
+     -193.39,
+     170.17
+    ],
+    [
+     -238.43,
+     169.1
+    ],
+    [
+     -276.01,
+     136.24
+    ]
+   ]
+  },
+  {
+   "id": "way/981320971",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     354.75,
+     497.93
+    ],
+    [
+     368.68,
+     497.74
+    ],
+    [
+     507.0,
+     497.96
+    ],
+    [
+     512.0,
+     498.33
+    ]
+   ]
+  },
+  {
+   "id": "way/1521716259",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -78.35
+    ],
+    [
+     -507.6,
+     -76.8
+    ],
+    [
+     -375.68,
+     96.11
+    ],
+    [
+     -237.63,
+     244.51
+    ],
+    [
+     81.65,
+     475.06
+    ],
+    [
+     199.45,
+     483.69
+    ],
+    [
+     299.12,
+     490.96
+    ],
+    [
+     354.75,
+     497.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1388716247",
+   "kind": "sand",
+   "outline": [
+    [
+     -101.95,
+     512.0
+    ],
+    [
+     -83.06,
+     505.23
+    ],
+    [
+     -140.62,
+     441.13
+    ],
+    [
+     -224.84,
+     442.75
+    ],
+    [
+     -309.59,
+     260.13
+    ],
+    [
+     -245.62,
+     241.82
+    ],
+    [
+     -365.03,
+     117.38
+    ],
+    [
+     -471.62,
+     -11.36
+    ],
+    [
+     -512.0,
+     -69.36
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

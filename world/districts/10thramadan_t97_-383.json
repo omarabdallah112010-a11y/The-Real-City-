@@ -1,0 +1,113 @@
+{
+ "id": "10thramadan_t97_-383",
+ "builder": "osm",
+ "name": "10thramadan tile 97,-383",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.80480868,
+  "lat": 30.3185213
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, 10thramadan tile 97,-383",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, 10thramadan",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   97,
+   -383
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1023910847",
+   "kind": "farmland",
+   "outline": [
+    [
+     283.98,
+     -512.0
+    ],
+    [
+     331.09,
+     -359.88
+    ],
+    [
+     273.53,
+     -335.14
+    ],
+    [
+     252.2,
+     -219.67
+    ],
+    [
+     194.63,
+     -207.3
+    ],
+    [
+     245.8,
+     56.63
+    ]
+   ]
+  },
+  {
+   "id": "way/1340173165",
+   "kind": "military",
+   "outline": [
+    [
+     512.0,
+     391.32
+    ],
+    [
+     414.66,
+     391.32
+    ],
+    [
+     360.82,
+     465.44
+    ],
+    [
+     282.58,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/1023910814",
+   "kind": "canal",
+   "centreline": [
+    [
+     -512.0,
+     34.68
+    ],
+    [
+     -414.87,
+     -49.48
+    ],
+    [
+     197.52,
+     -247.94
+    ],
+    [
+     237.97,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,223 @@
+{
+ "id": "portsaid_t150_-482",
+ "builder": "osm",
+ "name": "Portsaid tile 150,-482",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.35101238,
+  "lat": 31.22919741
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Portsaid tile 150,-482",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, portsaid",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   150,
+   -482
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/5058974",
+   "kind": "coastline",
+   "outline": [
+    [
+     115.85,
+     -196.0
+    ],
+    [
+     103.48,
+     -130.19
+    ],
+    [
+     52.64,
+     -145.98
+    ],
+    [
+     -28.42,
+     -135.45
+    ],
+    [
+     -198.79,
+     169.92
+    ],
+    [
+     -252.38,
+     441.08
+    ],
+    [
+     -274.36,
+     510.85
+    ],
+    [
+     -275.92,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/5058974",
+   "kind": "coastline",
+   "outline": [
+    [
+     320.79,
+     512.0
+    ],
+    [
+     360.88,
+     339.22
+    ],
+    [
+     502.98,
+     -233.91
+    ]
+   ]
+  },
+  {
+   "id": "way/967922078",
+   "kind": "coastline",
+   "outline": [
+    [
+     502.98,
+     -233.91
+    ],
+    [
+     448.37,
+     -390.61
+    ],
+    [
+     434.51,
+     -428.9
+    ],
+    [
+     424.92,
+     -461.07
+    ],
+    [
+     421.73,
+     -478.68
+    ],
+    [
+     418.79,
+     -499.88
+    ],
+    [
+     418.01,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/967922078",
+   "kind": "coastline",
+   "outline": [
+    [
+     354.43,
+     -512.0
+    ],
+    [
+     342.57,
+     -465.16
+    ],
+    [
+     333.24,
+     -432.48
+    ],
+    [
+     329.51,
+     -425.33
+    ],
+    [
+     319.92,
+     -419.96
+    ],
+    [
+     306.86,
+     -416.13
+    ],
+    [
+     291.94,
+     -414.61
+    ],
+    [
+     277.01,
+     -413.07
+    ],
+    [
+     257.29,
+     -409.24
+    ],
+    [
+     239.96,
+     -408.47
+    ],
+    [
+     201.86,
+     -403.12
+    ],
+    [
+     139.05,
+     -397.96
+    ],
+    [
+     -21.23,
+     -349.14
+    ]
+   ]
+  },
+  {
+   "id": "way/967922079",
+   "kind": "coastline",
+   "outline": [
+    [
+     -21.23,
+     -349.14
+    ],
+    [
+     -44.23,
+     -296.09
+    ],
+    [
+     -5.6,
+     -224.91
+    ],
+    [
+     115.85,
+     -196.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/411577626",
+   "kind": "canal",
+   "centreline": [
+    [
+     -410.66,
+     -512.0
+    ],
+    [
+     -512.0,
+     -118.93
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,152 @@
+{
+ "id": "saint_catherine_t307_-195",
+ "builder": "osm",
+ "name": "saint_catherine tile 307,-195",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.969012,
+  "lat": 28.58915659
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, saint_catherine tile 307,-195",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saint_catherine",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   307,
+   -195
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/578155951",
+   "kind": "stream",
+   "centreline": [
+    [
+     422.8,
+     95.41
+    ],
+    [
+     429.19,
+     75.48
+    ],
+    [
+     455.84,
+     27.24
+    ],
+    [
+     488.89,
+     -8.42
+    ],
+    [
+     511.28,
+     -33.59
+    ],
+    [
+     512.0,
+     -34.7
+    ]
+   ]
+  },
+  {
+   "id": "way/579403749",
+   "kind": "stream",
+   "centreline": [
+    [
+     512.0,
+     332.2
+    ],
+    [
+     501.68,
+     333.47
+    ],
+    [
+     420.66,
+     336.62
+    ],
+    [
+     375.89,
+     340.81
+    ],
+    [
+     337.51,
+     352.35
+    ],
+    [
+     306.59,
+     377.52
+    ],
+    [
+     287.41,
+     419.46
+    ],
+    [
+     271.42,
+     468.75
+    ],
+    [
+     258.62,
+     491.83
+    ],
+    [
+     250.55,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/579403750",
+   "kind": "stream",
+   "centreline": [
+    [
+     181.87,
+     158.33
+    ],
+    [
+     194.66,
+     218.11
+    ],
+    [
+     208.52,
+     270.55
+    ],
+    [
+     226.65,
+     305.15
+    ],
+    [
+     258.62,
+     339.76
+    ],
+    [
+     277.81,
+     359.68
+    ],
+    [
+     288.47,
+     386.96
+    ],
+    [
+     287.41,
+     419.46
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

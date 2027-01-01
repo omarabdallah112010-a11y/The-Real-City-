@@ -1,0 +1,90 @@
+{
+ "id": "sudr_cape_t184_-303",
+ "builder": "osm",
+ "name": "sudr_cape tile 184,-303",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.7014072,
+  "lat": 29.58262142
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, sudr_cape tile 184,-303",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, sudr_cape",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   184,
+   -303
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/891952690",
+   "kind": "industrial",
+   "outline": [
+    [
+     512.0,
+     -471.27
+    ],
+    [
+     508.06,
+     -455.51
+    ],
+    [
+     473.15,
+     -443.05
+    ],
+    [
+     369.21,
+     -459.92
+    ],
+    [
+     384.8,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1154604543",
+   "kind": "coastline",
+   "outline": [
+    [
+     119.56,
+     -512.0
+    ],
+    [
+     124.52,
+     -509.77
+    ],
+    [
+     312.01,
+     -467.72
+    ],
+    [
+     477.52,
+     -423.84
+    ],
+    [
+     512.0,
+     -411.52
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

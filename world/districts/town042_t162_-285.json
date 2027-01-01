@@ -1,0 +1,72 @@
+{
+ "id": "town042_t162_-285",
+ "builder": "osm",
+ "name": "town042 tile 162,-285",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.47468114,
+  "lat": 29.41704395
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town042 tile 162,-285",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town042",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   162,
+   -285
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/307025106",
+   "kind": "wadi",
+   "centreline": [
+    [
+     344.4,
+     512.0
+    ],
+    [
+     318.61,
+     269.54
+    ],
+    [
+     290.93,
+     80.45
+    ],
+    [
+     362.9,
+     -81.65
+    ],
+    [
+     412.73,
+     -292.35
+    ],
+    [
+     235.56,
+     -449.02
+    ],
+    [
+     185.06,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

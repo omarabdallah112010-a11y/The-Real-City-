@@ -29,6 +29,7 @@
   ]
  ],
  "road_class_counts": {
+  "trunk": 1,
   "trunk_link": 3,
   "residential": 13,
   "construction": 25,
@@ -36,6 +37,25 @@
   "secondary": 1
  },
  "roads": [
+  {
+   "id": "way/628911464",
+   "class": "trunk",
+   "name": "الطريق الدائري الأوسطى الجانبي",
+   "centreline": [
+    [
+     -485.91,
+     512.0
+    ],
+    [
+     -490.96,
+     486.36
+    ],
+    [
+     -512.0,
+     396.29
+    ]
+   ]
+  },
   {
    "id": "way/702162486",
    "class": "trunk_link",
@@ -22494,5 +22514,26 @@
    ]
   }
  ],
+ "ground": [
+  {
+   "id": "way/1133560582",
+   "kind": "construction",
+   "outline": [
+    [
+     49.19,
+     512.0
+    ],
+    [
+     -11.87,
+     -28.6
+    ],
+    [
+     512.0,
+     -60.96
+    ]
+   ]
+  }
+ ],
+ "canals": [],
  "priority": 20
 }

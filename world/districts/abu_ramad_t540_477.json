@@ -1,0 +1,117 @@
+{
+ "id": "abu_ramad_t540_477",
+ "builder": "osm",
+ "name": "abu_ramad tile 540,477",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 36.3702471,
+  "lat": 22.40759759
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, abu_ramad tile 540,477",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_ramad",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   540,
+   477
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1,
+  "unclassified": 3
+ },
+ "roads": [
+  {
+   "id": "way/30175607",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     257.64,
+     -512.0
+    ],
+    [
+     322.2,
+     -401.85
+    ],
+    [
+     349.29,
+     -354.85
+    ],
+    [
+     366.88,
+     -324.93
+    ],
+    [
+     463.69,
+     -155.25
+    ],
+    [
+     512.0,
+     -70.77
+    ]
+   ]
+  },
+  {
+   "id": "way/378016527",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     409.55,
+     -405.92
+    ],
+    [
+     512.0,
+     -437.25
+    ]
+   ]
+  },
+  {
+   "id": "way/750514834",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     349.29,
+     -354.85
+    ],
+    [
+     409.55,
+     -405.92
+    ]
+   ]
+  },
+  {
+   "id": "way/750527157",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     409.55,
+     -405.92
+    ],
+    [
+     322.2,
+     -401.85
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

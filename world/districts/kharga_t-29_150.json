@@ -1,0 +1,95 @@
+{
+ "id": "kharga_t-29_150",
+ "builder": "osm",
+ "name": "Kharga tile -29,150",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.50628669,
+  "lat": 25.41558835
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Kharga tile -29,150",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, kharga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -29,
+   150
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/416704340",
+   "class": "secondary",
+   "name": "",
+   "centreline": [
+    [
+     -230.94,
+     248.64
+    ],
+    [
+     -104.28,
+     442.01
+    ],
+    [
+     -57.29,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/873450130",
+   "class": "trunk",
+   "name": "طريق الخارجه, موط",
+   "centreline": [
+    [
+     -371.72,
+     512.0
+    ],
+    [
+     -230.94,
+     248.64
+    ],
+    [
+     -60.71,
+     -70.39
+    ],
+    [
+     131.17,
+     -423.33
+    ],
+    [
+     152.76,
+     -460.01
+    ],
+    [
+     176.18,
+     -495.52
+    ],
+    [
+     188.3,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

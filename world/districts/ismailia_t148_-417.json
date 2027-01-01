@@ -1,0 +1,79 @@
+{
+ "id": "ismailia_t148_-417",
+ "builder": "osm",
+ "name": "Ismailia tile 148,-417",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.33040092,
+  "lat": 30.63127875
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Ismailia tile 148,-417",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, ismailia",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   148,
+   -417
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/388530894",
+   "kind": "coastline",
+   "outline": [
+    [
+     -0.56,
+     -512.0
+    ],
+    [
+     -95.78,
+     -59.04
+    ],
+    [
+     -202.59,
+     506.95
+    ],
+    [
+     -203.49,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/5038117",
+   "kind": "canal",
+   "centreline": [
+    [
+     -216.16,
+     -512.0
+    ],
+    [
+     -428.0,
+     433.15
+    ],
+    [
+     -445.51,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,88 @@
+{
+ "id": "town060_t404_203",
+ "builder": "osm",
+ "name": "town060 tile 404,203",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.96866781,
+  "lat": 24.92805468
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town060 tile 404,203",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town060",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   404,
+   203
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/4701178",
+   "kind": "coastline",
+   "outline": [
+    [
+     -233.33,
+     512.0
+    ],
+    [
+     -239.94,
+     492.41
+    ],
+    [
+     -254.6,
+     457.74
+    ],
+    [
+     -284.45,
+     404.13
+    ],
+    [
+     -321.22,
+     365.96
+    ],
+    [
+     -349.21,
+     342.94
+    ],
+    [
+     -408.1,
+     308.55
+    ],
+    [
+     -438.22,
+     300.97
+    ],
+    [
+     -474.2,
+     310.99
+    ],
+    [
+     -500.32,
+     320.74
+    ],
+    [
+     -512.0,
+     320.13
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

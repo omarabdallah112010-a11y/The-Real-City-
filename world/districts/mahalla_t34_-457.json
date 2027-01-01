@@ -29,6 +29,8 @@
   ]
  ],
  "road_class_counts": {
+  "tertiary": 1,
+  "trunk": 1,
   "track": 10,
   "unclassified": 5,
   "path": 2,
@@ -36,6 +38,44 @@
   "service": 1
  },
  "roads": [
+  {
+   "id": "way/70262451",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     252.17
+    ],
+    [
+     -374.65,
+     415.33
+    ],
+    [
+     -363.32,
+     428.69
+    ],
+    [
+     -292.74,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/202069479",
+   "class": "trunk",
+   "name": "",
+   "centreline": [
+    [
+     -503.34,
+     512.0
+    ],
+    [
+     -512.0,
+     504.6
+    ]
+   ]
+  },
   {
    "id": "way/390147413",
    "class": "track",
@@ -1008,5 +1048,22 @@
   }
  ],
  "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/180408844",
+   "kind": "canal",
+   "centreline": [
+    [
+     -512.0,
+     229.32
+    ],
+    [
+     -270.96,
+     512.0
+    ]
+   ]
+  }
+ ],
  "priority": 20
 }

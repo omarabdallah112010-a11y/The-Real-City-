@@ -29,11 +29,39 @@
   ]
  ],
  "road_class_counts": {
+  "tertiary": 1,
   "living_street": 3,
   "residential": 51,
   "track": 3
  },
  "roads": [
+  {
+   "id": "way/98004254",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     98.69,
+     -512.0
+    ],
+    [
+     233.89,
+     -394.58
+    ],
+    [
+     404.81,
+     -244.07
+    ],
+    [
+     487.7,
+     -172.01
+    ],
+    [
+     512.0,
+     -150.08
+    ]
+   ]
+  },
   {
    "id": "way/636072990",
    "class": "living_street",
@@ -1847,5 +1875,22 @@
   }
  ],
  "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/95830914",
+   "kind": "canal",
+   "centreline": [
+    [
+     131.8,
+     -512.0
+    ],
+    [
+     512.0,
+     -186.21
+    ]
+   ]
+  }
+ ],
  "priority": 20
 }

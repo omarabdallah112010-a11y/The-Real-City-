@@ -1,0 +1,64 @@
+{
+ "id": "portsaid_t141_-488",
+ "builder": "osm",
+ "name": "Portsaid tile 141,-488",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.2582608,
+  "lat": 31.2843899
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Portsaid tile 141,-488",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, portsaid",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   141,
+   -488
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/419408140",
+   "kind": "coastline",
+   "outline": [
+    [
+     -240.48,
+     512.0
+    ],
+    [
+     -261.01,
+     506.07
+    ],
+    [
+     -271.93,
+     483.1
+    ],
+    [
+     -466.75,
+     484.11
+    ],
+    [
+     -512.0,
+     475.53
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

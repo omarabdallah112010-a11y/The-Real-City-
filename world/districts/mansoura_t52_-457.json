@@ -1,0 +1,89 @@
+{
+ "id": "mansoura_t52_-457",
+ "builder": "osm",
+ "name": "Mansoura tile 52,-457",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.34105083,
+  "lat": 30.99922869
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mansoura tile 52,-457",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mansoura",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   52,
+   -457
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/1015809898",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     412.28
+    ],
+    [
+     498.99,
+     433.91
+    ],
+    [
+     457.73,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1015809899",
+   "class": "residential",
+   "name": "طريق نقيطة - سلكا الزراعي",
+   "centreline": [
+    [
+     512.0,
+     475.26
+    ],
+    [
+     492.61,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/509898137",
+   "kind": "canal",
+   "centreline": [
+    [
+     476.54,
+     512.0
+    ],
+    [
+     512.0,
+     446.37
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

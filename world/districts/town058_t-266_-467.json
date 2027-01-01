@@ -1,0 +1,76 @@
+{
+ "id": "town058_t-266_-467",
+ "builder": "osm",
+ "name": "town058 tile -266,-467",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 28.06382867,
+  "lat": 31.09121618
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town058 tile -266,-467",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town058",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -266,
+   -467
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/9556715",
+   "kind": "coastline",
+   "outline": [
+    [
+     512.0,
+     458.66
+    ],
+    [
+     499.53,
+     464.22
+    ],
+    [
+     445.16,
+     466.27
+    ],
+    [
+     315.1,
+     477.52
+    ],
+    [
+     212.76,
+     482.63
+    ],
+    [
+     -40.95,
+     505.13
+    ],
+    [
+     -253.1,
+     504.12
+    ],
+    [
+     -279.24,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

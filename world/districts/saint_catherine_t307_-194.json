@@ -1,0 +1,158 @@
+{
+ "id": "saint_catherine_t307_-194",
+ "builder": "osm",
+ "name": "saint_catherine tile 307,-194",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.969012,
+  "lat": 28.57995784
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, saint_catherine tile 307,-194",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saint_catherine",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   307,
+   -194
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/1597087163",
+   "class": "trunk",
+   "name": "طريق الطور, سانت كاترين",
+   "centreline": [
+    [
+     485.28,
+     512.0
+    ],
+    [
+     487.69,
+     509.95
+    ],
+    [
+     512.0,
+     489.28
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/579403749",
+   "kind": "stream",
+   "centreline": [
+    [
+     250.55,
+     -512.0
+    ],
+    [
+     244.77,
+     -497.56
+    ],
+    [
+     240.5,
+     -465.06
+    ],
+    [
+     241.57,
+     -435.69
+    ],
+    [
+     230.91,
+     -365.41
+    ],
+    [
+     225.57,
+     -347.59
+    ],
+    [
+     166.94,
+     -240.61
+    ],
+    [
+     140.29,
+     -199.71
+    ],
+    [
+     106.18,
+     -160.91
+    ],
+    [
+     80.59,
+     -116.86
+    ],
+    [
+     75.27,
+     -69.66
+    ],
+    [
+     89.12,
+     -34.0
+    ],
+    [
+     146.69,
+     58.29
+    ],
+    [
+     177.6,
+     81.37
+    ],
+    [
+     213.85,
+     117.02
+    ],
+    [
+     258.62,
+     162.12
+    ],
+    [
+     307.67,
+     194.64
+    ],
+    [
+     350.3,
+     227.15
+    ],
+    [
+     382.29,
+     276.44
+    ],
+    [
+     445.18,
+     349.86
+    ],
+    [
+     476.09,
+     380.28
+    ],
+    [
+     508.08,
+     396.01
+    ],
+    [
+     512.0,
+     397.42
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

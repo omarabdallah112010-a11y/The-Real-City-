@@ -1,0 +1,83 @@
+{
+ "id": "town042_t160_-287",
+ "builder": "osm",
+ "name": "town042 tile 160,-287",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.45406968,
+  "lat": 29.43544145
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town042 tile 160,-287",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town042",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   160,
+   -287
+  ]
+ ],
+ "road_class_counts": {
+  "construction": 1
+ },
+ "roads": [
+  {
+   "id": "way/908189898",
+   "class": "construction",
+   "name": "",
+   "centreline": [
+    [
+     -100.98,
+     512.0
+    ],
+    [
+     -102.92,
+     508.85
+    ],
+    [
+     -110.38,
+     437.07
+    ],
+    [
+     -116.78,
+     184.31
+    ],
+    [
+     -147.69,
+     112.54
+    ],
+    [
+     -196.72,
+     40.77
+    ],
+    [
+     -342.78,
+     -24.76
+    ],
+    [
+     -418.46,
+     -87.17
+    ],
+    [
+     -512.0,
+     -224.06
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

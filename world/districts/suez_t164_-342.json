@@ -1,0 +1,74 @@
+{
+ "id": "suez_t164_-342",
+ "builder": "osm",
+ "name": "Suez tile 164,-342",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.4952926,
+  "lat": 29.94137262
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 164,-342",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   164,
+   -342
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 2
+ },
+ "roads": [
+  {
+   "id": "way/771514732",
+   "class": "residential",
+   "name": "شارع 5",
+   "centreline": [
+    [
+     -504.98,
+     -512.0
+    ],
+    [
+     -504.07,
+     -509.99
+    ],
+    [
+     -490.95,
+     -480.78
+    ]
+   ]
+  },
+  {
+   "id": "way/987153792",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -504.07,
+     -509.99
+    ],
+    [
+     -512.0,
+     -506.53
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

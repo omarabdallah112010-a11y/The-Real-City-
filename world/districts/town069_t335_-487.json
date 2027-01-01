@@ -1,0 +1,87 @@
+{
+ "id": "town069_t335_-487",
+ "builder": "osm",
+ "name": "town069 tile 335,-487",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.25757244,
+  "lat": 31.27519115
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town069 tile 335,-487",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town069",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   335,
+   -487
+  ]
+ ],
+ "road_class_counts": {
+  "service": 1
+ },
+ "roads": [
+  {
+   "id": "way/1218174902",
+   "class": "service",
+   "name": "شارع عثمان بن عفان",
+   "centreline": [
+    [
+     -512.0,
+     44.06
+    ],
+    [
+     -473.24,
+     -2.82
+    ],
+    [
+     -430.97,
+     -53.58
+    ],
+    [
+     -395.05,
+     -96.98
+    ],
+    [
+     -231.59,
+     -293.64
+    ],
+    [
+     -212.4,
+     -322.91
+    ],
+    [
+     -180.42,
+     -377.35
+    ],
+    [
+     -162.65,
+     -414.77
+    ],
+    [
+     -132.3,
+     -484.11
+    ],
+    [
+     -120.26,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

@@ -1,0 +1,158 @@
+{
+ "id": "newcairo_t63_-346",
+ "builder": "osm",
+ "name": "Newcairo tile 63,-346",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.45441386,
+  "lat": 29.97816761
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Newcairo tile 63,-346",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, newcairo",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   63,
+   -346
+  ]
+ ],
+ "road_class_counts": {
+  "primary": 2,
+  "primary_link": 1
+ },
+ "roads": [
+  {
+   "id": "way/285753897",
+   "class": "primary",
+   "name": "طريق العين سخنة القديم",
+   "centreline": [
+    [
+     512.0,
+     208.87
+    ],
+    [
+     481.99,
+     209.13
+    ],
+    [
+     361.53,
+     221.54
+    ],
+    [
+     -393.07,
+     350.2
+    ],
+    [
+     -512.0,
+     368.75
+    ]
+   ]
+  },
+  {
+   "id": "way/1198203525",
+   "class": "primary",
+   "name": "طريق العين سخنة القديم",
+   "centreline": [
+    [
+     -512.0,
+     411.24
+    ],
+    [
+     -458.52,
+     410.31
+    ],
+    [
+     -412.79,
+     409.01
+    ],
+    [
+     -379.02,
+     404.06
+    ],
+    [
+     -321.77,
+     400.29
+    ],
+    [
+     412.64,
+     262.19
+    ],
+    [
+     437.69,
+     259.61
+    ],
+    [
+     462.84,
+     258.03
+    ],
+    [
+     488.04,
+     257.45
+    ],
+    [
+     512.0,
+     257.87
+    ]
+   ]
+  },
+  {
+   "id": "way/1409675919",
+   "class": "primary_link",
+   "name": "",
+   "centreline": [
+    [
+     -379.02,
+     404.06
+    ],
+    [
+     -371.37,
+     396.9
+    ],
+    [
+     -366.3,
+     388.23
+    ],
+    [
+     -364.7,
+     383.45
+    ],
+    [
+     -365.51,
+     376.72
+    ],
+    [
+     -368.04,
+     368.06
+    ],
+    [
+     -374.97,
+     361.47
+    ],
+    [
+     -382.29,
+     357.07
+    ],
+    [
+     -393.07,
+     350.2
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

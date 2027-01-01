@@ -1,0 +1,235 @@
+{
+ "id": "bedouin_village_t273_-31",
+ "builder": "osm",
+ "name": "bedouin_village tile 273,-31",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.61861717,
+  "lat": 27.08056183
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, bedouin_village tile 273,-31",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, bedouin_village",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   273,
+   -31
+  ]
+ ],
+ "road_class_counts": {
+  "path": 1,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/585989771",
+   "class": "path",
+   "name": "",
+   "centreline": [
+    [
+     359.29,
+     512.0
+    ],
+    [
+     300.37,
+     486.81
+    ],
+    [
+     279.26,
+     476.95
+    ],
+    [
+     258.54,
+     466.29
+    ],
+    [
+     238.23,
+     454.87
+    ],
+    [
+     218.38,
+     442.68
+    ],
+    [
+     199.01,
+     429.74
+    ],
+    [
+     180.13,
+     416.09
+    ],
+    [
+     161.78,
+     401.73
+    ],
+    [
+     142.62,
+     385.48
+    ],
+    [
+     124.13,
+     368.46
+    ],
+    [
+     106.35,
+     350.69
+    ],
+    [
+     89.25,
+     337.35
+    ],
+    [
+     71.6,
+     324.74
+    ],
+    [
+     53.42,
+     312.89
+    ],
+    [
+     34.76,
+     301.82
+    ],
+    [
+     15.64,
+     291.56
+    ],
+    [
+     -3.89,
+     282.12
+    ],
+    [
+     -23.81,
+     273.52
+    ],
+    [
+     -44.09,
+     265.76
+    ],
+    [
+     -64.67,
+     258.87
+    ],
+    [
+     -85.54,
+     252.85
+    ],
+    [
+     -105.45,
+     248.0
+    ],
+    [
+     -125.54,
+     243.95
+    ],
+    [
+     -145.78,
+     240.7
+    ],
+    [
+     -166.14,
+     238.26
+    ],
+    [
+     -186.58,
+     236.65
+    ],
+    [
+     -207.06,
+     235.84
+    ],
+    [
+     -225.38,
+     242.11
+    ],
+    [
+     -243.95,
+     247.59
+    ],
+    [
+     -262.73,
+     252.25
+    ],
+    [
+     -281.71,
+     256.12
+    ],
+    [
+     -300.83,
+     259.16
+    ],
+    [
+     -320.06,
+     261.37
+    ],
+    [
+     -341.78,
+     262.86
+    ],
+    [
+     -363.54,
+     263.32
+    ],
+    [
+     -385.3,
+     262.72
+    ],
+    [
+     -407.01,
+     261.06
+    ],
+    [
+     -428.62,
+     258.36
+    ],
+    [
+     -450.06,
+     254.62
+    ],
+    [
+     -471.29,
+     249.85
+    ],
+    [
+     -492.28,
+     244.05
+    ],
+    [
+     -512.0,
+     237.57
+    ]
+   ]
+  },
+  {
+   "id": "way/1019993264",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -245.4,
+     512.0
+    ],
+    [
+     -320.06,
+     261.37
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

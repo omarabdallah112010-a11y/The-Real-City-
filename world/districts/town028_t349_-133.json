@@ -1,0 +1,136 @@
+{
+ "id": "town028_t349_-133",
+ "builder": "osm",
+ "name": "town028 tile 349,-133",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.40185266,
+  "lat": 28.01883418
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town028 tile 349,-133",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town028",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   349,
+   -133
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 3
+ },
+ "roads": [
+  {
+   "id": "way/189637077",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -31.69
+    ],
+    [
+     -507.09,
+     -36.62
+    ],
+    [
+     -34.55,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/231953965",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -486.86,
+     -95.83
+    ],
+    [
+     -492.9,
+     -94.51
+    ],
+    [
+     -499.19,
+     -94.15
+    ],
+    [
+     -505.07,
+     -94.98
+    ],
+    [
+     -510.04,
+     -99.25
+    ],
+    [
+     -511.86,
+     -101.21
+    ],
+    [
+     -512.0,
+     -101.34
+    ]
+   ]
+  },
+  {
+   "id": "way/376075632",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -74.32,
+     -512.0
+    ],
+    [
+     -486.86,
+     -95.83
+    ],
+    [
+     -512.0,
+     -70.58
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/638875593",
+   "kind": "stream",
+   "centreline": [
+    [
+     -512.0,
+     1.38
+    ],
+    [
+     -504.72,
+     8.44
+    ],
+    [
+     -267.66,
+     176.45
+    ],
+    [
+     465.63,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

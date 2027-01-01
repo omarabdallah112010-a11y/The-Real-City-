@@ -1,0 +1,67 @@
+{
+ "id": "town057_t574_519",
+ "builder": "osm",
+ "name": "town057 tile 574,519",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 36.72064193,
+  "lat": 22.02125015
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town057 tile 574,519",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town057",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   574,
+   519
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/30175607",
+   "class": "trunk",
+   "name": "طريق حلايب وشلاتين",
+   "centreline": [
+    [
+     157.03,
+     -512.0
+    ],
+    [
+     157.19,
+     -450.05
+    ],
+    [
+     176.64,
+     -28.37
+    ],
+    [
+     222.84,
+     421.09
+    ],
+    [
+     237.4,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

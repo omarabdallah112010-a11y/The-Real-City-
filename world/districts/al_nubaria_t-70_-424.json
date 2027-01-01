@@ -1,0 +1,318 @@
+{
+ "id": "al_nubaria_t-70_-424",
+ "builder": "osm",
+ "name": "al_nubaria tile -70,-424",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.08375176,
+  "lat": 30.69566999
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, al_nubaria tile -70,-424",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_nubaria",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -70,
+   -424
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 5,
+  "track": 1
+ },
+ "roads": [
+  {
+   "id": "way/416812146",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     128.44,
+     -50.35
+    ],
+    [
+     257.83,
+     98.83
+    ],
+    [
+     360.43,
+     217.18
+    ],
+    [
+     438.52,
+     308.33
+    ],
+    [
+     512.0,
+     390.87
+    ]
+   ]
+  },
+  {
+   "id": "way/721567890",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -286.52,
+     -512.0
+    ],
+    [
+     -228.02,
+     -450.73
+    ],
+    [
+     -208.76,
+     -430.7
+    ],
+    [
+     -161.13,
+     -381.16
+    ],
+    [
+     -96.64,
+     -310.68
+    ],
+    [
+     -86.44,
+     -298.55
+    ],
+    [
+     -84.5,
+     -297.13
+    ],
+    [
+     -82.44,
+     -296.62
+    ]
+   ]
+  },
+  {
+   "id": "way/721567891",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -82.44,
+     -296.62
+    ],
+    [
+     -80.24,
+     -297.08
+    ],
+    [
+     -77.98,
+     -298.04
+    ],
+    [
+     -75.04,
+     -300.35
+    ],
+    [
+     19.43,
+     -384.11
+    ],
+    [
+     87.12,
+     -444.05
+    ],
+    [
+     162.73,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/721567891",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -120.48,
+     -512.0
+    ],
+    [
+     -140.87,
+     -493.74
+    ],
+    [
+     -208.76,
+     -430.7
+    ]
+   ]
+  },
+  {
+   "id": "way/725806519",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     503.52
+    ],
+    [
+     -505.06,
+     497.31
+    ],
+    [
+     -421.11,
+     425.42
+    ],
+    [
+     -281.86,
+     303.97
+    ],
+    [
+     -137.41,
+     179.84
+    ],
+    [
+     7.44,
+     52.74
+    ],
+    [
+     128.44,
+     -50.35
+    ],
+    [
+     451.31,
+     -329.17
+    ],
+    [
+     484.4,
+     -354.34
+    ],
+    [
+     507.01,
+     -371.53
+    ],
+    [
+     512.0,
+     -376.51
+    ]
+   ]
+  },
+  {
+   "id": "way/1013014784",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     512.0,
+     -324.25
+    ],
+    [
+     484.4,
+     -354.34
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/668437063",
+   "kind": "drain",
+   "centreline": [
+    [
+     -28.67,
+     100.88
+    ],
+    [
+     83.8,
+     235.93
+    ],
+    [
+     92.86,
+     247.23
+    ],
+    [
+     254.9,
+     445.96
+    ],
+    [
+     263.96,
+     457.26
+    ],
+    [
+     310.04,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/668437067",
+   "kind": "drain",
+   "centreline": [
+    [
+     411.6,
+     -457.28
+    ],
+    [
+     358.55,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/668437068",
+   "kind": "canal",
+   "centreline": [
+    [
+     512.0,
+     -383.55
+    ],
+    [
+     511.81,
+     -383.34
+    ],
+    [
+     503.81,
+     -377.7
+    ],
+    [
+     496.35,
+     -373.59
+    ],
+    [
+     462.77,
+     -357.16
+    ],
+    [
+     447.85,
+     -346.88
+    ],
+    [
+     439.31,
+     -339.18
+    ],
+    [
+     358.3,
+     -269.35
+    ],
+    [
+     83.26,
+     -27.5
+    ],
+    [
+     -256.27,
+     271.87
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

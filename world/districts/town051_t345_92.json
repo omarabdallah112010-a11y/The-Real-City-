@@ -1,0 +1,136 @@
+{
+ "id": "town051_t345_92",
+ "builder": "osm",
+ "name": "town051 tile 345,92",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.36062974,
+  "lat": 25.94911576
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town051 tile 345,92",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town051",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   345,
+   92
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/917060207",
+   "class": "trunk",
+   "name": "طريق القصير, مرسى علم",
+   "centreline": [
+    [
+     -512.0,
+     -251.39
+    ],
+    [
+     -482.46,
+     -212.72
+    ],
+    [
+     -44.58,
+     355.92
+    ],
+    [
+     79.0,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/131713024",
+   "kind": "sand",
+   "outline": [
+    [
+     221.15,
+     -512.0
+    ],
+    [
+     173.87,
+     -454.89
+    ],
+    [
+     -43.6,
+     -265.88
+    ],
+    [
+     -222.69,
+     -184.26
+    ],
+    [
+     -450.83,
+     -160.64
+    ],
+    [
+     -512.0,
+     -172.93
+    ]
+   ]
+  },
+  {
+   "id": "way/131713024",
+   "kind": "sand",
+   "outline": [
+    [
+     -512.0,
+     -78.89
+    ],
+    [
+     -462.07,
+     -72.75
+    ],
+    [
+     -422.36,
+     -20.38
+    ],
+    [
+     -312.24,
+     -33.91
+    ],
+    [
+     -256.81,
+     -98.35
+    ],
+    [
+     118.44,
+     -132.72
+    ],
+    [
+     172.7,
+     -325.37
+    ],
+    [
+     357.23,
+     -405.49
+    ],
+    [
+     477.49,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

@@ -1,0 +1,103 @@
+{
+ "id": "abu_tamr_t-313_-477",
+ "builder": "osm",
+ "name": "abu_tamr tile -313,-477",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.57945935,
+  "lat": 31.18320366
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, abu_tamr tile -313,-477",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_tamr",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -313,
+   -477
+  ]
+ ],
+ "road_class_counts": {
+  "tertiary": 1
+ },
+ "roads": [
+  {
+   "id": "way/101696305",
+   "class": "tertiary",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     47.01
+    ],
+    [
+     -433.0,
+     61.18
+    ],
+    [
+     -217.29,
+     102.17
+    ],
+    [
+     -155.28,
+     113.96
+    ],
+    [
+     -93.06,
+     124.74
+    ],
+    [
+     285.24,
+     196.19
+    ],
+    [
+     314.37,
+     200.59
+    ],
+    [
+     345.21,
+     205.89
+    ],
+    [
+     406.85,
+     219.37
+    ],
+    [
+     431.67,
+     224.66
+    ],
+    [
+     457.37,
+     230.48
+    ],
+    [
+     482.7,
+     237.06
+    ],
+    [
+     508.55,
+     243.9
+    ],
+    [
+     512.0,
+     245.03
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

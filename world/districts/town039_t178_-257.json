@@ -1,0 +1,180 @@
+{
+ "id": "town039_t178_-257",
+ "builder": "osm",
+ "name": "town039 tile 178,-257",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.63957282,
+  "lat": 29.15947899
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town039 tile 178,-257",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town039",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   178,
+   -257
+  ]
+ ],
+ "road_class_counts": {
+  "track": 4,
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/272925462",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -494.83,
+     126.09
+    ],
+    [
+     -496.25,
+     149.17
+    ],
+    [
+     -497.61,
+     171.13
+    ]
+   ]
+  },
+  {
+   "id": "way/272925466",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -496.25,
+     149.17
+    ],
+    [
+     -512.0,
+     147.82
+    ]
+   ]
+  },
+  {
+   "id": "way/272925510",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -453.08,
+     -75.34
+    ],
+    [
+     -512.0,
+     -215.51
+    ]
+   ]
+  },
+  {
+   "id": "way/272925546",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     -33.05,
+     -115.61
+    ],
+    [
+     -104.57,
+     -107.57
+    ],
+    [
+     -215.26,
+     -87.33
+    ],
+    [
+     -453.08,
+     -75.34
+    ],
+    [
+     -512.0,
+     -72.37
+    ]
+   ]
+  },
+  {
+   "id": "way/488281116",
+   "class": "trunk",
+   "name": "طريق العين السخنه, الزعفرانه",
+   "centreline": [
+    [
+     -170.66,
+     -512.0
+    ],
+    [
+     -164.11,
+     -486.37
+    ],
+    [
+     -146.05,
+     -430.43
+    ],
+    [
+     -145.53,
+     -428.63
+    ],
+    [
+     -144.88,
+     -426.6
+    ],
+    [
+     -144.24,
+     -424.76
+    ],
+    [
+     -143.5,
+     -422.84
+    ],
+    [
+     -124.49,
+     -369.11
+    ],
+    [
+     -78.17,
+     -243.95
+    ],
+    [
+     -33.05,
+     -115.61
+    ],
+    [
+     8.72,
+     1.09
+    ],
+    [
+     51.28,
+     120.76
+    ],
+    [
+     135.82,
+     354.4
+    ],
+    [
+     192.73,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

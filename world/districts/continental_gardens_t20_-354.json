@@ -30,10 +30,11 @@
  ],
  "road_class_counts": {
   "primary": 3,
-  "residential": 8,
+  "residential": 9,
   "path": 1,
   "footway": 2,
   "service": 11,
+  "track": 1,
   "construction": 3
  },
  "roads": [
@@ -53,6 +54,29 @@
     [
      -478.93,
      325.19
+    ]
+   ]
+  },
+  {
+   "id": "way/46836455",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -61.22,
+     122.31
+    ],
+    [
+     207.48,
+     -258.68
+    ],
+    [
+     289.83,
+     -376.02
+    ],
+    [
+     388.58,
+     -512.0
     ]
    ]
   },
@@ -525,6 +549,21 @@
    ]
   },
   {
+   "id": "way/1014581103",
+   "class": "track",
+   "name": "",
+   "centreline": [
+    [
+     486.41,
+     -243.69
+    ],
+    [
+     512.0,
+     -278.96
+    ]
+   ]
+  },
+  {
    "id": "way/1305741983",
    "class": "service",
    "name": "",
@@ -743,5 +782,26 @@
    ]
   }
  ],
+ "ground": [
+  {
+   "id": "way/1427335722",
+   "kind": "residential",
+   "outline": [
+    [
+     214.23,
+     512.0
+    ],
+    [
+     164.95,
+     455.05
+    ],
+    [
+     123.74,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
  "priority": 20
 }

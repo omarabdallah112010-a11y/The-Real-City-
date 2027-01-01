@@ -1,0 +1,120 @@
+{
+ "id": "safaga_t308_5",
+ "builder": "osm",
+ "name": "Safaga tile 308,5",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.97931773,
+  "lat": 26.74940688
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 308,5",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   308,
+   5
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/4700706",
+   "kind": "coastline",
+   "outline": [
+    [
+     -512.0,
+     -98.19
+    ],
+    [
+     -424.8,
+     -50.51
+    ],
+    [
+     -329.37,
+     25.87
+    ],
+    [
+     -214.38,
+     168.8
+    ],
+    [
+     -149.74,
+     419.96
+    ],
+    [
+     -142.82,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1341402687",
+   "kind": "military",
+   "outline": [
+    [
+     354.66,
+     -512.0
+    ],
+    [
+     357.93,
+     -475.56
+    ],
+    [
+     360.64,
+     -462.79
+    ],
+    [
+     385.09,
+     -347.51
+    ],
+    [
+     391.18,
+     -255.48
+    ],
+    [
+     512.0,
+     -213.28
+    ]
+   ]
+  },
+  {
+   "id": "way/1341402737",
+   "kind": "military",
+   "outline": [
+    [
+     -512.0,
+     -425.88
+    ],
+    [
+     -410.46,
+     -406.8
+    ],
+    [
+     -232.02,
+     -384.22
+    ],
+    [
+     -353.13,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

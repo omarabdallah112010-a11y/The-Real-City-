@@ -1,0 +1,132 @@
+{
+ "id": "abu_ramad_t546_481",
+ "builder": "osm",
+ "name": "abu_ramad tile 546,481",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 36.43208148,
+  "lat": 22.37080259
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, abu_ramad tile 546,481",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, abu_ramad",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   546,
+   481
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/14292955",
+   "kind": "coastline",
+   "outline": [
+    [
+     512.0,
+     371.33
+    ],
+    [
+     501.18,
+     340.67
+    ],
+    [
+     488.92,
+     316.37
+    ],
+    [
+     479.86,
+     298.69
+    ],
+    [
+     467.34,
+     266.12
+    ],
+    [
+     454.28,
+     199.85
+    ],
+    [
+     439.62,
+     129.44
+    ],
+    [
+     436.15,
+     105.96
+    ],
+    [
+     438.43,
+     82.48
+    ],
+    [
+     428.92,
+     45.52
+    ],
+    [
+     411.37,
+     18.71
+    ],
+    [
+     389.52,
+     -0.06
+    ],
+    [
+     343.68,
+     -52.52
+    ],
+    [
+     273.89,
+     -182.71
+    ],
+    [
+     224.7,
+     -249.09
+    ],
+    [
+     161.75,
+     -307.25
+    ],
+    [
+     105.39,
+     -347.4
+    ],
+    [
+     80.27,
+     -368.49
+    ],
+    [
+     21.23,
+     -408.1
+    ],
+    [
+     -31.88,
+     -455.28
+    ],
+    [
+     -106.31,
+     -509.53
+    ],
+    [
+     -108.64,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

@@ -252,17 +252,36 @@ def main():
         with open(CORRIDOR_AREA_RECORD) as handle:
             for entry in json.load(handle)["gaps"]:
                 recorded.add(tuple(entry))
-    print(("[seam] WARN %d corridor-area endpoints have no road on the area side - the "
-           "area's circle rule keeps a way only when its centroid is inside the 6 km "
-           "circle, the corridor keeps any way touching its cells (%d recorded)")
+    print(("[seam] WARN %d corridor-area endpoints have no road on the area side - "
+           "neither side has a way on one half of the seam (%d recorded)")
           % (len(current), len(recorded)))
-    for gap in sorted(current - recorded):
-        problems.append("new corridor-area gap %s %s %s at %.1f/%.1f" % gap)
-    for gap in sorted(recorded - current):
-        problems.append("recorded corridor-area gap closed or moved %s %s %s at %.1f/%.1f" % gap)
+    if "--record" not in sys.argv:
+        for gap in sorted(current - recorded):
+            problems.append("new corridor-area gap %s %s %s at %.1f/%.1f" % gap)
+        for gap in sorted(recorded - current):
+            problems.append("recorded corridor-area gap closed or moved %s %s %s at %.1f/%.1f" % gap)
     if seams["checked"] and seams["joined"] + len(known) + len(seams["accepted"]) != seams["checked"]:
         problems.append("%d endpoints across a district boundary have no partner"
                         % (seams["checked"] - seams["joined"] - len(known) - len(seams["accepted"])))
+
+    if "--record" in sys.argv:
+        # The record is written deliberately, never as a side effect of a check
+        # run: the gaps are a measured state of the map, and rewriting them has
+        # to be a decision someone made after reading the count.
+        gaps = sorted([list(item) for item in current])
+        payload = {
+            "note": ("Corridor-area endpoints with no road on the area side. Both sides "
+                     "now keep a way when it touches a tile they own, so the gaps that "
+                     "remain are real dead ends on one side rather than roads cut at an "
+                     "area's tile edge. Recorded so a new one fails the seam check by "
+                     "name instead of hiding in a count."),
+            "count": len(gaps),
+            "gaps": gaps,
+        }
+        with open(CORRIDOR_AREA_RECORD, "w") as handle:
+            json.dump(payload, handle, indent=0)
+            handle.write("\n")
+        print("[seam] recorded %d corridor-area gaps in %s" % (len(gaps), CORRIDOR_AREA_RECORD))
 
     if verbose:
         for problem in problems[:40]:

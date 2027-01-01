@@ -1,0 +1,110 @@
+{
+ "id": "marsa_alam_t393_189",
+ "builder": "osm",
+ "name": "marsa_alam tile 393,189",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.85530478,
+  "lat": 25.05683716
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, marsa_alam tile 393,189",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, marsa_alam",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   393,
+   189
+  ]
+ ],
+ "road_class_counts": {
+  "secondary": 1
+ },
+ "roads": [
+  {
+   "id": "way/4424515",
+   "class": "secondary",
+   "name": "طريق ادفو, مرسى علم",
+   "centreline": [
+    [
+     -512.0,
+     149.04
+    ],
+    [
+     -106.46,
+     177.69
+    ],
+    [
+     -23.98,
+     182.08
+    ],
+    [
+     17.18,
+     183.16
+    ],
+    [
+     58.36,
+     182.09
+    ],
+    [
+     99.41,
+     178.91
+    ],
+    [
+     140.26,
+     173.6
+    ],
+    [
+     180.25,
+     165.23
+    ],
+    [
+     220.35,
+     155.59
+    ],
+    [
+     260.46,
+     145.1
+    ],
+    [
+     512.0,
+     70.6
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/248098360",
+   "kind": "river",
+   "centreline": [
+    [
+     -512.0,
+     255.78
+    ],
+    [
+     408.13,
+     377.86
+    ],
+    [
+     512.0,
+     319.86
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

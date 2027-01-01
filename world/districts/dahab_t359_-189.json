@@ -1,0 +1,56 @@
+{
+ "id": "dahab_t359_-189",
+ "builder": "osm",
+ "name": "dahab tile 359,-189",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.50490996,
+  "lat": 28.53396409
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, dahab tile 359,-189",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, dahab",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   359,
+   -189
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/228827916",
+   "kind": "sand",
+   "outline": [
+    [
+     278.43,
+     325.75
+    ],
+    [
+     382.91,
+     382.42
+    ],
+    [
+     512.0,
+     417.32
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

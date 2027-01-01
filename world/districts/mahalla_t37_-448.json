@@ -1,0 +1,197 @@
+{
+ "id": "mahalla_t37_-448",
+ "builder": "osm",
+ "name": "Mahalla tile 37,-448",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.18646488,
+  "lat": 30.91643996
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Mahalla tile 37,-448",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, mahalla",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   37,
+   -448
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 3
+ },
+ "roads": [
+  {
+   "id": "way/389985667",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -208.6,
+     512.0
+    ],
+    [
+     -194.78,
+     421.03
+    ],
+    [
+     -178.65,
+     327.53
+    ],
+    [
+     -164.66,
+     240.18
+    ],
+    [
+     -156.14,
+     183.05
+    ],
+    [
+     -151.6,
+     161.15
+    ],
+    [
+     -138.95,
+     80.71
+    ],
+    [
+     -130.41,
+     26.16
+    ],
+    [
+     -116.69,
+     -51.59
+    ],
+    [
+     -106.69,
+     -113.84
+    ],
+    [
+     -93.77,
+     -201.19
+    ],
+    [
+     -81.77,
+     -265.61
+    ],
+    [
+     -76.84,
+     -292.37
+    ],
+    [
+     -65.39,
+     -368.33
+    ],
+    [
+     -50.46,
+     -452.85
+    ],
+    [
+     -45.4,
+     -487.7
+    ],
+    [
+     -41.49,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/389985680",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -190.69,
+     512.0
+    ],
+    [
+     -189.98,
+     507.23
+    ],
+    [
+     -180.85,
+     456.71
+    ],
+    [
+     -172.52,
+     408.6
+    ],
+    [
+     -149.94,
+     266.68
+    ],
+    [
+     -134.87,
+     171.46
+    ],
+    [
+     -113.83,
+     47.86
+    ],
+    [
+     -98.83,
+     -40.12
+    ],
+    [
+     -93.24,
+     -84.76
+    ],
+    [
+     -81.5,
+     -148.04
+    ],
+    [
+     -67.51,
+     -235.12
+    ],
+    [
+     -60.86,
+     -281.88
+    ],
+    [
+     -54.73,
+     -313.57
+    ],
+    [
+     -34.27,
+     -432.17
+    ],
+    [
+     -20.78,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/433880838",
+   "class": "residential",
+   "name": "",
+   "centreline": [
+    [
+     -507.93,
+     -100.9
+    ],
+    [
+     -512.0,
+     -101.92
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

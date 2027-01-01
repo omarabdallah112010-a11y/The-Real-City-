@@ -1,0 +1,76 @@
+{
+ "id": "fukah_t-281_-469",
+ "builder": "osm",
+ "name": "fukah tile -281,-469",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.90924272,
+  "lat": 31.10961368
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, fukah tile -281,-469",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, fukah",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -281,
+   -469
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/9556958",
+   "kind": "coastline",
+   "outline": [
+    [
+     112.29,
+     512.0
+    ],
+    [
+     32.02,
+     483.18
+    ],
+    [
+     -139.62,
+     388.08
+    ],
+    [
+     -286.73,
+     306.78
+    ],
+    [
+     -325.1,
+     279.68
+    ],
+    [
+     -435.44,
+     200.63
+    ],
+    [
+     -499.41,
+     150.32
+    ],
+    [
+     -512.0,
+     139.82
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

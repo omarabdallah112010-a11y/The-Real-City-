@@ -1,0 +1,135 @@
+{
+ "id": "suez_t172_-342",
+ "builder": "osm",
+ "name": "Suez tile 172,-342",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.57773844,
+  "lat": 29.94137262
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Suez tile 172,-342",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, suez",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   172,
+   -342
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/387050173",
+   "kind": "coastline",
+   "outline": [
+    [
+     512.0,
+     -404.74
+    ],
+    [
+     486.86,
+     -376.3
+    ],
+    [
+     438.35,
+     -280.31
+    ],
+    [
+     405.3,
+     -214.86
+    ],
+    [
+     382.92,
+     -179.92
+    ],
+    [
+     348.54,
+     -121.97
+    ],
+    [
+     320.29,
+     -98.94
+    ],
+    [
+     254.99,
+     -73.32
+    ],
+    [
+     205.42,
+     -62.72
+    ],
+    [
+     136.4,
+     -36.33
+    ],
+    [
+     59.01,
+     -9.36
+    ],
+    [
+     -12.11,
+     57.35
+    ],
+    [
+     -55.76,
+     130.03
+    ],
+    [
+     -68.02,
+     146.08
+    ],
+    [
+     -98.93,
+     163.15
+    ],
+    [
+     -263.63,
+     234.56
+    ],
+    [
+     -474.78,
+     376.32
+    ],
+    [
+     -512.0,
+     402.91
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/925360882",
+   "kind": "canal",
+   "centreline": [
+    [
+     -32.61,
+     -512.0
+    ],
+    [
+     -186.61,
+     -248.25
+    ],
+    [
+     -512.0,
+     119.43
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

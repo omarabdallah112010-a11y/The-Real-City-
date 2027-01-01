@@ -1,0 +1,149 @@
+{
+ "id": "naqada_t183_97",
+ "builder": "osm",
+ "name": "naqada tile 183,97",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 32.69110147,
+  "lat": 25.90312202
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, naqada tile 183,97",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, naqada",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   183,
+   97
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1,
+  "primary": 3
+ },
+ "roads": [
+  {
+   "id": "way/419103006",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -497.34,
+     -189.26
+    ],
+    [
+     -433.91,
+     -164.55
+    ],
+    [
+     -267.08,
+     -100.1
+    ],
+    [
+     65.02,
+     24.21
+    ],
+    [
+     69.52,
+     25.64
+    ],
+    [
+     74.22,
+     26.12
+    ],
+    [
+     78.92,
+     25.64
+    ],
+    [
+     82.66,
+     24.54
+    ],
+    [
+     86.18,
+     22.81
+    ],
+    [
+     89.09,
+     20.31
+    ],
+    [
+     98.41,
+     15.14
+    ]
+   ]
+  },
+  {
+   "id": "way/888823439",
+   "class": "primary",
+   "name": "طريق قنا, الاقصر الصحراوى الغربى",
+   "centreline": [
+    [
+     268.97,
+     -512.0
+    ],
+    [
+     98.41,
+     15.14
+    ]
+   ]
+  },
+  {
+   "id": "way/888823441",
+   "class": "primary",
+   "name": "طريق قنا, الاقصر الصحراوى الغربى",
+   "centreline": [
+    [
+     -52.92,
+     512.0
+    ],
+    [
+     43.98,
+     217.08
+    ],
+    [
+     109.5,
+     14.59
+    ],
+    [
+     279.94,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1194229730",
+   "class": "primary",
+   "name": "طريق قنا, الاقصر الصحراوى الغربى",
+   "centreline": [
+    [
+     98.41,
+     15.14
+    ],
+    [
+     -21.06,
+     377.65
+    ],
+    [
+     -64.63,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

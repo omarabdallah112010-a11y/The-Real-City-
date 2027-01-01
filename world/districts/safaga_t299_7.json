@@ -1,0 +1,131 @@
+{
+ "id": "safaga_t299_7",
+ "builder": "osm",
+ "name": "Safaga tile 299,7",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 33.88656616,
+  "lat": 26.73100939
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Safaga tile 299,7",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, safaga",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   299,
+   7
+  ]
+ ],
+ "road_class_counts": {
+  "trunk": 1
+ },
+ "roads": [
+  {
+   "id": "way/641351693",
+   "class": "trunk",
+   "name": "طريق قنا, سفاجا",
+   "centreline": [
+    [
+     -512.0,
+     -233.5
+    ],
+    [
+     -505.45,
+     -233.81
+    ],
+    [
+     -465.84,
+     -233.88
+    ],
+    [
+     -406.93,
+     -234.89
+    ],
+    [
+     -367.0,
+     -235.61
+    ],
+    [
+     -328.47,
+     -239.32
+    ],
+    [
+     -290.69,
+     -247.8
+    ],
+    [
+     -254.26,
+     -260.91
+    ],
+    [
+     -231.35,
+     -272.27
+    ],
+    [
+     -206.09,
+     -286.49
+    ],
+    [
+     -182.13,
+     -302.82
+    ],
+    [
+     -159.64,
+     -321.14
+    ],
+    [
+     -138.77,
+     -341.28
+    ],
+    [
+     -118.37,
+     -365.34
+    ],
+    [
+     -112.22,
+     -375.32
+    ],
+    [
+     -105.23,
+     -387.97
+    ],
+    [
+     -92.06,
+     -415.66
+    ],
+    [
+     -81.53,
+     -444.44
+    ],
+    [
+     -73.69,
+     -474.09
+    ],
+    [
+     -68.64,
+     -504.32
+    ],
+    [
+     -68.07,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

@@ -1,0 +1,119 @@
+{
+ "id": "al_roda_t95_-487",
+ "builder": "osm",
+ "name": "al_roda tile 95,-487",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.78419722,
+  "lat": 31.27519115
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, al_roda tile 95,-487",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, al_roda",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   95,
+   -487
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 1
+ },
+ "roads": [
+  {
+   "id": "way/737657107",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -303.68
+    ],
+    [
+     -392.46,
+     -308.93
+    ],
+    [
+     -280.26,
+     -312.25
+    ],
+    [
+     -168.06,
+     -316.59
+    ],
+    [
+     -57.99,
+     -331.13
+    ],
+    [
+     60.34,
+     -348.74
+    ],
+    [
+     120.97,
+     -356.65
+    ],
+    [
+     124.3,
+     -356.52
+    ],
+    [
+     126.83,
+     -354.1
+    ],
+    [
+     129.63,
+     -350.53
+    ],
+    [
+     132.7,
+     -348.48
+    ],
+    [
+     136.56,
+     -347.97
+    ],
+    [
+     227.71,
+     -362.77
+    ],
+    [
+     317.79,
+     -376.04
+    ],
+    [
+     408.4,
+     -390.59
+    ],
+    [
+     467.83,
+     -401.06
+    ],
+    [
+     493.68,
+     -404.37
+    ],
+    [
+     512.0,
+     -406.89
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

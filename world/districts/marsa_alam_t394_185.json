@@ -1,0 +1,150 @@
+{
+ "id": "marsa_alam_t394_185",
+ "builder": "osm",
+ "name": "marsa_alam tile 394,185",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 34.86561051,
+  "lat": 25.09363215
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, marsa_alam tile 394,185",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, marsa_alam",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   394,
+   185
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/132517525",
+   "kind": "sand",
+   "outline": [
+    [
+     473.91,
+     -512.0
+    ],
+    [
+     387.66,
+     -356.08
+    ],
+    [
+     249.52,
+     -224.15
+    ],
+    [
+     212.74,
+     -202.52
+    ],
+    [
+     163.17,
+     -186.29
+    ],
+    [
+     97.69,
+     -159.24
+    ],
+    [
+     61.9,
+     -133.3
+    ],
+    [
+     29.92,
+     -94.36
+    ],
+    [
+     -10.59,
+     -76.52
+    ],
+    [
+     -51.1,
+     -72.73
+    ],
+    [
+     -211.45,
+     -70.54
+    ],
+    [
+     -512.0,
+     -191.44
+    ]
+   ]
+  },
+  {
+   "id": "way/132517525",
+   "kind": "sand",
+   "outline": [
+    [
+     -512.0,
+     -368.28
+    ],
+    [
+     -492.98,
+     -364.75
+    ],
+    [
+     -450.87,
+     -345.29
+    ],
+    [
+     -400.77,
+     -296.62
+    ],
+    [
+     -377.85,
+     -247.4
+    ],
+    [
+     -359.72,
+     -225.23
+    ],
+    [
+     -306.95,
+     -206.3
+    ],
+    [
+     -217.41,
+     -194.4
+    ],
+    [
+     -89.48,
+     -192.78
+    ],
+    [
+     -34.04,
+     -214.95
+    ],
+    [
+     104.09,
+     -312.81
+    ],
+    [
+     189.16,
+     -435.25
+    ],
+    [
+     228.93,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

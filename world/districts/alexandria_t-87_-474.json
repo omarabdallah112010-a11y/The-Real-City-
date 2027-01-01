@@ -1,0 +1,162 @@
+{
+ "id": "alexandria_t-87_-474",
+ "builder": "osm",
+ "name": "Alexandria_city tile -87,-474",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 29.90855435,
+  "lat": 31.15560742
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Alexandria_city tile -87,-474",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, alexandria_city",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -87,
+   -474
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1201046247",
+   "kind": "water",
+   "outline": [
+    [
+     -255.61,
+     -512.0
+    ],
+    [
+     -248.47,
+     -495.89
+    ],
+    [
+     -252.73,
+     -476.99
+    ],
+    [
+     -205.82,
+     -434.58
+    ],
+    [
+     -174.91,
+     -373.76
+    ],
+    [
+     -107.22,
+     -176.01
+    ],
+    [
+     -64.04,
+     -9.92
+    ],
+    [
+     -7.55,
+     140.33
+    ],
+    [
+     31.9,
+     214.43
+    ],
+    [
+     52.15,
+     321.24
+    ],
+    [
+     46.29,
+     428.05
+    ],
+    [
+     15.38,
+     478.13
+    ],
+    [
+     -37.4,
+     512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1201057598",
+   "kind": "water",
+   "outline": [
+    [
+     -95.3,
+     512.0
+    ],
+    [
+     -56.51,
+     483.91
+    ],
+    [
+     -1.08,
+     428.7
+    ],
+    [
+     15.97,
+     339.78
+    ],
+    [
+     -5.35,
+     253.93
+    ],
+    [
+     -43.72,
+     134.34
+    ],
+    [
+     -92.76,
+     4.54
+    ],
+    [
+     -120.48,
+     -116.06
+    ],
+    [
+     -165.25,
+     -281.64
+    ],
+    [
+     -197.23,
+     -365.44
+    ],
+    [
+     -230.28,
+     -414.5
+    ],
+    [
+     -278.25,
+     -453.34
+    ],
+    [
+     -344.34,
+     -479.91
+    ],
+    [
+     -436.03,
+     -494.21
+    ],
+    [
+     -512.0,
+     -480.91
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": 20
+}

@@ -1,0 +1,111 @@
+{
+ "id": "town032_t-334_-482",
+ "builder": "osm",
+ "name": "town032 tile -334,-482",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 27.36303902,
+  "lat": 31.22919741
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town032 tile -334,-482",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town032",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -334,
+   -482
+  ]
+ ],
+ "road_class_counts": {
+  "residential": 1
+ },
+ "roads": [
+  {
+   "id": "way/410077682",
+   "class": "residential",
+   "name": "شارع الحاج هيوب القناشي",
+   "centreline": [
+    [
+     -353.22,
+     -512.0
+    ],
+    [
+     -344.07,
+     -475.66
+    ],
+    [
+     -342.03,
+     -465.54
+    ],
+    [
+     -341.42,
+     -455.25
+    ],
+    [
+     -342.28,
+     -444.98
+    ],
+    [
+     -344.58,
+     -434.9
+    ],
+    [
+     -348.46,
+     -425.31
+    ],
+    [
+     -357.97,
+     -406.76
+    ],
+    [
+     -368.98,
+     -389.01
+    ],
+    [
+     -381.41,
+     -372.12
+    ],
+    [
+     -388.49,
+     -363.13
+    ],
+    [
+     -396.8,
+     -355.15
+    ],
+    [
+     -406.03,
+     -348.17
+    ],
+    [
+     -416.06,
+     -342.31
+    ],
+    [
+     -450.9,
+     -324.55
+    ],
+    [
+     -512.0,
+     -288.93
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}

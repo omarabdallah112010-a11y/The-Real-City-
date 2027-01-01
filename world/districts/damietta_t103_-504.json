@@ -1,0 +1,144 @@
+{
+ "id": "damietta_t103_-504",
+ "builder": "osm",
+ "name": "Damietta tile 103,-504",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.86664306,
+  "lat": 31.43156987
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 103,-504",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   103,
+   -504
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/171967412",
+   "kind": "canal",
+   "centreline": [
+    [
+     512.0,
+     -130.65
+    ],
+    [
+     484.56,
+     -187.0
+    ],
+    [
+     398.55,
+     -362.13
+    ],
+    [
+     377.96,
+     -404.05
+    ],
+    [
+     324.54,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/749475059",
+   "kind": "stream",
+   "centreline": [
+    [
+     398.55,
+     -362.13
+    ],
+    [
+     319.85,
+     -327.85
+    ],
+    [
+     204.66,
+     -266.71
+    ],
+    [
+     59.89,
+     -186.86
+    ],
+    [
+     21.36,
+     -202.3
+    ],
+    [
+     -144.15,
+     -305.07
+    ],
+    [
+     -190.84,
+     -317.31
+    ],
+    [
+     -271.17,
+     -273.28
+    ],
+    [
+     -321.53,
+     -366.99
+    ],
+    [
+     -391.47,
+     -492.58
+    ],
+    [
+     -406.59,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/749475061",
+   "kind": "stream",
+   "centreline": [
+    [
+     59.89,
+     -186.86
+    ],
+    [
+     89.53,
+     -86.59
+    ],
+    [
+     133.24,
+     39.83
+    ],
+    [
+     226.89,
+     321.1
+    ],
+    [
+     304.5,
+     488.99
+    ],
+    [
+     315.04,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

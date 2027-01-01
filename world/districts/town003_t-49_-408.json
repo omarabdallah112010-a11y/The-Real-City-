@@ -1,0 +1,113 @@
+{
+ "id": "town003_t-49_-408",
+ "builder": "osm",
+ "name": "town003 tile -49,-408",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 30.30017209,
+  "lat": 30.54849002
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town003 tile -49,-408",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town003",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   -49,
+   -408
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 2
+ },
+ "roads": [
+  {
+   "id": "way/98526920",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     280.32,
+     -253.94
+    ],
+    [
+     330.6,
+     -400.89
+    ],
+    [
+     366.73,
+     -512.0
+    ]
+   ]
+  },
+  {
+   "id": "way/98526948",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -456.68,
+     -512.0
+    ],
+    [
+     -324.72,
+     -466.2
+    ],
+    [
+     -189.2,
+     -418.64
+    ],
+    [
+     -6.91,
+     -355.39
+    ],
+    [
+     280.32,
+     -253.94
+    ],
+    [
+     486.13,
+     -182.07
+    ],
+    [
+     512.0,
+     -173.37
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/98575122",
+   "kind": "canal",
+   "centreline": [
+    [
+     -512.0,
+     -510.22
+    ],
+    [
+     -315.76,
+     -441.76
+    ],
+    [
+     512.0,
+     -154.36
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

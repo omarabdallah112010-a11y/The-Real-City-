@@ -1,0 +1,185 @@
+{
+ "id": "town041_t63_-504",
+ "builder": "osm",
+ "name": "town041 tile 63,-504",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.45441386,
+  "lat": 31.43156987
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, town041 tile 63,-504",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, town041",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   63,
+   -504
+  ]
+ ],
+ "road_class_counts": {
+  "unclassified": 6
+ },
+ "roads": [
+  {
+   "id": "way/99013567",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -308.22,
+     -512.0
+    ],
+    [
+     -365.85,
+     -434.18
+    ],
+    [
+     -512.0,
+     -238.67
+    ]
+   ]
+  },
+  {
+   "id": "way/434143860",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -347.26,
+     -512.0
+    ],
+    [
+     -348.26,
+     -510.66
+    ],
+    [
+     -359.01,
+     -498.15
+    ],
+    [
+     -378.4,
+     -473.27
+    ],
+    [
+     -386.3,
+     -462.54
+    ],
+    [
+     -393.22,
+     -453.59
+    ],
+    [
+     -387.86,
+     -450.35
+    ],
+    [
+     -381.27,
+     -445.68
+    ]
+   ]
+  },
+  {
+   "id": "way/434144332",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     440.74,
+     512.0
+    ],
+    [
+     463.34,
+     481.03
+    ],
+    [
+     504.64,
+     425.99
+    ],
+    [
+     512.0,
+     415.08
+    ]
+   ]
+  },
+  {
+   "id": "way/716806068",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -381.27,
+     -445.68
+    ],
+    [
+     -373.2,
+     -439.19
+    ]
+   ]
+  },
+  {
+   "id": "way/716806069",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -373.2,
+     -439.19
+    ],
+    [
+     -365.85,
+     -434.18
+    ]
+   ]
+  },
+  {
+   "id": "way/717536061",
+   "class": "unclassified",
+   "name": "",
+   "centreline": [
+    [
+     -512.0,
+     -290.3
+    ],
+    [
+     -467.84,
+     -350.04
+    ],
+    [
+     -393.22,
+     -453.59
+    ]
+   ]
+  }
+ ],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/99013505",
+   "kind": "canal",
+   "centreline": [
+    [
+     512.0,
+     375.52
+    ],
+    [
+     411.05,
+     512.0
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

@@ -1,0 +1,197 @@
+{
+ "id": "damietta_t100_-507",
+ "builder": "osm",
+ "name": "Damietta tile 100,-507",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.83572587,
+  "lat": 31.45916612
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Damietta tile 100,-507",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, damietta",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   100,
+   -507
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/749475052",
+   "kind": "water",
+   "outline": [
+    [
+     -304.41,
+     512.0
+    ],
+    [
+     -301.82,
+     483.38
+    ],
+    [
+     -299.06,
+     448.72
+    ],
+    [
+     -312.27,
+     441.36
+    ],
+    [
+     -323.14,
+     440.59
+    ],
+    [
+     -335.94,
+     446.27
+    ],
+    [
+     -363.65,
+     437.31
+    ],
+    [
+     -511.62,
+     360.29
+    ],
+    [
+     -512.0,
+     359.98
+    ]
+   ]
+  },
+  {
+   "id": "way/749475064",
+   "kind": "water",
+   "outline": [
+    [
+     -222.78,
+     -512.0
+    ],
+    [
+     302.83,
+     -169.82
+    ],
+    [
+     255.18,
+     -132.42
+    ],
+    [
+     169.9,
+     -85.06
+    ],
+    [
+     -17.72,
+     4.6
+    ],
+    [
+     -161.11,
+     228.05
+    ],
+    [
+     -167.93,
+     255.52
+    ],
+    [
+     -251.5,
+     213.15
+    ],
+    [
+     -432.2,
+     120.34
+    ],
+    [
+     -410.03,
+     -135.58
+    ],
+    [
+     -391.27,
+     -241.64
+    ],
+    [
+     -350.33,
+     -274.23
+    ],
+    [
+     -350.33,
+     -314.99
+    ],
+    [
+     -336.8,
+     -394.75
+    ],
+    [
+     -297.46,
+     -445.39
+    ],
+    [
+     -251.96,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/749475059",
+   "kind": "stream",
+   "centreline": [
+    [
+     406.38,
+     512.0
+    ],
+    [
+     377.08,
+     499.28
+    ],
+    [
+     291.75,
+     472.33
+    ],
+    [
+     223.52,
+     431.58
+    ],
+    [
+     166.43,
+     376.21
+    ],
+    [
+     7.97,
+     313.4
+    ],
+    [
+     -161.11,
+     228.05
+    ],
+    [
+     -184.08,
+     216.45
+    ],
+    [
+     -282.16,
+     382.67
+    ],
+    [
+     -341.0,
+     502.54
+    ]
+   ]
+  }
+ ],
+ "priority": 20
+}

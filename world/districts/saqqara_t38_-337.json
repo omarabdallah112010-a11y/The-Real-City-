@@ -1,0 +1,110 @@
+{
+ "id": "saqqara_t38_-337",
+ "builder": "osm",
+ "name": "saqqara tile 38,-337",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 1024.0,
+ "anchor_lonlat": {
+  "lon": 31.19677061,
+  "lat": 29.89537887
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, saqqara tile 38,-337",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, saqqara",
+  "extract_timestamp": "2026-12-31T16:00:50Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 1024.0,
+  "z": 1024.0
+ },
+ "tiles": [
+  [
+   38,
+   -337
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [
+  {
+   "id": "way/48808492",
+   "kind": "ruins",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     509.07,
+     -4.69
+    ],
+    [
+     512.0,
+     -4.7
+    ],
+    [
+     512.0,
+     95.79
+    ],
+    [
+     509.3,
+     95.8
+    ]
+   ]
+  },
+  {
+   "id": "way/98450488",
+   "kind": "ruins",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     458.48,
+     153.21
+    ],
+    [
+     458.75,
+     218.43
+    ],
+    [
+     512.0,
+     218.22
+    ],
+    [
+     512.0,
+     152.99
+    ]
+   ]
+  },
+  {
+   "id": "way/102555362",
+   "kind": "ruins",
+   "levels": 4,
+   "height_m": 12.4,
+   "outline": [
+    [
+     193.03,
+     -512.0
+    ],
+    [
+     194.27,
+     -486.28
+    ],
+    [
+     285.83,
+     -490.45
+    ],
+    [
+     284.79,
+     -512.0
+    ]
+   ]
+  }
+ ],
+ "ground": [],
+ "canals": [],
+ "priority": 20
+}
