@@ -69,7 +69,7 @@ func _build_shop() -> void:
 		for y in [0.45, 1.1, 1.75]:
 			_box("ShelfBoard", Vector3(x, y, -1.35), Vector3(1.65, 0.09, 0.75), Color("#98714e"))
 			for col in range(4):
-				var product_colour := [Color("#d35a43"), Color("#e3bd58"), Color("#4c9a83"), Color("#477fae")][(col + int(x * 2.0) + int(y * 10.0)) % 4]
+				var product_colour := [Color("#d35a43"), Color("#e3bd58"), Color("#4c9a83"), Color("#477fae")][posmod(col + absi(int(x * 2.0)) + int(y * 10.0), 4)]
 				_box("PackagedGoods", Vector3(x - 0.58 + col * 0.38, y + 0.2, -1.35), Vector3(0.25, 0.34, 0.3), product_colour)
 	# Checkout counter and register.
 	_box("CheckoutCounter", Vector3(0.0, 0.55, 2.75), Vector3(3.2, 1.1, 0.9), Color("#8b6348"))
