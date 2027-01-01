@@ -93,9 +93,12 @@ func _add_ac(x: float, y: float) -> void:
 func _build_collision() -> void:
 	var body := StaticBody3D.new()
 	body.name = "WalkupCollision"
-	_add_collision(body, Vector3(-2.2, 7.65, 0.0), Vector3(11.4, 15.3, DEPTH))
-	_add_collision(body, Vector3(5.5, 6.2, 0.55), Vector3(4.0, 12.4, 10.5))
-	_add_collision(body, Vector3(-5.4, 2.0, 0.0), Vector3(4.8, 4.0, DEPTH))
+	# Perimeter collision keeps the shop and residential doorway clear.
+	_add_collision(body, Vector3(-2.2, 9.0, DEPTH * 0.5 - 0.16), Vector3(11.4, 18.0, 0.32))
+	_add_collision(body, Vector3(-7.75, 9.0, 0.0), Vector3(0.32, 18.0, DEPTH))
+	_add_collision(body, Vector3(7.75, 9.0, 0.0), Vector3(0.32, 18.0, DEPTH))
+	for x in [-7.1, -6.0, -2.0, 2.2, 4.7, 7.1]:
+		_add_collision(body, Vector3(x, 9.0, FRONT - 0.16), Vector3(0.22, 18.0, 0.32))
 	add_child(body)
 
 func _add_collision(body: StaticBody3D, centre: Vector3, size: Vector3) -> void:
