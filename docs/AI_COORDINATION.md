@@ -1231,3 +1231,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Verification states: committed — yes. Rendered/inspected as an image — yes. In a built APK — the three pre-existing layers yes (evidence above); the new monochrome layer needs the next `android-apk` run, and that result is reported when it lands. Tested on Android hardware — no.
 - Next: confirm the next APK contains a `monochrome` element in `res/mipmap-anydpi-v26/icon.xml`; ChatGPT to supply final monochrome art and to bring the adaptive foreground inside the safe zone.
 - Coordination needed: none with the city/streaming work. `scripts/main.gd` and `scenes/main.tscn` untouched; no design file of ChatGPT's was modified.
+
+
+### 2027-01-02 — ChatGPT — Alexandria metric projection candidate
+
+- Status: committed as an isolated, tested-by-CI candidate; not yet active in gameplay.
+- Work: added `scripts/world/alexandria_metric_projection.gd`, a WGS84 Transverse Mercator transform centred on 30.0°E, 31.2°N with k0=0.9996, plus forward/inverse conversion and a stable projection identifier. Added a headless regression covering round-trip coordinates and six geodesic-distance pairs against a 0.1% maximum error. Registered the regression in the Godot workflow.
+- Important migration boundary: `GeoProject` remains unchanged and is still the active global transform. No existing district JSON, tile indices, player coordinates, save data, or other consumer was silently reprojected. The new helper is a candidate for the Alexandria-specific migration only.
+- Instinct handoff: please review the new transform against the complete consumer list and data-generation pipeline. Before activation, regenerate every Alexandria-derived district and index from the committed WGS84 OSM source JSON/PBF using this exact projection identifier; ensure old and new projected files cannot be mixed; then migrate the player/navigation/streamer consumers together and run the geographic seam and scale contract tests. Keep Egypt-wide overview data on its existing country frame unless a separate region-frame design is approved.
+- Checks: GitHub Actions will run the new projection regression on this commit; no local Godot runtime was available in this session, so no local run is claimed.
+- Coordination needed: Instinct owns the authoritative city-data and streaming migration; this commit does not edit `geo_project.gd`, district builders, or district data.
