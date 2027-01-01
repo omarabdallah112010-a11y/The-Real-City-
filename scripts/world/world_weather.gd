@@ -2,8 +2,8 @@ class_name WorldWeather
 extends Node3D
 
 ## Lightweight, deterministic weather presentation controller.
-## This first layer drives sky/fog/ambient/sun response. It does not claim
-## precipitation particles, wet-road shaders, puddles, or gameplay physics.
+## Drives sky/fog/ambient/sun response and a lightweight camera-following rain emitter.
+## Wet-road shaders, puddles and gameplay physics remain separate systems.
 
 signal weather_changed(weather: int, weather_name: StringName)
 
@@ -35,6 +35,7 @@ var _transition_from_fog_color := Color.WHITE
 var _transition_to_fog_color := Color.WHITE
 var _transition_from_ambient_color := Color.WHITE
 var _transition_to_ambient_color := Color.WHITE
+var _rain_particles: GPUParticles3D
 
 func _ready() -> void:
 	_environment_node = get_node_or_null(world_environment_path) as WorldEnvironment
@@ -48,9 +49,11 @@ func _ready() -> void:
 		_base_fog_color = env.fog_light_color
 	if _sun != null:
 		_base_sun_energy = _sun.light_energy
+	_build_rain_emitter()
 	set_weather(start_weather, true)
 
 func _process(delta: float) -> void:
+	_update_rain_emitter_follow()
 	if not transition_enabled or _transition_elapsed >= transition_seconds:
 		return
 	_transition_elapsed = minf(_transition_elapsed + delta, transition_seconds)
@@ -67,6 +70,8 @@ func set_weather(next_weather: Weather, instant: bool = false) -> void:
 	if next_weather < Weather.CLEAR or next_weather > Weather.RAIN:
 		return
 	current_weather = next_weather
+	if _rain_particles != null:
+		_rain_particles.emitting = next_weather == Weather.RAIN
 	var target := _preset(next_weather)
 	_transition_from_ambient = _current_ambient_energy()
 	_transition_from_sun = _current_sun_energy()
@@ -158,3 +163,45 @@ func _smoothstep(edge_a: float, edge_b: float, value: float) -> float:
 		return 1.0
 	var t := clampf((value - edge_a) / (edge_b - edge_a), 0.0, 1.0)
 	return t * t * (3.0 - 2.0 * t)
+
+
+func _build_rain_emitter() -> void:
+	_rain_particles = GPUParticles3D.new()
+	_rain_particles.name = "RainParticles"
+	_rain_particles.amount = 700
+	_rain_particles.lifetime = 1.35
+	_rain_particles.explosiveness = 0.0
+	_rain_particles.randomness = 0.35
+	_rain_particles.local_coords = false
+	_rain_particles.emitting = false
+	_rain_particles.visibility_aabb = AABB(Vector3(-20.0, -8.0, -20.0), Vector3(40.0, 24.0, 40.0))
+
+	var process_material := ParticleProcessMaterial.new()
+	process_material.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	process_material.emission_box_extents = Vector3(17.0, 1.0, 17.0)
+	process_material.direction = Vector3(0.0, -1.0, 0.0)
+	process_material.spread = 5.0
+	process_material.gravity = Vector3(0.0, -9.8, 0.0)
+	process_material.initial_velocity_min = 17.0
+	process_material.initial_velocity_max = 23.0
+	process_material.scale_min = 0.8
+	process_material.scale_max = 1.2
+	_rain_particles.process_material = process_material
+
+	var streak := QuadMesh.new()
+	streak.size = Vector2(0.025, 0.34)
+	var streak_material := StandardMaterial3D.new()
+	streak_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	streak_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	streak_material.albedo_color = Color(0.68, 0.78, 0.9, 0.48)
+	streak_material.no_depth_test = false
+	streak.material = streak_material
+	_rain_particles.draw_pass_1 = streak
+	add_child(_rain_particles)
+
+func _update_rain_emitter_follow() -> void:
+	if _rain_particles == null:
+		return
+	var camera := get_viewport().get_camera_3d()
+	if camera != null:
+		_rain_particles.global_position = camera.global_position + Vector3(0.0, 10.0, 0.0)
