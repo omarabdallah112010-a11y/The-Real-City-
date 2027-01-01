@@ -928,3 +928,57 @@ which walks the country's 13,097 district entries through `FileAccess.file_exist
 on the box this was written on that is about 7 ms per entry, so it does not finish
 inside one command window (`load_manifest()`, the path the streamer uses, takes
 138 ms). The fix above is what makes that a loud failure instead of a false pass.
+
+## The dark ground wedge at eye height was the procedural road, not the ground
+
+Reported as a defect in the procedural ground colouring: at eye height a dark
+wedge runs from the bottom of the frame to the horizon, present with shadows off,
+in the same frame before and after the Jan 1 proxy-visibility change. The frame
+is `proxy_close.png` from `scripts/world/proxy_visibility_test.gd`, camera at
+(24564, 8, -455168) on tile (23,-445) looking west.
+
+**It is the road cross.** `world_chunk._add_roads` drew each road of the cross as
+a `BoxMesh` 1024 m x 0.6 m x 28 m parked at the tile's *mean* height
+(`_tile_mean_height(amplitude) + 0.4`). The test camera stands on the east-west
+road's centreline, 500 m east of the tile centre, looking along it, so that slab
+fills the lower frame and narrows to the vanishing point. Measured on the same
+frame, with `scripts/dev/ground_probe.gd` (`PROBE_VARIANT=`):
+
+| variant | share of the frame darker than luminance 110, rows 380-720 |
+| --- | --- |
+| `base` | 0.254 |
+| `noroads` (RoadNS/RoadEW hidden) | **0.000** |
+| `noshadow` (sun shadows off) | 0.283 |
+| `redroad` (unshaded red on the two road nodes) | the wedge's silhouette exactly: row 700 x 302..977, row 500 x 600..679 |
+
+So the wedge is that geometry and nothing else: not a shadow, not a proxy box, not
+a terrain colour, not a UV or tiling seam. The terrain mesh carries no UVs and no
+vertex colours at all - a flat `StandardMaterial3D` tint per region - so there is
+no texture-coordinate or vertex-colour path that could draw it.
+
+Two faults in that one slab, both fixed in `_add_roads`:
+
+1. **It did not follow the heightfield.** At tile (23,-445) the terrain runs from
+   -8.80 m to -5.39 m while the slab's top face sits at -5.27 m: it hovers up to
+   3.4 m above the ground for its whole kilometre and cuts through the highest
+   ground. A player walking this tile is *under* it. The road is now a strip
+   sampled from the terrain surface itself (`_terrain_surface_height`, the same
+   24 x 24 grid and the same two triangles per cell as the terrain mesh) lifted
+   `ROAD_LIFT` = 0.2 m.
+2. **It was painted near-black.** `#2a2f36` has a linear albedo of 0.023 and a
+   horizontal face gets `sin(14 degrees)` of this project's sun, so the road
+   rendered at about 5% of white against 78% for the fields: a black wedge rather
+   than a road. The procedural road now uses the same `asphalt` surface set the
+   authored districts draw (`street_content.surface_material`, anisotropic off
+   for the reason in "Traps"), one repeat per 8 m.
+
+Measured on the reported camera, same lighting, same streamer, before and after
+(`ground_probe`, dark-frame share rows 380-720): **0.254 -> 0.033**. Row 700 of
+the frame goes from (91,83,73)..(46,45,46) to (208,186,160)..(178,160,134) - a
+textured road on the ground instead of a black band. The second angle (6 m over
+the ground, 120 m north of the road, looking down its length) is `ground_base_side`
+in the same run.
+
+Not claimed: this is not a design decision about how a street should look. The
+road cross stays where the layout puts it, 28 m wide; what changed is that it is
+on the ground and drawn with the city's asphalt.

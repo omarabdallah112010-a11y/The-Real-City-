@@ -22,10 +22,15 @@ const DistrictBuilderScript := preload("res://scripts/district/district_builder.
 const OsmDistrictScript := preload("res://scripts/district/osm_district.gd")
 const DISTRICT_FONT_PATH := "res://assets/fonts/NotoSansArabic-Regular.ttf"
 const TileNoiseLib := preload("res://scripts/world/tile_noise.gd")
+const StreetContentScript := preload("res://scripts/district/street_content.gd")
 
 const TILE_SIZE := 1024.0
 const DETAIL_CELLS := 24
 const ROAD_HALF_WIDTH := 14.0
+## How far the road surface sits above the terrain it is sampled from. Enough to
+## keep the two coplanar surfaces out of each other's depth values at a distance,
+## small enough that the road is still on the ground.
+const ROAD_LIFT := 0.2
 ## How close a procedural building box may be drawn. Inside this it is never drawn,
 ## whatever is loaded: at that range a box with no windows is visibly wrong, and a
 ## rule that does not consult load state cannot fall through to whichever check
@@ -450,17 +455,108 @@ func _add_flat_ground_patch(amplitude: float = 0.0) -> void:
 
 
 func _add_roads(amplitude: float) -> void:
-	var asphalt := _ground_material(Color("#2a2f36"), false)
+	# The road is a surface on the ground, not a slab above it. It used to be two
+	# 1024 m x 0.6 m boxes parked at the tile's mean height: on a rolling
+	# heightfield that is a flat plate which floats above the ground and cuts
+	# through it at the high points. In this tile (23,-445) the plate sits at
+	# -5.27 m while the terrain runs -8.80 to -5.39 m, so it hovers up to 3.4 m
+	# over the ground for its whole kilometre. At eye height, looking along it,
+	# that plate reads as a black wedge running from the bottom of the frame to
+	# the horizon - the defect Omar reported. Sampling the strip from the terrain
+	# surface itself puts the road back on the ground it belongs to.
+	# The same asphalt the authored districts draw, not a flat near-black tint. A
+	# horizontal face under this project's sun (14 degrees above the horizon) gets
+	# a quarter of the light a slope does, and #2a2f36 then renders at about 5% of
+	# white: a road that reads as a black wedge rather than as a road. The
+	# procedural tile is a placeholder, but its surface set should be the city's.
+	# Anisotropic filtering stays off: this project lost two rounds to it on large
+	# ground surfaces (docs/world-plan.md, "Traps").
+	var asphalt := StreetContentScript.surface_material(
+		"asphalt", Vector2(1.0 / 8.0, 1.0 / 8.0), 0.6, false)
 	for axis in range(2):
-		var box := BoxMesh.new()
-		box.size = Vector3(ROAD_HALF_WIDTH * 2.0, 0.6, TILE_SIZE) if axis == 0 else Vector3(TILE_SIZE, 0.6, ROAD_HALF_WIDTH * 2.0)
 		var node := MeshInstance3D.new()
 		node.name = "RoadNS" if axis == 0 else "RoadEW"
-		node.mesh = box
+		var mesh := _road_strip_mesh(axis, amplitude)
+		node.mesh = mesh
 		node.material_override = asphalt
-		node.position = Vector3(0.0, _tile_mean_height(amplitude) + 0.4, 0.0)
 		add_child(node)
-		triangle_count += 12
+		triangle_count += (DETAIL_CELLS * 2) * (2 * 2)
+
+
+## One road of the cross as a strip that follows the terrain. `axis` 0 runs north
+## to south, 1 runs east to west. Sampled on the terrain's own grid lines along
+## the road and across it (the cross-section is narrow enough that at most one
+## grid line falls inside it), so every vertex lies on the surface the terrain
+## mesh draws and the strip cannot hover or sink.
+func _road_strip_mesh(axis: int, amplitude: float) -> ArrayMesh:
+	var step := TILE_SIZE / float(DETAIL_CELLS)
+	var half := TILE_SIZE * 0.5
+	var across := PackedFloat32Array()
+	across.append(-ROAD_HALF_WIDTH)
+	for k in range(DETAIL_CELLS + 1):
+		var line := -half + float(k) * step
+		if line > -ROAD_HALF_WIDTH + 0.001 and line < ROAD_HALF_WIDTH - 0.001:
+			across.append(line)
+	across.append(ROAD_HALF_WIDTH)
+	var rows := across.size()
+	var columns := DETAIL_CELLS + 1
+
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for i in range(columns):
+		var along := -half + float(i) * step
+		for j in range(rows):
+			var x := along if axis == 1 else across[j]
+			var z := across[j] if axis == 1 else along
+			vertices.append(Vector3(x, _terrain_surface_height(x, z, amplitude) + ROAD_LIFT, z))
+			normals.append(Vector3.UP)
+			# The road material carries no texture; the uv is the world position in
+			# metres so a later road texture tiles with the ground it sits on.
+			uvs.append(Vector2(x, z))
+	for i in range(columns - 1):
+		for j in range(rows - 1):
+			var a := i * rows + j
+			var b := a + 1
+			var c := a + rows
+			var d := c + 1
+			indices.append_array([a, c, b, b, c, d])
+
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
+## Height of the surface the terrain mesh actually draws at a local point: the
+## same 24 x 24 grid and the same two triangles per cell as _add_terrain_surface,
+## so a road vertex lands exactly on the ground instead of on the smooth noise
+## function underneath it. The cell is split a-b-c / b-d-c, so the diagonal is
+## u + v = 1.
+func _terrain_surface_height(local_x: float, local_z: float, amplitude: float) -> float:
+	var step := TILE_SIZE / float(DETAIL_CELLS)
+	var half := TILE_SIZE * 0.5
+	var fx := (local_x + half) / step
+	var fz := (local_z + half) / step
+	var ix := clampi(int(floor(fx)), 0, DETAIL_CELLS - 1)
+	var iz := clampi(int(floor(fz)), 0, DETAIL_CELLS - 1)
+	var u := clampf(fx - float(ix), 0.0, 1.0)
+	var v := clampf(fz - float(iz), 0.0, 1.0)
+	var x0 := -half + float(ix) * step
+	var z0 := -half + float(iz) * step
+	var h00 := _height_at(x0, z0, amplitude)
+	var h10 := _height_at(x0 + step, z0, amplitude)
+	var h01 := _height_at(x0, z0 + step, amplitude)
+	var h11 := _height_at(x0 + step, z0 + step, amplitude)
+	if u + v <= 1.0:
+		return h00 + (h10 - h00) * u + (h01 - h00) * v
+	return h11 + (h01 - h11) * (1.0 - u) + (h10 - h11) * (1.0 - v)
 
 
 func _make_multimesh(mesh: Mesh, transforms: Array, color: Color) -> MultiMeshInstance3D:
