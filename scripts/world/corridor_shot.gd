@@ -85,6 +85,15 @@ func _inspect(world, near: Vector3) -> void:
 			log.flush()
 
 
+func _all_meshes(node: Node) -> Array:
+	var out: Array = []
+	for child in node.get_children():
+		if child is MeshInstance3D:
+			out.append(child)
+		out.append_array(_all_meshes(child))
+	return out
+
+
 func _near_count(found: Array, limit: float) -> int:
 	var count := 0
 	for item in found:
@@ -153,6 +162,40 @@ func _ready() -> void:
 		await get_tree().process_frame
 	if OS.has_environment("SHOT_INSPECT"):
 		_inspect(world, Vector3(x, EYE_HEIGHT, z))
+	# SHOT_HIDE=Ground,Osm_land hides every mesh whose node name contains one of
+	# the given strings. A frame that is empty because something is drawn over the
+	# geometry and a frame that is empty because the geometry is not there look
+	# identical, and hiding one layer at a time is how they are told apart.
+	# SHOT_BOUNDS=1 prints where each nearby mesh actually is in world space,
+	# beside the camera's own position. Bounds computed in one space and tested
+	# against a camera in another look exactly like geometry that is not drawn, so
+	# the space is the first thing to check and the cheapest to print.
+	if OS.has_environment("SHOT_BOUNDS"):
+		var cam := Vector3(x - 260.0, EYE_HEIGHT, z)
+		var items: Array = []
+		for node in _all_meshes(get_tree().root):
+			var mi := node as MeshInstance3D
+			if mi.mesh == null:
+				continue
+			var box: AABB = mi.global_transform * mi.mesh.get_aabb()
+			items.append({"d": box.get_center().distance_to(cam), "name": String(mi.get_path()),
+				"centre": box.get_center(), "size": box.size,
+				"verts": (mi.mesh as ArrayMesh).surface_get_array_len(0) if mi.mesh is ArrayMesh and mi.mesh.get_surface_count() > 0 else -1})
+		items.sort_custom(func(a, b): return a["d"] < b["d"])
+		print("[bounds] camera %s" % str(cam))
+		for item in items.slice(0, 12):
+			print("[bounds] %7.1f m  %-58s centre %s size %s verts %d" % [
+				item["d"], item["name"], str(item["centre"]), str(item["size"]), item["verts"]])
+	if OS.has_environment("SHOT_HIDE"):
+		var patterns := OS.get_environment("SHOT_HIDE").split(",")
+		var hidden := 0
+		for node in _all_meshes(get_tree().root):
+			for pattern in patterns:
+				if String(node.name).contains(pattern):
+					node.visible = false
+					hidden += 1
+					break
+		print("[shot] hid %d mesh nodes matching %s" % [hidden, OS.get_environment("SHOT_HIDE")])
 	# A street-level frame is the default; SHOT_EYE raises the eye and SHOT_TOP
 	# looks straight down, because "the buildings are missing" and "the buildings
 	# are somewhere else" look identical from eight metres up.

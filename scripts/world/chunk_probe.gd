@@ -85,7 +85,7 @@ func _ready() -> void:
 		int(groups.get("Osm_wall_b", {}).get("n", 0)) + int(groups.get("Osm_wall_c", {}).get("n", 0)),
 		flat,
 		str(inventory.filter(func(i): return String(i["name"]).begins_with("Osm_wall")).slice(0, 5).map(
-			func(i): return "%s %s verts %d" % [i["name"], str(i["aabb"]), i["verts"]]))]
+			func(i): return "%s %s verts %d centre_y %s" % [i["name"], str(i["aabb"]), i["verts"], str(i["centre_y"])]))]
 	print(wall_line)
 	if log != null:
 		log.store_line(wall_line)
@@ -120,6 +120,12 @@ func _collect(node: Node, out: Array) -> void:
 				for i in range(surfaces):
 					verts += mi.mesh.surface_get_array_len(i)
 					indices += mi.mesh.surface_get_array_index_len(i)
+				# Where the geometry sits, not just how big it is: a wall mesh whose
+				# extent is right and whose centre is below the plate is built and
+				# invisible, and a size alone cannot say that.
+				var box := mi.mesh.get_aabb()
+				var centre := mi.global_position + box.get_center()
 				out.append({"name": String(mi.name), "surfaces": surfaces, "verts": verts,
-					"indices": indices, "aabb": mi.mesh.get_aabb().size})
+					"indices": indices, "aabb": box.size, "centre_y": snappedf(centre.y, 0.01),
+					"centre": centre})
 		_collect(child, out)
