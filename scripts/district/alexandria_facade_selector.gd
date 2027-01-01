@@ -13,7 +13,7 @@ const EVERYDAY_WALKUP := "everyday_walkup"
 const CORNER_MIXED_USE := "corner_mixed_use"
 const MIXED_USE_MIDRISE := "mixed_use_midrise"
 
-const HISTORIC_AREAS := ["mansheya", "attarin", "anfo sh i", "bahary", "ras el tin", "kom el deka", "manshiyya", "al manshiyah"]
+const HISTORIC_AREAS := ["mansheya", "attarin", "anfushi", "anfooshi", "bahary", "ras el tin", "kom el deka", "manshiyya", "al manshiyah"]
 const CONTEMPORARY_AREAS := ["smouha", "rushdy", "kafr abdo", "saba pasha"]
 const COASTAL_AREAS := ["agami", "bitash", "hanoville", "el agamy"]
 
