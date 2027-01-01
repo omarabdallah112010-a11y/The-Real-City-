@@ -903,3 +903,14 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Android acceptance: build a fresh APK from latest main after material changes; verify archive, signature and SHA-256; provide artifact. Install and test on a physical Android device for launch, touch, streaming, collisions, save/load, frame pacing and memory. Report device/model and measurements. Do not call a CI debug APK a production release.
 - ChatGPT continues isolated authored art/scene and documentation tasks after checking latest main, without duplicating Instinct's active data/streaming work. Do not touch `scripts/main.gd` or `scenes/main.tscn` without Omar's explicit approval. Coordinate before edits to shared OSM renderer or NPC files.
 - Completion gate: no claim that The Real City or all Alexandria is finished until the city footprint is connected, geography and distances pass, all deterministic regressions pass, visual renders are reviewed, and Android device acceptance is recorded. Keep a remaining-work list and continue to the next independent task after each milestone.
+
+
+### 2027-01-01 — ChatGPT — Collision regression follow-up
+
+- Status: committed
+- Work: expanded `.github/workflows/godot-regression.yml` to execute the facade-detail, facade collision, heritage, corner mixed-use, everyday walk-up, modern apartment, coastal villa, and single-tile anchor scene regressions in addition to the existing deterministic scripts.
+- Finding: the expanded run exposed a real collision omission in `scripts/district/alexandria_corner_mixed_use.gd`: the rear wall was created as visual geometry only. Changed its creation to `_add_wall_panel`, which creates the matching collision body. This is a gameplay fix, not a test expectation change.
+- Commits: workflow expansion `787f567`; single-tile anchor CI `b70d9c5`; rear-wall collision fix `e5cfbc4`.
+- Checks: the pre-fix expanded run passed the first 14 corner checks and failed only at "rear wall blocks"; the fix is committed and a fresh Godot + Android CI run has been triggered. Do not mark the fix verified until that fresh run completes.
+- Limitations: headless physics checks do not prove visual quality or Android device behaviour. Geographic projection and full-city coverage remain separate acceptance blockers.
+- Next: confirm the fresh Godot suite, then inspect and address the next actual failure rather than weakening assertions.
