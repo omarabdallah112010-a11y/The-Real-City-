@@ -439,12 +439,17 @@ static var _materials_cache: Dictionary = {}
 static func warm_materials() -> void:
 	if not _materials_cache.is_empty():
 		return
-	_materials_cache["ground"] = Content.surface_material("pavement", Vector2(60.0, 60.0), 0.6, false)
+	# The ground plate's UVs are already world metres divided by GROUND_UV_METRES,
+	# so the material must not scale them again: at 60x on top of that the pavement
+	# tiled once per METRE and the Delta read as a 1 m grid of texture seams. One
+	# texture per GROUND_UV_METRES is what the mapping was built for.
+	_materials_cache["ground"] = Content.surface_material("pavement", Vector2.ONE, 0.6, false)
 	_materials_cache["road"] = Content.surface_material("asphalt", Vector2(40.0, 40.0), 0.9, false)
 	_materials_cache["wall_a"] = Content.wall_material(Color("#dcc9a8"), 6.0, false)
 	_materials_cache["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0, false)
 	_materials_cache["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
 	_materials_cache["land"] = _land_material()
+	_materials_cache["ground_open"] = _open_ground_material()
 	_materials_cache["water"] = _water_material()
 	_materials_cache["facade_detail"] = FacadeDetail.make_material()
 
@@ -457,6 +462,20 @@ static func warm_materials() -> void:
 static func _land_material() -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
+	material.roughness = 1.0
+	material.metallic = 0.0
+	material.metallic_specular = 0.0
+	return material
+
+
+## Open ground: fields, desert, anything without a building on it. The pavement
+## set is a paving-slab texture, and a paving slab is not what a Delta field is;
+## repeated every GROUND_UV_METRES it draws a grid of joints across the whole
+## terrain, which is what a Delta frame showed. A flat sand tone with no texture
+## has no joints to repeat. A proper soil or sand surface set is the follow-up.
+static func _open_ground_material() -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("#c9b98f")
 	material.roughness = 1.0
 	material.metallic = 0.0
 	material.metallic_specular = 0.0
@@ -476,7 +495,7 @@ static func _water_material() -> StandardMaterial3D:
 
 func _setup_materials() -> void:
 	if _materials_cache.is_empty():
-		_materials_cache["ground"] = Content.surface_material("pavement", Vector2(60.0, 60.0), 0.6, false)
+		_materials_cache["ground"] = Content.surface_material("pavement", Vector2.ONE, 0.6, false)
 		# The ground is one continuous surface in the world, so it is mapped in
 		# world space rather than per section. A section's plate carries UVs from
 		# 0 to 1 across its own 1024 m, so with per-plate UVs the texture phase
@@ -490,6 +509,7 @@ func _setup_materials() -> void:
 		_materials_cache["wall_b"] = Content.wall_material(Color("#c8b79b"), 6.0, false)
 		_materials_cache["wall_c"] = Content.wall_material(Color("#e3d6bd"), 6.0, false)
 		_materials_cache["land"] = _land_material()
+		_materials_cache["ground_open"] = _open_ground_material()
 		_materials_cache["water"] = _water_material()
 		_materials_cache["facade_detail"] = FacadeDetail.make_material()
 	_materials = _materials_cache
@@ -563,7 +583,10 @@ func _build_ground() -> void:
 	arrays[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 1, 2, 0, 2, 3])
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var ground_material: StandardMaterial3D = _materials["ground"]
+	# Built-up ground keeps the paving slabs; open ground gets the flat tone,
+	# because the paving texture's joints repeat as a grid across a field.
+	var built_up := (_data.get("buildings", []) as Array).size() > 0
+	var ground_material: StandardMaterial3D = _materials["ground" if built_up else "ground_open"]
 	ground_material.uv1_scale = Vector3.ONE
 	var node := MeshInstance3D.new()
 	node.name = "Ground"

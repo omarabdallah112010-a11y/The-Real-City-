@@ -721,3 +721,25 @@ into alexandria_sidigaber, a hand-made district covering six tiles, and the fram
 that starts that section is 48 ms. A 33.3 ms FAIL line would fail a real crossing
 on real content, so the band stays at 50 and the six-tile section start is its own
 piece of work.
+
+### The grid on the ground
+
+A Delta frame at 31.06E 30.89N showed a regular grid of straight lines across the
+ground at what looked like tile spacing. It is neither a plate seam nor
+deliberate geometry: it is the `concrete_pavement` texture, which is a paving-slab
+pattern with joint lines, repeated every `GROUND_UV_METRES` (60 m) on every terrain
+plate. Ruled out by experiment, in this order:
+
+* canals off (`OSM_NO_CANALS=1`): grid unchanged;
+* land polygons off (`OSM_NO_LAND=1`): grid unchanged;
+* the plate's material replaced by a flat colour: grid gone;
+* the texture repeat scaled 10x: the grid scaled with it.
+
+The fix is to stop paving fields. A district with no buildings now draws its plate
+with a flat sand tone (`_open_ground_material`) instead of the paving set; a
+built-up district keeps the pavement, where slabs belong. The Delta frame after the
+change has no grid in it.
+
+**Follow-up:** flat colour is honest but has no ground detail, and the only surface
+sets in the tree are asphalt, concrete pavement and plaster. Open terrain wants a
+seamless soil or sand surface set of its own; until then it is a flat tone.
