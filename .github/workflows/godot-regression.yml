@@ -43,7 +43,7 @@ jobs:
       - name: Import project resources
         run: |
           set -euo pipefail
-          "$GODOT_BIN" --headless --editor --path . --quit
+          "$GODOT_BIN" --headless --editor --path . --import
 
       - name: Run Alexandria assets and gameplay data regressions
         run: |
