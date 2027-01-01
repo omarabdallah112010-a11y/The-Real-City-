@@ -1,7 +1,7 @@
 extends Node3D
 
 const WeatherScript := preload("res://scripts/world/world_weather.gd")
-const EXPECTED_CHECKS := 13
+const EXPECTED_CHECKS := 16
 
 var checks := 0
 var failures: PackedStringArray = PackedStringArray()
@@ -18,6 +18,15 @@ func _ready() -> void:
 	sun.name = "Sun"
 	sun.light_energy = 1.4
 	add_child(sun)
+	var road := MeshInstance3D.new()
+	road.name = "RoadNS"
+	var road_mesh := PlaneMesh.new()
+	road.mesh = road_mesh
+	var asphalt := StandardMaterial3D.new()
+	asphalt.roughness = 0.82
+	asphalt.metallic = 0.02
+	road.material_override = asphalt
+	add_child(road)
 	var weather = WeatherScript.new()
 	weather.name = "WorldWeather"
 	weather.world_environment_path = NodePath("../WorldEnvironment")
@@ -40,10 +49,23 @@ func _ready() -> void:
 	weather.set_weather(WeatherScript.Weather.RAIN, true)
 	_expect(weather.get_weather_name() == &"rain", "rain weather state is reported")
 	_expect((weather.get_node("RainParticles") as GPUParticles3D).emitting, "rain enables visible precipitation emission")
+	_expect((road.material_override as StandardMaterial3D).roughness < 0.4, "rain makes asphalt visibly smoother")
 	_expect(environment_node.environment.ambient_light_energy < 0.8, "rain darkens ambient lighting")
 	weather.set_weather(WeatherScript.Weather.CLEAR, true)
 	_expect(is_equal_approx(environment_node.environment.ambient_light_energy, 0.8)
 		and is_equal_approx(sun.light_energy, 1.4) and not environment_node.environment.fog_enabled, "clear weather restores baseline lighting and fog state")
+	_expect(is_equal_approx((road.material_override as StandardMaterial3D).roughness, 0.82), "clear weather restores dry asphalt roughness")
+	var late_road := MeshInstance3D.new()
+	late_road.name = "RoadEW"
+	late_road.mesh = PlaneMesh.new()
+	var late_asphalt := StandardMaterial3D.new()
+	late_asphalt.roughness = 0.75
+	late_road.material_override = late_asphalt
+	weather.set_weather(WeatherScript.Weather.RAIN, true)
+	add_child(late_road)
+	_expect((late_road.material_override as StandardMaterial3D).roughness < 0.4, "new streamed road surfaces inherit active rain wetness")
+	weather.set_weather(WeatherScript.Weather.CLEAR, true)
+	_expect(is_equal_approx((late_road.material_override as StandardMaterial3D).roughness, 0.75), "new streamed road surfaces restore their own dry baseline")
 
 	print("[weather] checks=%d/%d failures=%d" % [checks, EXPECTED_CHECKS, failures.size()])
 	for failure in failures:
