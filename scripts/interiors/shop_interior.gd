@@ -37,14 +37,6 @@ func _process(_delta: float) -> void:
 	else:
 		_panel.visible = false
 
-func _unhandled_input(event: InputEvent) -> void:
-	if _nearby_player == null or not is_instance_valid(_nearby_player):
-		return
-	if event.is_action_pressed("interact"):
-		var product_id := String(_panel.get_meta("selected_product", "water"))
-		buy(product_id)
-		get_viewport().set_input_as_handled()
-
 func buy(product_id: String) -> bool:
 	if not stock.has(product_id):
 		_set_status("المنتج غير متاح.")
@@ -139,11 +131,6 @@ func _on_body_exited(body: Node3D) -> void:
 		_panel.visible = false
 
 func _build_hud() -> void:
-	if not InputMap.has_action("interact"):
-		InputMap.add_action("interact")
-	var key := InputEventKey.new()
-	key.physical_keycode = KEY_E
-	InputMap.action_add_event("interact", key)
 	var layer := CanvasLayer.new()
 	layer.name = "ShopHUD"
 	add_child(layer)
@@ -156,7 +143,7 @@ func _build_hud() -> void:
 	column.add_theme_constant_override("separation", 8)
 	_panel.add_child(column)
 	var heading := Label.new()
-	heading.text = shop_title + " — اضغط E للشراء"
+	heading.text = shop_title + " — اختر المنتج واضغط شراء"
 	heading.add_theme_font_size_override("font_size", 19)
 	column.add_child(heading)
 	_cash_label = Label.new()
