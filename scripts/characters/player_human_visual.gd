@@ -53,9 +53,7 @@ func _build_model() -> void:
 	_right_arm = _limb_pivot("RightArm", Vector3(0.255, 1.39, 0))
 	add_child(_left_arm)
 	add_child(_right_arm)
-	for pair in [[_left_arm, -1.0], [_right_arm, 1.0]]:
-		var pivot: Node3D = pair[0]
-		var side: float = pair[1]
+	for pivot in [_left_arm, _right_arm]:
 		_add_capsule(pivot, "UpperArm", 0.085, 0.43, Vector3(0, -0.22, 0), shirt)
 		_add_capsule(pivot, "Forearm", 0.072, 0.39, Vector3(0, -0.62, 0), skin)
 		_add_sphere(pivot, "Hand", 0.075, Vector3(0, -0.84, 0.015), skin)
