@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#061b43"/><stop offset=".58" stop-color="#07518a"/><stop offset="1" stop-color="#07162e"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1677b8"/><stop offset=".62" stop-color="#f6a45e"/><stop offset="1" stop-color="#ffcf83"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#b8d5ed"/><stop offset="1" stop-color="#4e82ad"/></linearGradient>
+ <linearGradient id="car" x2="0" y2="1"><stop stop-color="#47dfff"/><stop offset=".32" stop-color="#087fc4"/><stop offset="1" stop-color="#062c68"/></linearGradient>
+ <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#a8fbff"/><stop offset=".5" stop-color="#00bde8"/><stop offset="1" stop-color="#0876c7"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="clip"><rect x="14" y="14" width="484" height="484" rx="88"/></clipPath>
+</defs>
+<rect width="512" height="512" rx="96" fill="#020b1c"/><g clip-path="url(#clip)">
+<rect x="14" y="14" width="484" height="484" fill="url(#bg)"/>
+<rect x="14" y="14" width="484" height="330" fill="url(#sky)"/>
+<circle cx="390" cy="270" r="44" fill="#ffe5a0" opacity=".92"/>
+<path d="M14 306 L14 205 65 205 65 170 93 170 93 220 124 220 124 155 160 155 160 215 190 215 190 185 220 185 220 228 247 228 247 166 276 166 276 211 300 211 300 182 328 182 328 215 352 215 352 173 382 173 382 213 415 213 415 187 444 187 444 225 498 225 498 350 14 350Z" fill="#143d62" opacity=".94"/>
+<g fill="#c6d6d8" opacity=".85"><path d="M34 224h72v126H34z"/><path d="M112 246h57v104h-57z"/><path d="M180 236h50v114h-50z"/><path d="M238 250h58v100h-58z"/><path d="M305 232h57v118h-57z"/></g>
+<g fill="#163d5b"><path d="M43 238h8v13h-8zm20 0h8v13h-8zm20 0h8v13h-8zm-40 24h8v13h-8zm20 0h8v13h-8zm20 0h8v13h-8zM124 260h8v12h-8zm18 0h8v12h-8zm-18 23h8v12h-8zm18 0h8v12h-8zM192 250h8v13h-8zm18 0h8v13h-8zm-18 25h8v13h-8zm18 0h8v13h-8zM250 264h8v12h-8zm20 0h8v12h-8zm-20 23h8v12h-8zm20 0h8v12h-8zM318 247h8v13h-8zm20 0h8v13h-8zm-20 25h8v13h-8zm20 0h8v13h-8z"/></g>
+<!-- Qaitbay-inspired fortress and lighthouse -->
+<path d="M374 298h112v54H374zM385 280h91v18h-91zM395 257h16v23h-16zm28-8h16v31h-16zm28 8h16v23h-16z" fill="#d2b58b" stroke="#795d46" stroke-width="3"/>
+<path d="M413 257l9-13 9 13M441 257l9-13 9 13" fill="#d2b58b" stroke="#795d46" stroke-width="3"/>
+<path d="M451 253V116l13-23 13 23v137z" fill="#d9e8ef" stroke="#244d70" stroke-width="4"/><path d="M445 116h38l-8-12h-22zM451 90h25V78h-25z" fill="#102c4a"/><path d="M456 86h15v-8h-15z" fill="#ffdb83"/>
+<!-- sea and boulevard -->
+<path d="M14 350Q105 335 192 352T365 350T498 342V498H14Z" fill="#064c78"/>
+<path d="M14 365Q100 351 190 369T365 366T498 360" fill="none" stroke="#5bd8ef" stroke-width="5" opacity=".75"/>
+<path d="M14 398Q100 384 190 401T365 398T498 392" fill="none" stroke="#2b9ec2" stroke-width="3" opacity=".8"/>
+<path d="M14 453Q160 415 286 445T498 430V498H14Z" fill="#101c2c"/>
+<path d="M14 474Q130 443 256 470T498 453" fill="none" stroke="#f7bd65" stroke-width="5" opacity=".7"/>
+<!-- palms -->
+<path d="M75 366Q86 302 82 245" fill="none" stroke="#4b3527" stroke-width="10"/><g fill="none" stroke="#1b604e" stroke-width="9" stroke-linecap="round"><path d="M82 246Q42 198 22 207M82 246Q43 222 26 244M82 246Q93 190 121 177M82 246Q119 220 143 224M82 246Q69 186 51 171"/></g>
+<!-- car -->
+<ellipse cx="258" cy="454" rx="166" ry="25" fill="#020814" opacity=".7"/>
+<path d="M101 426l26-51q10-19 34-24l48-9q25-35 65-37l57 4q23 3 39 23l32 40 34 10q16 5 21 24l8 34H100z" fill="url(#car)" stroke="#071d3b" stroke-width="8" stroke-linejoin="round"/>
+<path d="M219 344q18-28 54-28l49 4q17 2 28 16l22 28H195z" fill="#0b2947" stroke="#72e8ff" stroke-width="5"/>
+<path d="M264 320l-2 44M323 324l22 39" stroke="#70d8ef" stroke-width="4"/>
+<path d="M111 407l49-15 19 8-7 17-62 9zM380 398l43 10 13 18-61-8z" fill="#dffaff" filter="url(#glow)"/>
+<path d="M125 430h269" stroke="#50e5ff" stroke-width="4" opacity=".8"/>
+<circle cx="169" cy="435" r="29" fill="#07101d" stroke="#b8d8e8" stroke-width="7"/><circle cx="169" cy="435" r="12" fill="#6c8ca4"/>
+<circle cx="373" cy="435" r="29" fill="#07101d" stroke="#b8d8e8" stroke-width="7"/><circle cx="373" cy="435" r="12" fill="#6c8ca4"/>
+<!-- title plate -->
+<path d="M42 54Q256 24 470 54L458 139Q256 115 54 139Z" fill="#061a3a" stroke="url(#cyan)" stroke-width="7"/>
+<text x="256" y="91" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="4" fill="#bff7ff">THE REAL</text>
+<text x="256" y="126" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="35" font-weight="900" letter-spacing="2" fill="url(#metal)" stroke="#123b61" stroke-width="1">CITY</text>
+</g><rect x="14" y="14" width="484" height="484" rx="88" fill="none" stroke="url(#cyan)" stroke-width="8"/>
+</svg>
