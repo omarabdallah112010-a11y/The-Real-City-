@@ -788,3 +788,8 @@ than the texture's own grain, and no repeat line appears in a 1.4 km frame.
 
 `corridor_shot` also takes `SHOT_EYE` and `SHOT_TOP` now, because a missing
 building and a building somewhere else look identical from eight metres up.
+
+**Open question for the design, not a fix:** a built-up plate is paving across the
+whole block, so a street reads as one continuous paved plaza rather than a road with
+ground either side. What the ground between buildings should be (soil, kerb, yard,
+dirt) is the design's call, so it stays as it is until the design answers.
