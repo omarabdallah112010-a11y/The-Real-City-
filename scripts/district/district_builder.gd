@@ -427,10 +427,13 @@ func _build_promenade() -> void:
 		_prop_cylinder(origin + Vector3(0.0, base_y + 3.0, 0.0), 0.16, 6.0)
 		_add("LampHeads", _static_box,
 			Transform3D(Basis().scaled(Vector3(0.95, 0.2, 0.55)), origin + Vector3(0.0, base_y + 6.5, 0.0)),
+			_color("lamp_pole", "#33393f"), 12)
+		_add("LampHeadDiffusers", _static_box,
+			Transform3D(Basis().scaled(Vector3(0.72, 0.055, 0.38)), origin + Vector3(0.0, base_y + 6.37, 0.0)),
 			_color("lamp_light", "#ffd9a0"), 12)
 		x += 32.0
-	if _batches.has("LampHeads"):
-		_batches["LampHeads"]["emissive"] = 3.0
+	if _batches.has("LampHeadDiffusers"):
+		_batches["LampHeadDiffusers"]["emissive"] = 3.8
 
 	# Bollards along the road edge, planters and bins along the promenade.
 	x = -480.0

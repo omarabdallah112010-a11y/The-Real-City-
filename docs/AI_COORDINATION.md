@@ -1185,3 +1185,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Files: scripts/district/district_builder.gd, scripts/district/corniche_water_integration_test.gd, docs/AI_COORDINATION.md.
 - Validation: the prior main commit's complete Godot regression workflow passed. This new change is awaiting its own workflow result; no Android device render is claimed.
 - Next: verify this commit's CI and APK export, then continue with the Corniche's local landmark/coastline accuracy rather than treating this sample strip as all of Alexandria.
+
+ 
+### 2027-01-02 — ChatGPT — Corniche lamp-head refinement
+
+- Status: committed; Godot and Android workflows queued.
+- Split the promenade lamp head into a dark metal housing and a smaller warm emissive diffuser underneath, replacing the previous single pale block. The existing pole spacing, height and overall lamp silhouette are retained.
+- Added regression checks for both lamp batches and the diffuser's emissive intensity.
+- Files: scripts/district/district_builder.gd, scripts/district/corniche_water_integration_test.gd, docs/AI_COORDINATION.md.
+- Validation: the prior commit's Godot regression and Android debug APK export both passed. This refinement awaits fresh CI and is not yet visually reviewed on a physical Android device.
+- Next: verify current build results and continue improving the Corniche street furniture and geographically accurate Alexandria environment.
