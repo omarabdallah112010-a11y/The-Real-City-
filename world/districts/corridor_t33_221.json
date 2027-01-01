@@ -1,0 +1,165 @@
+{
+ "id": "corridor_t33_221",
+ "builder": "osm",
+ "name": "Corridor block 33,221",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.49048391,
+  "lat": 22.72495441
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 33,221",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   66,
+   442
+  ],
+  [
+   67,
+   442
+  ],
+  [
+   66,
+   443
+  ],
+  [
+   67,
+   443
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1293528867",
+   "kind": "farmland",
+   "outline": [
+    [
+     -413.12,
+     1024.0
+    ],
+    [
+     -412.76,
+     999.2
+    ],
+    [
+     -428.98,
+     932.76
+    ],
+    [
+     -702.64,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1293528883",
+   "kind": "farmland",
+   "outline": [
+    [
+     12.89,
+     1024.0
+    ],
+    [
+     11.53,
+     1010.44
+    ],
+    [
+     -16.69,
+     949.7
+    ],
+    [
+     -63.14,
+     902.39
+    ],
+    [
+     -122.31,
+     874.09
+    ],
+    [
+     -187.25,
+     868.14
+    ],
+    [
+     -245.65,
+     883.09
+    ],
+    [
+     -296.61,
+     916.16
+    ],
+    [
+     -335.0,
+     964.05
+    ],
+    [
+     -356.99,
+     1021.94
+    ],
+    [
+     -357.1,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/279947394",
+   "kind": "canal",
+   "centreline": [
+    [
+     1024.0,
+     459.44
+    ],
+    [
+     479.98,
+     183.14
+    ],
+    [
+     148.73,
+     -42.96
+    ],
+    [
+     27.17,
+     -221.96
+    ],
+    [
+     -21.44,
+     -400.95
+    ],
+    [
+     -82.22,
+     -674.15
+    ],
+    [
+     -158.2,
+     -815.46
+    ],
+    [
+     -322.3,
+     -956.77
+    ],
+    [
+     -415.93,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

@@ -1,0 +1,149 @@
+{
+ "id": "corridor_t73_-239",
+ "builder": "osm",
+ "name": "Corridor block 73,-239",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.31494232,
+  "lat": 31.18780304
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 73,-239",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   146,
+   -478
+  ],
+  [
+   147,
+   -478
+  ],
+  [
+   146,
+   -477
+  ],
+  [
+   147,
+   -477
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/336085016",
+   "kind": "coastline",
+   "outline": [
+    [
+     -796.76,
+     -501.84
+    ],
+    [
+     -747.54,
+     716.56
+    ],
+    [
+     -739.66,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/336085016",
+   "kind": "coastline",
+   "outline": [
+    [
+     1024.0,
+     -453.45
+    ],
+    [
+     -576.18,
+     -558.32
+    ],
+    [
+     -789.96,
+     -518.28
+    ],
+    [
+     -796.76,
+     -501.84
+    ]
+   ]
+  },
+  {
+   "id": "way/967922081",
+   "kind": "coastline",
+   "outline": [
+    [
+     -817.95,
+     -1024.0
+    ],
+    [
+     -807.22,
+     -816.37
+    ],
+    [
+     -799.76,
+     -802.24
+    ],
+    [
+     -577.42,
+     -730.65
+    ],
+    [
+     1024.0,
+     -633.21
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/5038117",
+   "kind": "canal",
+   "centreline": [
+    [
+     -961.21,
+     -1024.0
+    ],
+    [
+     -948.09,
+     -667.34
+    ],
+    [
+     -894.45,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/411577630",
+   "kind": "canal",
+   "centreline": [
+    [
+     1024.0,
+     -557.07
+    ],
+    [
+     -948.09,
+     -667.34
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

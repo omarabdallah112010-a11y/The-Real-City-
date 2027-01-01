@@ -1,0 +1,76 @@
+{
+ "id": "corridor_t151_-236",
+ "builder": "osm",
+ "name": "Corridor block 151,-236",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.92263621,
+  "lat": 31.13261055
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 151,-236",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   302,
+   -472
+  ],
+  [
+   303,
+   -472
+  ],
+  [
+   302,
+   -471
+  ],
+  [
+   303,
+   -471
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1222845467",
+   "kind": "orchard",
+   "outline": [
+    [
+     -1024.0,
+     -489.65
+    ],
+    [
+     -917.15,
+     -498.49
+    ],
+    [
+     -909.12,
+     -417.77
+    ],
+    [
+     -1022.31,
+     -419.23
+    ],
+    [
+     -1024.0,
+     -419.93
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

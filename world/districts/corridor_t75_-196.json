@@ -1,0 +1,163 @@
+{
+ "id": "corridor_t75_-196",
+ "builder": "osm",
+ "name": "Corridor block 75,-196",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.35616524,
+  "lat": 30.39671067
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 75,-196",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   150,
+   -392
+  ],
+  [
+   151,
+   -392
+  ],
+  [
+   150,
+   -391
+  ],
+  [
+   151,
+   -391
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/14305422",
+   "kind": "coastline",
+   "outline": [
+    [
+     -1024.0,
+     -181.65
+    ],
+    [
+     -986.28,
+     -210.81
+    ],
+    [
+     -929.79,
+     -272.63
+    ],
+    [
+     -887.14,
+     -348.33
+    ],
+    [
+     -865.29,
+     -446.71
+    ],
+    [
+     -865.83,
+     -527.06
+    ],
+    [
+     -878.61,
+     -590.93
+    ],
+    [
+     -886.08,
+     -652.74
+    ],
+    [
+     -876.48,
+     -746.47
+    ],
+    [
+     -883.41,
+     -801.58
+    ],
+    [
+     -899.94,
+     -833.51
+    ],
+    [
+     -931.91,
+     -856.17
+    ],
+    [
+     -960.7,
+     -877.8
+    ],
+    [
+     -991.08,
+     -925.19
+    ],
+    [
+     -1024.0,
+     -961.27
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/412554380",
+   "kind": "canal",
+   "centreline": [
+    [
+     582.1,
+     -1024.0
+    ],
+    [
+     879.1,
+     -578.0
+    ]
+   ]
+  },
+  {
+   "id": "way/925360881",
+   "kind": "canal",
+   "centreline": [
+    [
+     756.72,
+     1024.0
+    ],
+    [
+     360.43,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/925360882",
+   "kind": "canal",
+   "centreline": [
+    [
+     789.19,
+     -1024.0
+    ],
+    [
+     879.1,
+     -578.0
+    ],
+    [
+     1024.0,
+     387.3
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

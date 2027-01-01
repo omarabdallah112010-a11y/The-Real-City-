@@ -1,0 +1,84 @@
+{
+ "id": "corridor_t-50_85",
+ "builder": "osm",
+ "name": "Corridor block -50,85",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.77973272,
+  "lat": 25.227014
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -50,85",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -100,
+   170
+  ],
+  [
+   -99,
+   170
+  ],
+  [
+   -100,
+   171
+  ],
+  [
+   -99,
+   171
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/199519275",
+   "kind": "farmland",
+   "outline": [
+    [
+     919.54,
+     1024.0
+    ],
+    [
+     899.62,
+     909.59
+    ],
+    [
+     -264.49,
+     931.2
+    ],
+    [
+     -277.28,
+     710.79
+    ],
+    [
+     -976.6,
+     710.79
+    ],
+    [
+     -997.93,
+     395.28
+    ],
+    [
+     -1024.0,
+     395.96
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

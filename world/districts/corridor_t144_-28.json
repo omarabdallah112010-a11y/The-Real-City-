@@ -1,0 +1,92 @@
+{
+ "id": "corridor_t144_-28",
+ "builder": "osm",
+ "name": "Corridor block 144,-28",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.77835599,
+  "lat": 27.30593117
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 144,-28",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   288,
+   -56
+  ],
+  [
+   289,
+   -56
+  ],
+  [
+   288,
+   -55
+  ],
+  [
+   289,
+   -55
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1550762810",
+   "kind": "reef",
+   "outline": [
+    [
+     496.43,
+     -1024.0
+    ],
+    [
+     536.25,
+     -908.34
+    ],
+    [
+     627.93,
+     -606.96
+    ],
+    [
+     621.53,
+     -511.46
+    ],
+    [
+     589.55,
+     -492.36
+    ],
+    [
+     546.91,
+     -515.7
+    ],
+    [
+     465.89,
+     -638.8
+    ],
+    [
+     380.61,
+     -927.44
+    ],
+    [
+     329.25,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

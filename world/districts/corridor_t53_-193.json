@@ -1,0 +1,189 @@
+{
+ "id": "corridor_t53_-193",
+ "builder": "osm",
+ "name": "Corridor block 53,-193",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.90271312,
+  "lat": 30.34151818
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 53,-193",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   106,
+   -386
+  ],
+  [
+   107,
+   -386
+  ],
+  [
+   106,
+   -385
+  ],
+  [
+   107,
+   -385
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/583561728",
+   "kind": "military",
+   "outline": [
+    [
+     1024.0,
+     97.53
+    ],
+    [
+     328.3,
+     193.97
+    ],
+    [
+     136.14,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1227041935",
+   "kind": "orchard",
+   "outline": [
+    [
+     1024.0,
+     244.84
+    ],
+    [
+     178.83,
+     359.54
+    ],
+    [
+     162.99,
+     334.46
+    ],
+    [
+     174.74,
+     303.55
+    ],
+    [
+     272.77,
+     284.88
+    ],
+    [
+     91.27,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1227041935",
+   "kind": "orchard",
+   "outline": [
+    [
+     -107.48,
+     -1024.0
+    ],
+    [
+     -163.67,
+     -1014.07
+    ],
+    [
+     -143.62,
+     -751.3
+    ],
+    [
+     -159.31,
+     -748.0
+    ],
+    [
+     -114.91,
+     -450.1
+    ],
+    [
+     -1013.34,
+     -366.54
+    ],
+    [
+     -727.1,
+     210.95
+    ],
+    [
+     -1024.0,
+     374.08
+    ]
+   ]
+  },
+  {
+   "id": "way/1363164653",
+   "kind": "military",
+   "outline": [
+    [
+     -1024.0,
+     374.08
+    ],
+    [
+     -727.1,
+     210.95
+    ],
+    [
+     -1013.34,
+     -366.54
+    ],
+    [
+     -114.91,
+     -450.1
+    ],
+    [
+     -159.31,
+     -748.0
+    ],
+    [
+     -143.62,
+     -751.3
+    ],
+    [
+     -163.67,
+     -1014.07
+    ],
+    [
+     -162.82,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/1227041932",
+   "kind": "canal",
+   "centreline": [
+    [
+     1024.0,
+     222.69
+    ],
+    [
+     219.75,
+     328.43
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

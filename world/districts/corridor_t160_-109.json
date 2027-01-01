@@ -1,0 +1,253 @@
+{
+ "id": "corridor_t160_-109",
+ "builder": "osm",
+ "name": "Corridor block 160,-109",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.10813935,
+  "lat": 28.79612843
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 160,-109",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   320,
+   -218
+  ],
+  [
+   321,
+   -218
+  ],
+  [
+   320,
+   -217
+  ],
+  [
+   321,
+   -217
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/255779282",
+   "kind": "cliff",
+   "outline": [
+    [
+     -1024.0,
+     -176.75
+    ],
+    [
+     -1011.01,
+     -169.19
+    ],
+    [
+     -984.36,
+     -143.03
+    ],
+    [
+     -960.9,
+     -139.88
+    ],
+    [
+     -928.92,
+     -152.45
+    ],
+    [
+     -902.26,
+     -141.99
+    ]
+   ]
+  },
+  {
+   "id": "way/255779746",
+   "kind": "cliff",
+   "outline": [
+    [
+     -892.68,
+     -140.93
+    ],
+    [
+     -879.88,
+     -143.03
+    ],
+    [
+     -860.69,
+     -162.91
+    ],
+    [
+     -839.37,
+     -172.33
+    ],
+    [
+     -844.7,
+     -222.31
+    ],
+    [
+     -836.7,
+     -273.59
+    ],
+    [
+     -809.52,
+     -373.54
+    ],
+    [
+     -809.52,
+     -405.47
+    ],
+    [
+     -798.33,
+     -438.95
+    ],
+    [
+     -788.2,
+     -475.06
+    ],
+    [
+     -755.16,
+     -489.19
+    ],
+    [
+     -739.16,
+     -532.1
+    ],
+    [
+     -732.24,
+     -566.11
+    ],
+    [
+     -731.17,
+     -602.75
+    ],
+    [
+     -731.17,
+     -623.68
+    ],
+    [
+     -732.76,
+     -655.08
+    ],
+    [
+     -713.57,
+     -704.78
+    ],
+    [
+     -713.57,
+     -745.08
+    ],
+    [
+     -724.77,
+     -765.49
+    ],
+    [
+     -766.35,
+     -778.58
+    ]
+   ]
+  },
+  {
+   "id": "way/255779933",
+   "kind": "cliff",
+   "outline": [
+    [
+     -629.89,
+     -835.87
+    ],
+    [
+     -621.89,
+     -856.8
+    ],
+    [
+     -609.64,
+     -905.99
+    ],
+    [
+     -605.38,
+     -938.43
+    ],
+    [
+     -608.04,
+     -965.65
+    ],
+    [
+     -599.51,
+     -995.47
+    ],
+    [
+     -577.12,
+     -1017.45
+    ],
+    [
+     -572.58,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/257681761",
+   "kind": "stream",
+   "centreline": [
+    [
+     -899.28,
+     -213.91
+    ],
+    [
+     -924.87,
+     -263.1
+    ],
+    [
+     -966.44,
+     -314.37
+    ],
+    [
+     -1012.28,
+     -354.15
+    ],
+    [
+     -1024.0,
+     -360.97
+    ]
+   ]
+  },
+  {
+   "id": "way/257681761",
+   "kind": "stream",
+   "centreline": [
+    [
+     -1024.0,
+     -956.52
+    ],
+    [
+     -1022.94,
+     -956.98
+    ],
+    [
+     -1017.61,
+     -987.33
+    ],
+    [
+     -1024.0,
+     -1006.14
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

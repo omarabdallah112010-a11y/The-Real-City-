@@ -1,0 +1,182 @@
+{
+ "id": "corridor_t58_-250",
+ "builder": "osm",
+ "name": "Corridor block 58,-250",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.00577042,
+  "lat": 31.39017551
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 58,-250",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   116,
+   -500
+  ],
+  [
+   117,
+   -500
+  ],
+  [
+   116,
+   -499
+  ],
+  [
+   117,
+   -499
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/749464709",
+   "kind": "stream",
+   "centreline": [
+    [
+     -368.9,
+     -1012.98
+    ],
+    [
+     -377.48,
+     -1005.24
+    ],
+    [
+     -420.07,
+     -981.18
+    ],
+    [
+     -469.59,
+     -969.76
+    ],
+    [
+     -458.45,
+     -933.06
+    ],
+    [
+     -448.26,
+     -864.55
+    ],
+    [
+     -432.86,
+     -808.28
+    ],
+    [
+     -404.71,
+     -734.12
+    ],
+    [
+     -379.19,
+     -677.85
+    ],
+    [
+     -356.11,
+     -622.33
+    ],
+    [
+     -337.35,
+     -549.74
+    ],
+    [
+     -334.78,
+     -524.46
+    ],
+    [
+     -354.4,
+     -488.58
+    ],
+    [
+     -353.6,
+     -455.14
+    ],
+    [
+     -346.73,
+     -385.81
+    ],
+    [
+     -336.54,
+     -278.15
+    ],
+    [
+     -345.08,
+     -255.32
+    ],
+    [
+     -364.63,
+     -218.62
+    ],
+    [
+     -374.93,
+     -203.98
+    ],
+    [
+     -387.71,
+     -150.97
+    ],
+    [
+     -398.75,
+     -102.03
+    ],
+    [
+     -410.69,
+     -43.26
+    ],
+    [
+     -420.71,
+     -10.12
+    ],
+    [
+     -430.84,
+     12.06
+    ]
+   ]
+  },
+  {
+   "id": "way/749464715",
+   "kind": "stream",
+   "centreline": [
+    [
+     -449.92,
+     -534.3
+    ],
+    [
+     -509.62,
+     -656.64
+    ],
+    [
+     -547.99,
+     -700.62
+    ],
+    [
+     -605.99,
+     -781.36
+    ],
+    [
+     -654.6,
+     -880.91
+    ],
+    [
+     -730.28,
+     -1024.0
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

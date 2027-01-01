@@ -1,0 +1,102 @@
+{
+ "id": "corridor_t184_63",
+ "builder": "osm",
+ "name": "Corridor block 184,63",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.6028144,
+  "lat": 25.63175894
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 184,63",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   368,
+   126
+  ],
+  [
+   369,
+   126
+  ],
+  [
+   368,
+   127
+  ],
+  [
+   369,
+   127
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/477487726",
+   "kind": "reef",
+   "outline": [
+    [
+     -1024.0,
+     905.86
+    ],
+    [
+     -1022.4,
+     904.22
+    ],
+    [
+     -950.98,
+     898.3
+    ],
+    [
+     -884.88,
+     922.52
+    ],
+    [
+     -855.57,
+     968.29
+    ],
+    [
+     -874.11,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/477487726",
+   "kind": "reef",
+   "outline": [
+    [
+     -591.01,
+     1024.0
+    ],
+    [
+     -672.74,
+     871.37
+    ],
+    [
+     -763.89,
+     771.76
+    ],
+    [
+     -1024.0,
+     598.33
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

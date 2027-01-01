@@ -1,0 +1,68 @@
+{
+ "id": "corridor_t91_117",
+ "builder": "osm",
+ "name": "Corridor block 91,117",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.6859486,
+  "lat": 24.6382941
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 91,117",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   182,
+   234
+  ],
+  [
+   183,
+   234
+  ],
+  [
+   182,
+   235
+  ],
+  [
+   183,
+   235
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1409226779",
+   "kind": "farmland",
+   "outline": [
+    [
+     -1024.0,
+     492.86
+    ],
+    [
+     603.32,
+     481.06
+    ],
+    [
+     760.89,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

@@ -1,0 +1,162 @@
+{
+ "id": "corridor_t174_-87",
+ "builder": "osm",
+ "name": "Corridor block 174,-87",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.39669979,
+  "lat": 28.39138349
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 174,-87",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   348,
+   -174
+  ],
+  [
+   349,
+   -174
+  ],
+  [
+   348,
+   -173
+  ],
+  [
+   349,
+   -173
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/228944240",
+   "kind": "sand",
+   "outline": [
+    [
+     -278.9,
+     -281.36
+    ],
+    [
+     -286.58,
+     -339.67
+    ],
+    [
+     -297.23,
+     -438.96
+    ],
+    [
+     -295.11,
+     -560.31
+    ],
+    [
+     -284.44,
+     -665.89
+    ],
+    [
+     -316.43,
+     -785.66
+    ],
+    [
+     -376.13,
+     -833.98
+    ],
+    [
+     -408.0,
+     -890.72
+    ],
+    [
+     -344.14,
+     -928.54
+    ],
+    [
+     -497.55,
+     -936.94
+    ],
+    [
+     -531.66,
+     -976.86
+    ],
+    [
+     -533.34,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/228944240",
+   "kind": "sand",
+   "outline": [
+    [
+     -743.92,
+     -1024.0
+    ],
+    [
+     -742.73,
+     -1023.09
+    ],
+    [
+     -638.26,
+     -970.56
+    ],
+    [
+     -597.75,
+     -905.43
+    ],
+    [
+     -567.9,
+     -838.19
+    ],
+    [
+     -533.79,
+     -802.47
+    ],
+    [
+     -533.79,
+     -691.11
+    ],
+    [
+     -459.27,
+     -808.25
+    ],
+    [
+     -369.73,
+     -731.02
+    ],
+    [
+     -352.67,
+     -665.89
+    ],
+    [
+     -333.48,
+     -514.6
+    ],
+    [
+     -322.82,
+     -378.02
+    ],
+    [
+     -278.9,
+     -281.36
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

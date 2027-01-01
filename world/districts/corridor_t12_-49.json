@@ -1,0 +1,176 @@
+{
+ "id": "corridor_t12_-49",
+ "builder": "osm",
+ "name": "Corridor block 12,-49",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.05764325,
+  "lat": 27.69227861
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 12,-49",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   24,
+   -98
+  ],
+  [
+   25,
+   -98
+  ],
+  [
+   24,
+   -97
+  ],
+  [
+   25,
+   -97
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/556509403",
+   "kind": "valley",
+   "outline": [
+    [
+     371.88,
+     463.29
+    ],
+    [
+     295.12,
+     472.81
+    ],
+    [
+     251.41,
+     464.35
+    ],
+    [
+     174.65,
+     432.62
+    ],
+    [
+     101.1,
+     449.54
+    ],
+    [
+     41.4,
+     506.65
+    ],
+    [
+     12.61,
+     567.99
+    ],
+    [
+     -14.04,
+     637.78
+    ],
+    [
+     -50.28,
+     682.21
+    ],
+    [
+     -68.41,
+     713.94
+    ],
+    [
+     -90.79,
+     764.7
+    ],
+    [
+     -147.29,
+     799.6
+    ],
+    [
+     -233.64,
+     837.67
+    ],
+    [
+     -286.94,
+     849.3
+    ]
+   ]
+  },
+  {
+   "id": "way/556509412",
+   "kind": "valley",
+   "outline": [
+    [
+     1024.0,
+     931.6
+    ],
+    [
+     964.59,
+     938.15
+    ],
+    [
+     823.88,
+     1013.23
+    ],
+    [
+     807.6,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/556509412",
+   "kind": "valley",
+   "outline": [
+    [
+     -84.89,
+     1024.0
+    ],
+    [
+     -101.44,
+     1010.06
+    ],
+    [
+     -169.68,
+     918.05
+    ],
+    [
+     -214.45,
+     891.61
+    ],
+    [
+     -286.94,
+     849.3
+    ],
+    [
+     -432.99,
+     842.96
+    ],
+    [
+     -553.45,
+     891.61
+    ],
+    [
+     -653.66,
+     1015.35
+    ],
+    [
+     -657.28,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

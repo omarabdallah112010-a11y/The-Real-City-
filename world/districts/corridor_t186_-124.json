@@ -1,0 +1,144 @@
+{
+ "id": "corridor_t186_-124",
+ "builder": "osm",
+ "name": "Corridor block 186,-124",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.64403732,
+  "lat": 29.07209088
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 186,-124",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   372,
+   -248
+  ],
+  [
+   373,
+   -248
+  ],
+  [
+   372,
+   -247
+  ],
+  [
+   373,
+   -247
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/1590186224",
+   "kind": "stream",
+   "centreline": [
+    [
+     -598.89,
+     -1024.0
+    ],
+    [
+     -571.9,
+     -1008.36
+    ],
+    [
+     -447.2,
+     -922.11
+    ],
+    [
+     -331.41,
+     -865.91
+    ],
+    [
+     -271.04,
+     -754.47
+    ],
+    [
+     -204.74,
+     -624.63
+    ],
+    [
+     -196.82,
+     -507.37
+    ],
+    [
+     -243.34,
+     -423.07
+    ],
+    [
+     -329.44,
+     -366.87
+    ],
+    [
+     -414.55,
+     -349.42
+    ],
+    [
+     -516.49,
+     -248.65
+    ],
+    [
+     -532.31,
+     -107.17
+    ],
+    [
+     -505.6,
+     -50.0
+    ],
+    [
+     -413.56,
+     53.7
+    ],
+    [
+     -255.21,
+     98.27
+    ],
+    [
+     35.75,
+     239.76
+    ],
+    [
+     417.76,
+     384.16
+    ],
+    [
+     618.66,
+     500.45
+    ],
+    [
+     681.01,
+     605.11
+    ],
+    [
+     793.83,
+     797.0
+    ],
+    [
+     776.02,
+     942.37
+    ],
+    [
+     770.11,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

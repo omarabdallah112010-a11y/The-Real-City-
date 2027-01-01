@@ -1,0 +1,177 @@
+{
+ "id": "corridor_t104_-230",
+ "builder": "osm",
+ "name": "Corridor block 104,-230",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 32.95389758,
+  "lat": 31.02222557
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 104,-230",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   208,
+   -460
+  ],
+  [
+   209,
+   -460
+  ],
+  [
+   208,
+   -459
+  ],
+  [
+   209,
+   -459
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1224974519",
+   "kind": "water",
+   "outline": [
+    [
+     904.13,
+     751.97
+    ],
+    [
+     898.9,
+     751.99
+    ],
+    [
+     892.83,
+     752.0
+    ],
+    [
+     887.03,
+     755.64
+    ],
+    [
+     886.54,
+     768.59
+    ],
+    [
+     891.7,
+     774.18
+    ],
+    [
+     904.89,
+     774.26
+    ],
+    [
+     910.03,
+     769.2
+    ],
+    [
+     909.58,
+     756.94
+    ]
+   ]
+  },
+  {
+   "id": "way/1224974520",
+   "kind": "water",
+   "outline": [
+    [
+     903.99,
+     631.5
+    ],
+    [
+     892.69,
+     631.55
+    ],
+    [
+     886.88,
+     635.17
+    ],
+    [
+     886.39,
+     648.12
+    ],
+    [
+     891.56,
+     653.71
+    ],
+    [
+     904.74,
+     653.79
+    ],
+    [
+     909.89,
+     648.74
+    ],
+    [
+     909.43,
+     636.47
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/1224974521",
+   "kind": "canal",
+   "centreline": [
+    [
+     1024.0,
+     704.84
+    ],
+    [
+     898.74,
+     704.78
+    ],
+    [
+     779.57,
+     704.73
+    ]
+   ]
+  },
+  {
+   "id": "way/1224974522",
+   "kind": "canal",
+   "centreline": [
+    [
+     898.74,
+     704.78
+    ],
+    [
+     898.9,
+     751.99
+    ]
+   ]
+  },
+  {
+   "id": "way/1224974523",
+   "kind": "canal",
+   "centreline": [
+    [
+     898.74,
+     704.78
+    ],
+    [
+     898.6,
+     653.75
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

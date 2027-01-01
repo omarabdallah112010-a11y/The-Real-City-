@@ -1,0 +1,98 @@
+{
+ "id": "corridor_t-232_-261",
+ "builder": "osm",
+ "name": "Corridor block -232,-261",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 26.02844698,
+  "lat": 31.59254797
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -232,-261",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -464,
+   -522
+  ],
+  [
+   -463,
+   -522
+  ],
+  [
+   -464,
+   -521
+  ],
+  [
+   -463,
+   -521
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/546194271",
+   "kind": "farmland",
+   "outline": [
+    [
+     -268.21,
+     -1024.0
+    ],
+    [
+     -332.26,
+     -888.4
+    ],
+    [
+     -406.89,
+     -890.44
+    ],
+    [
+     -410.95,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/546194272",
+   "kind": "residential",
+   "outline": [
+    [
+     -550.67,
+     209.91
+    ],
+    [
+     -368.21,
+     269.51
+    ],
+    [
+     -188.2,
+     172.52
+    ],
+    [
+     -231.06,
+     107.08
+    ],
+    [
+     -537.2,
+     122.27
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

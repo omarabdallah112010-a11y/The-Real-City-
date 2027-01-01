@@ -1,0 +1,136 @@
+{
+ "id": "corridor_t-75_64",
+ "builder": "osm",
+ "name": "Corridor block -75,64",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.26444622,
+  "lat": 25.61336144
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -75,64",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -150,
+   128
+  ],
+  [
+   -149,
+   128
+  ],
+  [
+   -150,
+   129
+  ],
+  [
+   -149,
+   129
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1336810209",
+   "kind": "farmland",
+   "outline": [
+    [
+     285.6,
+     905.12
+    ],
+    [
+     665.12,
+     971.9
+    ],
+    [
+     655.62,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1336810210",
+   "kind": "farmland",
+   "outline": [
+    [
+     -620.53,
+     -55.57
+    ],
+    [
+     -494.74,
+     -59.86
+    ],
+    [
+     -511.8,
+     245.99
+    ],
+    [
+     -400.93,
+     274.0
+    ],
+    [
+     -441.44,
+     754.34
+    ],
+    [
+     -285.79,
+     786.64
+    ],
+    [
+     -266.6,
+     892.2
+    ],
+    [
+     -200.5,
+     995.59
+    ],
+    [
+     -130.15,
+     1019.29
+    ],
+    [
+     -130.28,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/1336810210",
+   "kind": "farmland",
+   "outline": [
+    [
+     -741.49,
+     1024.0
+    ],
+    [
+     -690.89,
+     668.18
+    ],
+    [
+     -663.18,
+     258.91
+    ],
+    [
+     -620.53,
+     -55.57
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

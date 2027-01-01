@@ -1,0 +1,196 @@
+{
+ "id": "corridor_t-269_-256",
+ "builder": "osm",
+ "name": "Corridor block -269,-256",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 25.26582295,
+  "lat": 31.50056049
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -269,-256",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -538,
+   -512
+  ],
+  [
+   -537,
+   -512
+  ],
+  [
+   -538,
+   -511
+  ],
+  [
+   -537,
+   -511
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/9488159",
+   "kind": "coastline",
+   "outline": [
+    [
+     1024.0,
+     -766.65
+    ],
+    [
+     891.33,
+     -789.15
+    ],
+    [
+     423.3,
+     -893.56
+    ],
+    [
+     56.77,
+     -987.48
+    ],
+    [
+     -141.84,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/103998434",
+   "kind": "beach",
+   "outline": [
+    [
+     -1024.0,
+     -602.67
+    ],
+    [
+     -864.41,
+     -558.4
+    ],
+    [
+     -612.17,
+     -503.33
+    ],
+    [
+     -314.87,
+     -468.91
+    ],
+    [
+     -118.57,
+     -466.54
+    ],
+    [
+     27.74,
+     -425.58
+    ],
+    [
+     119.35,
+     -375.97
+    ],
+    [
+     324.75,
+     -328.65
+    ],
+    [
+     553.57,
+     -256.36
+    ],
+    [
+     775.19,
+     -197.85
+    ],
+    [
+     1024.0,
+     -109.99
+    ]
+   ]
+  },
+  {
+   "id": "way/103998434",
+   "kind": "beach",
+   "outline": [
+    [
+     1024.0,
+     -766.65
+    ],
+    [
+     891.33,
+     -789.15
+    ],
+    [
+     423.3,
+     -893.56
+    ],
+    [
+     56.77,
+     -987.48
+    ],
+    [
+     -141.84,
+     -1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/104081027",
+   "kind": "farmland",
+   "outline": [
+    [
+     -398.17,
+     1024.0
+    ],
+    [
+     -412.25,
+     1016.71
+    ],
+    [
+     -514.97,
+     949.3
+    ],
+    [
+     -558.01,
+     1024.0
+    ]
+   ]
+  },
+  {
+   "id": "way/104081027",
+   "kind": "farmland",
+   "outline": [
+    [
+     -916.78,
+     1024.0
+    ],
+    [
+     -907.11,
+     979.16
+    ],
+    [
+     -950.88,
+     968.92
+    ],
+    [
+     -1024.0,
+     954.22
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

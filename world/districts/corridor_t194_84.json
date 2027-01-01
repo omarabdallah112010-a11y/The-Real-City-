@@ -1,0 +1,144 @@
+{
+ "id": "corridor_t194_84",
+ "builder": "osm",
+ "name": "Corridor block 194,84",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.808929,
+  "lat": 25.2454115
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 194,84",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   388,
+   168
+  ],
+  [
+   389,
+   168
+  ],
+  [
+   388,
+   169
+  ],
+  [
+   389,
+   169
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/121336576",
+   "kind": "reef",
+   "outline": [
+    [
+     -1024.0,
+     892.92
+    ],
+    [
+     -945.94,
+     889.88
+    ],
+    [
+     -890.5,
+     858.01
+    ],
+    [
+     -878.78,
+     814.26
+    ],
+    [
+     -892.62,
+     770.03
+    ],
+    [
+     -920.34,
+     704.14
+    ],
+    [
+     -954.45,
+     583.14
+    ],
+    [
+     -969.06,
+     416.35
+    ],
+    [
+     -992.51,
+     249.98
+    ],
+    [
+     -1024.0,
+     193.73
+    ]
+   ]
+  },
+  {
+   "id": "way/121336576",
+   "kind": "reef",
+   "outline": [
+    [
+     -1024.0,
+     -132.21
+    ],
+    [
+     -997.63,
+     -222.19
+    ],
+    [
+     -1017.89,
+     -436.63
+    ],
+    [
+     -1018.41,
+     -558.16
+    ],
+    [
+     -1024.0,
+     -590.39
+    ]
+   ]
+  },
+  {
+   "id": "way/166817557",
+   "kind": "reef",
+   "outline": [
+    [
+     -945.94,
+     889.88
+    ],
+    [
+     -904.36,
+     916.88
+    ],
+    [
+     -844.67,
+     996.83
+    ],
+    [
+     -832.43,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

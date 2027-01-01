@@ -1,0 +1,86 @@
+{
+ "id": "corridor_t9_-19",
+ "builder": "osm",
+ "name": "Corridor block 9,-19",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 30.99580887,
+  "lat": 27.14035369
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 9,-19",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   18,
+   -38
+  ],
+  [
+   19,
+   -38
+  ],
+  [
+   18,
+   -37
+  ],
+  [
+   19,
+   -37
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1374450054",
+   "kind": "quarry",
+   "outline": [
+    [
+     600.31,
+     -779.75
+    ],
+    [
+     606.71,
+     380.83
+    ],
+    [
+     1024.0,
+     396.9
+    ]
+   ]
+  },
+  {
+   "id": "way/1410378624",
+   "kind": "cemetery",
+   "outline": [
+    [
+     -302.28,
+     1024.0
+    ],
+    [
+     -594.27,
+     958.68
+    ],
+    [
+     -610.51,
+     1024.0
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

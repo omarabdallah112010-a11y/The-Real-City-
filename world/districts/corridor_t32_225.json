@@ -1,0 +1,214 @@
+{
+ "id": "corridor_t32_225",
+ "builder": "osm",
+ "name": "Corridor block 32,225",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 31.46987245,
+  "lat": 22.65136442
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 32,225",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   64,
+   450
+  ],
+  [
+   65,
+   450
+  ],
+  [
+   64,
+   451
+  ],
+  [
+   65,
+   451
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/1293528861",
+   "kind": "farmland",
+   "outline": [
+    [
+     834.49,
+     -689.49
+    ],
+    [
+     866.71,
+     -718.97
+    ],
+    [
+     888.44,
+     -757.37
+    ],
+    [
+     897.48,
+     -800.87
+    ],
+    [
+     892.96,
+     -845.11
+    ],
+    [
+     875.31,
+     -885.69
+    ],
+    [
+     846.29,
+     -918.54
+    ],
+    [
+     808.8,
+     -940.4
+    ],
+    [
+     766.6,
+     -949.07
+    ],
+    [
+     720.19,
+     -942.55
+    ],
+    [
+     678.67,
+     -920.15
+    ],
+    [
+     646.94,
+     -884.54
+    ],
+    [
+     628.75,
+     -839.93
+    ],
+    [
+     626.26,
+     -791.57
+    ],
+    [
+     639.76,
+     -745.2
+    ],
+    [
+     667.65,
+     -706.31
+    ],
+    [
+     706.64,
+     -679.48
+    ],
+    [
+     752.11,
+     -667.89
+    ],
+    [
+     794.97,
+     -671.88
+    ]
+   ]
+  },
+  {
+   "id": "way/1294865778",
+   "kind": "farmland",
+   "outline": [
+    [
+     79.98,
+     263.75
+    ],
+    [
+     102.94,
+     131.31
+    ],
+    [
+     83.77,
+     -1.78
+    ],
+    [
+     24.46,
+     -121.55
+    ],
+    [
+     -68.77,
+     -215.43
+    ],
+    [
+     -186.13,
+     -273.59
+    ],
+    [
+     -315.3,
+     -289.93
+    ],
+    [
+     -447.03,
+     -261.0
+    ],
+    [
+     -562.1,
+     -188.71
+    ],
+    [
+     -647.62,
+     -81.16
+    ],
+    [
+     -693.97,
+     49.55
+    ],
+    [
+     -695.95,
+     188.77
+    ],
+    [
+     -653.34,
+     320.84
+    ],
+    [
+     -570.93,
+     430.94
+    ],
+    [
+     -457.96,
+     506.71
+    ],
+    [
+     -327.13,
+     539.63
+    ],
+    [
+     -197.54,
+     527.24
+    ],
+    [
+     -78.57,
+     472.69
+    ],
+    [
+     17.28,
+     381.67
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

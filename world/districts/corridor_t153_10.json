@@ -1,0 +1,76 @@
+{
+ "id": "corridor_t153_10",
+ "builder": "osm",
+ "name": "Corridor block 153,10",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 33.96385913,
+  "lat": 26.60682628
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 153,10",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   306,
+   20
+  ],
+  [
+   307,
+   20
+  ],
+  [
+   306,
+   21
+  ],
+  [
+   307,
+   21
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [],
+ "canals": [
+  {
+   "id": "way/242598072",
+   "kind": "wadi",
+   "centreline": [
+    [
+     -1024.0,
+     518.37
+    ],
+    [
+     -900.58,
+     414.41
+    ],
+    [
+     -363.51,
+     -416.85
+    ],
+    [
+     941.53,
+     -713.23
+    ],
+    [
+     1024.0,
+     -841.71
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}

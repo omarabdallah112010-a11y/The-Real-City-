@@ -1,0 +1,68 @@
+{
+ "id": "corridor_t-48_47",
+ "builder": "osm",
+ "name": "Corridor block -48,47",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 29.82095564,
+  "lat": 25.92611889
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block -48,47",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   -96,
+   94
+  ],
+  [
+   -95,
+   94
+  ],
+  [
+   -96,
+   95
+  ],
+  [
+   -95,
+   95
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/144796511",
+   "kind": "sand",
+   "outline": [
+    [
+     -1024.0,
+     775.49
+    ],
+    [
+     983.44,
+     849.04
+    ],
+    [
+     1024.0,
+     849.76
+    ]
+   ]
+  }
+ ],
+ "canals": [],
+ "priority": -1
+}

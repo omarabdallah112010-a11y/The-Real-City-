@@ -1,0 +1,137 @@
+{
+ "id": "corridor_t174_51",
+ "builder": "osm",
+ "name": "Corridor block 174,51",
+ "inspiration": "Real street layout and building footprints from OpenStreetMap, converted without tracing or copying any map imagery.",
+ "size_m": 2048.0,
+ "anchor_lonlat": {
+  "lon": 34.39669979,
+  "lat": 25.8525289
+ },
+ "source": {
+  "dataset": "OpenStreetMap extract, Corridor block 174,51",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "PBF split, corridor",
+  "extract_timestamp": "2026-12-31T17:22:01Z",
+  "licence": "ODbL 1.0 — © OpenStreetMap contributors, available under the Open Database License",
+  "attribution": "© OpenStreetMap contributors, available under the Open Database License (ODbL).",
+  "bounding_box_wgs84": {},
+  "converted_by": "world/osm/build_district.py"
+ },
+ "extent_m": {
+  "x": 2048.0,
+  "z": 2048.0
+ },
+ "tiles": [
+  [
+   348,
+   102
+  ],
+  [
+   349,
+   102
+  ],
+  [
+   348,
+   103
+  ],
+  [
+   349,
+   103
+  ]
+ ],
+ "road_class_counts": {},
+ "roads": [],
+ "buildings": [],
+ "ground": [
+  {
+   "id": "way/131711432",
+   "kind": "sand",
+   "outline": [
+    [
+     1024.0,
+     -923.66
+    ],
+    [
+     329.74,
+     -488.53
+    ],
+    [
+     -483.0,
+     -272.71
+    ],
+    [
+     -1003.23,
+     -418.88
+    ],
+    [
+     -1024.0,
+     -425.29
+    ]
+   ]
+  },
+  {
+   "id": "way/131711432",
+   "kind": "sand",
+   "outline": [
+    [
+     -1024.0,
+     -271.01
+    ],
+    [
+     -517.12,
+     -92.15
+    ],
+    [
+     -13.95,
+     -49.16
+    ],
+    [
+     403.95,
+     -186.73
+    ],
+    [
+     830.36,
+     -461.88
+    ],
+    [
+     1024.0,
+     -597.44
+    ]
+   ]
+  }
+ ],
+ "canals": [
+  {
+   "id": "way/242349127",
+   "kind": "river",
+   "centreline": [
+    [
+     -1024.0,
+     -288.34
+    ],
+    [
+     -533.73,
+     -237.74
+    ],
+    [
+     -137.3,
+     -214.31
+    ],
+    [
+     272.19,
+     -308.67
+    ],
+    [
+     928.74,
+     -719.46
+    ],
+    [
+     1024.0,
+     -786.92
+    ]
+   ]
+  }
+ ],
+ "priority": -1
+}
