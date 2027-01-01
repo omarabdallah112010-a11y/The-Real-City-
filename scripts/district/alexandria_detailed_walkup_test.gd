@@ -5,7 +5,6 @@ const Walkup := preload("res://scripts/district/alexandria_detailed_walkup.gd")
 func _ready() -> void:
 	var building := Walkup.new()
 	add_child(building)
-	building.build()
 	var mesh_nodes := 0
 	var material_names: Array[String] = []
 	for child in building.get_children():
