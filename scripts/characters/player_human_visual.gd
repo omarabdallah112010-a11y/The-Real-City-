@@ -1,0 +1,121 @@
+extends Node3D
+class_name PlayerHumanVisual
+
+## Lightweight original human silhouette built from reusable primitives.
+## Designed as an interim rigged visual while authored character assets are prepared.
+
+@export var skin_color := Color("#b98261")
+@export var shirt_color := Color("#176f86")
+@export var trousers_color := Color("#303b50")
+@export var shoe_color := Color("#252b32")
+
+var _left_arm: Node3D
+var _right_arm: Node3D
+var _left_leg: Node3D
+var _right_leg: Node3D
+var _phase := 0.0
+var _body: CharacterBody3D
+
+func _ready() -> void:
+	_body = get_parent() as CharacterBody3D
+	_build_model()
+
+func _process(delta: float) -> void:
+	if _body == null:
+		return
+	var horizontal_speed := Vector2(_body.velocity.x, _body.velocity.z).length()
+	var moving := _body.is_on_floor() and horizontal_speed > 0.35
+	if moving:
+		_phase += delta * clampf(horizontal_speed * 2.2, 2.0, 12.0)
+	var swing := sin(_phase) * (0.62 if moving else 0.035)
+	_left_arm.rotation.x = swing
+	_right_arm.rotation.x = -swing
+	_left_leg.rotation.x = -swing * 0.82
+	_right_leg.rotation.x = swing * 0.82
+
+func _build_model() -> void:
+	var skin := _material(skin_color, 0.78)
+	var shirt := _material(shirt_color, 0.72)
+	var trousers := _material(trousers_color, 0.82)
+	var shoes := _material(shoe_color, 0.88)
+	var hair := _material(Color("#24201e"), 0.9)
+	var eye := _material(Color("#211b19"), 0.45)
+
+	_add_capsule(self, "Torso", 0.205, 0.62, Vector3(0, 1.16, 0), shirt)
+	_add_capsule(self, "Neck", 0.075, 0.13, Vector3(0, 1.54, 0), skin)
+	_add_sphere(self, "Head", 0.145, Vector3(0, 1.69, 0), skin)
+	_add_sphere(self, "Hair", 0.148, Vector3(0, 1.765, -0.012), hair, Vector3(1, 0.48, 1))
+	_add_sphere(self, "EyeLeft", 0.018, Vector3(-0.052, 1.70, 0.129), eye)
+	_add_sphere(self, "EyeRight", 0.018, Vector3(0.052, 1.70, 0.129), eye)
+	_add_capsule(self, "Nose", 0.018, 0.055, Vector3(0, 1.665, 0.145), skin)
+
+	_left_arm = _limb_pivot("LeftArm", Vector3(-0.255, 1.39, 0))
+	_right_arm = _limb_pivot("RightArm", Vector3(0.255, 1.39, 0))
+	add_child(_left_arm)
+	add_child(_right_arm)
+	for pair in [[_left_arm, -1.0], [_right_arm, 1.0]]:
+		var pivot: Node3D = pair[0]
+		var side: float = pair[1]
+		_add_capsule(pivot, "UpperArm", 0.085, 0.43, Vector3(0, -0.22, 0), shirt)
+		_add_capsule(pivot, "Forearm", 0.072, 0.39, Vector3(0, -0.62, 0), skin)
+		_add_sphere(pivot, "Hand", 0.075, Vector3(0, -0.84, 0.015), skin)
+
+	_left_leg = _limb_pivot("LeftLeg", Vector3(-0.115, 0.86, 0))
+	_right_leg = _limb_pivot("RightLeg", Vector3(0.115, 0.86, 0))
+	add_child(_left_leg)
+	add_child(_right_leg)
+	for pivot in [_left_leg, _right_leg]:
+		_add_capsule(pivot, "Thigh", 0.115, 0.43, Vector3(0, -0.22, 0), trousers)
+		_add_capsule(pivot, "Shin", 0.085, 0.42, Vector3(0, -0.64, 0), trousers)
+		_add_box(pivot, "Shoe", Vector3(0.17, 0.105, 0.29), Vector3(0, -0.91, 0.055), shoes)
+
+func _limb_pivot(part_name: String, part_position: Vector3) -> Node3D:
+	var pivot := Node3D.new()
+	pivot.name = part_name
+	pivot.position = part_position
+	return pivot
+
+func _material(color: Color, roughness: float) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = roughness
+	return material
+
+func _add_capsule(parent: Node3D, part_name: String, radius: float, height: float,
+		part_position: Vector3, material: Material) -> MeshInstance3D:
+	var mesh := CapsuleMesh.new()
+	mesh.radius = radius
+	mesh.height = height
+	var node := MeshInstance3D.new()
+	node.name = part_name
+	node.mesh = mesh
+	node.material_override = material
+	node.position = part_position
+	parent.add_child(node)
+	return node
+
+func _add_sphere(parent: Node3D, part_name: String, radius: float,
+		part_position: Vector3, material: Material, scale := Vector3.ONE) -> MeshInstance3D:
+	var mesh := SphereMesh.new()
+	mesh.radius = radius
+	mesh.height = radius * 2.0
+	var node := MeshInstance3D.new()
+	node.name = part_name
+	node.mesh = mesh
+	node.material_override = material
+	node.position = part_position
+	node.scale = scale
+	parent.add_child(node)
+	return node
+
+func _add_box(parent: Node3D, part_name: String, size: Vector3,
+		part_position: Vector3, material: Material) -> MeshInstance3D:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var node := MeshInstance3D.new()
+	node.name = part_name
+	node.mesh = mesh
+	node.material_override = material
+	node.position = part_position
+	parent.add_child(node)
+	return node

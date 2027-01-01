@@ -9,6 +9,7 @@ const SURFACE_OFFSET := 0.78
 const CameraOrbitScript := preload("res://scripts/camera_orbit.gd")
 const MobileControlsScript := preload("res://scripts/mobile_controls.gd")
 const SmartphoneScript := preload("res://scripts/phone/smartphone_ui.gd")
+const HumanVisualScript := preload("res://scripts/characters/player_human_visual.gd")
 const FOOT_OFFSET := 0.12
 
 var _camera_orbit: Node3D
@@ -91,17 +92,10 @@ func _bind_key(action: String, keycode: int) -> void:
 	InputMap.action_add_event(action, event)
 
 func _build_player_visuals() -> void:
-	var capsule := CapsuleMesh.new()
-	capsule.radius = 0.42
-	capsule.height = 1.8
-	var visual := MeshInstance3D.new()
+	var visual := Node3D.new()
 	visual.name = "PlayerVisual"
-	visual.mesh = capsule
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("#16b8c8")
-	material.roughness = 0.55
-	visual.material_override = material
-	visual.position.y = 0.9 + FOOT_OFFSET
+	visual.set_script(HumanVisualScript)
+	visual.position.y = FOOT_OFFSET
 	add_child(visual)
 	var collider := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
