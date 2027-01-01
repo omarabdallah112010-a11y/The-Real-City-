@@ -897,10 +897,23 @@ func _build_buildings(buildings: Array, start: int = 0) -> int:
 				if polygon[0].y > 30.0:
 					_stats["built_north"] = int(_stats.get("built_north", 0)) + 1
 	if OS.has_environment("OSM_BUILD_STATS"):
-		print("[stats] seen=%d built=%d built_north=%d section_skipped=%d section_skipped_north=%d short=%d tri=%d section_offset=%s size=%.0f" % [
+		# Written to a file and flushed per line, not printed: Godot block-buffers
+		# stdout when it is redirected, so the last lines of a run are the ones that
+		# go missing and the one line that matters is usually the last.
+		var stats_line := "[stats] seen=%d built=%d built_north=%d section_skipped=%d section_skipped_north=%d short=%d tri=%d section_offset=%s size=%.0f" % [
 			buildings.size(), int(_stats.get("built", 0)), int(_stats.get("built_north", 0)),
 			int(_stats.get("section", 0)), int(_stats.get("section_north", 0)),
-			int(_stats.get("short", 0)), int(_stats.get("tri", 0)), str(section_offset), section_size])
+			int(_stats.get("short", 0)), int(_stats.get("tri", 0)), str(section_offset), section_size]
+		print(stats_line)
+		var f := FileAccess.open("/downloads/osm_stats.log", FileAccess.READ_WRITE)
+		if f == null:
+			f = FileAccess.open("/downloads/osm_stats.log", FileAccess.WRITE)
+		else:
+			f.seek_end()
+		if f != null:
+			f.store_line(stats_line)
+			f.flush()
+			f.close()
 	return buildings.size()
 
 
