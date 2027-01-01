@@ -608,23 +608,36 @@ zero was meaningless.
 
 A check that can report zero without saying what it looked at is not a check.
 Print the total beside the count, print the camera's own position, and make a
-zero total print `BROKEN` rather than a number. Unresolved as of this writing:
-why the walk finds no mesh nodes at all. Do not build a cull on top of it until
-it can name a box.
+zero total print `BROKEN` rather than a number.
+
+**Solved.** The walk found no meshes because it threw on the first one it met:
+`MeshInstance3D.get_surface_material()` does not exist in Godot 4, and the call
+aborted `_walk` at the Sea before it reached a single chunk. Godot logged one
+`SCRIPT ERROR` line and the walk returned an empty list, which read as "no meshes
+near the camera" for three variants and two runs. The material now comes from
+`material_override` and falls back to `mesh.surface_get_material(0)`. The
+inspector also prints the root path, its child count and `current_scene` before
+any count, and counts the procedural building proxies it drew with the distance
+to the nearest one.
 
 ### Where the proxy question stands
 
-A Delta frame at 31.06E 30.89N shows untextured white boxes about 260 m from the
-camera. Every district within 1.2 km of that point has zero buildings in its own
-JSON (`corridor_t12_-223` 0 buildings / 205 road ways, `t13_-223` 0/67,
-`t12_-222` 0/63, `t13_-224` 0/102), which is a fact about the files and does not
-depend on the inspector. What draws the boxes is therefore still unknown, and
-the theory that they are a per-chunk proxy is unproven rather than disproven.
-The intended cull, when the box can be named: a proxy is never drawn inside a
-near radius whatever is loaded or loading, and the loaded-district rule only
-extends that to further distances - the near radius owns the case of a district
-that is still building, because a rule that does not consult load state cannot
-fall through to whichever check happens to run first.
+A Delta frame at 31.06E 30.89N showed untextured white boxes about 260 m from the
+camera, in a place where every district within 1.2 km has zero buildings in its
+own JSON. With the inspector fixed, the same camera now reports 63 mesh nodes in
+the tree, 15 within 1200 m, and **4 procedural building proxies drawn with the
+nearest at 1775 m** - the nearest mesh of any kind is the district Ground of
+chunk (25,-445) at 307 m. The frame at that camera is flat textured ground with no
+boxes in it, and the 4 proxies it does draw are all beyond the near radius, which
+is where a placeholder box is allowed to be.
+
+The rule, implemented in `world_chunk.set_proxy_visible`: a procedural building
+box is never drawn inside `PROXY_NEAR_RADIUS_M` (400 m) whatever is loaded, and
+never drawn at all for a tile whose district section is streamed. The near radius
+owns the still-building case because it does not consult load state, so it cannot
+fall through to whichever check happens to run first. `scenes/chunk_probe.tscn`
+proves it both ways on a real chunk: hidden at 200 m, shown at 800 m, hidden when
+the district is streamed, with 9 buildings in the tile.
 
 Next step for the inspector, so nobody re-derives it: the first line to print is
 not a count. Print the path of the root the walk started from, that root's child

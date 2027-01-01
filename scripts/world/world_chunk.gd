@@ -26,6 +26,11 @@ const TileNoiseLib := preload("res://scripts/world/tile_noise.gd")
 const TILE_SIZE := 1024.0
 const DETAIL_CELLS := 24
 const ROAD_HALF_WIDTH := 14.0
+## How close a procedural building box may be drawn. Inside this it is never drawn,
+## whatever is loaded: at that range a box with no windows is visibly wrong, and a
+## rule that does not consult load state cannot fall through to whichever check
+## happens to run first when a district section is still building.
+const PROXY_NEAR_RADIUS_M := 400.0
 ## Terrain sits above the far-land plate and well above the sea plane, which
 ## keeps the three ground layers from z-fighting at long range.
 const GROUND_OFFSET := 0.0
@@ -155,6 +160,24 @@ func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level:
 			_build_standin(amplitude)
 			build_part = "standin"
 	build_usec = Time.get_ticks_usec() - started
+
+
+## Whether this chunk's procedural buildings are a placeholder that should not be
+## drawn: they are, for any tile whose district section is streamed (the district
+## draws its own geometry) and for any tile inside PROXY_NEAR_RADIUS_M. Measured
+## from the player, which is where the camera is.
+func set_proxy_visible(distance_m: float, district_streamed: bool) -> void:
+	var hide := district_streamed or distance_m <= PROXY_NEAR_RADIUS_M
+	if _building_near != null:
+		_building_near.visible = (not hide) and building_lod == 0
+	if _building_far != null:
+		_building_far.visible = (not hide) and building_lod == 1
+
+
+## True when the procedural buildings are currently drawn.
+func proxy_visible() -> bool:
+	return (_building_near != null and _building_near.visible) \
+		or (_building_far != null and _building_far.visible)
 
 
 ## Distance-based building LOD. 0 = full box mesh, 1 = flat slab.

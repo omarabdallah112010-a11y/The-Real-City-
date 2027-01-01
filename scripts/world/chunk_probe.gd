@@ -34,5 +34,20 @@ func _ready() -> void:
 	if log != null:
 		log.store_line(line)
 		log.flush()
+	# The proxy rule, proved both ways on the chunk just built: a procedural box is
+	# hidden inside the near radius whatever is loaded, shown further out, and
+	# hidden outright once the tile's district is streamed.
+	chunk.set_proxy_visible(200.0, false)
+	var near_hidden: bool = not chunk.proxy_visible()
+	chunk.set_proxy_visible(800.0, false)
+	var far_shown: bool = chunk.proxy_visible()
+	chunk.set_proxy_visible(800.0, true)
+	var streamed_hidden: bool = not chunk.proxy_visible()
+	var proxy_line := "[proxy] near 200 m hidden=%s | far 800 m shown=%s | district streamed hidden=%s | buildings %d" % [
+		str(near_hidden), str(far_shown), str(streamed_hidden), chunk.building_count]
+	print(proxy_line)
+	if log != null:
+		log.store_line(proxy_line)
+		log.flush()
 	chunk.free()
 	get_tree().quit(0)

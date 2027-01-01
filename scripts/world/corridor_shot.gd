@@ -31,6 +31,35 @@ func _inspect(world, near: Vector3) -> void:
 	# A check that can report zero without saying what it looked at is not a
 	# check, it is a coincidence.
 	var total := found.size()
+	# What the walk actually looked at, printed before any count. A zero total has
+	# to read as the walk being broken, not as a finding, and that is only possible
+	# if the tree it walked is on the record beside the number.
+	var scene_path := "null"
+	if get_tree().current_scene != null:
+		scene_path = str(get_tree().current_scene.get_path())
+	print("[inspect] root %s, %d children, current_scene %s" % [
+		str(get_tree().root.get_path()), get_tree().root.get_child_count(), scene_path])
+	if log != null:
+		log.store_line("[inspect] root %s, %d children, current_scene %s" % [
+			str(get_tree().root.get_path()), get_tree().root.get_child_count(), scene_path])
+		log.flush()
+	# The number the proxy question is answered with: how many procedural building
+	# boxes are actually drawn, and how far the nearest one is. A count with no
+	# distance cannot say whether a cull is needed; a distance with no count cannot
+	# say whether the walk found the boxes at all.
+	var proxies := 0
+	var nearest_proxy := 1e9
+	for item in found:
+		var path := String(item["path"])
+		if path.contains("/Chunk_") and path.contains("Buildings"):
+			proxies += 1
+			nearest_proxy = minf(nearest_proxy, float(item["dist"]))
+	print("[inspect] %d procedural building proxies drawn, nearest %s" % [
+		proxies, "none" if proxies == 0 else "%.0f m" % nearest_proxy])
+	if log != null:
+		log.store_line("[inspect] %d procedural building proxies drawn, nearest %s" % [
+			proxies, "none" if proxies == 0 else "%.0f m" % nearest_proxy])
+		log.flush()
 	print("[inspect] camera point %s, %d mesh nodes in the tree, %d within 1200 m" % [
 		str(near), total, _near_count(found, 1200.0)])
 	if log != null:
@@ -83,9 +112,14 @@ func _walk(node: Node, near: Vector3, found: Array) -> void:
 				# hundred metres from the camera. Measure the transformed bounds.
 				var bounds: AABB = instance.global_transform * instance.mesh.get_aabb()
 				var dist := 0.0 if bounds.has_point(near) else bounds.get_center().distance_to(near)
-				var material: Material = instance.get_surface_material(0)
-				if material == null:
-					material = instance.material_override
+				# get_surface_material() does not exist on MeshInstance3D in Godot 4:
+				# the call threw on the first mesh in the tree, which aborted the whole
+				# walk and reported "0 meshes" for a frame full of geometry. It took
+				# three inspector variants and a control run to find, and the fix is to
+				# ask the mesh, then fall back to the override.
+				var material: Material = instance.material_override
+				if material == null and instance.mesh.get_surface_count() > 0:
+					material = instance.mesh.surface_get_material(0)
 				var texture := "none"
 				var material_name := "null"
 				if material is StandardMaterial3D:
@@ -93,7 +127,7 @@ func _walk(node: Node, near: Vector3, found: Array) -> void:
 					texture = "yes" if standard.albedo_texture != null else "NO"
 					material_name = "#%s" % standard.albedo_color.to_html(false)
 				found.append({"dist": dist, "path": str(instance.get_path()), "size": instance.mesh.get_aabb().size,
-					"texture": texture, "material": material_name})
+					"texture": texture, "material": material_name, "at": instance.global_position})
 		_walk(child, near, found)
 
 

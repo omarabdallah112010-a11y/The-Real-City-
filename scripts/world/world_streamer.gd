@@ -276,6 +276,9 @@ func _update_building_lods() -> void:
 		# District sections draw their own geometry; there is no near/far pair to
 		# switch between, so they are left alone here for the same reason.
 		if String(chunk.district_id) != "":
+			# A district draws its own geometry, so any procedural box on this tile
+			# is a placeholder and is hidden outright.
+			chunk.set_proxy_visible(0.0, true)
 			counts[chunk.lod] += 1
 			continue
 		var distance := player.global_position.distance_to(tile_center(coords))
@@ -286,6 +289,7 @@ func _update_building_lods() -> void:
 			else:
 				target = 0 if distance < building_lod_distance_m * 0.85 else 1
 		chunk.set_building_lod(target)
+		chunk.set_proxy_visible(distance, false)
 		counts[chunk.lod] += 1
 	last_lod_counts = counts
 
