@@ -22,7 +22,7 @@ func _ready() -> void:
 	_build()
 
 func _build() -> void:
-	_add_box("RearWall", Vector3(0, 6.6, DEPTH * 0.5), Vector3(WIDTH, 13.2, 0.28), WALL)
+	_add_wall_panel("RearWall", Vector3(0, 6.6, DEPTH * 0.5), Vector3(WIDTH, 13.2, 0.28))
 	_add_box("InnerWall", Vector3(-WIDTH * 0.5, 6.6, 0), Vector3(0.28, 13.2, DEPTH), WALL)
 	_build_front()
 	_build_side()
