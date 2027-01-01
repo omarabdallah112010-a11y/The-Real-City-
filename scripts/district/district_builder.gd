@@ -14,6 +14,7 @@ const TILE_SIZE := 1024.0
 ## The shared street content: the same CC0 PBR sets and prop catalogue the demo
 ## street uses, so the streamed district and the demo cannot drift apart.
 const Content := preload("res://scripts/district/street_content.gd")
+const CornicheWater := preload("res://scripts/district/corniche_water_surface.gd")
 ## Today's values are the fallback: a district JSON that says nothing about its
 ## street section builds exactly as it did before, and a district that does say
 ## something gets that section instead. Same for the typology below.
@@ -307,20 +308,20 @@ func _noise_texture(base: Color, strength: float, size: int = 256, seed_value: i
 # ---------------------------------------------------------------- terrain
 
 func _build_sea() -> void:
-	var sea := PlaneMesh.new()
-	sea.size = Vector2(9000.0, 9000.0)
-	var node := MeshInstance3D.new()
+	# The main Mediterranean surface uses the shared animated Corniche water
+	# component. Keep the existing offshore extent and tile-centred placement.
+	var node := CornicheWater.new()
 	node.name = "Sea"
-	node.mesh = sea
-	node.position = Vector3(0.0, base_y - 2.2, -455.0 - 4300.0)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("#2b7f96")
-	material.albedo_texture = _noise_texture(Color("#9fd2de"), 1.6, 256, 31)
-	material.roughness = 0.12
-	material.metallic = 0.55
-	material.uv1_scale = Vector3(120.0, 120.0, 1.0)
-	node.material_override = material
+	node.water_size = Vector2(9000.0, 9000.0)
+	node.subdivisions = 128
+	node.wave_amplitude = 0.16
+	node.wave_frequency = 0.028
+	node.wave_speed = 0.8
+	node.ripple_strength = 0.018
+	node.position = Vector3(0.0, base_y - 2.2, sea_edge - 4300.0)
 	add_child(node)
+	# 128 x 128 plane cells, two triangles per cell.
+	triangle_count += 128 * 128 * 2
 
 	# Shallows: a lighter band hugging the quay so the water has depth near land.
 	var shallow := PlaneMesh.new()
