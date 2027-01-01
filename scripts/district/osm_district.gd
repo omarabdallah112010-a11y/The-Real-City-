@@ -658,13 +658,10 @@ func _clip_polygon_to_section(ring: PackedVector2Array) -> PackedVector2Array:
 ## treatment as a field because at this height the difference is the colour.
 func _build_land(areas: Array, start: int = 0) -> int:
 	var tool := _tool("land")
-	var cursor := start - 1
-	for area in areas:
-		cursor += 1
-		if cursor < start:
-			continue
-		if _out_of_budget():
-			return cursor
+	for idx in range(start, areas.size()):
+		if idx > start and _out_of_budget():
+			return idx
+		var area = areas[idx]
 		var outline: Array = area.get("outline", [])
 		if outline.size() < 3:
 			continue
@@ -707,13 +704,10 @@ func _build_land(areas: Array, start: int = 0) -> int:
 ## is drawn once on each side and meets exactly at the seam.
 func _build_canals(canals: Array, start: int = 0) -> int:
 	var tool := _tool("water")
-	var cursor := start - 1
-	for canal in canals:
-		cursor += 1
-		if cursor < start:
-			continue
-		if _out_of_budget():
-			return cursor
+	for idx in range(start, canals.size()):
+		if idx > start and _out_of_budget():
+			return idx
+		var canal = canals[idx]
 		var points: Array = canal.get("centreline", [])
 		if points.size() < 2:
 			continue
@@ -752,13 +746,10 @@ func _build_canals(canals: Array, start: int = 0) -> int:
 ## join belongs with the real road builder.
 func _build_roads(segments: Array, start: int = 0) -> int:
 	var tool := _tool("road")
-	var cursor := start - 1
-	for segment in segments:
-		cursor += 1
-		if cursor < start:
-			continue
-		if _out_of_budget():
-			return cursor
+	for idx in range(start, segments.size()):
+		if idx > start and _out_of_budget():
+			return idx
+		var segment = segments[idx]
 		var a: Vector2 = segment.get("a", Vector2.ZERO)
 		var b: Vector2 = segment.get("b", Vector2.ZERO)
 		var width := float(ROAD_WIDTH.get(String(segment.get("class", "residential")), 6.0))
@@ -797,13 +788,10 @@ func _build_roads(segments: Array, start: int = 0) -> int:
 ## as the same polygon at height.
 func _build_buildings(buildings: Array, start: int = 0) -> int:
 	var keys := ["wall_a", "wall_b", "wall_c"]
-	var cursor := start - 1
-	for building in buildings:
-		cursor += 1
-		if cursor < start:
-			continue
-		if _out_of_budget():
-			return cursor
+	for idx in range(start, buildings.size()):
+		if idx > start and _out_of_budget():
+			return idx
+		var building = buildings[idx]
 		var outline: Array = building.get("outline", [])
 		if outline.size() < 3:
 			_stats["short"] = int(_stats.get("short", 0)) + 1
@@ -828,6 +816,7 @@ func _build_buildings(buildings: Array, start: int = 0) -> int:
 				_stats["section"] = int(_stats.get("section", 0)) + 1
 				if centroid.y > 30.0:
 					_stats["section_north"] = int(_stats.get("section_north", 0)) + 1
+				_log_building("skip", String(building.get("id", "?")), idx, centroid, material_name)
 				continue
 		if Geometry2D.is_polygon_clockwise(polygon):
 			polygon.reverse()
@@ -891,6 +880,7 @@ func _build_buildings(buildings: Array, start: int = 0) -> int:
 				triangle_count += detail_vertices / 3
 		triangle_count += indices.size() / 3
 		building_count += 1
+		_log_building("built", String(building.get("id", "?")), idx, Vector2(polygon[0].x, polygon[0].y), material_name)
 		if section_enabled:
 			if _in_section(Vector2(polygon[0].x, polygon[0].y)):
 				_stats["built"] = int(_stats.get("built", 0)) + 1
@@ -967,6 +957,22 @@ func _build_collision(polygon: PackedVector2Array, height: float) -> void:
 		# A prism of an n-gon costs about four triangles a side pair, which is
 		# what the convex decomposition charges the physics server.
 		collision_triangles += 4 * ring.size()
+
+
+## Per-building trail, flushed per line, so a budgeted build can be compared with
+## the same section built in one call: which ids arrived, which came twice, and
+## which never came at all.
+static var _building_log: FileAccess = null
+
+func _log_building(what: String, id: String, cursor: int, at: Vector2, material_name: String) -> void:
+	if not OS.has_environment("OSM_BUILDING_LOG"):
+		return
+	if _building_log == null:
+		_building_log = FileAccess.open("/downloads/osm_buildings.log", FileAccess.WRITE)
+		if _building_log == null:
+			return
+	_building_log.store_line("%s %s cursor=%d at=%.1f,%.1f tool=%s" % [what, id, cursor, at.x, at.y, material_name])
+	_building_log.flush()
 
 
 func _commit() -> void:

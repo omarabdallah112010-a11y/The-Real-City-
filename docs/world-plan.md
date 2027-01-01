@@ -239,6 +239,13 @@ SPAWN_TILE=23,-445 godot --headless --path . res://scenes/spawn_probe.tscn
 # where one chunk's build time goes, part by part
 CHUNK_TILE=23,-445 godot --headless --path . res://scenes/chunk_probe.tscn
 
+# does a section built in slices match the same section built whole (exit 0 = yes)
+godot --headless --path . res://scenes/section_step_check.tscn
+
+# how many footprints one slice covers, per tile: the size of a section's first slice
+LOSS_TILES="-81_-481,30_-248,-263_-467" godot --headless --path . \
+    res://scenes/section_loss_probe.tscn
+
 # districts: index and registry, then sections, then collision
 python3 world/districts/test_index.py
 godot --headless --path . -s res://scripts/district/registry_test.gd
@@ -793,3 +800,77 @@ building and a building somewhere else look identical from eight metres up.
 whole block, so a street reads as one continuous paved plaza rather than a road with
 ground either side. What the ground between buildings should be (soil, kerb, yard,
 dirt) is the design's call, so it stays as it is until the design answers.
+
+## The streamed section that stopped at z +30
+
+Reported as a player-visible defect: tile (-81,-481), `alexandria_t-81_-481`, has
+2,952 footprints and the streamed world drew them only south of local z +30. The
+northern 482 m of the tile was empty, and moving the player did not move the cut.
+
+**Cause: the resume path replayed from the first element every time.** All four
+budgeted loops in `osm_district.gd` (`_build_land`, `_build_canals`,
+`_build_roads`, `_build_buildings`) resumed like this:
+
+```gdscript
+var cursor := start - 1
+for building in buildings:
+    cursor += 1
+    if cursor < start:
+        continue
+```
+
+`cursor` counts iterations, not array positions, and the loop always starts at the
+first element. On the first iteration `cursor` becomes `start`, so `cursor < start`
+is false immediately and the element at index 0 is processed again. Every resumed
+call therefore rebuilt the *first* slice's elements and returned a cursor one slice
+further along, until the cursor passed the end of the array and the phase declared
+itself finished. The first slice was built dozens of times; everything after it was
+never built at all.
+
+Per-building trail on the player's tile (`OSM_BUILDING_LOG=1`, one flushed line per
+building), streamed against one-step:
+
+| | one-step | streamed, before |
+| --- | --- | --- |
+| buildings built | 2,952 | 3,003, from **87 distinct ids**, 34 times each |
+| triangles | 170,459 | 233,187 |
+| vertices committed | 511,375 | 699,559 |
+| meshes | 122 | 120 |
+| wall extent, tile-local | x -512..512, z -512..512 | x -512..373, **z -512..30** |
+
+The 87 ids are the JSON's first 87 footprints, and they sit in the northern row of
+the tile: the geometry that survived is exactly the band that was still drawn, which
+is why the cut looked like a straight line. The surplus vertices were those same 87
+buildings drawn over each other, which is why the streamed chunk looked *bigger*
+than the probe while showing less.
+
+**Fix:** resume by index instead of by a replayed counter, in all four loops:
+
+```gdscript
+for idx in range(start, items.size()):
+    if idx > start and _out_of_budget():
+        return idx
+```
+
+`i > start` guarantees forward progress: one element is always processed per call,
+so an element that alone costs more than a slice cannot stall a section forever.
+The one-step path (`build()`, budget 0) is unchanged by construction.
+
+**Check that would have caught it: `scenes/section_step_check.tscn`.** It builds
+the same section twice in one process, once whole and once in 6 ms slices, and
+compares buildings, triangles, vertices, mesh count and the four edges of the wall
+extent. Proved red on the unfixed builder (10 of 17 checks failing, including
+`wall geometry reaches as far sliced as whole (x -512..373 z -512..30 vs x
+-512..512 z -512..512)`), green after (17 checks, 0 failures), on three tiles:
+2,952 buildings, 602, and 40. `scenes/chunk_step_probe.tscn` is the same idea with
+the numbers printed rather than asserted.
+
+**How much of the world:** every section that needed more than one slice lost
+everything after the first. One 6 ms slice covers 60 to 190 footprints, measured
+across the size range with `scenes/section_loss_probe.tscn`. Of the country's
+367,791 mapped buildings, 265,649 sit in the 867 sections that hold more than 60
+buildings each, so roughly 100,000 to 210,000 buildings never drew in the streamed
+path - all of them in the dense city tiles, none of them in the villages and small
+towns that fit in a single slice. The one-step probes were clean throughout, which
+is exactly why this survived: nothing in the test set built a section the way the
+streamer does.
