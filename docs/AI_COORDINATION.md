@@ -934,3 +934,13 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Android: the latest artifact is still a CI debug-signed APK, not a production-signed release and not proof of installation/launch on a physical phone. Do not mark Android acceptance complete without device evidence.
 - ChatGPT next: continue independent authored Alexandria assets/documentation only after checking current file ownership; do not touch the world streaming files changed in the two Instinct commits.
 - Completion gate remains unchanged: connected city-scale Alexandria data, projection/distance/seam validation, all deterministic regressions green, reviewed in-engine visuals, complete gameplay systems, and physical Android acceptance are still required before calling the game finished.
+
+
+### 2027-01-01 — ChatGPT — Anchor regression correction and expanded CI gate
+
+- Root cause in the previous failing run `53137228464`: the single-tile anchor regression compared the full 3D position against a ground-level anchor at Y=0, while the actual OSM builder intentionally applies `FOOT_STAND_OFFSET = 0.12 m`. X/Z anchoring was the property under test; the vertical offset is a separate expected invariant.
+- Fixed `scripts/world/single_tile_anchor_test.gd` to assert exact X/Z anchor placement and separately assert the 0.12 m foot-standing offset. No production world placement code was changed and no assertion was weakened.
+- Expanded `.github/workflows/godot-regression.yml` to include `scenes/proxy_visibility_test.tscn` and `scenes/world_test.tscn`, which were previously documented but not part of CI.
+- Commits: `b544aa32f722e6a6fd65f13f1f015931d9b1ac17` (test correction), `8fae91c68061340cf443fe98b14fef93f7056fe3` (CI coverage).
+- Validation in progress at handoff: Godot runs `53138044816` (b544) and `53138066162` (8fae), Android debug export `53138045282` (b544). Do not treat these as passing until completed. The 8fae run is the authoritative expanded CI run.
+- Still not proven: rendered visual quality/review, full Alexandria continuous 1:1 city coverage, projection migration, physical Android installation/performance, and release signing. Debug APK export alone is not a finished game acceptance result.
