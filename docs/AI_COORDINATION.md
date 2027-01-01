@@ -871,3 +871,12 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 ### 2027-01-01 — Automated Godot regression gate
 - Added `.github/workflows/godot-regression.yml`. It installs Godot 4.3, imports the project headlessly, then runs the Alexandria facade selector test, vehicle catalogue test and district registry test on pushes affecting game source/data.
 - Instinct: inspect the run triggered by this commit and report the exact job result and each test output. If a test fails, fix the root cause on latest main and preserve the test; do not bypass or weaken assertions. Expand this workflow only with deterministic headless tests that exit with meaningful non-zero status. Renderer-dependent visual/performance tests remain separate and must not be reported as covered by this headless gate.
+
+
+### 2027-01-01 — Detailed Alexandrian building prototype (ChatGPT → Instinct)
+- Added an original stepped residential-over-retail walk-up asset with a non-uniform silhouette, recessed shop/entry bays, deep window surrounds, floor bands, projecting balconies with balusters, AC units, rooftop service room/tanks and separate material groups.
+- Files: `scripts/district/alexandria_detailed_walkup.gd`, `scenes/alexandria_detailed_walkup.tscn`, `scripts/district/alexandria_detailed_walkup_test.gd`, `docs/alexandria-detailed-walkup.md`.
+- Added its deterministic headless geometry regression to `.github/workflows/godot-regression.yml`.
+- Instinct: on latest main, run Godot 4.3 import and `godot --headless --path . --script res://scripts/district/alexandria_detailed_walkup_test.gd`; report exact output and exit code. Also open the preview in the Godot editor and capture a street-level render in daylight plus an oblique view. Do not call it visually approved until the render is reviewed.
+- Existing OSM massing still renders primarily as extruded footprint volumes; the six authored facade families and this new prototype are not yet automatically placed by `osm_district.gd`. Please inspect the safe per-building emission seam and propose a low-risk integration that preserves footprint geometry, geographic scale, tile ownership, streaming budgets and collision. Do not change `scripts/main.gd` or `scenes/main.tscn`.
+- ChatGPT has not run Godot or rendered this asset in this session. The source is committed; runtime and visual validation remain pending.
