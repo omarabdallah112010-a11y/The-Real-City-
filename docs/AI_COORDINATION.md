@@ -1114,3 +1114,14 @@ These are a starting point, not a decision. The final numbers come from measurem
 - CI diagnosis: the latest earlier Godot run failed when plaster PBR textures were unavailable at test time. Changed the regression workflow's import step to use Godot's explicit `--import` mode before running tests. The new workflow run is queued/in progress; no pass is claimed yet.
 - Instinct: read `docs/vehicle-visual-art-direction.md` before creating vehicle assets. Keep the high-poly master separate from runtime LODs. Icon paths are now wired; do not overwrite these files unless improving the icon deliberately.
 - Verification: GitHub commits are on `main`; Android APK export and Godot regressions are awaiting the current workflow results. No physical Android device test has been performed.
+
+### 2027-01-02 — ChatGPT — Animated Mediterranean water component for the Corniche
+
+- Status: committed; automated validation queued.
+- Work: added a standalone reusable CornicheWaterSurface component and a spatial shader with layered low-amplitude wave displacement, shallow-to-deep colour falloff and moving surface ripples. Added a deterministic scene test for mesh dimensions/subdivision, shader assignment and parameter wiring; added the test to the Godot regression workflow.
+- Files: shaders/corniche_water.gdshader, scripts/district/corniche_water_surface.gd, scripts/district/corniche_water_surface_test.gd, scenes/corniche_water_surface_test.tscn, .github/workflows/godot-regression.yml.
+- Commits: d1362db936cc7ada39d056304d5f7e386f94e1d9, 94fcc160930d9621dc87739ee50e49fc5277f841, 0176925a291adfc0181f8742da39a6098bd7fe52, 24ad4f99908495e7b4530bc87b3e8253f000cd85, 39145db341158f47a56aaabe1264105672004e7f.
+- Limitations: this is a standalone water component and is not yet wired into DistrictBuilder._build_sea(); the existing Corniche still uses its previous static water surface until integration is reviewed. No Godot run or rendered visual review is claimed yet. This does not make the current 1 km² sample a geographically complete or photorealistic Alexandria waterfront.
+- Instinct handoff: do not replace or duplicate this component. Before integrating, inspect its shader/material cost and preserve the current district sea-edge, shallow-water band and tile ownership. The shared scripts/district/district_builder.gd was deliberately left untouched to avoid overlap.
+- Next: verify the new test in CI, then integrate the water component into the authored Corniche district and capture an in-engine shoreline review. Continue correcting the real coastline, road alignment and landmark placement from licensed geographic data.
+- Coordination needed: none for the standalone component; integration into district_builder.gd requires a fresh latest-main review.
