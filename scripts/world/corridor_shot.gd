@@ -202,7 +202,12 @@ func _ready() -> void:
 	var eye := float(OS.get_environment("SHOT_EYE")) if OS.has_environment("SHOT_EYE") else EYE_HEIGHT
 	camera.global_position = Vector3(x - 260.0, eye, z)
 	if OS.has_environment("SHOT_TOP"):
-		camera.look_at(Vector3(x - 260.0, 0.0, z + 1.0), Vector3.UP)
+		# Straight down with the camera's own axes instead of look_at, whose up
+		# vector is degenerate when the target is directly below: this way screen
+		# right is +x and screen up is -z, so a top-down frame can be laid against
+		# a plot of the same coordinates without guessing a rotation.
+		camera.global_position = Vector3(x - 260.0, eye, z)
+		camera.rotation = Vector3(-PI / 2.0, 0.0, 0.0)
 	else:
 		camera.look_at(Vector3(x - 260.0 + LOOK_AHEAD, 2.0, z), Vector3.UP)
 	for i in range(4):

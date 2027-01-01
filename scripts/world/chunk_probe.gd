@@ -90,6 +90,31 @@ func _ready() -> void:
 	if log != null:
 		log.store_line(wall_line)
 		log.flush()
+	# The union of the wall geometry, in tile-local metres. A district whose walls
+	# cover half its tile is a build that stopped, not a draw that failed, and the
+	# two are told apart by where the built geometry actually reaches.
+	var wall_box := AABB()
+	var have_wall := false
+	for item in inventory:
+		if String(item["name"]).begins_with("Osm_wall"):
+			var b: AABB = item["box"]
+			if have_wall:
+				wall_box = wall_box.merge(b)
+			else:
+				wall_box = b
+				have_wall = true
+	if have_wall:
+		var origin_x := float(coords.x) * 1024.0 + 512.0
+		var origin_z := float(coords.y) * 1024.0 + 512.0
+		var c := wall_box.get_center()
+		var wl := "[walls] union local x %.0f..%.0f  z %.0f..%.0f (centre %.0f, %.0f)" % [
+			wall_box.position.x - origin_x, wall_box.end.x - origin_x,
+			wall_box.position.z - origin_z, wall_box.end.z - origin_z,
+			c.x - origin_x, c.z - origin_z]
+		print(wl)
+		if log != null:
+			log.store_line(wl)
+			log.flush()
 	for family in groups:
 		var gline := "[family] %-22s nodes %3d verts %7d largest %6d" % [
 			family, groups[family]["n"], groups[family]["verts"], groups[family]["max"]]
@@ -126,6 +151,6 @@ func _collect(node: Node, out: Array) -> void:
 				var box := mi.mesh.get_aabb()
 				var centre := mi.global_position + box.get_center()
 				out.append({"name": String(mi.name), "surfaces": surfaces, "verts": verts,
-					"indices": indices, "aabb": box.size, "centre_y": snappedf(centre.y, 0.01),
+					"indices": indices, "aabb": box.size, "centre_y": snappedf(centre.y, 0.01), "box": box,
 					"centre": centre})
 		_collect(child, out)
