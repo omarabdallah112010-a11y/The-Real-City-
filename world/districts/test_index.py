@@ -255,6 +255,19 @@ def test_stored_tiles_must_match():
 # collision suites, the demo street, the shot probe and the texture audit, so it
 # has to exist - and nothing else may sit outside the manifest unaccounted for.
 AUTHORED_NOT_STREAMED = {"alexandria_corniche"}
+# Corridor blocks that the index drops because higher-priority area districts
+# cover every tile of them. They are recorded by identity in
+# world/osm/corridor_shadowed_blocks.json, not allowed by pattern: a new one
+# fails, and a recorded one that becomes indexed again fails.
+SHADOWED_RECORD = os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "osm", "corridor_shadowed_blocks.json")
+
+
+def shadowed_blocks():
+    if not os.path.exists(SHADOWED_RECORD):
+        return set()
+    with open(SHADOWED_RECORD) as handle:
+        return set(json.load(handle).get("blocks", []))
 
 
 def test_no_orphan_district_files():
@@ -284,7 +297,8 @@ def test_no_orphan_district_files():
         on_disk.add(_load(os.path.join(here, name)).get("id", name[:-5]))
 
     orphans = sorted(on_disk - listed)
-    check(orphans == sorted(AUTHORED_NOT_STREAMED),
+    allowed = set(AUTHORED_NOT_STREAMED) | shadowed_blocks()
+    check(orphans == sorted(allowed),
           "the only district files the manifest does not name are the authored, unstreamed ones (%s)"
           % (", ".join(orphans) if orphans else "none"))
     check(not (set(AUTHORED_NOT_STREAMED) - on_disk),

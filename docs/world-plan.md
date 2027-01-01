@@ -478,7 +478,17 @@ steps, and every step is a script in `world/osm` or `world/districts`.
    ```
 
    `corridor.json` is committed: it is 7,369 block coordinates, small enough to
-   read, and it is the thing the run is checked against. `build_corridor.py`
+   read, and it is the thing the run is checked against. **It is deliberately
+   pinned to the area tile set it was computed against, and should not be
+   regenerated to match a later area rebuild.** Regenerating renumbers the corridor
+   blocks, which invalidates both the corridor-area gap record and the shadowed
+   block record below, and it would only be chasing an area edge that already
+   yields correctly: areas are priority 20 and the corridor is -1, so where both
+   claim a tile the area wins by design. After the 2026-12-31 rebuild the areas
+   own 724 more tiles, and 104 corridor blocks are now entirely covered by area
+   districts; the index drops a wholly shadowed district, and those 104 are
+   recorded by identity in `world/osm/corridor_shadowed_blocks.json` so a new one
+   fails rather than hiding in a count. `build_corridor.py`
    splits the extract in batches and converts each block, and every split pass
    prints kept against written.
 
@@ -509,13 +519,32 @@ steps, and every step is a script in `world/osm` or `world/districts`.
      false-positive surface, because OSM is full of real dead ends and driveways,
      so it is not attempted here.
    * **Corridor-area endpoints with no road on the area side are recorded, not
-     fixed.** An area keeps a way only when its centroid is inside the 6 km
-     circle, while the corridor keeps any way touching its cells, so a road just
-     outside a circle arrives from the corridor and stops at the area's tile
-     edge. 1,502 of them on 2026-12-31, listed by identity in
-     `world/osm/corridor_area_gaps.json`: a new one fails the check by name, and
-     so does a recorded one that moves. Fixing the rule that produces them
-     changes area data, not the check.
+     fixed.** Before the tile-contact rebuild an area kept a way only when its
+     centroid was inside the 6 km circle while the corridor kept any way touching
+     its cells, so a road just outside a circle arrived from the corridor and
+     stopped at the area's tile edge: 1,502 of them on 2026-12-31. The rebuild
+     closed 1,495 of those and 7 remain, listed by identity in
+     `world/osm/corridor_area_gaps.json`. A new one fails the check by name, and so
+     does a recorded one that moves. The 7 that remain are real dead ends on one
+     side of the seam, not roads cut at an edge.
+
+   * **A generated way arriving at a hand-made district's edge is recorded by
+     name.** `alexandria_sidigaber` is authored and its roads come from its own
+     builder, so a generated way reaching its boundary has nothing to pair with
+     there. Four endpoints, listed in `ACCEPTED_HANDMADE_SEAMS` with that reason.
+     They close if the hand-made districts are ever regenerated with the same
+     contact rule.
+
+   * **One corner sliver is recorded by name at 0.87 m.** `fifteenth_of_may`
+     way/712268305 crosses a three-tile corner diagonally: it enters the middle
+     tile from the west at 54272.000,-336896.31 and leaves into the tile above at
+     54272.870,-336896.00, so the piece inside the middle tile is 0.87 m and was
+     clipped away. The western continuation is dropped as outside the area, and the
+     corridor's clip of the same way covers a different stretch 65 m north. It is
+     in `ACCEPTED_CORNER_SLIVERS` with the distance. **Follow-up, not done:** stop
+     the splitter emitting a corner piece shorter than the match tolerance, which
+     removes the sliver instead of excusing it. That needs an area rebuild and a
+     measurement of how many corners it affects, so it is its own change.
 
 The Godot side is `scripts/district/registry_test.gd` (the index and the
 declarations reconcile), `scripts/district/osm_collision_test.gd` (every section
