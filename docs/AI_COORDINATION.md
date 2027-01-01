@@ -1015,3 +1015,13 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Corrected the clear-weather transition so a baseline environment with fog disabled does not accidentally enable fog merely because Godot retains a non-zero fog-density setting. Fog remains enabled during a fade-out and returns to its original disabled state at completion.
 - Extended the weather regression to assert that the original fog-enabled state is restored (11 checks total).
 - Validation remains pending in the new Godot workflow run; no pass is claimed.
+
+
+### 2027-01-01 — ChatGPT — Lightweight rain precipitation layer
+- Status: committed; Godot regression pending.
+- Added a camera-following GPU rain emitter to the existing weather controller. Rain is disabled in clear/cloudy/fog states and enabled only for the rain preset; particles use a bounded box emission volume and short streak mesh for mobile-conscious presentation.
+- Extended the weather regression from 11 to 13 assertions to check emitter creation and its clear/rain state.
+- Files: `scripts/world/world_weather.gd`, `scripts/world/world_weather_test.gd`.
+- Limitations: no wet-road/puddle material, splash decals, audio, wind-driven sway or gameplay effects. Particle cost must be profiled on Android hardware; 700 particles is a provisional budget, not a measured performance result.
+- Checks: source-level review only; GitHub Godot workflow is still running at the regression step. No Godot PASS or device test is claimed.
+- Coordination: Instinct should treat the rain emitter as part of the existing WorldWeather controller and avoid duplicate precipitation controllers.
