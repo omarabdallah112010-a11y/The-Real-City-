@@ -1,0 +1,55 @@
+extends Node3D
+
+## Verifies that the authored Corniche actually uses the animated water component,
+## not merely that the component works when tested in isolation.
+
+const Builder := preload("res://scripts/district/district_builder.gd")
+const Water := preload("res://scripts/district/corniche_water_surface.gd")
+
+var checks := 0
+var failures: PackedStringArray = PackedStringArray()
+
+
+func _ready() -> void:
+	print("=== The Real City :: Corniche water integration regression ===")
+	var district := Builder.new()
+	district.name = "DistrictFixture"
+	district.base_y = 4.0
+	district.sea_edge = -455.0
+	add_child(district)
+	district._build_sea()
+	await get_tree().process_frame
+
+	var sea := district.get_node_or_null("Sea")
+	_expect(sea is Water, "DistrictBuilder creates the animated CornicheWaterSurface")
+	if sea is Water:
+		_expect(sea.name == "Sea", "water keeps the district sea node identity")
+		_expect(sea.water_size == Vector2(9000.0, 9000.0),
+			"offshore water retains the 9 km extent")
+		_expect(sea.subdivisions == 128, "water retains the 128 subdivision setting")
+		_expect(sea.position.is_equal_approx(Vector3(0.0, 1.8, -4755.0)),
+			"water remains aligned to the configured sea edge and ground height")
+		_expect(sea.mesh is PlaneMesh, "integrated water builds its plane mesh")
+		_expect(sea.material_override is ShaderMaterial, "integrated water receives its shader material")
+	else:
+		_expect(false, "integrated water node is missing; remaining water checks skipped")
+
+	var shallows := district.get_node_or_null("Shallows") as MeshInstance3D
+	_expect(shallows != null and shallows.mesh is PlaneMesh,
+		"the shallow-water transition remains beside the quay")
+	_expect(district.triangle_count == 32772,
+		"district triangle accounting includes the water plane and shallow band (%d)" % district.triangle_count)
+
+	print("[corniche-integration] %d checks, %d failures" % [checks, failures.size()])
+	for failure in failures:
+		print("[corniche-integration] FAIL %s" % failure)
+	print("[corniche-integration] %s" % ("PASS" if failures.is_empty() else "FAIL"))
+	get_tree().quit(0 if failures.is_empty() else 1)
+
+
+func _expect(condition: bool, label: String) -> void:
+	checks += 1
+	if condition:
+		print("[corniche-integration] PASS %s" % label)
+	else:
+		failures.append(label)

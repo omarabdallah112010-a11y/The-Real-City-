@@ -71,6 +71,7 @@ jobs:
           "$GODOT_BIN" --headless --path . res://scenes/world_weather_test.tscn
           "$GODOT_BIN" --headless --path . res://scenes/player_human_visual_test.tscn
           "$GODOT_BIN" --headless --path . res://scenes/corniche_water_surface_test.tscn
+          "$GODOT_BIN" --headless --path . res://scenes/corniche_water_integration_test.tscn
           # Full-area district registry accounting is intentionally last: it can
           # take substantially longer than the focused visual/gameplay regressions.
           "$GODOT_BIN" --headless --path . --script res://scripts/district/registry_test.gd

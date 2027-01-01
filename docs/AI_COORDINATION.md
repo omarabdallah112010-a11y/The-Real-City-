@@ -1134,3 +1134,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Commits: bfb89147adf6daf13b1c0938fed23c02e071b98d (water integration), 782787e6707942f1c129346e56a89c4c6d081375 (shader workflow trigger), 3676235eedc6d73f98c43ffd8dc4559dc94303ed (kiosk test scene), e4f6887ccacaaccdd78fc3bc0efb1bd41acd0c5d (run Node3D tests as scenes).
 - Validation: earlier Godot run 53214004656 imported successfully and passed earlier focused tests, including world weather root and road surface, then failed at the invalid kiosk --script invocation. The corrected workflow has been pushed; its result is pending. No visual render review or physical Android test is claimed.
 - Next: inspect the corrected run, address the next actual failure without weakening tests, then review the shoreline in-engine. The water component is now connected to the district builder, but the coastline geometry and landmarks are still only the current sample district, not full real-world Alexandria.
+
+ 
+### 2027-01-02 — ChatGPT — Corniche water integration regression
+
+- Status: committed; automated validation queued on the new commit.
+- Added a focused integration regression that instantiates DistrictBuilder's sea builder and verifies the live water node type, 9 km footprint, subdivision setting, sea-edge placement, shader material, shallow-water band and triangle accounting. This closes a gap left by the component-only test, which could pass even if the district stopped using the component.
+- Files: scripts/district/corniche_water_integration_test.gd, scenes/corniche_water_integration_test.tscn, .github/workflows/godot-regression.yml.
+- Checks: not yet run locally; the commit triggers the Godot regression workflow. No rendered review or Android device test is claimed.
+- Next: inspect the latest Godot and Android workflow results, then fix any real failure before expanding the Corniche shoreline detail.
+- Coordination needed: none; this adds a separate regression fixture and workflow invocation without changing DistrictBuilder or shared gameplay files.
