@@ -26,6 +26,12 @@ const TILE_SIZE := WorldChunk.TILE_SIZE
 @export var detail_radius_m: float = 1700.0
 @export var coarse_radius_m: float = 2100.0
 @export var building_lod_distance_m: float = 950.0
+## Chunks freed per frame. queue_free() is deferred: the nodes are deleted at the
+## end of the frame, outside every budget this script measures, and a tile
+## crossing frees five chunks at once - about 30 ms of a frame that the streamer
+## itself reports as almost free. One per frame spreads that deletion instead of
+## paying it in a single hitch.
+@export var max_chunk_frees_per_frame: int = 1
 @export var max_chunk_builds_per_frame: int = 4
 @export var world_seed: int = 20261231
 @export var stream_enabled: bool = true
@@ -47,6 +53,9 @@ var lod_rebuilds_total: int = 0
 var off_land_tiles_seen: int = 0
 var peak_loaded: int = 0
 var last_tick_usec: int = 0
+## Where the last tick went, in microseconds, so a hitching frame can name its
+## own cost instead of being guessed at from the outside.
+var last_tick_parts: Dictionary = {}
 var max_tick_usec: int = 0
 ## How much of a district section one frame may build. A corridor block that
 ## swallowed a village is 250 ms built whole; at this budget it arrives over a
@@ -59,6 +68,10 @@ const DISTRICT_STEP_USEC := 6000
 ## in over a few frames instead of freezing on one.
 const MAX_SECTION_STARTS := 1
 var _section_starts_frame: int = 0
+var build_usec_tick: int = 0
+var step_usec_tick: int = 0
+var lods_usec_tick: int = 0
+var add_usec_tick: int = 0
 ## The worst single chunk build since the last reset, so "the load frame" can be
 ## attributed to a chunk rather than guessed at.
 var max_chunk_build_usec: int = 0
@@ -107,6 +120,12 @@ func _process(_delta: float) -> void:
 	_queue_lod_changes()
 	_process_queues()
 	_update_building_lods()
+	last_tick_parts = {
+		"build": build_usec_tick,
+		"step": step_usec_tick,
+		"lods": lods_usec_tick,
+		"add": add_usec_tick,
+	}
 	last_tick_usec = Time.get_ticks_usec() - started
 	max_tick_usec = maxi(max_tick_usec, last_tick_usec)
 
@@ -154,10 +173,19 @@ func _queue_lod_changes() -> void:
 
 func _process_queues() -> void:
 	_section_starts_frame = 0
+	build_usec_tick = 0
+	step_usec_tick = 0
+	add_usec_tick = 0
+	var free_budget := max_chunk_frees_per_frame
+	var still_free: Array = []
 	for coords in _pending_free:
+		if free_budget <= 0:
+			still_free.append(coords)
+			continue
 		if chunks.has(coords):
 			_free_chunk(coords)
-	_pending_free.clear()
+			free_budget -= 1
+	_pending_free = still_free
 
 	var budget := max_chunk_builds_per_frame
 	for coords in _pending_rebuild:
@@ -166,7 +194,9 @@ func _process_queues() -> void:
 		if not chunks.has(coords):
 			continue
 		_free_chunk(coords, false)
+		var rb := Time.get_ticks_usec()
 		_build_chunk(coords, false)
+		build_usec_tick += Time.get_ticks_usec() - rb
 		lod_rebuilds_total += 1
 		budget -= 1
 
@@ -174,7 +204,9 @@ func _process_queues() -> void:
 		var coords: Vector2i = _pending_load.pop_front()
 		if chunks.has(coords):
 			continue
+		var lb := Time.get_ticks_usec()
 		_build_chunk(coords)
+		build_usec_tick += Time.get_ticks_usec() - lb
 		budget -= 1
 		# A district section costs 20-30 ms to build, so four of them in one frame
 		# is a 60 ms hitch. One per frame keeps the entry spike near a single
@@ -184,6 +216,7 @@ func _process_queues() -> void:
 	# Sections that were too big for one frame finish here, a budgeted slice at a
 	# time. The load is counted when the section is whole, not when it starts.
 	if not _incomplete.is_empty():
+		var step_started := Time.get_ticks_usec()
 		var step_budget := DISTRICT_STEP_USEC
 		var still: Array = []
 		for coords in _incomplete:
@@ -208,6 +241,7 @@ func _process_queues() -> void:
 			else:
 				still.append(coords)
 		_incomplete = still
+		step_usec_tick = Time.get_ticks_usec() - step_started
 
 
 func _build_chunk(coords: Vector2i, count_as_load: bool = true) -> void:
@@ -228,7 +262,9 @@ func _build_chunk(coords: Vector2i, count_as_load: bool = true) -> void:
 		max_chunk_build_usec = spent
 		max_chunk_build_part = String(chunk.build_part)
 		max_chunk_build_coords = coords
+	var add_started := Time.get_ticks_usec()
 	add_child(chunk)
+	add_usec_tick += Time.get_ticks_usec() - add_started
 	chunks[coords] = chunk
 	if chunk.pending_district:
 		_incomplete.append(coords)
@@ -270,6 +306,7 @@ func _lod_for_distance(distance: float, current: int) -> int:
 
 
 func _update_building_lods() -> void:
+	var lods_started := Time.get_ticks_usec()
 	var counts := {0: 0, 1: 0, 2: 0}
 	for coords in chunks.keys():
 		var chunk = chunks[coords]
@@ -292,6 +329,7 @@ func _update_building_lods() -> void:
 		chunk.set_proxy_visible(distance, false)
 		counts[chunk.lod] += 1
 	last_lod_counts = counts
+	lods_usec_tick = Time.get_ticks_usec() - lods_started
 
 
 ## True when any of nine sample points in the tile is inside Egypt.

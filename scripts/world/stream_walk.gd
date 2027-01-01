@@ -50,6 +50,7 @@ var player: Node3D
 var checks := 0
 var failures: PackedStringArray = PackedStringArray()
 var samples: Array = []
+var slow_frames: Array = []
 var boundary_frames: Array = []
 var _walk_direction := Vector3(1.0, 0.0, 0.0)
 var _peak_memory := 0
@@ -142,6 +143,9 @@ func _ready() -> void:
 			worst_index = i
 	_perf("[perf] the worst frame was number %d of %d, %.1f m into the walk" % [
 		worst_index, samples.size(), float(worst_index) * STEP_M])
+	for entry in slow_frames:
+		_perf("[perf] slow frame at %.0f m: %.2f ms total, streamer build %.2f (add_child %.2f), section step %.2f, lods %.2f"
+			% [entry["at_m"], entry["ms"], entry["build"], entry["add"], entry["step"], entry["lods"]])
 	# Peak memory, because the failure that matters most is invisible in a frame
 	# time: four copies of one district's payload per block is a fast frame and a
 	# dead process two kilometres later.
@@ -224,6 +228,16 @@ func _walk(distance_m: float) -> int:
 				tile, STEP_M * float(i), frame_ms])
 			last_tile = tile
 		samples.append(frame_ms)
+		# The streamer's own account of a slow frame, kept for the ones that are
+		# slow enough to matter. A worst frame with no breakdown is a number that
+		# sends the next person reading the wrong subsystem.
+		if frame_ms > 25.0:
+			var parts: Dictionary = world.streamer.last_tick_parts
+			slow_frames.append({"at_m": float(samples.size()) * STEP_M, "ms": frame_ms,
+				"build": float(parts.get("build", 0)) / 1000.0,
+				"step": float(parts.get("step", 0)) / 1000.0,
+				"lods": float(parts.get("lods", 0)) / 1000.0,
+				"add": float(parts.get("add", 0)) / 1000.0})
 		_peak_memory = maxi(_peak_memory, int(Performance.get_monitor(Performance.MEMORY_STATIC)))
 	return crossings
 

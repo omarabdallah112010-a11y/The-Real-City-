@@ -716,11 +716,35 @@ measured after the spawn fix, worst frame each:
 | Delta 30,-440 | 25.51 ms | 8 |
 | Alexandria -80,-479 | 48.10 ms | 4 |
 
-Alexandria is the one that matters: the walk crosses from alexandria_t-80_-479
+Alexandria was the one that mattered: the walk crosses from alexandria_t-80_-479
 into alexandria_sidigaber, a hand-made district covering six tiles, and the frame
-that starts that section is 48 ms. A 33.3 ms FAIL line would fail a real crossing
-on real content, so the band stays at 50 and the six-tile section start is its own
-piece of work.
+that started that section was 48 ms. A 33.3 ms FAIL line would have failed a real
+crossing on real content, so the band stayed at 50 and the section start became
+its own piece of work.
+
+**Solved, and it was not the section build.** The streamer now times its own tick
+part by part - build, add_child, section step, LODs - and the walk prints that
+breakdown for every frame over 25 ms. On the Alexandria crossing a 38 ms frame
+reported build 9.6 ms, add_child 0.01 ms, step 0 ms: about 28 ms was outside the
+streamer entirely. It was `queue_free()`. Freeing a chunk is deferred - the nodes
+are deleted at the end of the frame, outside every budget the script measures - and
+a tile crossing frees five chunks at once, which is that 30 ms. The streamer now
+frees at most `max_chunk_frees_per_frame` (1) per frame, so the deletion is spread
+instead of paid in one hitch.
+
+Four crossings after that change, worst frame each:
+
+| crossing | worst frame | over 33.3 ms | over 50 ms |
+| --- | --- | --- | --- |
+| corridor 66,2 | 7.86 ms | 0 | 0 |
+| Delta 23,-445 | 19.12 ms | 0 | 0 |
+| Delta 30,-440 | 23.75 ms | 0 | 0 |
+| Alexandria -80,-479 | 37.25 ms | 1 | 0 |
+
+Alexandria's remaining worst frame is at 11.5 m into the walk, in the settle right
+after the first bubble, not at a tile crossing; its crossing frames are 6.9-9 ms.
+The band stays at 50 ms because that settle frame is still above 33.3, and it is
+the next thing to look at if the band is ever to be tightened.
 
 ### The grid on the ground
 
