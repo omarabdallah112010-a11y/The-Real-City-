@@ -27,6 +27,9 @@ func _ready() -> void:
 	_check("world data loaded without boundary failure",
 		not world.load_report.is_empty() and not world.load_report[0].contains("FAILED"),
 		"; ".join(world.load_report))
+	var weather = world.get_node_or_null("WorldWeather")
+	_check("world root attaches the weather presentation controller", weather != null)
+	_check("weather controller resolves the live sky and sun", weather != null and weather._environment_node != null and weather._sun != null)
 
 	print("checks=%d failures=%d" % [checks, failures.size()])
 	for failure in failures:

@@ -1001,3 +1001,11 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Scope limitation: this is the atmospheric lighting/fog layer only. It does not yet include rain particle emitters, wet-road materials, puddle simulation, weather forecasts or gameplay effects. It is not yet wired into the live world scene.
 - Validation: code and test are committed only after the current main SHA was rechecked. Godot CI will be triggered by the commit; no PASS is claimed until it finishes.
 - Coordination: Instinct should not duplicate this weather controller. Integration into the live world should happen through a dedicated world service seam, without modifying protected `scripts/main.gd` or `scenes/main.tscn` without Omar's approval.
+
+
+### 2027-01-01 — ChatGPT — Weather controller wired into WorldRoot
+- Status: committed; validation pending.
+- Integrated the reusable weather controller into the independently assembled `WorldRoot` after its sky and sun are created. The default world starts clear and can transition atmosphere over eight seconds.
+- Extended the Alexandria world-root spawn regression to verify that the weather controller is attached and resolves both live environment and sun nodes. Added the spawn regression scene to the headless workflow.
+- Files: `scripts/world/world_root.gd`, `scripts/world/world_root_spawn_test.gd`, `.github/workflows/godot-regression.yml`.
+- Scope: this integration is in `WorldRoot`; it does not change protected `scripts/main.gd` or `scenes/main.tscn`. Confirm that the production entry scene instantiates `WorldRoot` before claiming the feature is present in the shipping gameplay path.

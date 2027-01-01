@@ -11,6 +11,7 @@ const BoundaryScript := preload("res://scripts/world/egypt_boundary.gd")
 const RegionScript := preload("res://scripts/world/region_data.gd")
 const StreamerScript := preload("res://scripts/world/world_streamer.gd")
 const DistrictRegistryScript := preload("res://scripts/district/district_registry.gd")
+const WeatherScript := preload("res://scripts/world/world_weather.gd")
 
 # Begin in central Alexandria near Raml Station; Cairo coordinates here would
 # place the player outside the launch city's intended playable area.
@@ -35,6 +36,7 @@ var load_report: PackedStringArray = PackedStringArray()
 func _ready() -> void:
 	_load_data()
 	_build_environment()
+	_build_weather()
 	_build_sea()
 	_build_far_land()
 	_build_border_wall()
@@ -127,6 +129,17 @@ func _build_environment() -> void:
 	sun.shadow_blur = 1.4
 	sun.shadow_opacity = 0.9
 	add_child(sun)
+
+
+func _build_weather() -> void:
+	var weather = WeatherScript.new()
+	weather.name = "WorldWeather"
+	weather.world_environment_path = NodePath("../WorldEnvironment")
+	weather.sun_path = NodePath("../Sun")
+	weather.start_weather = WeatherScript.Weather.CLEAR
+	weather.transition_enabled = true
+	weather.transition_seconds = 8.0
+	add_child(weather)
 
 
 func _build_sea() -> void:
