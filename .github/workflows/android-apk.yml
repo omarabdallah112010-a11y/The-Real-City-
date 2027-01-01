@@ -82,7 +82,35 @@ jobs:
           export_debug: true
           verbose: true
 
+      - name: Locate and normalize exported APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/android
+          echo "APK files produced by the export action:"
+          find . -type f -name '*.apk' -not -path './.git/*' -print
+          APK_SOURCE="$(find build -type f -name 'TheRealCity.apk' -print -quit)"
+          if [[ -z "$APK_SOURCE" ]]; then
+            APK_SOURCE="$(find . -type f -name 'TheRealCity.apk' -not -path './.git/*' -print -quit)"
+          fi
+          if [[ -z "$APK_SOURCE" ]]; then
+            echo "::error::Godot export completed but TheRealCity.apk was not found."
+            exit 1
+          fi
+          if [[ "$APK_SOURCE" != "build/android/TheRealCity.apk" ]]; then
+            cp "$APK_SOURCE" build/android/TheRealCity.apk
+          fi
+          test -s build/android/TheRealCity.apk
+
       - name: Verify APK and calculate SHA-256
+        run: |
+          set -euo pipefail
+          APK="build/android/TheRealCity.apk"
+          unzip -t "$APK"
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner" verify --verbose --print-certs "$APK"
+          sha256sum "$APK" | tee "$APK.sha256"
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/aapt" dump badging "$APK" > "$APK.badging.txt"
+          sed -n "1,3p" "$APK.badging.txt"
         run: |
           set -euo pipefail
           APK="build/android/TheRealCity.apk"
