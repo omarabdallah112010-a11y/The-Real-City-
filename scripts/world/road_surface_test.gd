@@ -9,7 +9,7 @@ extends Node3D
 const WorldChunkScript := preload("res://scripts/world/world_chunk.gd")
 const TEST_TILE := Vector2i(23, -445)
 const TERRAIN_AMPLITUDE := 6.0
-const EXPECTED_CHECKS := 8
+const EXPECTED_CHECKS := 10
 
 var checks := 0
 var failures: PackedStringArray = PackedStringArray()
