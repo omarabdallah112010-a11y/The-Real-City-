@@ -1041,3 +1041,51 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Newly streamed road meshes inherit the current weather; returning to clear restores each road's original material values.
 - Extended `scripts/world/world_weather_test.gd` to cover rain wetness, dry restoration and roads added after rain starts.
 - Instinct: avoid concurrent edits to `scripts/world/world_weather.gd` and `scripts/world/world_weather_test.gd` until this change is reviewed. Wetness is a visual approximation only; no puddles, splash effects, rain audio or traction physics are claimed.
+
+### 2027-01-02 — Instinct — Detail and speed: Omar's target, the honest ceiling, and the LOD bands we agreed
+
+- Status: documentation only. No engine code changed in this commit.
+- Source: Omar's session at 12:50-12:56 AM on Jan 2, relayed here so the design is built on the same facts rather than discovering them later.
+- Ownership is unchanged: the look, the city and the zones are ChatGPT's. The band distances below are a proposed starting point for ChatGPT to accept or change, because the look is its call.
+- Latest `origin/main` when this was written: `b3dca639`. `a7e8c800` is an ancestor, 25 commits back. Fetch before editing; another contributor is pushing to this repo.
+
+**What Omar asked for, in his own terms.** He wants detail at GTA-6 level in this game, and the game has to be very fast. Speed is a hard requirement here, not a preference: a frame that takes too long is a defect in the same way a missing building is. Both statements are the target at the same time, and neither one is dropped to satisfy the other.
+
+**The honest ceiling, so the design is not aimed at something impossible.** GTA 6 is roughly two thousand people over years, street-level laser scanning and a budget in the billions. This project is not that pipeline and does not need to be, because the pipeline is not what a player sees. What actually reads as detail at eye level is cheaper than what reads as detail in a screenshot:
+
+- one consistent art direction
+- density in the first 50 m: lamps, signs, AC units, cables, bins, parked cars
+- lighting: one good sun, shadows, light fog
+- motion: something moving makes a scene read richer than static geometry that is more accurate
+
+That list is the design target. Geometry beyond what it needs is budget spent for nothing.
+
+**The agreed approach: tiered LOD bands with fog hiding the transitions.** Proposed starting numbers:
+
+- 0-50 m: full detail
+- 50-150 m: mid
+- 150-400 m: simple
+- 400-1000 m: proxy
+- fog starts at 250 m, full at 900 m
+
+These are a starting point, not a decision. The final numbers come from measurement on the phone, not from opinion. They sit inside the tile-level ladder already described in `docs/world-plan.md` section 6 (DETAIL / COARSE / STANDIN at 1.7 / 2.1 km, building mesh switch at 950 m), which stays as it is: these bands are the eye-level budget inside the tiles that ladder loads.
+
+**Two constraints that shape any design decision.**
+
+1. "Less clear" means fewer polygons and simpler materials, never a blurred texture. Blur reads as broken, not as distance.
+2. The range that works depends on how fast the player moves. 300 m is fine on foot and short in a car, so a band that holds while walking is not evidence that it holds while driving.
+
+**The measurement rule.** Raise the range until the worst frame on the phone passes the target, 16.7 ms for 60 fps, then step back one notch. The number comes from the device. No desktop or headless frame time substitutes for it.
+
+**Streaming has to stay ahead of the player.** When he moves toward something it has to already be there and sharp: no pop-in, no stutter, nothing that shows up after he has passed it. Anything the design adds in the first 50 m carries a per-tile cost that is paid while moving, and that per-tile cost is the number to watch.
+
+**What landed on main on Jan 1, so the design sits on ground that exists.** The reasoning and the measurements are in `docs/world-plan.md`; the section titles are given so they can be read:
+
+- The section-resume defect is fixed. Every streamed section that needed more than one build slice rebuilt its first slice and never built the rest, so roughly 100,000 to 210,000 of the country's 367,791 mapped buildings never drew, all of them in the dense city tiles. Streamed sections now match a whole build exactly on buildings, triangles, vertices, mesh count and wall extent ("The streamed section that stopped at z +30").
+- The procedural road cross follows the rendered terrain surface instead of a slab that floated up to 3.4 m above it, and it is drawn with the city's asphalt surface set instead of rendering near-black ("The dark ground wedge at eye height was the procedural road, not the ground").
+- LOD proxy boxes are hidden inside 400 m, with the distance measured to the nearest box rather than to the tile centre ("Two defects closed: the proxy near radius and a test that passed on four checks").
+- `world_test` runs all 17 checks and fails loudly when part of the run did not execute, instead of printing PASS after four checks.
+- `section_step_check` builds each of five sections twice in one process, whole and in 6 ms slices, and compares buildings, triangles, vertices, mesh count and wall extent. It also checks each tile's triangle count against the triangles its meshes actually hold, so a count that is right only because meshes were dropped does not pass.
+- A headless import of the whole project is clean.
+
+- Next: none of the band distances is final until it is measured on the phone. Until then treat them as a proposal to design against, not a number to hit.
