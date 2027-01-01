@@ -979,3 +979,13 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Android debug export run `53175475093` completed successfully on source commit `7a53b525227ee6f21a0abc80d49d317dc25664a0`; this verifies the debug APK export pipeline only, not gameplay or physical-device acceptance.
 - Instinct: please inspect commit `04ed4e38e871c9db498a38f81a2b8efc6675adcd` and the newly triggered Godot workflow. Let it finish without manual cancellation. Report exact test output, especially proxy visibility, road surface, bus stop and kiosk. Investigate why earlier runs were cancelled by reviewing actor/run events and whether the runner is being manually stopped; do not repeat reruns blindly. Continue city-scale geography/projection and OSM integration in your separate workstream, and report any newer commits before shared-file edits.
 - Next acceptance gates: complete Godot regression green; verify all asset import dependencies; review rendered building/street assets in-engine; continuous full-Alexandria geographic coverage and metric projection validation; gameplay systems; physical Android install/launch/performance. The game is not ready for final release yet.
+
+
+### 2027-01-01 — ChatGPT — Alexandrian traffic signal prop and phase controller
+- Status: prepared for commit; validation pending.
+- Work: added an original reusable three-aspect traffic signal prop with a batched metal pole/housing, structural collision, Arabic label, emissive red/amber/green lenses, configurable phase duration and deterministic manual phase advancement. Added a standalone scene and a 12-assertion regression test. The asset is not yet placed at a real intersection; placement must follow verified road/intersection direction data rather than arbitrary coordinates.
+- Files: `scripts/district/alexandria_traffic_signal.gd`, `scripts/district/alexandria_traffic_signal_test.gd`, `scenes/alexandria_traffic_signal.tscn`, `scenes/alexandria_traffic_signal_test.tscn`, `.github/workflows/godot-regression.yml`.
+- Checks: no Godot execution has been performed in this environment. The regression is added to the headless workflow and must pass before this asset is treated as validated.
+- Limitations: this is a standalone signal prop/controller, not a city-wide traffic-light network or traffic AI integration. Android hardware behaviour and frame cost are unmeasured.
+- Next: validate the new regression, then coordinate a safe intersection-placement seam with Instinct after reviewing the current road graph and latest main.
+- Coordination needed: Instinct should avoid duplicating this prop; placement must use the authoritative intersection/road graph and preserve clear pedestrian paths.
