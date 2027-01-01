@@ -124,6 +124,15 @@ var build_part: String = ""
 
 var _building_near: MultiMeshInstance3D = null
 var _building_far: MultiMeshInstance3D = null
+## Where each proxy instance sits, in this chunk's local metres. The near-radius
+## rule needs the distance to the nearest box, not to the tile centre: a player
+## standing near a tile edge is 500 m from the centre of the tile he is standing
+## in and 120 m from a box inside it, which is how a placeholder box came to be
+## drawn close to the camera in empty land.
+var _proxy_centres: PackedVector3Array = PackedVector3Array()
+## Set by set_proxy_visible and applied by set_building_lod as well, so the two
+## rules cannot undo each other depending on which happens to run last.
+var _proxy_hidden: bool = false
 
 
 func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level: int, start_section: bool = true) -> void:
@@ -164,14 +173,34 @@ func build(p_coords: Vector2i, p_world_seed: int, region: Dictionary, lod_level:
 
 ## Whether this chunk's procedural buildings are a placeholder that should not be
 ## drawn: they are, for any tile whose district section is streamed (the district
-## draws its own geometry) and for any tile inside PROXY_NEAR_RADIUS_M. Measured
-## from the player, which is where the camera is.
+## draws its own geometry) and for any proxy box inside PROXY_NEAR_RADIUS_M.
+## `distance_m` is the distance to the nearest proxy box, from
+## nearest_proxy_distance(); passing the tile centre instead is what drew boxes
+## 120 m from the camera.
 func set_proxy_visible(distance_m: float, district_streamed: bool) -> void:
-	var hide := district_streamed or distance_m <= PROXY_NEAR_RADIUS_M
-	if _building_near != null:
-		_building_near.visible = (not hide) and building_lod == 0
-	if _building_far != null:
-		_building_far.visible = (not hide) and building_lod == 1
+	_proxy_hidden = district_streamed or distance_m <= PROXY_NEAR_RADIUS_M
+	_apply_proxy_visibility()
+
+
+## Distance from a world point to the nearest procedural box this chunk draws,
+## INF when the chunk holds no boxes. Horizontal only: a placeholder is drawn or
+## hidden by how close it is on the ground, not by how high the player is.
+func nearest_proxy_distance(from: Vector3) -> float:
+	var nearest := INF
+	var origin := global_position
+	for centre in _proxy_centres:
+		var d := Vector2(from.x - (origin.x + centre.x), from.z - (origin.z + centre.z)).length()
+		nearest = minf(nearest, d)
+	return nearest
+
+
+## The one place proxy visibility is decided, so the near/far building LOD and
+## the near-radius rule cannot disagree.
+func _apply_proxy_visibility() -> void:
+	if is_instance_valid(_building_near):
+		_building_near.visible = (not _proxy_hidden) and building_lod == 0
+	if is_instance_valid(_building_far):
+		_building_far.visible = (not _proxy_hidden) and building_lod == 1
 
 
 ## True when the procedural buildings are currently drawn.
@@ -185,10 +214,7 @@ func set_building_lod(level: int) -> void:
 	if level == building_lod:
 		return
 	building_lod = level
-	if is_instance_valid(_building_near):
-		_building_near.visible = level == 0
-	if is_instance_valid(_building_far):
-		_building_far.visible = level == 1
+	_apply_proxy_visibility()
 
 
 func _build_district(p_coords: Vector2i, p_world_seed: int, section: Dictionary, start_section: bool = true) -> void:
@@ -313,6 +339,8 @@ func _build_detail(rng: RandomNumberGenerator, amplitude: float, density: float)
 			))
 	part_ms["buildings"] = float(Time.get_ticks_usec() - t) / 1000.0
 	building_count = near.size()
+	for transform in near:
+		_proxy_centres.append(transform.origin)
 	if building_count > 0:
 		var box := BoxMesh.new()
 		box.size = Vector3.ONE
@@ -340,6 +368,8 @@ func _build_coarse(rng: RandomNumberGenerator, amplitude: float, density: float)
 			Vector3(px, ground + 3.5, pz)
 		))
 	building_count = slabs.size()
+	for transform in slabs:
+		_proxy_centres.append(transform.origin)
 	if building_count > 0:
 		var box := BoxMesh.new()
 		box.size = Vector3.ONE

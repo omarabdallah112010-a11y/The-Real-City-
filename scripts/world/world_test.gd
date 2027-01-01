@@ -16,11 +16,20 @@ const SPAWN_LON := 31.2357
 const SPAWN_LAT := 30.0444
 const SETTLE_FRAMES := 40
 const MOVE_FRAMES := 20
+## How many checks a complete run makes. A run that reaches fewer has stopped
+## part-way and must never print PASS: this test used to print four checks and
+## RESULT: PASS because a phase threw on a null streamer and the summary counted
+## only what had happened to run.
+const EXPECTED_CHECKS := 17
+## A phase that awaits frames forever used to end the run with no summary at all,
+## which is a hang rather than a failure. Generous: a full run is a few seconds.
+const WATCHDOG_SECONDS := 600
 
 var world
 var player: Node3D
 var checks := 0
 var failures: PackedStringArray = PackedStringArray()
+var _finished := false
 
 
 func _ready() -> void:
@@ -30,6 +39,8 @@ func _ready() -> void:
 		str(ProjectSettings.get_setting("rendering/renderer/rendering_method", "?")),
 		str(DisplayServer.get_name() == "headless"),
 	])
+	print("checks expected: %d" % EXPECTED_CHECKS)
+	_start_watchdog()
 
 	world = RootScript.new()
 	world.name = "WorldRoot"
@@ -43,6 +54,18 @@ func _ready() -> void:
 
 	for line in world.load_report:
 		print("[data] %s" % line)
+	# The world is built in code, so any failure in it leaves a null field that
+	# every phase below would throw on. That is exactly how this test reported
+	# four checks and RESULT: PASS on a tree with no import cache: the streamer
+	# never existed and each phase died on the first line that touched it. Stop
+	# here instead, and name the failure.
+	if world == null or world.streamer == null:
+		_abort("the world did not build: streamer is %s after WorldRoot._ready()" % [
+			"null" if world == null or world.streamer == null else "set"])
+		return
+	if not world.load_report.is_empty() and world.boundary != null and not world.boundary.loaded:
+		_abort("the boundary did not load, so no tile can be tested")
+		return
 	print("[data] spawn lon/lat %.4f/%.4f -> world %.0f, %.0f" % [
 		SPAWN_LON, SPAWN_LAT, world.spawn_point.x, world.spawn_point.z])
 	print("[data] border wall triangles: %d" % world.boundary_triangles)
@@ -59,7 +82,15 @@ func _ready() -> void:
 
 	print("")
 	print("=== summary ===")
-	print("checks=%d failures=%d" % [checks, failures.size()])
+	print("checks=%d of %d expected failures=%d" % [checks, EXPECTED_CHECKS, failures.size()])
+	_finished = true
+	# The gate that makes a half-run impossible: the count is checked, not just the
+	# failures. Four checks with no failures is not a pass, it is a run that stopped.
+	if checks != EXPECTED_CHECKS:
+		print("[ABORT] the run made %d of %d checks, so part of it did not run" % [checks, EXPECTED_CHECKS])
+		print("RESULT: FAIL")
+		get_tree().quit(1)
+		return
 	if failures.is_empty():
 		print("RESULT: PASS")
 		get_tree().quit(0)
@@ -68,6 +99,30 @@ func _ready() -> void:
 			print("FAILED: %s" % failure)
 		print("RESULT: FAIL")
 		get_tree().quit(1)
+
+
+func _abort(reason: String) -> void:
+	_finished = true
+	print("")
+	print("[ABORT] %s" % reason)
+	print("=== summary ===")
+	print("checks=%d of %d expected failures=%d" % [checks, EXPECTED_CHECKS, failures.size()])
+	print("RESULT: FAIL")
+	get_tree().quit(1)
+
+
+func _start_watchdog() -> void:
+	var timer := Timer.new()
+	timer.name = "Watchdog"
+	timer.wait_time = float(WATCHDOG_SECONDS)
+	timer.one_shot = true
+	timer.autostart = true
+	timer.timeout.connect(func() -> void:
+		if _finished:
+			return
+		_abort("the run did not finish within %d s" % WATCHDOG_SECONDS)
+	)
+	add_child(timer)
 
 
 # --- phases -----------------------------------------------------------------

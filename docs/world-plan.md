@@ -509,7 +509,7 @@ steps, and every step is a script in `world/osm` or `world/districts`.
 
    ```
    python3 world/districts/build_index.py      # writes world/districts/index.json
-   python3 world/districts/test_index.py       # 34 checks
+   python3 world/districts/test_index.py       # 49 checks
    python3 world/osm/test_seam.py              # every road crossing a tile edge
    ```
 
@@ -875,3 +875,56 @@ path - all of them in the dense city tiles, none of them in the villages and sma
 towns that fit in a single slice. The one-step probes were clean throughout, which
 is exactly why this survived: nothing in the test set built a section the way the
 streamer does.
+
+## Two defects closed: the proxy near radius and a test that passed on four checks
+
+**The near-radius rule was measured to the tile centre.** `world_chunk.set_proxy_visible`
+was handed the distance from the player to the centre of the tile, so a player standing
+near a tile edge was 500 m from the centre of the tile he was standing in and about
+120 m from a box inside it. The rule read "far" and drew the placeholder in front of
+the camera, which is the white box Omar reported in empty land. The distance is now
+the one to the nearest box (`WorldChunk.nearest_proxy_distance`, from the instance
+centres recorded at build), and `set_building_lod` no longer writes visibility itself:
+both rules go through `_apply_proxy_visibility`, so whichever runs last cannot undo
+the other. The near/far building LOD at 950 m still uses the tile-centre distance,
+because that switch is about how much of the tile is on screen, not about any one box.
+
+Measured with `scenes/proxy_visibility_test.tscn`, player 500 m from the centre of
+tile (23,-445), 25 chunks loaded, 12 of them holding boxes:
+
+| tile | centre | nearest box | drawn after the fix |
+| --- | --- | --- | --- |
+| (23,-445) | 500 m | 217 m | no |
+| (24,-445) | 524 m | 120 m | no |
+| (24,-446) | 1150 m | 608 m | yes |
+
+12 chunks hold boxes, 10 still drawn, nearest drawn 608 m, nearest hidden 120 m,
+none drawn inside 400 m. The two hidden ones are the tiles the old rule drew: their
+centres are past 400 m and their nearest boxes are at 120 m and 217 m. The far view
+is unchanged - every chunk beyond the radius still draws. The test is the
+regression: it fails if a drawn box is inside the radius, if nothing is drawn beyond
+it, or if it finds no boxes at all, so it cannot pass by looking at nothing.
+
+**`world_test` printed PASS after four checks.** With no `.godot` import cache the
+`class_name WorldChunk` global is not registered, `world_streamer.gd` fails to parse,
+`WorldRoot._ready()` leaves `streamer` null, and each phase died on its first call
+through it. GDScript aborted the phase, `_ready` carried on, and the summary counted
+the four boundary and region checks that had already run: `checks=4 failures=0
+RESULT: PASS`, exit 0. The run now states how many checks it expects (17), refuses
+to continue when the world did not build, compares the count it reached against that
+number, and fails a run that never finishes (600 s watchdog). Verified with the class
+cache removed:
+
+```
+[ABORT] the world did not build: streamer is null after WorldRoot._ready()
+checks=0 of 17 expected failures=0
+RESULT: FAIL
+```
+
+exit 1. No check was weakened, skipped or deleted; the 17 are the same 17.
+
+Not run here: a full 17-check pass. `WorldRoot` calls `DistrictRegistry.load_all()`,
+which walks the country's 13,097 district entries through `FileAccess.file_exists`;
+on the box this was written on that is about 7 ms per entry, so it does not finish
+inside one command window (`load_manifest()`, the path the streamer uses, takes
+138 ms). The fix above is what makes that a loud failure instead of a false pass.

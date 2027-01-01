@@ -326,7 +326,13 @@ func _update_building_lods() -> void:
 			else:
 				target = 0 if distance < building_lod_distance_m * 0.85 else 1
 		chunk.set_building_lod(target)
-		chunk.set_proxy_visible(distance, false)
+		# The near-radius rule measures to the nearest proxy box, not to the tile
+		# centre. A player standing near a tile edge is 500 m from the centre of the
+		# tile he is standing in and 120 m from a box inside it, so a centre-distance
+		# test drew placeholder boxes right in front of the camera. The near/far
+		# building LOD above stays on the tile centre: that switch is about how much
+		# of the tile is on screen, not about any one box.
+		chunk.set_proxy_visible(chunk.nearest_proxy_distance(player.global_position), false)
 		counts[chunk.lod] += 1
 	last_lod_counts = counts
 	lods_usec_tick = Time.get_ticks_usec() - lods_started
