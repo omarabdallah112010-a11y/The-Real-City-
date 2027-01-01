@@ -98,6 +98,16 @@ func _check_tile(registry, coords: Vector2i, step_usec: int) -> void:
 	_ok(int(sliced["triangles"]) == int(whole["triangles"]),
 		"%s builds the same triangles (%d vs %d)" % [
 			name, int(sliced["triangles"]), int(whole["triangles"])])
+	# The counter every probe prints has to agree with the triangles the meshes
+	# actually hold, or it is a number nobody tests: the road strip in the
+	# procedural path was counted at twice its real size and nothing noticed. Both
+	# builds are compared against their own meshes, so a counter that drifts is a
+	# failure here rather than a wrong figure in a report.
+	_ok(int(whole["triangles"]) == int(whole["mesh_triangles"])
+		and int(sliced["triangles"]) == int(sliced["mesh_triangles"]),
+		"%s counts the triangles its meshes hold (whole %d vs %d, sliced %d vs %d)" % [
+			name, int(whole["triangles"]), int(whole["mesh_triangles"]),
+			int(sliced["triangles"]), int(sliced["mesh_triangles"])])
 	_ok(int(sliced["vertices"]) == int(whole["vertices"]),
 		"%s commits the same vertices (%d vs %d)" % [
 			name, int(sliced["vertices"]), int(whole["vertices"])])
@@ -149,17 +159,20 @@ func _build(registry, coords: Vector2i, region: Dictionary, step_usec: int) -> D
 	_collect(chunk, meshes)
 	var nodes := meshes.size()
 	var vertices := 0
+	var mesh_triangles := 0
 	var box := AABB()
 	var have_box := false
 	for mi in meshes:
 		for surface in range(mi.mesh.get_surface_count()):
 			vertices += mi.mesh.surface_get_array_len(surface)
+		mesh_triangles += int(mi.mesh.get_faces().size() / 3)
 		if String(mi.name).begins_with("Osm_wall"):
 			var mesh_box: AABB = mi.mesh.get_aabb()
 			box = mesh_box if not have_box else box.merge(mesh_box)
 			have_box = true
 	out["nodes"] = nodes
 	out["vertices"] = vertices
+	out["mesh_triangles"] = mesh_triangles
 	out["wall_min_x"] = box.position.x if have_box else 0.0
 	out["wall_max_x"] = box.end.x if have_box else 0.0
 	out["wall_min_z"] = box.position.z if have_box else 0.0
