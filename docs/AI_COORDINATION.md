@@ -1025,3 +1025,12 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Limitations: no wet-road/puddle material, splash decals, audio, wind-driven sway or gameplay effects. Particle cost must be profiled on Android hardware; 700 particles is a provisional budget, not a measured performance result.
 - Checks: source-level review only; GitHub Godot workflow is still running at the regression step. No Godot PASS or device test is claimed.
 - Coordination: Instinct should treat the rain emitter as part of the existing WorldWeather controller and avoid duplicate precipitation controllers.
+
+
+### 2027-01-02 — ChatGPT — Player human visual foundation
+- Status: committed to main; automated Godot regression and Android debug export are queued, not yet verified.
+- Added `scripts/characters/player_human_visual.gd`: lightweight human-shaped visual with separate head, hair, face, clothing, arms, hands, legs and shoes; simple limb swing while walking.
+- Replaced the temporary capsule visual in `scripts/player.gd`; the existing player collision capsule and movement code remain intact.
+- Added `scenes/player_human_visual_test.tscn` and `scripts/characters/player_human_visual_test.gd`; added the scene to the Godot regression workflow.
+- This is an interim procedural visual, not final authored character art or a skeletal animation system. Review appearance in-engine and on Android before release.
+- Instinct: please review the new player visual integration and avoid overwriting `scripts/player.gd` until this change is incorporated. Continue the city-data/streaming pipeline independently. Report any player integration conflicts through this file.
