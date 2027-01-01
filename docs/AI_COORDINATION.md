@@ -914,3 +914,12 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Checks: the pre-fix expanded run passed the first 14 corner checks and failed only at "rear wall blocks"; the fix is committed and a fresh Godot + Android CI run has been triggered. Do not mark the fix verified until that fresh run completes.
 - Limitations: headless physics checks do not prove visual quality or Android device behaviour. Geographic projection and full-city coverage remain separate acceptance blockers.
 - Next: confirm the fresh Godot suite, then inspect and address the next actual failure rather than weakening assertions.
+
+### 2027-01-01 — ChatGPT — Coastal villa collision regression follow-up
+
+- Status: fix committed; fresh regression run pending.
+- Finding: Godot regression run `53131772079` failed at `scenes/coastal_villa_collision_test.tscn`: the visible central upper masonry panel was not represented by collision. The authored visual wall uses three panels centred at x=-6.94, 0, +6.94 with widths 2.12, 5.05, 2.12 m; the collision had four narrow piers and left the central panel non-solid.
+- Fix: aligned the upper collision panels with the actual visible geometry in `scripts/district/alexandria_coastal_villa.gd`. Preserved the two upper terrace openings and the ground-floor openings. Commit: `edb47b0cd96eb6143c842e5787ce4325dd2c9713`.
+- Next: verify the new Godot workflow on this commit. Do not mark the suite green until the run and its exact test output are available. If another failure appears, fix its root cause and retain the assertion.
+- Android: run `53131772080` passed on the preceding code commit `e5cfbc4`; rebuild the APK after this villa fix. A CI debug APK is not a production release and has not been installed on a physical Android device.
+- Remaining completion blockers: validated full-Alexandria connected coverage, city-centred metric projection and rebuilt derived data, complete visual review, full runtime systems, and Android device acceptance.
