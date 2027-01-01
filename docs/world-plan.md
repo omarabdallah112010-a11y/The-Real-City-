@@ -764,6 +764,27 @@ with a flat sand tone (`_open_ground_material`) instead of the paving set; a
 built-up district keeps the pavement, where slabs belong. The Delta frame after the
 change has no grid in it.
 
-**Follow-up:** flat colour is honest but has no ground detail, and the only surface
-sets in the tree are asphalt, concrete pavement and plaster. Open terrain wants a
-seamless soil or sand surface set of its own; until then it is a flat tone.
+**The surface set is in.** Open terrain now draws Poly Haven's `aerial_ground_rock`
+(dry ground with grit), CC0 1.0, registered as `sand` in
+`scripts/district/street_content.gd`, with the licence and file list in
+`assets/textures/aerial_ground_rock/SOURCE.md`. Swapping it is one entry in
+`SURFACES` and the name in `_open_ground_material`.
+
+Three rules came out of fitting it:
+
+* The plate's UVs are world metres divided by `GROUND_UV_METRES`, so a material's
+  `uv1_scale` multiplies on top of that. Open ground uses 0.5, one repeat per 120 m.
+* The built-up plate uses the paving set at `uv1_scale` 10, one repeat per 6 m. At
+  one repeat per 60 m the slab joints came out ten metres apart and read as a
+  lattice of straight lines across the city: the same artefact the fields had,
+  only larger, and it was still in the built-up path after the field fix.
+* A surface with joints cannot go on a field. Dry ground has no joints to line up,
+  so it cannot draw a grid at any repeat, which is why it is the right kind of
+  texture for open terrain rather than a better-scaled paving one.
+
+The set tiles without a visible seam at 120 m: the opposite edges differ by 8.9
+against a neighbouring-column difference of 6.5 on the albedo, a step no larger
+than the texture's own grain, and no repeat line appears in a 1.4 km frame.
+
+`corridor_shot` also takes `SHOT_EYE` and `SHOT_TOP` now, because a missing
+building and a building somewhere else look identical from eight metres up.

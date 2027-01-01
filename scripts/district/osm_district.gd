@@ -474,11 +474,13 @@ static func _land_material() -> StandardMaterial3D:
 ## terrain, which is what a Delta frame showed. A flat sand tone with no texture
 ## has no joints to repeat. A proper soil or sand surface set is the follow-up.
 static func _open_ground_material() -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("#c9b98f")
-	material.roughness = 1.0
-	material.metallic = 0.0
-	material.metallic_specular = 0.0
+	# Dry sand, CC0 from Poly Haven, at a quarter of the plate's UV scale so one
+	# tile of the texture covers 240 m: the plate's UVs are world metres over
+	# GROUND_UV_METRES, so 0.25 gives 4 x GROUND_UV_METRES per repeat. A sand
+	# surface has no joints to line up, which is why it can replace the paving set
+	# here where the paving joints drew a grid.
+	var material := Content.surface_material("sand", Vector2(0.5, 0.5), 0.35, false)
+	material.albedo_color = Color("#d9d5ca")
 	return material
 
 
@@ -587,7 +589,11 @@ func _build_ground() -> void:
 	# because the paving texture's joints repeat as a grid across a field.
 	var built_up := (_data.get("buildings", []) as Array).size() > 0
 	var ground_material: StandardMaterial3D = _materials["ground" if built_up else "ground_open"]
-	ground_material.uv1_scale = Vector3.ONE
+	# The paving set draws slabs a metre or so across, so on a plate it has to
+	# repeat every few metres. At one repeat per GROUND_UV_METRES the joints came
+	# out ten metres apart and read as a lattice of straight lines across the city,
+	# which is the same artefact the fields had, only larger.
+	ground_material.uv1_scale = Vector3(10.0, 10.0, 1.0) if built_up else Vector3.ONE
 	var node := MeshInstance3D.new()
 	node.name = "Ground"
 	node.mesh = mesh

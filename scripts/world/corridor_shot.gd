@@ -153,8 +153,15 @@ func _ready() -> void:
 		await get_tree().process_frame
 	if OS.has_environment("SHOT_INSPECT"):
 		_inspect(world, Vector3(x, EYE_HEIGHT, z))
-	camera.global_position = Vector3(x - 260.0, EYE_HEIGHT, z)
-	camera.look_at(Vector3(x - 260.0 + LOOK_AHEAD, 2.0, z), Vector3.UP)
+	# A street-level frame is the default; SHOT_EYE raises the eye and SHOT_TOP
+	# looks straight down, because "the buildings are missing" and "the buildings
+	# are somewhere else" look identical from eight metres up.
+	var eye := float(OS.get_environment("SHOT_EYE")) if OS.has_environment("SHOT_EYE") else EYE_HEIGHT
+	camera.global_position = Vector3(x - 260.0, eye, z)
+	if OS.has_environment("SHOT_TOP"):
+		camera.look_at(Vector3(x - 260.0, 0.0, z + 1.0), Vector3.UP)
+	else:
+		camera.look_at(Vector3(x - 260.0 + LOOK_AHEAD, 2.0, z), Vector3.UP)
 	for i in range(4):
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw

@@ -26,6 +26,11 @@ const SURFACES := {
 		"normal": "res://assets/textures/concrete_pavement/concrete_pavement_nor_gl_1k.jpg",
 		"rough": "res://assets/textures/concrete_pavement/concrete_pavement_rough_1k.jpg",
 	},
+	"sand": {
+		"albedo": "res://assets/textures/aerial_ground_rock/aerial_ground_rock_diff_1k.jpg",
+		"normal": "res://assets/textures/aerial_ground_rock/aerial_ground_rock_nor_gl_1k.jpg",
+		"rough": "res://assets/textures/aerial_ground_rock/aerial_ground_rock_rough_1k.jpg",
+	},
 	"plaster": {
 		"albedo": "res://assets/textures/plastered_wall/plastered_wall_diff_1k.jpg",
 		"normal": "res://assets/textures/plastered_wall/plastered_wall_nor_gl_1k.jpg",
