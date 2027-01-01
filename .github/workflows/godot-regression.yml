@@ -53,3 +53,10 @@ jobs:
           "$GODOT_BIN" --headless --path . --script res://scripts/district/alexandria_facade_selector_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/vehicles/vehicle_catalogue_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/district/registry_test.gd
+          "$GODOT_BIN" --headless --path . res://scenes/osm_facade_detail_test.tscn
+          "$GODOT_BIN" --headless --path . res://scenes/facade_collision_test.tscn
+          "$GODOT_BIN" --headless --path . res://scenes/heritage_facade_collision_test.tscn
+          "$GODOT_BIN" --headless --path . res://scenes/alexandria_corner_mixed_use_collision_test.tscn
+          "$GODOT_BIN" --headless --path . res://scenes/everyday_walkup_collision_test.tscn
+          "$GODOT_BIN" --headless --path . res://scenes/modern_apartment_collision_test.tscn
+          "$GODOT_BIN" --headless --path . res://scenes/coastal_villa_collision_test.tscn
