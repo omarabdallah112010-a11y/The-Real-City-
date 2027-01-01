@@ -151,6 +151,7 @@ const MAX_CHUNK_VERTS := 4000
 ## experiment recorded at the top of the file.
 var BUILDINGS_PER_CHUNK := 60
 var ROADS_PER_CHUNK := 300
+var _stats: Dictionary = {}
 var _materials: Dictionary = {}
 var _data: Dictionary = {}
 ## Section support. A district may cover several tiles; the streamer then asks
@@ -805,6 +806,7 @@ func _build_buildings(buildings: Array, start: int = 0) -> int:
 			return cursor
 		var outline: Array = building.get("outline", [])
 		if outline.size() < 3:
+			_stats["short"] = int(_stats.get("short", 0)) + 1
 			continue
 		var height := float(building.get("height_m", 12.0))
 		var kind := String(building.get("kind", "yes"))
@@ -823,6 +825,9 @@ func _build_buildings(buildings: Array, start: int = 0) -> int:
 				centroid += point
 			centroid /= float(polygon.size())
 			if not _in_section(centroid):
+				_stats["section"] = int(_stats.get("section", 0)) + 1
+				if centroid.y > 30.0:
+					_stats["section_north"] = int(_stats.get("section_north", 0)) + 1
 				continue
 		if Geometry2D.is_polygon_clockwise(polygon):
 			polygon.reverse()
@@ -844,6 +849,7 @@ func _build_buildings(buildings: Array, start: int = 0) -> int:
 				if skipped_polygons < 3:
 					print("[osm] skipped ring n=%d pts=%s" % [polygon.size(), str(polygon)])
 				skipped_polygons += 1
+				_stats["tri"] = int(_stats.get("tri", 0)) + 1
 				continue
 		if not skip_collision:
 			_build_collision(polygon, height)
@@ -885,6 +891,16 @@ func _build_buildings(buildings: Array, start: int = 0) -> int:
 				triangle_count += detail_vertices / 3
 		triangle_count += indices.size() / 3
 		building_count += 1
+		if section_enabled:
+			if _in_section(Vector2(polygon[0].x, polygon[0].y)):
+				_stats["built"] = int(_stats.get("built", 0)) + 1
+				if polygon[0].y > 30.0:
+					_stats["built_north"] = int(_stats.get("built_north", 0)) + 1
+	if OS.has_environment("OSM_BUILD_STATS"):
+		print("[stats] seen=%d built=%d built_north=%d section_skipped=%d section_skipped_north=%d short=%d tri=%d section_offset=%s size=%.0f" % [
+			buildings.size(), int(_stats.get("built", 0)), int(_stats.get("built_north", 0)),
+			int(_stats.get("section", 0)), int(_stats.get("section_north", 0)),
+			int(_stats.get("short", 0)), int(_stats.get("tri", 0)), str(section_offset), section_size])
 	return buildings.size()
 
 
