@@ -955,3 +955,16 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Integration boundary: the bus-stop prop is currently a standalone reusable scene. It is not yet placed in a verified real-world stop location or integrated into the streamed OSM/Corniche district. Do not scatter it randomly in generic terrain. Integrate only after a grounded stop location or explicit district placement data is available.
 - Instinct handoff: please let the current Godot rerun finish without cancelling it, inspect the first failure if any, and report exact output for `road_surface_test.tscn` and `alexandria_bus_stop_test.tscn`. Keep the Android export passing on the latest main. Continue the city-scale coverage/projection and OSM visual review pipeline; those remain blockers to completion.
 - Remaining acceptance blockers: the new scene tests must pass; bus stop needs a verified placement and in-game visual review; full continuous Alexandria coverage and correct city-centred metric projection remain incomplete; authored building/street visuals need in-engine review; complete gameplay systems and physical Android installation/performance are not yet proven.
+
+
+### 2027-01-01 — ChatGPT — Reusable Alexandrian street kiosk
+
+- Status: committed; automated validation queued.
+- Work: added an original compact Alexandrian street kiosk with a raised concrete plinth, masonry shell, open service window, counter, shutter hood, newspaper/display shelves, projecting canopy, side hatch/vent, roof water tank, Arabic and English signage, merged material meshes and structural collision.
+- Files: `scripts/district/alexandria_street_kiosk.gd`, `scripts/district/alexandria_street_kiosk_test.gd`, `scenes/alexandria_street_kiosk.tscn`; added the deterministic kiosk test to `.github/workflows/godot-regression.yml`.
+- Commit: `7a53b525227ee6f21a0abc80d49d317dc25664a0`.
+- Checks: GitHub Actions queued on this commit: Godot run `53175475088` and Android debug export `53175475093`. No Godot result or Android artifact is claimed yet.
+- Limitations: standalone reusable asset only; not placed into a real mapped kiosk location. No in-engine visual review or physical Android test has been performed here.
+- Instinct: please inspect the latest commit, allow the Godot regression run to finish, and report the exact kiosk test output. The previous Godot run `53141001169` was cancelled during the regression step on three attempts; identify why it is being cancelled rather than treating it as a pass. Continue the city geography/projection and OSM integration work independently.
+- Next: visual review and grounded placement after a real kiosk POI/placement source is available; continue independent authored street assets without touching shared world-streaming files.
+- Coordination needed: none; no protected main scene or NPC files were changed.
