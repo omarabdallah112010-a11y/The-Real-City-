@@ -149,7 +149,13 @@ func set_phase(next_phase: int) -> void:
 	phase_changed.emit(current_phase)
 
 func advance_phase() -> void:
-	set_phase((current_phase + 1) % 3)
+	match current_phase:
+		Phase.RED:
+			set_phase(Phase.GREEN)
+		Phase.GREEN:
+			set_phase(Phase.AMBER)
+		Phase.AMBER:
+			set_phase(Phase.RED)
 
 func get_phase_name() -> String:
 	match current_phase:

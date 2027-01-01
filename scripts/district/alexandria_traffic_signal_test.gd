@@ -27,11 +27,11 @@ func _ready() -> void:
 	_expect(signal_prop.get_node_or_null("TrafficSignalArabic") is Label3D, "Arabic traffic signal label exists")
 	_expect(signal_prop.current_phase == SignalScript.Phase.RED and signal_prop.get_phase_name() == "red", "red is the initial phase")
 	signal_prop.advance_phase()
-	_expect(signal_prop.current_phase == SignalScript.Phase.AMBER and signal_prop.get_phase_name() == "amber", "phase advances from red to amber")
+	_expect(signal_prop.current_phase == SignalScript.Phase.GREEN and signal_prop.get_phase_name() == "green", "phase advances from red to green")
 	signal_prop.advance_phase()
-	_expect(signal_prop.current_phase == SignalScript.Phase.GREEN and signal_prop.get_phase_name() == "green", "phase advances from amber to green")
+	_expect(signal_prop.current_phase == SignalScript.Phase.AMBER and signal_prop.get_phase_name() == "amber", "phase advances from green to amber")
 	signal_prop.advance_phase()
-	_expect(signal_prop.current_phase == SignalScript.Phase.RED, "phase sequence wraps from green to red")
+	_expect(signal_prop.current_phase == SignalScript.Phase.RED, "phase sequence wraps from amber to red")
 
 	var body := signal_prop.get_node_or_null("TrafficSignalCollision") as StaticBody3D
 	var shape_count := 0
