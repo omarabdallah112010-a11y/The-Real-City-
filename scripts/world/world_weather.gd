@@ -116,7 +116,7 @@ func _preset(weather: Weather) -> Dictionary:
 		Weather.RAIN:
 			return {"ambient_energy": _base_ambient_energy * 0.58, "sun_energy": _base_sun_energy * 0.28,
 				"fog_density": 0.00042, "fog_color": Color("#7d8995"),
-				"ambient_color": Color("#758391"), "wetness": 0.48}
+				"ambient_color": Color("#758391"), "wetness": 0.82}
 	return {}
 
 func _apply_values(ambient_energy: float, sun_energy: float, fog_density: float,

@@ -1155,3 +1155,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Performance intent: joints and bench parts use the existing MultiMesh batching path; no per-piece scene nodes were introduced. Actual draw-call and mobile GPU cost still require an in-engine/device measurement.
 - Validation: source reviewed and committed; no local Godot run or visual render is claimed. GitHub Actions is the validation gate.
 - Coordination needed: none known at this commit; DistrictBuilder was re-read from latest main immediately before this isolated change.
+
+ 
+### 2027-01-02 — ChatGPT — Rain wetness regression correction
+
+- Status: committed; Godot regression run queued.
+- Diagnosed the failing world-weather regression from the actual formula: the rain preset wetness of 0.48 left a newly streamed road with 0.524 roughness from a 0.75 dry baseline, so it could not satisfy the existing <0.4 wet-road assertion. Raised rain wetness to 0.82, which produces a visibly wet asphalt response while retaining the same dry-baseline restoration path.
+- Tightened the existing-road assertion to the same <0.4 criterion already used for a road added during rain. The test is not bypassed or weakened.
+- Files: scripts/world/world_weather.gd, scripts/world/world_weather_test.gd, docs/AI_COORDINATION.md.
+- Validation: arithmetic checked against the actual interpolation formula; Godot CI is the required runtime validation. No local Godot or Android-device test is claimed.
+- Next: inspect the newest regression run, then continue Corniche environment detailing.

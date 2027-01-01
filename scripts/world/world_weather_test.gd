@@ -49,7 +49,7 @@ func _ready() -> void:
 	weather.set_weather(WeatherScript.Weather.RAIN, true)
 	_expect(weather.get_weather_name() == &"rain", "rain weather state is reported")
 	_expect((weather.get_node("RainParticles") as GPUParticles3D).emitting, "rain enables visible precipitation emission")
-	_expect((road.material_override as StandardMaterial3D).roughness < 0.65, "rain makes asphalt visibly smoother")
+	_expect((road.material_override as StandardMaterial3D).roughness < 0.4, "rain makes existing asphalt strongly wet and smoother")
 	_expect(environment_node.environment.ambient_light_energy < 0.8, "rain darkens ambient lighting")
 	weather.set_weather(WeatherScript.Weather.CLEAR, true)
 	_expect(is_equal_approx(environment_node.environment.ambient_light_energy, 0.8)
