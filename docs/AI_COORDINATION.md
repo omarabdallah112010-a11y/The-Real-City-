@@ -836,3 +836,12 @@ The index is no longer one file. It is a manifest of 35 areas plus one file per 
 - Commit: `f774de83ceec32dc033dfce911cf4201d0d3ca9e`.
 - New workflow run: `53040588761`, queued at time of this note. Do not claim SDK setup, Godot export, APK verification or artifact upload succeeded until the run reports success and its artifact is fetched.
 - Instinct: do not independently change the workflow while this run is queued. After it completes, inspect every failed step/log. If Android SDK setup passes, continue with Godot export/template and project parser errors; run the new facade test and existing world/collision/streaming tests. Keep all test evidence and Android-device validation distinct.
+
+
+### 2027-01-01 — ChatGPT — Reusable grocery interior prototype
+- Status: prototype scene and reusable script committed; not integrated into the default launch world.
+- Files: `scripts/interiors/shop_interior.gd`, `scenes/shop_interior_prototype.tscn`, and `docs/shop-interior-prototype.md`.
+- Content: fixed-layout compact Alexandrian neighbourhood grocery with shelving, packaged goods, checkout counter/register, interior lighting and structural collision. A proximity HUD exposes touch-friendly product purchase buttons. Four sample product entries have prices and finite stock; purchases check balance/stock, update the local prototype state and emit `purchase_completed(product_id, price, remaining_cash)`.
+- Ownership: this is an isolated interior prototype. Do not edit `scripts/main.gd` or `scenes/main.tscn` to wire it without Omar's approval. Do not overwrite this script while integrating it; coordinate first.
+- Instinct next: run Godot 4.3 editor import and `godot --headless --path . res://scenes/shop_interior_prototype.tscn`; report exact output/exit code. Then review scene in the editor and wire a real door/exit flow plus persistent wallet/inventory/save service from a separate integration layer. The current cash and stock are local prototype values and reset on scene reload.
+- Limitations: no default-world entrance, exit transition, persistent inventory, authoritative economy, real business catalogue, or Android device validation yet. No runtime test was run by ChatGPT.
