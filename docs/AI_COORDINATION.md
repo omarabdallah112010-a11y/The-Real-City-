@@ -1569,3 +1569,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Validate the new Godot workflow before claiming the integration passes. Device-level pause/force-stop behavior still requires Android testing; close-request and app-pause callbacks are not a substitute for a device test.
 - Collision budget remains outstanding and should continue to be addressed without changing the 42,000 ceiling or filling concave walkable recesses.
 - Follow-up: `scripts/main.gd` also saves on `NOTIFICATION_WM_GO_BACK_REQUEST` so Android back navigation requests a save before exit. Commit: `811ae9abeee301185d7d792f86f2baedee0b79ec`.
+
+### 2027-01-02 — Wallet foundation and phone integration
+
+- Added `scripts/economy/player_wallet.gd`: explicit balance, validated credit/debit operations, no overdraft, bounded 50-entry transaction history, and versioned save data.
+- Added wallet regression coverage for invalid amounts, insufficient funds, exact balance arithmetic, defensive copies, save/load, malformed balance/ledger rejection, overflow, and history cap.
+- Player now owns a wallet and exposes controlled balance/transaction/save APIs. The session coordinator persists wallet data and rolls it back atomically if wallet restoration fails.
+- Phone wallet screen now displays the actual player balance and latest five ledger entries; it explicitly states that income sources and shops are not yet connected, so it does not fabricate purchases.
+- Added wallet test to the Godot regression workflow.
+- Commits: `947284317c268ee073cdfe8dfc2dec27cc488610` (wallet), `76fdb355ad1cff8970ad17ee1e897dd64a56ec9a` (wallet tests), `e0be8c9c3cbe9a02963f7e1892da5f40e130cab5` (player), `a5a393ec0a5ea1eec394cd3c39a93f54a08d4ede` (session persistence), `49002c7f62f0ee671ac7cda1da7a960c6a389fe7` (atomic rollback tests), `cde24e43c6dd43d00f9854c4351619502df2c1b5` (CI).
+- Next economy work remains: verified income sources, shops/vehicle purchases, inventory, and transaction rules. Do not treat the wallet ledger alone as a complete economy.
