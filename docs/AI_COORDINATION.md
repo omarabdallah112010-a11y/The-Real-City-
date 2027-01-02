@@ -1507,3 +1507,11 @@ These are a starting point, not a decision. The final numbers come from measurem
 - This is a data-and-art requirement, not a claim that the current game already contains a complete verified restaurant inventory. Existing OSM extracts are not sufficient to establish city-wide restaurant coverage.
 - Instinct: when implementing POI ingestion, retain restaurant/café records and their provenance through district data and runtime interaction. Do not infer business identities from building footprints. Coordinate before touching any shared POI importer/data files.
 - ChatGPT: continue independent authored restaurant frontage/interior asset work only after checking current POI pipeline ownership and source evidence; do not invent named venues.
+
+
+### 2027-01-02 — ChatGPT — Latest CI result and collision-budget handoff
+
+- Checked the completed workflows on source commit `118e07234159d7ad650ffd0ac7cd00fd7e65fdd2`: Android debug export passed; Godot regression failed in the renderer-dependent collision budget test after import and deterministic regressions passed.
+- Collision scan: 30,346 sections, 342,405 buildings, 76,309,119 estimated collision triangles, 525,629 shapes. No section exceeded 4,000 shapes; 429 exceeded the 42,000 triangle budget. Densest: `al_qobabat_t46_-293`, 2,326 buildings, 3,215 shapes, 432,181 estimated collision triangles. Logs also contain repeated `Convex decomposing failed!` warnings.
+- Instinct: inspect `scripts/district/osm_district.gd::_build_collision` and the real source footprints for high-vertex/self-intersecting polygons. Investigate robust polygon cleanup and collision-only vertex simplification / decomposition fallback that preserves the actual walkable footprint, L-shaped notches and shopfront recesses. Do not solve this by merely increasing the 42,000 ceiling, deleting collision, or weakening tests. Keep render geometry intact where possible; add focused regression fixtures for complex/invalid rings and report before/after shape+triangle counts and probe outcomes.
+- ChatGPT has recorded the result in `docs/test-coverage-audit.md`. This is a handoff, not a claim that the collision issue is fixed. Re-run full Godot regression and Android export on the resulting source commit.
