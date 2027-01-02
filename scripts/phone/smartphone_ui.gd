@@ -249,7 +249,7 @@ func _show_settings() -> void:
 func _add_app(parent: GridContainer, caption: String, symbol: String, callback: Callable) -> void:
 	var button := Button.new()
 	button.text = symbol + "\n" + caption
-	button.custom_minimum_size = Vector2(140 if grid.columns == 1 else 175, 72)
+	button.custom_minimum_size = Vector2(140 if parent.columns == 1 else 175, 72)
 	button.add_theme_font_size_override("font_size", 18)
 	button.add_theme_color_override("font_color", Color("#eaf8ff"))
 	button.add_theme_stylebox_override("normal", _style(Color("#1b3a54"), 18, Color("#35617c"), 1))
