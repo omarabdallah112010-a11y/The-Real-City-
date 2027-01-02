@@ -64,3 +64,28 @@ Do not invent an independent save format if Instinct has already established an 
 ## Current integration boundary
 
 At the time this specification was added, the repository had a PoliceSystem attached to WorldRoot, but no confirmed authoritative economy/bank service was found in the inspected gameplay scripts. The player script and save API need a fresh architecture review before implementation. This document is a design/coordination contract, not a claim that the bank, ATM, heist or save features are already playable.
+
+
+## Real-world building placement and city zoning (high priority)
+
+The city must respect the real function and location of important buildings. This is a core geographic-authenticity rule, not optional decoration.
+
+- A police station must occupy a real police-station site or a clearly verified real-world police facility location; a hospital must occupy a real hospital site; schools, universities, fire stations, railway stations, mosques, churches, government offices, banks, malls, ports and other landmarks must likewise match their real-world function and location.
+- Use licensed OpenStreetMap (OSM) points/polygons and other properly licensed geographic sources as the authoritative placement input. Preserve OSM attribution and applicable ODbL obligations. Never invent coordinates or move a landmark merely to make the level layout convenient.
+- Preserve the source feature's identity, name (where available), category, coordinates/footprint, entrance/access points and source provenance in the POI dataset. Distinguish a verified facility from a generic building whose function is unknown.
+- If a real facility is absent from the source data or its position is uncertain, mark it as unresolved for research; do not label a guessed building as that facility.
+- The exterior building model must match the facility type and local architecture. A hospital should read visually as a hospital, a police station as a police station, and a bank as a bank, while avoiding unsupported claims that an interior is an exact replica.
+- Keep ordinary residential and commercial buildings in their actual blocks and street alignments. Do not scatter landmark buildings randomly, swap their functions, or use one generic building model for every category.
+- Build a POI validation report that checks duplicate facilities, category conflicts, coordinate validity, distance from source geometry, and whether a landmark has been placed in the correct district. Flag suspicious cases instead of silently correcting them.
+- Use neighborhood-specific building typologies and density. Historic architecture belongs in the relevant historic areas; modern facilities and residential blocks should reflect their actual districts.
+- Maintain geographic scale and continuity. Do not compress distances between landmarks or reposition facilities to fit a smaller playable map. Where detailed geometry is unavailable, use a correctly located, clearly identified proxy rather than a false precise reconstruction.
+
+### Acceptance checks for landmark placement
+
+1. Police stations, hospitals and other named facilities have source-backed real-world coordinates and category tags.
+2. No facility category is assigned solely from a visual guess.
+3. Landmark locations align with the correct roads, blocks and district data.
+4. Duplicate/conflicting POIs are reported for review.
+5. The game map preserves real relative distances and does not relocate landmarks for convenience.
+6. Every placed landmark has a provenance/source record and a verification status.
+7. Tests fail when a verified landmark is moved beyond the configured geographic tolerance or assigned the wrong category.
