@@ -1579,3 +1579,11 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Added wallet test to the Godot regression workflow.
 - Commits: `947284317c268ee073cdfe8dfc2dec27cc488610` (wallet), `76fdb355ad1cff8970ad17ee1e897dd64a56ec9a` (wallet tests), `e0be8c9c3cbe9a02963f7e1892da5f40e130cab5` (player), `a5a393ec0a5ea1eec394cd3c39a93f54a08d4ede` (session persistence), `49002c7f62f0ee671ac7cda1da7a960c6a389fe7` (atomic rollback tests), `cde24e43c6dd43d00f9854c4351619502df2c1b5` (CI).
 - Next economy work remains: verified income sources, shops/vehicle purchases, inventory, and transaction rules. Do not treat the wallet ledger alone as a complete economy.
+### 2027-01-02 — Wallet-to-shop integration follow-up
+
+- scripts/interiors/shop_interior.gd now debits the nearby player's authoritative wallet API when available; the standalone preview keeps its local-cash fallback. Failed payments leave stock unchanged.
+- Added scripts/interiors/shop_wallet_integration_test.gd; CI now invokes it. Added checks for the shop HUD balance and transaction ledger.
+- Added a main-scene smoke assertion for wallet balance persistence through autosave/restore.
+- Latest commits: 16995a3c, 4510ac1a, 1769eeb5, 92392ced, 9a2b3de0, 91db226f.
+- Current CI is queued due to multiple source pushes; validate the latest main SHA when the runner starts.
+- This remains a standalone grocery interior prototype. Instinct should coordinate the doorway/scene transition and persistent stock/inventory integration; do not claim that grocery shops are present in the streamed Alexandria streets yet.
