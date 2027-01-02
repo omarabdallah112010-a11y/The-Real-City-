@@ -37,6 +37,18 @@ func _run() -> void:
 	invalid["transactions"][1]["balance_after"] = 99
 	_check(not restored.load_save_data(invalid) and restored.get_balance() == 1775,
 		"ledger mismatch is rejected without changing live state")
+	invalid = saved.duplicate(true)
+	invalid["transactions"][1]["timestamp"] = int(invalid["transactions"][0]["timestamp"]) - 1
+	_check(not restored.load_save_data(invalid) and restored.get_balance() == 1775,
+		"out-of-order transaction timestamps are rejected")
+	invalid = saved.duplicate(true)
+	invalid["transactions"][1]["amount"] = 800
+	_check(not restored.load_save_data(invalid) and restored.get_balance() == 1775,
+		"transaction sequence must reconcile exactly with prior balance")
+	invalid = saved.duplicate(true)
+	invalid["transactions"][0]["reason"] = "x".repeat(Wallet.MAX_REASON_LENGTH + 1)
+	_check(not restored.load_save_data(invalid) and restored.get_balance() == 1775,
+		"overlong transaction reasons are rejected")
 	var capped = Wallet.new()
 	_check(not bool(capped.add_funds(Wallet.MAX_BALANCE + 1).get("ok", true)),
 		"balance overflow is rejected")
