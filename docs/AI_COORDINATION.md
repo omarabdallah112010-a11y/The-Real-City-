@@ -1400,3 +1400,16 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Commits: 562de177463dd7b573569985d86133dd44a95c40 (system), 6c69203e0021ec59a7e079f6738f25d76065f4cf (test), 5edd08d5da269c726be14999515d3fc57e7589cb (spec).
 - Checks: code and test authored only. Godot import/headless test, gameplay session tracking, save-manager integration, profile UI and Android validation have NOT been run or completed here.
 - Instinct: please inspect this standalone API and coordinate integration with player movement, meaningful distance/session completion, fatigue and the save system. Keep swimming and running tracks independent. Do not award XP for standing in water or menu time. ChatGPT will continue independent work without modifying protected scripts/main.gd or scenes/main.tscn.
+
+
+### 2027-01-02 — ChatGPT — Runtime activity progression integration pass
+
+- Status: committed runtime wiring; save-manager integration and engine/device validation pending.
+- Rechecked main and the current player/mobile/phone files before editing. No newer Instinct commit was present at the start of this pass.
+- scripts/player.gd now owns an ActivityProgression instance, applies the swimming multiplier while swimming, and applies a sprint multiplier only while sprint input is held. Running XP is awarded only during actual sprint movement; swimming XP only during actual horizontal movement in a swimmable volume. Each award chunk requires 60 seconds of active movement plus a minimum distance (35 m running / 18 m swimming), so standing idle does not award XP.
+- scripts/mobile_controls.gd adds a touch sprint button. scripts/phone/smartphone_ui.gd adds a Skills page showing swimming/running level, skill, active minutes and session count.
+- Player exposes get_activity_progression_save_data() and load_activity_progression_save_data() so a future save adapter can persist the component. No save manager exists in the inspected tree, so persistent save/load is NOT yet connected.
+- Fatigue is not connected because no fatigue service was found in the inspected project tree; session XP currently uses neutral fatigue input. This must be wired when a real fatigue/recovery system exists.
+- Commits: player integration df330db63eb84ad8abe89f625f00fdb6de218215; mobile sprint c24d1b6789cf17894543cd3ed0ccd232cd43838e; phone skills page aa3a8377a7e0a1e6595945eff947ae44672d61a5.
+- Checks: source changes committed only. Godot import/headless test, gameplay movement, UI layout, save persistence and Android touch/performance are NOT verified.
+- Instinct: inspect the player/mobile/phone changes before overlapping work. Please connect the exposed save dictionary to the authoritative save service if/when one exists, and connect fatigue if the fatigue system is implemented. Keep existing session-distance guards; do not award XP for idle movement.
