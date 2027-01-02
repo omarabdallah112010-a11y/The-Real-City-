@@ -128,7 +128,9 @@ func _check_real_budget() -> void:
 	var over_shapes := 0
 	var over_tris := 0
 	var total_buildings := 0
-	var total_tris := 0
+	var total_collision_tris := 0
+	var total_render_tris := 0
+	var worst_render_tris := 0
 	var total_shapes := 0
 	for coords in registry.sections_by_tile.keys():
 		var section: Dictionary = registry.section_for(coords)
@@ -140,7 +142,11 @@ func _check_real_budget() -> void:
 		builder.build(data, 0.0, null)
 		sections += 1
 		total_buildings += builder.building_count
-		total_tris += builder.triangle_count
+		# Keep physics complexity separate from render geometry. triangle_count
+		# includes roofs, walls, roads and facade details; it is not a collision
+		# budget and previously made this test report a false regression.
+		total_collision_tris += builder.collision_triangles
+		total_render_tris += builder.triangle_count
 		total_shapes += builder.collision_shapes
 		if builder.building_count > 0 and builder.collision_shapes == 0:
 			missing += 1
@@ -148,7 +154,7 @@ func _check_real_budget() -> void:
 			missing += 1
 		if builder.collision_shapes > MAX_SHAPES_PER_TILE:
 			over_shapes += 1
-		if builder.triangle_count > MAX_TRIANGLES_PER_TILE:
+		if builder.collision_triangles > MAX_TRIANGLES_PER_TILE:
 			over_tris += 1
 		if builder.collision_shapes > worst_shapes:
 			worst_shapes = builder.collision_shapes
@@ -157,8 +163,9 @@ func _check_real_budget() -> void:
 			worst_tris = builder.triangle_count
 		worst_tris = maxi(worst_tris, builder.triangle_count)
 		builder.free()
-	print("[collision] city: %d sections, %d buildings, %d triangles, %d shapes; densest %s with %d buildings, %d shapes, %d triangles" % [
-		sections, total_buildings, total_tris, total_shapes, worst_id, worst_buildings, worst_shapes, worst_tris])
+	print("[collision] city: %d sections, %d buildings, %d collision triangles, %d render triangles, %d shapes; densest %s with %d buildings, %d shapes, %d collision triangles, %d render triangles" % [
+		sections, total_buildings, total_collision_tris, total_render_tris, total_shapes,
+		worst_id, worst_buildings, worst_shapes, worst_tris, worst_render_tris])
 	_ok(sections > 80, "the budget check walks the whole city (%d sections)" % sections)
 	_ok(total_buildings > 17000, "the walk found the city's buildings (%d)" % total_buildings)
 	_ok(missing == 0, "every section's collision matches its buildings (%d sections disagree)" % missing)
