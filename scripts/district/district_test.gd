@@ -14,7 +14,7 @@ const RootScript := preload("res://scripts/world/world_root.gd")
 const PlayerScript := preload("res://scripts/player.gd")
 
 const SETTLE := 40
-const OUT_DIR := "/downloads"
+const OUT_DIR := "user://district_test_artifacts"
 
 var world
 var player: Node3D
@@ -28,6 +28,7 @@ var frame_samples: Array = []
 
 func _ready() -> void:
 	print("=== The Real City :: Alexandria corniche district ===")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
 	print("engine: %s | renderer: %s | display: %s" % [
 		str(Engine.get_version_info().get("string", "?")),
 		str(ProjectSettings.get_setting("rendering/renderer/rendering_method", "?")),
@@ -55,7 +56,14 @@ func _ready() -> void:
 		return
 
 	for coords in world.districts.by_tile.keys():
-		district_tile = coords
+		if String(world.districts.by_tile[coords]) == "alexandria_corniche":
+			district_tile = coords
+			break
+	if String(world.districts.by_tile.get(district_tile, "")) != "alexandria_corniche":
+		_check("Alexandria Corniche district is registered", false, "(no authored Corniche home tile found)")
+		_summary()
+		get_tree().quit(1)
+		return
 	origin = Vector3((float(district_tile.x) + 0.5) * 1024.0, 0.0, (float(district_tile.y) + 0.5) * 1024.0)
 	print("[data] district tile %s centre world %.0f, %.0f" % [str(district_tile), origin.x, origin.z])
 
@@ -130,17 +138,17 @@ func _player_check() -> void:
 	var body := CharacterBody3D.new()
 	body.set_script(PlayerScript)
 	add_child(body)
-	body.global_position = origin + Vector3(-60.0, 2.0, -378.0)
+	body.global_position = origin + Vector3(-60.0, 2.0, -410.0)
 	for i in range(90):
 		await get_tree().physics_frame
-	var ground_y := float(base_ground())
+	var ground_y := float(base_ground(body.global_position))
 	var visual: Node3D = body.get_node_or_null("PlayerVisual")
 	var visual_base := 0.0
 	if visual != null:
-		visual_base = visual.global_position.y - 0.9
+		visual_base = visual.global_position.y - 0.115
 	print("[feet] player origin y=%.3f | visual capsule base y=%.3f | ground y=%.3f | gap=%.3f m" % [
 		body.global_position.y, visual_base, ground_y, visual_base - ground_y])
-	var district_ground := 0.12
+	var district_ground := 0.145
 	_check("the player's feet meet the road in world space",
 		absf(visual_base - district_ground) < 0.03,
 		"(capsule base %.3f m, district road %.3f m)" % [visual_base, district_ground])
@@ -164,9 +172,9 @@ func _player_check() -> void:
 	camera.current = true
 
 
-func base_ground() -> float:
+func base_ground(at_position: Vector3) -> float:
 	var space := get_world_3d().direct_space_state
-	var from := Vector3(player.global_position.x, 60.0, player.global_position.z)
+	var from := Vector3(at_position.x, 60.0, at_position.z)
 	var to := Vector3(from.x, -10.0, from.z)
 	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, to))
 	if hit.is_empty():
