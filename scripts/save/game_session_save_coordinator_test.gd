@@ -7,12 +7,15 @@ const ROOT := "user://game_session_save_coordinator_test"
 class FakePlayer:
 	extends Node3D
 	var activity := {"running": {"level": 4, "minutes": 85}}
+	var reject_activity_load := false
 
 	func get_activity_progression_save_data() -> Dictionary:
 		return activity.duplicate(true)
 
 	func load_activity_progression_save_data(data: Dictionary) -> bool:
 		activity = data.duplicate(true)
+		if reject_activity_load:
+			return false
 		return true
 
 
@@ -101,6 +104,32 @@ func _run() -> void:
 	_check(player.global_position == Vector3(7.0, 8.0, 9.0)
 		and float(clock.state["minute_of_day"]) == 615.0,
 		"malformed world clock leaves live session unchanged")
+
+	# Simulate a component that mutates before reporting a restore failure.
+	player.reject_activity_load = true
+	player.activity = {"running": {"level": 7, "minutes": 210}}
+	player.global_position = Vector3(31.0, 4.0, -8.0)
+	player.global_rotation = Vector3(0.0, 0.7, 0.0)
+	clock.state["minute_of_day"] = 725.0
+	var rejected_activity_payload := {
+		"session_schema_version": 1,
+		"player": {"position": [100.0, 2.0, 100.0], "rotation": [0.0, 2.0, 0.0],
+			"activity_progression": {"reject": true}},
+		"world_clock": {"schema_version": 1, "minute_of_day": 900.0, "day_index": 12},
+	}
+	store.save_slot("rejected_activity", rejected_activity_payload)
+	var rejected_activity_result := coordinator.load_session("rejected_activity", player, clock)
+	_check(not bool(rejected_activity_result.get("ok", true)),
+		"activity restore failure rejects the session load")
+	_check(player.global_position == Vector3(31.0, 4.0, -8.0)
+		and absf(player.global_rotation.y - 0.7) < 0.001,
+		"failed activity restore rolls player transform back")
+	_check(player.activity == {"running": {"level": 7, "minutes": 210}},
+		"failed activity restore rolls progression back")
+	_check(float(clock.state["minute_of_day"]) == 725.0
+		and int(clock.state["day_index"]) == 2,
+		"failed activity restore rolls world clock back")
+	player.reject_activity_load = false
 	for slot in store.list_slots():
 		store.delete_slot(slot)
 	var absolute := ProjectSettings.globalize_path(ROOT)
