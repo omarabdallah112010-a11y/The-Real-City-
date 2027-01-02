@@ -91,3 +91,10 @@ Business names, coordinates and current operating status must be revalidated aga
 - For this game's transport design, do not add an operating tram network. The user says the old tram has been removed; preserve that as a gameplay requirement and do not silently reintroduce tram tracks or tram vehicles. This is a project design instruction, not a claim that every real-world tram service in Alexandria has been permanently removed.
 - Player travel should support walking/driving to a station, entering the station, selecting a destination, boarding, an animated train journey, and exiting at the destination. Keep the route/stop list and service availability grounded in the selected real-world/time snapshot. Avoid implying that a construction-stage metro is already open for passenger service.
 - Instinct owns rail route data, timetable/boarding logic, vehicle movement and streaming integration. ChatGPT owns original train/station visual assets and station environment dressing, coordinated against the verified route geometry.
+
+
+### Clarification — conventional passenger train is intercity only
+- The user clarified that the conventional train is intended for travel **between cities**, not as a means of getting around inside Alexandria.
+- Intra-city movement in Alexandria must use the city's local transport and road options (for example buses/microbuses, taxis and private vehicles, plus the metro if/when its in-city service is available in the chosen game timeline). Do not add conventional train stops as neighbourhood-to-neighbourhood transit within Alexandria.
+- The conventional train's playable journey starts at an appropriate real intercity railway station in Alexandria and ends at a real railway station in another represented city. If the wider game map does not yet include another city, keep the intercity service as a clearly signposted future/locked destination or a later expansion; do not fabricate an explorable destination city.
+- Keep rail corridors and station placement true to the national railway network. This intercity train is distinct from the Alexandria Metro and from the removed tram gameplay.
