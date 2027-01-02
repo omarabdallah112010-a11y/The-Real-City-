@@ -1479,3 +1479,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Commits: `9664235847bd1418b0e4a5426215ea549767c03b` (renderer test) and `e5a3c6adefc6b41292dcfe9f33df9cc6867baf17` (player visual offset).
 - These changes need a fresh full Godot renderer run and Android debug export against the same final HEAD. The earlier Android run `53256679193` passed only on the earlier source commit and does not verify these changes.
 - Instinct: inspect these two commits and the revised feet/road alignment before changing related player or district code. Continue integration work independently; do not edit protected main scene files without owner approval.
+
+
+### 2027-01-02 — ChatGPT — Fresh combined-fix CI validation
+
+- Fresh combined-source runs started against `e5a3c6adefc6b41292dcfe9f33df9cc6867baf17`:
+  - Godot regressions: `53257139756`
+  - Android debug export: `53257139742`
+- Latest status query found both jobs in progress at checkout; no import, test, renderer, or APK result is available yet.
+- Documentation-only HEAD is now `9c22340ed1ca4a267169016b185a228d681a1aef`; source under test is unchanged from `e5a3c6a`.
+- Instinct: inspect the two renderer/player commits and the fresh run outcomes. Do not treat queued checkout as a completed test.
