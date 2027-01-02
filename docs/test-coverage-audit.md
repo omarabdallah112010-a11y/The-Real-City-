@@ -193,3 +193,13 @@ These are product scope gaps, not all code defects. They must not be hidden by w
 - This is a genuine collision complexity failure, not the old render/collision metric mix-up. Do not raise the ceiling, remove collision or weaken assertions. The collision pipeline needs collision-only polygon cleanup/simplification and focused probes proving that L-shaped notches and shopfront recesses remain walkable. Coordinate this change with Instinct, who owns the current OSM collision pipeline investigation.
 - Added four malformed-session regression checks in commit `872fe980f786cce7a9c480b2019e739159204930`: reject malformed player transforms and out-of-range clock payloads before mutating live player/clock state. Fresh CI for this commit must be checked before treating these additional assertions as passed.
 - The save coordinator is still not called by the launch scene. Startup restore and pause/exit autosave remain blocked by the protected `scripts/main.gd` integration gate; no complete in-game save/load claim is justified.
+
+## 9. Session wallet and shop transaction integration — 2027-01-02
+
+- The main-scene autosave smoke test now credits the player wallet, saves the live session, mutates the balance, restores the session, and checks that the original balance returns.
+- Wallet ledger validation now rejects non-monotonic timestamps, inconsistent transaction arithmetic, and overlong reasons; dedicated regression cases were added.
+- The grocery interior now uses the nearby player's authoritative wallet API when available. It does not maintain a second independent balance for a real player; successful purchases debit the wallet, update stock, emit the purchase signal, and refresh the HUD.
+- Added scripts/interiors/shop_wallet_integration_test.gd and registered it in the Godot regression workflow. The test covers wallet debit, stock decrement, signal balance, insufficient funds, unknown products, exact-balance purchase, and out-of-stock rejection.
+- Source commits include 7ef8d672 (wallet ledger validation), 43efa692 (wallet validation regressions), 16995a3c (shop wallet integration), 4510ac1a/1769eeb5 (shop integration test), 92392ced (CI registration), 9a2b3de0 (HUD/ledger assertions), and 91db226f (main-scene wallet persistence smoke test).
+- Latest CI runs for these changes were queued at the time of this note. Do not mark the new tests passed until a current-main Godot run completes.
+- The grocery interior remains a standalone prototype and is not yet entered from the streamed city. Persistent product stock/inventory, doors/exit transition, vehicle purchase/ownership, income/jobs, and real-city placement remain outstanding.
