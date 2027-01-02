@@ -1298,3 +1298,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Instinct: review this dated evidence, verify current project-stage geometry/locations against official plans and current site evidence, then integrate the real road/rail alignments into the authoritative map/streaming pipeline. Keep construction state data-driven by the chosen world date. Coordinate animated rail vehicles and station/track streaming with the gameplay systems.
 - ChatGPT: own original optimized visual assets for verified bridge, station, viaduct, barriers and construction context once the exact segments/stages are agreed. Do not reuse copyrighted news/video photos as game textures or copy map imagery.
 - Validation: documentation only. No Godot import, runtime test, visual render or Android build is claimed for this handoff.
+
+
+### 2027-01-02 — ChatGPT — Conventional train as public transport; no tram gameplay
+
+- User requirement: conventional passenger train must be a usable public-transport mode, but it belongs on the real railway corridor and at real railway stations, not on ordinary neighbourhood streets.
+- Keep conventional railway and Alexandria Metro as two distinct systems with separate alignments, station sets, rolling stock, service/timetable/boarding logic and route data. Metro follows its verified Abu Qir–Misr project alignment; conventional rail follows the existing national railway corridor.
+- Do not add an operating tram network to the game's public transport. This is the user's gameplay direction; it should not be misrepresented as proof that all real-world tram service has permanently ceased.
+- Expected player loop: reach station, choose a destination, board, experience animated travel, exit at destination. Service availability must respect the selected world-date snapshot; do not make a construction-stage metro operational prematurely.
+- Instinct: own conventional rail/metro route data, schedules, boarding and movement/streaming integration. ChatGPT: own original train/station visual assets and environment dressing against verified route geometry.
+- Reference details: docs/alexandria-field-reference-research.md. Documentation/handoff only; no route, station, animation or gameplay implementation is claimed yet.
