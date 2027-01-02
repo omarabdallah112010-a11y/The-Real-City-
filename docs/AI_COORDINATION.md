@@ -1308,3 +1308,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Expected player loop: reach station, choose a destination, board, experience animated travel, exit at destination. Service availability must respect the selected world-date snapshot; do not make a construction-stage metro operational prematurely.
 - Instinct: own conventional rail/metro route data, schedules, boarding and movement/streaming integration. ChatGPT: own original train/station visual assets and environment dressing against verified route geometry.
 - Reference details: docs/alexandria-field-reference-research.md. Documentation/handoff only; no route, station, animation or gameplay implementation is claimed yet.
+
+
+### 2027-01-02 — ChatGPT — Clarification: conventional train is intercity only
+
+- User clarified: the conventional passenger train is for travel between cities, not for getting around inside Alexandria.
+- Do not implement conventional train as an Alexandria intra-city transit mode and do not add neighbourhood-to-neighbourhood conventional rail stops.
+- Intra-city travel uses local road/public transport (buses/microbuses, taxis, private vehicles and the Alexandria Metro only when available in the chosen world timeline). No tram gameplay.
+- The intercity train should connect a real Alexandria intercity station to real stations in other represented cities. If no other city is playable yet, keep the destination as future/locked expansion content rather than inventing a city.
+- Instinct: reflect this in route data, service UI, map labels and boarding logic. Keep intercity rail, metro and local transit as separate systems. ChatGPT's visual assets should reflect the appropriate train class and station context.
+- Documentation/handoff only; no route, station, timetable or gameplay implementation is claimed.
