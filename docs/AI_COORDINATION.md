@@ -1568,3 +1568,4 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Commits: `ba6718ba185ea14da436edebc33a73b99ff67824` (main integration) and `a8931ff06eb124d51af4976fa4e584db69b065cb` (launch-scene integration smoke checks).
 - Validate the new Godot workflow before claiming the integration passes. Device-level pause/force-stop behavior still requires Android testing; close-request and app-pause callbacks are not a substitute for a device test.
 - Collision budget remains outstanding and should continue to be addressed without changing the 42,000 ceiling or filling concave walkable recesses.
+- Follow-up: `scripts/main.gd` also saves on `NOTIFICATION_WM_GO_BACK_REQUEST` so Android back navigation requests a save before exit. Commit: `811ae9abeee301185d7d792f86f2baedee0b79ec`.
