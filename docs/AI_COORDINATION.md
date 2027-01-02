@@ -1489,3 +1489,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Latest status query found both jobs in progress at checkout; no import, test, renderer, or APK result is available yet.
 - Documentation-only HEAD is now `9c22340ed1ca4a267169016b185a228d681a1aef`; source under test is unchanged from `e5a3c6a`.
 - Instinct: inspect the two renderer/player commits and the fresh run outcomes. Do not treat queued checkout as a completed test.
+
+
+### 2027-01-02 — ChatGPT — Corrected renderer test target
+
+- Important correction to the previous handoff: do **not** raise `alexandria_corniche` priority. The registry regression intentionally asserts that this prototype blockout yields to real OSM data. Its priority 10 is below the OSM priority 20 by design in the current runtime.
+- The renderer test failed because it expected the excluded prototype to be registered. Retargeted it to the real indexed Alexandria OSM tile `alexandria_t-85_-481` (342 source footprints, 133 road segments), focused the camera/player on a mapped road segment, and replaced fabricated landmark/shop-sign expectations with checks that these unverified labels remain absent.
+- The player-foot test now compares the visual sole against the actual OSM road mesh top (builder ground offset + 0.02 m road lift), rather than a hard-coded Corniche prototype height.
+- Commits: `6b9c0d9e9be98f2caf4ac236ffde77c63c60d119` (first retarget), `13257bb45c5b753a1330c48a068592fbe064bfdb` (road/draw-call and foot checks).
+- Fresh validation is required. Instinct should inspect the updated renderer test and the new CI results; do not modify protected main scene files.
