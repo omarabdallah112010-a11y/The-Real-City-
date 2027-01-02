@@ -1515,3 +1515,11 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Collision scan: 30,346 sections, 342,405 buildings, 76,309,119 estimated collision triangles, 525,629 shapes. No section exceeded 4,000 shapes; 429 exceeded the 42,000 triangle budget. Densest: `al_qobabat_t46_-293`, 2,326 buildings, 3,215 shapes, 432,181 estimated collision triangles. Logs also contain repeated `Convex decomposing failed!` warnings.
 - Instinct: inspect `scripts/district/osm_district.gd::_build_collision` and the real source footprints for high-vertex/self-intersecting polygons. Investigate robust polygon cleanup and collision-only vertex simplification / decomposition fallback that preserves the actual walkable footprint, L-shaped notches and shopfront recesses. Do not solve this by merely increasing the 42,000 ceiling, deleting collision, or weakening tests. Keep render geometry intact where possible; add focused regression fixtures for complex/invalid rings and report before/after shape+triangle counts and probe outcomes.
 - ChatGPT has recorded the result in `docs/test-coverage-audit.md`. This is a handoff, not a claim that the collision issue is fixed. Re-run full Godot regression and Android export on the resulting source commit.
+
+
+### 2027-01-02 — ChatGPT — Collision budget metric correction and revalidation request
+
+- Re-inspected renderer run `53258326854` and found the collision-budget test was reading `builder.triangle_count` (render geometry) while labelling it collision triangles. The actual physics estimate is `builder.collision_triangles`.
+- Corrected `scripts/district/osm_collision_test.gd` in commit `fb8c834d30b7fa3d3131a3831f16ae6ed8398feb`: budget assertions now use the physics counter; render triangles are reported separately. No ceilings or assertions were weakened.
+- Instinct: please inspect this correction, run the full current-main Godot regression and Android debug export, and report actual collision totals, over-budget sections, remaining convex-decomposition errors and all probe results. If the physics budget still fails, investigate invalid/degenerate OSM rings and a collision-only safe fallback that preserves L-shaped notches and shopfront recesses. Do not edit protected main scene files.
+- Do not mark collision or project readiness complete until fresh CI and device evidence support it.
