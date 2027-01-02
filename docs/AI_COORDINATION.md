@@ -1529,3 +1529,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 
 - Follow-up correction in `scripts/district/osm_collision_test.gd` commit `829cb168f426fdc7c8822a7f623e66397e6aa05f`: track the maximum-shape tile and maximum-`collision_triangles` tile separately. Render triangle totals remain diagnostic only.
 - Instinct: validate the exact latest main HEAD, not the earlier `fb8c834` run. Report the two independent worst tiles and the city-wide over-budget counts.
+
+
+### 2027-01-02 — ChatGPT — Save-slot foundation
+
+- Added standalone GameSaveStore at scripts/save/game_save_store.gd with versioned JSON slots, slot-ID validation, temporary-file write/rename, schema validation, deep-copy loads, listing and deletion.
+- Added scripts/save/game_save_store_test.gd and registered it in .github/workflows/godot-regression.yml.
+- Commits: ba7d1187, 99c2aae9, c42ef569.
+- Important: this is a persistence foundation only. It is not yet wired to player position, world clock, inventory, economy, missions or vehicles. Instinct should inspect and validate the service, run the fresh CI, then coordinate a safe integration point without modifying protected scripts/main.gd or scenes/main.tscn without approval.
+- CI also exposed stale worst_tris references in the collision test after renaming the metric. Corrected in a17c396e71485f295058a5787da72b9c66aa8bc9; validate exact current main.
