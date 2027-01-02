@@ -1,219 +1,103 @@
 {
- "id": "alexandria_corniche",
- "name": "Corniche District",
- "inspiration": "Alexandria waterfront proportions and street life. Layout and proportions are original; nothing is traced from maps or copied from any asset.",
- "size_m": 1000,
- "anchor_lonlat": {
-  "lon": 29.919,
-  "lat": 31.2205
- },
- "sea_side": "north",
- "palette": {
-  "walls": [
-   "#e9ddc4",
-   "#dcc69f",
-   "#e6d3b3",
-   "#cfd8d2",
-   "#dcb9a3",
-   "#f0e8d6",
-   "#c9c2b2"
-  ],
-  "trim": "#f6f1e6",
-  "glass": "#26333c",
-  "shutter": "#5f4630",
-  "awning": [
-   "#a8342a",
-   "#1f5f4b",
-   "#2b4d76",
-   "#8a6a2f"
-  ],
-  "road": "#3c3f45",
-  "pavement": "#cdc5b4",
-  "curb": "#e4ddcd",
-  "sea": "#1b5c78",
-  "railing": "#1d3b46",
-  "palm_trunk": "#7d6549",
-  "palm_leaf": "#3f6f3a",
-  "lamp_pole": "#33393f",
-  "lamp_light": "#ffd9a0",
-  "stone": "#c9b79a",
-  "stone_dark": "#a8926f",
-  "dome": "#d8d2c2",
-  "minaret": "#e2d9c6"
- },
- "shops": [
-  {
-   "text": "مطعم الأسماك",
-   "color": "#a8342a"
+  "id": "alexandria_corniche",
+  "name": "Corniche District",
+  "inspiration": "Alexandria waterfront proportions and street life. Layout and proportions are original; nothing is traced from maps or copied from any asset.",
+  "size_m": 1000,
+  "anchor_lonlat": {
+    "lon": 29.919,
+    "lat": 31.2205
   },
-  {
-   "text": "كافيه الإسكندرية",
-   "color": "#1f5f4b"
+  "sea_side": "north",
+  "palette": {
+    "walls": [
+      "#e9ddc4",
+      "#dcc69f",
+      "#e6d3b3",
+      "#cfd8d2",
+      "#dcb9a3",
+      "#f0e8d6",
+      "#c9c2b2"
+    ],
+    "trim": "#f6f1e6",
+    "glass": "#26333c",
+    "shutter": "#5f4630",
+    "awning": [
+      "#a8342a",
+      "#1f5f4b",
+      "#2b4d76",
+      "#8a6a2f"
+    ],
+    "road": "#3c3f45",
+    "pavement": "#cdc5b4",
+    "curb": "#e4ddcd",
+    "sea": "#1b5c78",
+    "railing": "#1d3b46",
+    "palm_trunk": "#7d6549",
+    "palm_leaf": "#3f6f3a",
+    "lamp_pole": "#33393f",
+    "lamp_light": "#ffd9a0",
+    "stone": "#c9b79a",
+    "stone_dark": "#a8926f",
+    "dome": "#d8d2c2",
+    "minaret": "#e2d9c6"
   },
-  {
-   "text": "صيدلية النور",
-   "color": "#1f4f8a"
-  },
-  {
-   "text": "مخبز الحاج سيد",
-   "color": "#8a6a2f"
-  },
-  {
-   "text": "بقالة أبو أحمد",
-   "color": "#2f6b4f"
-  },
-  {
-   "text": "هواتف وموبايلات",
-   "color": "#2b3f6b"
-  },
-  {
-   "text": "حلاق الملك",
-   "color": "#7a2f4a"
-  },
-  {
-   "text": "فساتين وأقمشة",
-   "color": "#6b3f8a"
-  },
-  {
-   "text": "مكتبة الأمل",
-   "color": "#37546b"
-  },
-  {
-   "text": "ورشة نجارة",
-   "color": "#5a4326"
-  },
-  {
-   "text": "كشري التحرير",
-   "color": "#a05a1e"
-  },
-  {
-   "text": "عصائر فريش",
-   "color": "#2f7a4f"
-  },
-  {
-   "text": "جزارة الحرمين",
-   "color": "#8a2f2f"
-  },
-  {
-   "text": "أحذية الشعب",
-   "color": "#3f4a5a"
-  },
-  {
-   "text": "مطعم مشويات",
-   "color": "#7a3f1e"
-  },
-  {
-   "text": "بوفيه الشاطبي",
-   "color": "#2f5f6b"
-  },
-  {
-   "text": "توكيل أجهزة",
-   "color": "#4a3f6b"
-  },
-  {
-   "text": "سوبر ماركت",
-   "color": "#1f6b5f"
-  },
-  {
-   "text": "مقهى النصر",
-   "color": "#6b4a1e"
-  },
-  {
-   "text": "عيادة أسنان",
-   "color": "#2b5f8a"
-  },
-  {
-   "text": "صالة رياضة",
-   "color": "#5a2f2f"
-  },
-  {
-   "text": "شاورما وبطاطس",
-   "color": "#a83f2a"
-  },
-  {
-   "text": "كتب ومستلزمات",
-   "color": "#3f5f3f"
-  },
-  {
-   "text": "محل ذهب",
-   "color": "#8a6a1e"
-  }
- ],
- "street_names": [
-  "شارع صفية زغلول",
-  "شارع شكور",
-  "طريق الكورنيش",
-  "شارع النبي دانيال",
-  "شارع فؤاد"
- ],
- "landmarks": {
-  "mosque": {
-   "x": 250,
-   "z": 300,
-   "name": "مسجد سيدي بشر"
-  },
-  "fort": {
-   "x": -420,
-   "z": -400,
-   "name": "قلعة الميناء"
-  },
-  "library": {
-   "x": 60,
-   "z": 330,
-   "name": "مكتبة المدينة"
-  }
- },
- "street_section": {
-  "sea_edge_z": -455.0,
-  "promenade_south_z": -428.0,
-  "road_south_z": -402.0,
-  "pavement_south_z": -389.0
- },
- "typology": {
-  "floors": [
-   4,
-   7
-  ],
-  "floor_height_m": 3.1,
-  "building_width_m": [
-   17.0,
-   26.0
-  ],
-  "building_spacing_m": [
-   16.0,
-   34.0
-  ]
- },
- "demo_street": {
   "street_section": {
-   "street_length_m": 260.0,
-   "road_half_width_m": 7.0,
-   "pavement_width_m": 6.0,
-   "setback_m": 3.0
+    "sea_edge_z": -455,
+    "promenade_south_z": -428,
+    "road_south_z": -402,
+    "pavement_south_z": -389
   },
   "typology": {
-   "residential_floors": [
-    4,
-    6
-   ],
-   "commercial_floors": 3,
-   "residential_floor_height_m": 3.2,
-   "commercial_floor_height_m": 3.4,
-   "building_width_m": [
-    15.0,
-    22.0
-   ],
-   "residential_bay_m": 4.2,
-   "commercial_bay_m": 5.5
+    "floors": [
+      4,
+      7
+    ],
+    "floor_height_m": 3.1,
+    "building_width_m": [
+      17,
+      26
+    ],
+    "building_spacing_m": [
+      16,
+      34
+    ]
+  },
+  "demo_street": {
+    "street_section": {
+      "street_length_m": 260,
+      "road_half_width_m": 7,
+      "pavement_width_m": 6,
+      "setback_m": 3
+    },
+    "typology": {
+      "residential_floors": [
+        4,
+        6
+      ],
+      "commercial_floors": 3,
+      "residential_floor_height_m": 3.2,
+      "commercial_floor_height_m": 3.4,
+      "building_width_m": [
+        15,
+        22
+      ],
+      "residential_bay_m": 4.2,
+      "commercial_bay_m": 5.5
+    }
+  },
+  "shadow_policy": {
+    "casting": [
+      "Buildings",
+      "Palms"
+    ]
+  },
+  "builder": "corniche",
+  "priority": 10,
+  "priority_note": "This authored street outranks the real Alexandria extract for now, because it is the only district anyone can look at while the design is pending. It is temporary: when the design lands the real city wins, and this street either moves to where it belongs or retires. Do not read the priority above as a considered design decision.",
+  "data_quality": {
+    "status": "prototype_geometry_only",
+    "verified_businesses": [],
+    "verified_landmarks": [],
+    "note": "Unverified demo shop names, street labels and landmark labels were removed. Generic shopfront geometry may remain, but it must not display invented real-world identities. Add named features only with source IDs, coordinates and evidence."
   }
- },
- "shadow_policy": {
-  "casting": [
-   "Buildings",
-   "Palms"
-  ]
- },
- "builder": "corniche",
- "priority": 10,
- "priority_note": "This authored street outranks the real Alexandria extract for now, because it is the only district anyone can look at while the design is pending. It is temporary: when the design lands the real city wins, and this street either moves to where it belongs or retires. Do not read the priority above as a considered design decision."
 }
