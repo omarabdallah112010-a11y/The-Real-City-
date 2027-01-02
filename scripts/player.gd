@@ -11,7 +11,7 @@ const MobileControlsScript := preload("res://scripts/mobile_controls.gd")
 const SmartphoneScript := preload("res://scripts/phone/smartphone_ui.gd")
 const HumanVisualScript := preload("res://scripts/characters/player_human_visual.gd")
 const ActivityProgressionScript := preload("res://scripts/skills/activity_progression.gd")
-const FOOT_OFFSET := 0.12
+const FOOT_OFFSET := 0.26
 
 var _camera_orbit: Node3D
 var _mobile_controls: CanvasLayer
