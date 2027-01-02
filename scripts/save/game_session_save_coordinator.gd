@@ -64,10 +64,11 @@ func load_session(slot_id: String, player: Node3D, world_clock: Node) -> Diction
 	if not _valid_clock_payload(clock_data):
 		return {"ok": false, "error": "invalid_world_clock"}
 	var activity_value: Variant = player_data.get("activity_progression", {})
+	var has_saved_wallet := player_data.has("wallet")
 	var wallet_value: Variant = player_data.get("wallet", {})
 	if not activity_value is Dictionary:
 		return {"ok": false, "error": "invalid_activity_progression"}
-	if player.has_method("load_wallet_save_data") and not wallet_value is Dictionary:
+	if has_saved_wallet and player.has_method("load_wallet_save_data") and not wallet_value is Dictionary:
 		return {"ok": false, "error": "invalid_wallet"}
 	# Snapshot every live component before applying a save. If any component
 	# rejects its data, restore the snapshots so a failed load is never partial.
@@ -77,7 +78,7 @@ func load_session(slot_id: String, player: Node3D, world_clock: Node) -> Diction
 	var old_activity: Dictionary = {}
 	var old_wallet: Dictionary = {}
 	var has_activity_loader := player.has_method("load_activity_progression_save_data")
-	var has_wallet_loader := player.has_method("load_wallet_save_data")
+	var has_wallet_loader := player.has_method("load_wallet_save_data") and has_saved_wallet
 	if player.has_method("get_activity_progression_save_data"):
 		old_activity = player.get_activity_progression_save_data().duplicate(true)
 	if player.has_method("get_wallet_save_data"):
