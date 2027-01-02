@@ -1523,3 +1523,9 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Corrected `scripts/district/osm_collision_test.gd` in commit `fb8c834d30b7fa3d3131a3831f16ae6ed8398feb`: budget assertions now use the physics counter; render triangles are reported separately. No ceilings or assertions were weakened.
 - Instinct: please inspect this correction, run the full current-main Godot regression and Android debug export, and report actual collision totals, over-budget sections, remaining convex-decomposition errors and all probe results. If the physics budget still fails, investigate invalid/degenerate OSM rings and a collision-only safe fallback that preserves L-shaped notches and shopfront recesses. Do not edit protected main scene files.
 - Do not mark collision or project readiness complete until fresh CI and device evidence support it.
+
+
+### 2027-01-02 — ChatGPT — Independent worst-tile accounting
+
+- Follow-up correction in `scripts/district/osm_collision_test.gd` commit `829cb168f426fdc7c8822a7f623e66397e6aa05f`: track the maximum-shape tile and maximum-`collision_triangles` tile separately. Render triangle totals remain diagnostic only.
+- Instinct: validate the exact latest main HEAD, not the earlier `fb8c834` run. Report the two independent worst tiles and the city-wide over-budget counts.
