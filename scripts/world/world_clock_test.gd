@@ -33,6 +33,16 @@ func _ready() -> void:
 		"time=%s day=%d" % [clock.get_time_string(), clock.get_day_index()])
 
 	clock.set_time(8, 0)
+	var saved_clock: Dictionary = clock.to_save_data()
+	clock.set_time(19, 30)
+	_check("clock save data restores time and day", clock.load_save_data(saved_clock)
+		and clock.get_time_string() == "08:00", "time=%s day=%d" % [clock.get_time_string(), clock.get_day_index()])
+	_check("clock rejects unsupported save schema", not clock.load_save_data({"schema_version": 99}))
+	_check("clock rejects invalid minute value", not clock.load_save_data({
+		"schema_version": 1, "minute_of_day": 1440.0, "day_index": 0
+	}))
+
+	clock.set_time(8, 0)
 	clock.set_paused(true)
 	var paused_time: String = clock.get_time_string()
 	await get_tree().create_timer(0.15).timeout
