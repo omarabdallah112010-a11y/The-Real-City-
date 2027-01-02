@@ -181,3 +181,15 @@ These are product scope gaps, not all code defects. They must not be hidden by w
 - Added `GameSessionSaveCoordinator` to capture/restore player transform, activity-progression data (when supported by the player), and world-clock state through the save store. Added a focused coordinator regression and registered it in the Godot workflow. Commits: `ad746f636e65b443939052661800a7e9b2de4d3a`, `a52d7308b315778f79252a13db473b2545614941`, `c0a0c5a20b612c8ba258e35e0539a169d9097398`.
 - Important boundary: the coordinator is a tested-by-design integration service but is not yet invoked by the protected launch script. Actual startup restore and pause/exit autosave require an approved edit to `scripts/main.gd`; do not claim in-game persistence until that edit and end-to-end CI/device validation are complete.
 - Fresh Godot and Android workflows were queued/in progress during this audit. Check their final conclusions on the latest main HEAD before claiming pass/fail.
+
+
+## 9. Session-save and collision findings on 2027-01-02
+
+- Latest inspected session-save source before this audit update: `6a8905c17fd115acf1a989b0b87cfe8bbf7c354b`.
+- The Android debug export completed successfully on `a52d7308b315778f79252a13db473b2545614941`; this remains a debug build/export result, not a physical-device test.
+- The Godot regression run `53261115107` on `c0a0c5a20b612c8ba258e35e0539a169d9097398` passed project import and the deterministic gameplay/data regression batch, then failed the renderer-dependent OSM collision budget test.
+- Actual city-wide collision metrics from that run: 30,346 sections; 342,405 buildings; 9,162,584 estimated collision triangles; 76,309,119 render triangles; 525,629 collision shapes. The render and collision counters are now separate.
+- Four tiles exceeded the 42,000 collision-triangle ceiling. The worst was `al_qobabat_t46_-293`: 2,326 buildings, 3,215 shapes, 52,192 collision triangles and 386,848 render triangles. No tile exceeded the 4,000-shape ceiling. The test recorded repeated `Convex decomposing failed!` engine diagnostics.
+- This is a genuine collision complexity failure, not the old render/collision metric mix-up. Do not raise the ceiling, remove collision or weaken assertions. The collision pipeline needs collision-only polygon cleanup/simplification and focused probes proving that L-shaped notches and shopfront recesses remain walkable. Coordinate this change with Instinct, who owns the current OSM collision pipeline investigation.
+- Added four malformed-session regression checks in commit `872fe980f786cce7a9c480b2019e739159204930`: reject malformed player transforms and out-of-range clock payloads before mutating live player/clock state. Fresh CI for this commit must be checked before treating these additional assertions as passed.
+- The save coordinator is still not called by the launch scene. Startup restore and pause/exit autosave remain blocked by the protected `scripts/main.gd` integration gate; no complete in-game save/load claim is justified.
