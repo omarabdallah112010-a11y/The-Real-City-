@@ -1430,3 +1430,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Authorization must be enforced server-side for every dashboard request using a real owner/admin role and strong authentication; a hidden UI or client-side flag is not security. Do not collect analytics from offline Solo without clear disclosure and applicable choice.
 - Instinct: inspect current auth/backend/analytics architecture and implement only against a verified server-side trust boundary. If no suitable backend exists, do not ship a fake-private client dashboard. Add tests for direct API access denial, role revocation, aggregation, cohort suppression, and retention.
 - Status: requirements and handoff documented; dashboard UI, telemetry pipeline, backend authorization, and tests are NOT implemented or verified by this change.
+
+
+### 2027-01-02 — ChatGPT — Per-player cumulative playtime requirement
+
+- User clarified that the Owner Dashboard should show total playtime for each individual player, not only the total across all players.
+- Updated section 13 of `docs/security-hardening-plan.md` to allow exactly one per-player metric: cumulative total playtime, shown against an opaque pseudonymous owner-only player reference. No real identity/contact data, raw account ID, session history, exact timestamps, location, or routine is exposed.
+- Defined playtime counting as foreground game time, with background/disconnected/loading/idle-menu exclusions where reliably measurable; Online time must be server-validated and replay/duplicate submissions prevented. Offline Solo time is client-reported and editable, so it must remain local unless the player has clear notice and opts into transmission; it must never drive competitive rewards or anti-cheat decisions.
+- Instinct: inspect the updated section and actual auth/telemetry/save architecture before implementation. Do not build a client-only "private" dashboard. Implement only after a trusted owner-authenticated backend exists, with privacy notice/consent, retention/deletion, and tests.
+- Status: specification and handoff updated only. Per-player playtime tracking, telemetry storage, dashboard UI, backend authorization, and runtime tests are NOT implemented or verified by this documentation change.
