@@ -58,6 +58,7 @@ jobs:
           "$GODOT_BIN" --headless --path . --script res://scripts/skills/activity_progression_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/economy/player_wallet_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/economy/player_inventory_test.gd
+          "$GODOT_BIN" --headless --path . --script res://scripts/jobs/job_catalogue_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/interiors/shop_wallet_integration_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/phone/smartphone_ui_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/main_scene_smoke_test.gd
