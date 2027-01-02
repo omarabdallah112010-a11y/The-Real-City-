@@ -1242,3 +1242,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Instinct handoff: please review the new transform against the complete consumer list and data-generation pipeline. Before activation, regenerate every Alexandria-derived district and index from the committed WGS84 OSM source JSON/PBF using this exact projection identifier; ensure old and new projected files cannot be mixed; then migrate the player/navigation/streamer consumers together and run the geographic seam and scale contract tests. Keep Egypt-wide overview data on its existing country frame unless a separate region-frame design is approved.
 - Checks: GitHub Actions will run the new projection regression on this commit; no local Godot runtime was available in this session, so no local run is claimed.
 - Coordination needed: Instinct owns the authoritative city-data and streaming migration; this commit does not edit `geo_project.gd`, district builders, or district data.
+
+### 2027-01-02 — ChatGPT — Police wanted/dispatch system foundation
+
+- Status: added as an isolated gameplay module; integration into the live player/world loop remains pending.
+- Added `scripts/police/police_system.gd`: five-level wanted state, abstract incident reporting, witness-weighted report strength, dispatch-request signal with a capped response-unit count, quiet-time decay, clear-state signal, and Arabic wanted HUD.
+- Added `scripts/police/police_patrol_vehicle.gd`: original unbranded procedural patrol-sedan visual with white/blue bodywork and red/blue roof beacons. Render-only; no driving, collision, siren audio or pursuit AI is claimed.
+- Added `scripts/police/police_system_test.gd` and registered it in the Godot headless regression workflow.
+- Safety/design boundary: fictional game logic only; no real-world police evasion, pursuit tactics or operational procedures.
+- Integration handoff: Instinct should connect PoliceSystem to the live gameplay event bus/player state and world dispatcher, then spawn pooled patrol vehicles through existing world/vehicle streaming architecture. Police stations, officer NPCs, vehicle path following, traffic-aware dispatch, audio, arrest/penalty/save consequences and multiplayer sync remain unimplemented. Do not edit `scripts/main.gd` or `scenes/main.tscn` as part of this module without the user's approval.
+- Validation: source committed; Godot CI will run the deterministic regression. No local Godot run or physical Android test is claimed.
