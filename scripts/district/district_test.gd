@@ -1,6 +1,6 @@
 extends Node3D
 
-## Driver for the Alexandria corniche district.
+## Renderer regression driver for a dense, source-backed Alexandria OSM district section.
 ##
 ## Run with a real renderer so draw calls and frame time mean something:
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . \
@@ -14,6 +14,7 @@ const RootScript := preload("res://scripts/world/world_root.gd")
 const PlayerScript := preload("res://scripts/player.gd")
 
 const SETTLE := 40
+const TARGET_DISTRICT_ID := "alexandria_t-85_-481"
 const OUT_DIR := "user://district_test_artifacts"
 
 var world
@@ -27,7 +28,7 @@ var frame_samples: Array = []
 
 
 func _ready() -> void:
-	print("=== The Real City :: Alexandria corniche district ===")
+	print("=== The Real City :: Alexandria OSM urban district ===")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
 	print("engine: %s | renderer: %s | display: %s" % [
 		str(Engine.get_version_info().get("string", "?")),
@@ -56,33 +57,29 @@ func _ready() -> void:
 		return
 
 	for coords in world.districts.by_tile.keys():
-		if String(world.districts.by_tile[coords]) == "alexandria_corniche":
+		if String(world.districts.by_tile[coords]) == TARGET_DISTRICT_ID:
 			district_tile = coords
 			break
-	if String(world.districts.by_tile.get(district_tile, "")) != "alexandria_corniche":
-		_check("Alexandria Corniche district is registered", false, "(no authored Corniche home tile found)")
+	if String(world.districts.by_tile.get(district_tile, "")) != TARGET_DISTRICT_ID:
+		_check("Alexandria OSM district is registered", false, "(missing %s home tile)" % TARGET_DISTRICT_ID)
 		_summary()
 		get_tree().quit(1)
 		return
 	origin = Vector3((float(district_tile.x) + 0.5) * 1024.0, 0.0, (float(district_tile.y) + 0.5) * 1024.0)
-	print("[data] district tile %s centre world %.0f, %.0f" % [str(district_tile), origin.x, origin.z])
+	print("[data] district %s tile %s centre world %.0f, %.0f" % [TARGET_DISTRICT_ID, str(district_tile), origin.x, origin.z])
+	var focus := origin + Vector3(475.0, 0.0, 490.0)
 
-	# Stand on the corniche, mid-district.
-	player.global_position = origin + Vector3(-60.0, 0.0, -420.0)
+	# Focus on a mapped road segment in the selected OSM tile.
+	player.global_position = focus
 	world.attach_player(player)
 	await _frames(SETTLE)
 
 	_check_district_loaded()
-	await _shot("district_corniche_air", origin + Vector3(0.0, 34.0, -640.0), origin + Vector3(0.0, 14.0, -400.0), 55.0)
-	await _shot("district_above", origin + Vector3(-40.0, 240.0, -470.0), origin + Vector3(0.0, 0.0, -200.0), 62.0)
+	await _shot("district_air", focus + Vector3(0.0, 34.0, 145.0), focus + Vector3(0.0, 14.0, 0.0), 55.0)
+	await _shot("district_above", focus + Vector3(-40.0, 240.0, -20.0), focus, 62.0)
 	await _frames(2)
-	await _shot("district_street", origin + Vector3(-300.0, 2.2, -395.0), origin + Vector3(190.0, 4.2, -392.0), 64.0)
-	var sign_node := _first_sign()
-	if sign_node != null:
-		var sign_pos: Vector3 = sign_node.global_position
-		print("[sign] first sign '%s' at %.1f, %.1f, %.1f" % [sign_node.text, sign_pos.x, sign_pos.y, sign_pos.z])
-		await _shot("district_sign", sign_pos + Vector3(0.0, 0.4, -7.0), sign_pos, 40.0)
-	await _shot("district_shopfront", origin + Vector3(-36.0, 2.0, -397.0), origin + Vector3(-14.0, 3.4, -386.0), 58.0)
+	await _shot("district_street", focus + Vector3(-95.0, 24.0, 90.0), focus + Vector3(35.0, 5.0, -25.0), 64.0)
+	await _shot("district_building", focus + Vector3(42.0, 18.0, 34.0), focus + Vector3(12.0, 5.0, 10.0), 58.0)
 	await _frames(2)
 	await _player_check()
 	await _walk_test()
@@ -101,7 +98,7 @@ func _check_district_loaded() -> void:
 		_check("district tile is loaded", false, "(tile %s not in streamer)" % str(district_tile))
 		return
 	_check("district tile is loaded", true, "")
-	_check("district tile is authored, not generated", String(chunk.district_id) == "alexandria_corniche",
+	_check("district tile resolves to the selected OSM data", String(chunk.district_id) == TARGET_DISTRICT_ID,
 		"(id=%s)" % chunk.district_id)
 	_check("Arabic font loaded for signage", bool(chunk.district_has_font), "")
 	print("[district] buildings=%d landmarks=%d signs=%d multimesh_batches=%d triangles=%d" % [
@@ -115,12 +112,12 @@ func _check_district_loaded() -> void:
 		_perf(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 		_perf(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
 		_perf(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)])
-	_check("district has a full block of buildings", int(chunk.district_buildings) >= 100,
+	_check("district builds its source-backed building footprints", int(chunk.district_buildings) >= 100,
 		"(%d buildings)" % chunk.district_buildings)
-	_check("three landmark types are built", int(chunk.district_landmarks) >= 3,
-		"(%d)" % chunk.district_landmarks)
-	_check("shops carry Arabic signs", int(chunk.district_signs) >= 10,
-		"(%d signs)" % chunk.district_signs)
+	_check("OSM district does not invent landmark labels", int(chunk.district_landmarks) == 0,
+		"(%d unverified landmarks)" % chunk.district_landmarks)
+	_check("OSM district does not invent business signs", int(chunk.district_signs) == 0,
+		"(%d unverified signs)" % chunk.district_signs)
 	_check("repeated geometry is batched, not one node per part",
 		int(chunk.district_batches) <= 60,
 		"(%d MultiMesh batches for ~4000 parts)" % chunk.district_batches)
@@ -138,7 +135,7 @@ func _player_check() -> void:
 	var body := CharacterBody3D.new()
 	body.set_script(PlayerScript)
 	add_child(body)
-	body.global_position = origin + Vector3(-60.0, 2.0, -410.0)
+	body.global_position = origin + Vector3(475.0, 2.0, 490.0)
 	for i in range(90):
 		await get_tree().physics_frame
 	var ground_y := float(base_ground(body.global_position))
@@ -148,10 +145,9 @@ func _player_check() -> void:
 		visual_base = visual.global_position.y - 0.115
 	print("[feet] player origin y=%.3f | visual capsule base y=%.3f | ground y=%.3f | gap=%.3f m" % [
 		body.global_position.y, visual_base, ground_y, visual_base - ground_y])
-	var district_ground := 0.145
-	_check("the player's feet meet the road in world space",
-		absf(visual_base - district_ground) < 0.03,
-		"(capsule base %.3f m, district road %.3f m)" % [visual_base, district_ground])
+	_check("the player's feet meet the actual road surface in world space",
+		absf(visual_base - ground_y) < 0.03,
+		"(capsule base %.3f m, raycast road %.3f m)" % [visual_base, ground_y])
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
@@ -267,17 +263,6 @@ func _summary() -> void:
 
 
 # ---------------------------------------------------------------- helpers
-
-func _first_sign() -> Label3D:
-	for coords in world.streamer.chunks.keys():
-		var chunk = world.streamer.chunks[coords]
-		for child in chunk.get_children():
-			if child is Node3D:
-				for grandchild in child.get_children():
-					if grandchild is Label3D:
-						return grandchild
-	return null
-
 
 func _perf(monitor: int) -> int:
 	return int(Performance.get_monitor(monitor))
