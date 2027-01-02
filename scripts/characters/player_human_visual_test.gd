@@ -1,7 +1,7 @@
 extends Node3D
 
 const HumanVisualScript := preload("res://scripts/characters/player_human_visual.gd")
-const EXPECTED_CHECKS := 18
+const EXPECTED_CHECKS := 23
 
 var checks := 0
 var failures: PackedStringArray = PackedStringArray()
@@ -31,6 +31,11 @@ func _ready() -> void:
 	_expect(visual.get_node_or_null("ShirtButton0") is MeshInstance3D and visual.get_node_or_null("ShirtButton2") is MeshInstance3D, "shirt buttons are present")
 	_expect(visual.get_node_or_null("Belt") is MeshInstance3D and visual.get_node_or_null("BeltBuckle") is MeshInstance3D, "belt and buckle are present")
 	_expect(visual.get_node_or_null("LeftLeg/ShoeSole") is MeshInstance3D and visual.get_node_or_null("RightLeg/ShoeLace2") is MeshInstance3D, "shoe sole and laces are present")
+	_expect(visual.get_node_or_null("HoodBack") is MeshInstance3D and visual.get_node_or_null("HoodTopSeam") is MeshInstance3D, "hood silhouette and seam are present")
+	_expect(visual.get_node_or_null("HoodiePocket") is MeshInstance3D and visual.get_node_or_null("HoodiePocketSeam") is MeshInstance3D, "hoodie front pocket and seam are present")
+	_expect(visual.get_node_or_null("HoodieDrawstringLeft") is MeshInstance3D and visual.get_node_or_null("HoodieDrawstringRight") is MeshInstance3D, "hoodie drawstrings are present")
+	_expect(visual.get_node_or_null("JeansPocketLeft") is MeshInstance3D and visual.get_node_or_null("JeansPocketRight") is MeshInstance3D, "jeans pocket details are present")
+	_expect(visual.get_node_or_null("HairFront") is MeshInstance3D and visual.get_node_or_null("HairCurlLeft") is MeshInstance3D and visual.get_node_or_null("HairCurlRight") is MeshInstance3D, "front hair silhouette details are present")
 	print("[player-human] checks=%d failures=%d" % [checks, failures.size()])
 	for failure in failures:
 		print("[player-human] FAIL " + failure)
