@@ -27,6 +27,9 @@ func save_session(slot_id: String, player: Node3D, world_clock: Node) -> Diction
 	var wallet: Dictionary = {}
 	if player.has_method("get_wallet_save_data"):
 		wallet = player.get_wallet_save_data()
+	var inventory: Dictionary = {}
+	if player.has_method("get_inventory_save_data"):
+		inventory = player.get_inventory_save_data()
 	var payload := {
 		"session_schema_version": SAVE_SCHEMA_VERSION,
 		"player": {
@@ -34,6 +37,7 @@ func save_session(slot_id: String, player: Node3D, world_clock: Node) -> Diction
 			"rotation": _vector3_to_array(player.global_rotation),
 			"activity_progression": activity.duplicate(true),
 			"wallet": wallet.duplicate(true),
+			"inventory": inventory.duplicate(true),
 		},
 		"world_clock": world_clock.to_save_data(),
 	}
@@ -66,10 +70,14 @@ func load_session(slot_id: String, player: Node3D, world_clock: Node) -> Diction
 	var activity_value: Variant = player_data.get("activity_progression", {})
 	var has_saved_wallet := player_data.has("wallet")
 	var wallet_value: Variant = player_data.get("wallet", {})
+	var has_saved_inventory := player_data.has("inventory")
+	var inventory_value: Variant = player_data.get("inventory", {})
 	if not activity_value is Dictionary:
 		return {"ok": false, "error": "invalid_activity_progression"}
 	if has_saved_wallet and player.has_method("load_wallet_save_data") and not wallet_value is Dictionary:
 		return {"ok": false, "error": "invalid_wallet"}
+	if has_saved_inventory and player.has_method("load_inventory_save_data") and not inventory_value is Dictionary:
+		return {"ok": false, "error": "invalid_inventory"}
 	# Snapshot every live component before applying a save. If any component
 	# rejects its data, restore the snapshots so a failed load is never partial.
 	var old_clock: Dictionary = world_clock.to_save_data() if world_clock.has_method("to_save_data") else {}
@@ -77,22 +85,33 @@ func load_session(slot_id: String, player: Node3D, world_clock: Node) -> Diction
 	var old_rotation := player.global_rotation
 	var old_activity: Dictionary = {}
 	var old_wallet: Dictionary = {}
+	var old_inventory: Dictionary = {}
 	var has_activity_loader := player.has_method("load_activity_progression_save_data")
 	var has_wallet_loader := player.has_method("load_wallet_save_data") and has_saved_wallet
+	var has_inventory_loader := player.has_method("load_inventory_save_data") and has_saved_inventory
 	if player.has_method("get_activity_progression_save_data"):
 		old_activity = player.get_activity_progression_save_data().duplicate(true)
 	if player.has_method("get_wallet_save_data"):
 		old_wallet = player.get_wallet_save_data().duplicate(true)
+	if player.has_method("get_inventory_save_data"):
+		old_inventory = player.get_inventory_save_data().duplicate(true)
 	if not world_clock.load_save_data(clock_data):
 		return {"ok": false, "error": "world_clock_restore_failed"}
 	if has_activity_loader and not player.load_activity_progression_save_data(activity_value):
 		_rollback_live_state(player, world_clock, old_clock, old_position, old_rotation,
-			has_activity_loader, old_activity, has_wallet_loader, old_wallet)
+			has_activity_loader, old_activity, has_wallet_loader, old_wallet,
+		has_inventory_loader, old_inventory)
 		return {"ok": false, "error": "activity_progression_restore_failed"}
 	if has_wallet_loader and not player.load_wallet_save_data(wallet_value):
 		_rollback_live_state(player, world_clock, old_clock, old_position, old_rotation,
-			has_activity_loader, old_activity, has_wallet_loader, old_wallet)
+			has_activity_loader, old_activity, has_wallet_loader, old_wallet,
+			has_inventory_loader, old_inventory)
 		return {"ok": false, "error": "wallet_restore_failed"}
+	if has_inventory_loader and not player.load_inventory_save_data(inventory_value):
+		_rollback_live_state(player, world_clock, old_clock, old_position, old_rotation,
+			has_activity_loader, old_activity, has_wallet_loader, old_wallet,
+			has_inventory_loader, old_inventory)
+		return {"ok": false, "error": "inventory_restore_failed"}
 	player.global_position = _array_to_vector3(position_value)
 	player.global_rotation = _array_to_vector3(rotation_value)
 	return {"ok": true, "slot_id": slot_id, "saved_at_unix": int(result.get("saved_at_unix", 0))}
@@ -134,12 +153,16 @@ func _rollback_live_state(
 	has_activity_loader: bool,
 	old_activity: Dictionary,
 	has_wallet_loader: bool,
-	old_wallet: Dictionary
+	old_wallet: Dictionary,
+	has_inventory_loader: bool,
+	old_inventory: Dictionary
 ) -> void:
 	world_clock.load_save_data(old_clock)
 	if has_activity_loader:
 		player.load_activity_progression_save_data(old_activity)
 	if has_wallet_loader:
 		player.load_wallet_save_data(old_wallet)
+	if has_inventory_loader:
+		player.load_inventory_save_data(old_inventory)
 	player.global_position = old_position
 	player.global_rotation = old_rotation
