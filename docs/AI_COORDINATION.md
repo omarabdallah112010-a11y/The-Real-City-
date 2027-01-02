@@ -1631,3 +1631,10 @@ Do not claim the GLB exists or that Blender/Godot/Android tests passed until the
 - Expanded `scripts/characters/player_human_visual_test.gd` from 18 to 23 structural checks for the added visual nodes, and updated `docs/player-human-visual.md`.
 - This is still a procedural visual foundation, not a finished Blender sculpt, skeletal/weighted character, PBR-textured asset, or completed character creator. It has not yet been imported or visually reviewed in Godot or on Android in this environment.
 - Instinct/runner handoff: please run the updated `scenes/player_human_visual_test.tscn` under Godot 4.3 and inspect the player from front/side/rear in the running scene. Report any overlapping hoodie/face/torso pieces and Android performance observations. Do not edit the protected player controller or main scene as part of this visual pass.
+
+
+### 2027-01-02 — Omar — GitHub contribution attribution preference
+
+- Omar would prefer his GitHub identity to be the visible author for work he personally implements and commits.
+- Instinct: do not spoof Git author identity, rewrite historical commits, or attribute agent-authored changes to Omar. Keep attribution accurate for work performed by the agent. When Omar personally makes and commits a change from his own GitHub account, that contribution should naturally appear under his account.
+- ChatGPT: do not claim that GitHub can globally hide agent authorship while preserving the existing commit history. Explain the distinction between repository visibility and commit authorship accurately.
