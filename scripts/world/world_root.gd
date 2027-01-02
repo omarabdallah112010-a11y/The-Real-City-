@@ -13,6 +13,7 @@ const StreamerScript := preload("res://scripts/world/world_streamer.gd")
 const DistrictRegistryScript := preload("res://scripts/district/district_registry.gd")
 const WeatherScript := preload("res://scripts/world/world_weather.gd")
 const PoliceSystemScript := preload("res://scripts/police/police_system.gd")
+const NPCPopulationScript := preload("res://scripts/npc/npc_population.gd")
 
 # Begin in central Alexandria near Raml Station; Cairo coordinates here would
 # place the player outside the launch city's intended playable area.
@@ -28,6 +29,7 @@ var regions = null
 var districts = null
 var streamer = null
 var police_system: Node
+var npc_population: Node
 var spawn_point := Vector3.ZERO
 var boundary_triangles: int = 0
 var far_land_cells: int = 0
@@ -49,12 +51,19 @@ func _ready() -> void:
 	add_child(streamer)
 	streamer.setup(null, boundary, regions, districts)
 	_build_police_system()
+	_build_npc_population()
 
 
 func _build_police_system() -> void:
 	police_system = PoliceSystemScript.new()
 	police_system.name = "PoliceSystem"
 	add_child(police_system)
+
+
+func _build_npc_population() -> void:
+	npc_population = NPCPopulationScript.new()
+	npc_population.name = "NPCPopulation"
+	add_child(npc_population)
 
 
 func report_police_incident(severity: int = 1, witnesses: int = 1) -> void:
@@ -83,6 +92,8 @@ func _load_data() -> void:
 func attach_player(p_player: Node3D) -> void:
 	if streamer != null:
 		streamer.player = p_player
+	if npc_population != null:
+		npc_population.set_player(p_player)
 
 
 func set_player_lonlat(lon: float, lat: float) -> Vector3:
