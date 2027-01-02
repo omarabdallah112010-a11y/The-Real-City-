@@ -1,6 +1,8 @@
 extends Node3D
 
 const HumanVisualScript := preload("res://scripts/characters/player_human_visual.gd")
+const EXPECTED_CHECKS := 18
+
 var checks := 0
 var failures: PackedStringArray = PackedStringArray()
 
@@ -32,8 +34,8 @@ func _ready() -> void:
 	print("[player-human] checks=%d failures=%d" % [checks, failures.size()])
 	for failure in failures:
 		print("[player-human] FAIL " + failure)
-	print("RESULT: " + ("PASS" if failures.is_empty() and checks == 19 else "FAIL"))
-	get_tree().quit(0 if failures.is_empty() and checks == 16 else 1)
+	print("RESULT: " + ("PASS" if failures.is_empty() and checks == EXPECTED_CHECKS else "FAIL"))
+	get_tree().quit(0 if failures.is_empty() and checks == EXPECTED_CHECKS else 1)
 
 func _expect(condition: bool, label: String) -> void:
 	checks += 1
