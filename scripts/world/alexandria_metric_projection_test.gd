@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Projection = preload("res://scripts/world/alexandria_metric_projection.gd")
+const AlexandriaProjection = preload("res://scripts/world/alexandria_metric_projection.gd")
 const EARTH_RADIUS_M := 6371008.8
 
 
@@ -14,13 +14,13 @@ func _initialize() -> void:
 		Vector2(30.05, 30.85), # southern urban edge
 		Vector2(29.70, 31.05),
 	]
-	failures += _check(Projection.projection_id() == "THE_REAL_CITY_ALEXANDRIA_TM_WGS84_30E_31.2N_K0.9996_V1",
+	failures += _check(AlexandriaProjection.projection_id() == "THE_REAL_CITY_ALEXANDRIA_TM_WGS84_30E_31.2N_K0.9996_V1",
 		"projection identifier is stable")
-	var origin := Projection.lonlat_to_world(30.0, 31.2)
+	var origin := AlexandriaProjection.lonlat_to_world(30.0, 31.2)
 	failures += _check(origin.length() < 0.001, "city origin maps to local zero")
 	for point in samples:
-		var world := Projection.lonlat_to_world(point.x, point.y)
-		var restored := Projection.world_to_lonlat(Vector3(world.x, 0.0, world.y))
+		var world := AlexandriaProjection.lonlat_to_world(point.x, point.y)
+		var restored := AlexandriaProjection.world_to_lonlat(Vector3(world.x, 0.0, world.y))
 		failures += _check(absf(restored.x - point.x) < 0.0000001 and absf(restored.y - point.y) < 0.0000001,
 			"forward/inverse round trip %s -> %s" % [str(point), str(restored)])
 	var pairs := [
@@ -29,8 +29,8 @@ func _initialize() -> void:
 	for pair in pairs:
 		var a: Vector2 = samples[pair[0]]
 		var b: Vector2 = samples[pair[1]]
-		var projected := Projection.lonlat_to_world(a.x, a.y).distance_to(
-			Projection.lonlat_to_world(b.x, b.y))
+		var projected := AlexandriaProjection.lonlat_to_world(a.x, a.y).distance_to(
+			AlexandriaProjection.lonlat_to_world(b.x, b.y))
 		var geodesic := _haversine(a, b)
 		var error_ratio := absf(projected - geodesic) / geodesic
 		failures += _check(error_ratio <= 0.001,
