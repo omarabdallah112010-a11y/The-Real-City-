@@ -150,3 +150,10 @@ These are product scope gaps, not all code defects. They must not be hidden by w
 - The previous figures of 76,309,119 triangles and 429 over-budget tiles were render-triangle totals incorrectly presented as collision complexity. They must not be used to justify collision simplification until the corrected run reports actual collision counts.
 - Commit: `fb8c834d30b7fa3d3131a3831f16ae6ed8398feb`.
 - Validation is pending. Run the full Godot renderer regression on this commit. Inspect the new actual collision totals and all remaining `Convex decomposing failed!` diagnostics. If actual collision budgets still fail, fix polygon validation/decomposition without changing render geometry or weakening walkability probes. Do not mark the issue resolved until CI passes.
+
+
+## 12. Collision report now tracks the true maximum tile — 2027-01-02
+
+- Follow-up review found the first metric correction still left the old worst-tile accumulator tied to `triangle_count` (render triangles). The city-wide over-budget count already uses `collision_triangles`, but the reported maximum-tile assertion also needs to use the physics metric.
+- Updated `scripts/district/osm_collision_test.gd` to track the maximum-shape tile and maximum-collision-triangle tile independently. Render triangles are retained as a separate diagnostic and do not participate in the physics budget.
+- Commit: `829cb168f426fdc7c8822a7f623e66397e6aa05f`. Fresh CI for this exact commit is required; the earlier run on `fb8c834` does not validate this follow-up.
