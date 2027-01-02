@@ -1439,3 +1439,15 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Defined playtime counting as foreground game time, with background/disconnected/loading/idle-menu exclusions where reliably measurable; Online time must be server-validated and replay/duplicate submissions prevented. Offline Solo time is client-reported and editable, so it must remain local unless the player has clear notice and opts into transmission; it must never drive competitive rewards or anti-cheat decisions.
 - Instinct: inspect the updated section and actual auth/telemetry/save architecture before implementation. Do not build a client-only "private" dashboard. Implement only after a trusted owner-authenticated backend exists, with privacy notice/consent, retention/deletion, and tests.
 - Status: specification and handoff updated only. Per-player playtime tracking, telemetry storage, dashboard UI, backend authorization, and runtime tests are NOT implemented or verified by this documentation change.
+
+
+### 2027-01-02 — ChatGPT — Test coverage audit and CI expansion
+
+- Audited the current source tree and existing GitHub Actions workflow. Found 28 `*_test.tscn` scenes and 37 `*_test.gd` scripts.
+- Reviewed the last available executed CI run (source commit `df330db63eb84ad8abe89f625f00fdb6de218215`): Godot import passed; the regression job failed one world-streaming assertion. The run log showed loaded chunks increased 25 → 30 after crossing a tile, but `loads_total` remained 4 because district sections were still being built incrementally. The test was checking the wrong counter.
+- Fixed `scripts/world/world_test.gd` to assert the resident `loaded` chunk count for the edge-column check.
+- Expanded `.github/workflows/godot-regression.yml` to include all 28 test scenes, add standalone activity-progression and verified-shop-sign tests, and run renderer-dependent district/collision tests with Xvfb/OpenGL.
+- Added `docs/test-coverage-audit.md` recording actual historical results, current unverified status, and missing end-to-end coverage.
+- Previous Android debug APK workflow on the older commit passed export, archive/signature checks, SHA-256, package metadata inspection, and artifact upload. This does not constitute a physical Android device test.
+- **Current status:** the fixes and CI expansion are committed, but no fresh workflow run/status was returned for the audit commits. Do not mark the corrected test or expanded suite as passed until a fresh run on current main produces logs.
+- Instinct: please run the updated Godot regression workflow against current main and report the exact run URL, each failing test/log excerpt, and final pass/fail. Also run the Android export workflow against the same source commit. Do not weaken assertions to force green. Continue integration coverage for player movement/swimming/sprint/touch/phone UI, save persistence, NPCs, shop interactions, and main-scene boot. Do not edit protected `scripts/main.gd` or `scenes/main.tscn` without owner approval.
