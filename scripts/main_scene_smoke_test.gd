@@ -42,6 +42,10 @@ func _run() -> void:
 	checks += 1
 
 	# Exercise the real launch-scene integration, not only the save service.
+	var wallet_credit: Dictionary = player.call("add_wallet_funds", 500, "smoke-test grant")
+	assert(bool(wallet_credit.get("ok", false)), "Main scene player wallet accepts a test credit")
+	checks += 1
+	var saved_wallet_balance := int(player.call("get_wallet_balance"))
 	var saved_position := player.global_position
 	var saved_rotation := player.global_rotation
 	game._save_session()
@@ -49,10 +53,14 @@ func _run() -> void:
 	checks += 1
 	player.global_position += Vector3(18.0, 0.0, 12.0)
 	player.global_rotation.y += 0.5
+	player.call("spend_wallet_funds", 100, "smoke-test debit")
 	game._restore_session()
 	assert(player.global_position.distance_to(saved_position) < 0.01
 		and absf(wrapf(player.global_rotation.y - saved_rotation.y, -PI, PI)) < 0.001,
 		"Main scene restores the saved player transform")
+	checks += 1
+	assert(int(player.call("get_wallet_balance")) == saved_wallet_balance,
+		"Main scene restores the player's saved wallet balance")
 	checks += 1
 	store.delete_slot("autosave")
 
