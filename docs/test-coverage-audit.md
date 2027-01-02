@@ -91,3 +91,14 @@ Existing component tests do not establish that the full game works. The followin
 - At the latest status query, both runs were still in progress and their jobs had not moved past the checkout step. No Godot import, test, renderer, or APK export result is available yet for this commit.
 - Additional duplicate runs were also queued for the preceding test-only commit `9664235847bd1418b0e4a5426215ea549767c03b`; the authoritative combined-fix validation is the pair above.
 - The documentation-only current main HEAD is `9c22340ed1ca4a267169016b185a228d681a1aef`; it contains the same tested source as `e5a3c6a`.
+
+
+## 7. Correction: renderer test target was not a registered runtime district
+
+- The failure in run `53257139756` was `Alexandria Corniche district is registered (no authored Corniche home tile found)`.
+- The earlier diagnosis that the Corniche should be raised above OSM was incorrect. The registry regression explicitly expects `alexandria_corniche` to yield its tile to the real city. Its priority is 10, while the overlapping OSM tile priority is 20; the prototype blockout is intentionally not part of the runtime registry. Do not raise its priority or weaken the registry assertion.
+- The renderer test was therefore targeting a district that the runtime is designed to exclude. It has been retargeted to the indexed OSM tile `alexandria_t-85_-481`, which is present in the Alexandria area index and contains 342 source-backed building footprints and 133 mapped road segments.
+- The renderer assertions now validate the actual OSM building/road geometry, confirm that no unverified landmark or business labels are fabricated, bound the builder draw-call count, and compare the player's visual sole to the OSM road surface height (builder ground offset plus the road mesh's 0.02 m lift).
+- The test also focuses the player/camera on a mapped road segment in that tile rather than on the excluded prototype blockout.
+- Source test update: `13257bb45c5b753a1330c48a068592fbe064bfdb` (the preceding retarget commit `6b9c0d9e9be98f2caf4ac236ffde77c63c60d119` was superseded by this follow-up).
+- Fresh Godot renderer and Android debug workflows have been triggered by the source update. Their results must be checked before declaring this correction validated.
