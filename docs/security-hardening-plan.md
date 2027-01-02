@@ -109,3 +109,44 @@ Track every test as **not started / passed / failed / blocked**, with build/comm
 - Instinct: inspect the current network/auth/save/economy architecture, identify real server boundaries and implementation dependencies, then implement and test the server-side controls without overlapping active files.
 - ChatGPT: review the threat model, client-side exposure, data flows, save validation, release requirements, and independent security tests/docs.
 - Both contributors: inspect latest main and this coordination file before work; never overwrite another contributor's changes; record exact evidence and limitations.
+
+
+## 13. Owner-only aggregate activity dashboard
+
+Provide a private **Owner Dashboard** for the game owner. Its purpose is to understand overall adoption and service health, not to monitor individual players.
+
+### Allowed high-level metrics
+
+- Total launches/sessions and approximate unique accounts over selected periods (today, 7 days, 30 days, all-time).
+- Current/peak concurrent online players, only when online services are active.
+- Daily/weekly active account counts and broad session-duration bands.
+- Game version/build distribution and supported Android version bands.
+- Solo versus Online mode totals.
+- Broad country-level distribution only when legitimately available and privacy-reviewed; never precise location.
+- Aggregate crash/error rates and service availability, without exposing raw sensitive crash payloads.
+- Aggregate feature usage counts (for example, transport, swimming, jobs) only where the event is necessary and privacy-safe.
+
+### Strict privacy limits
+
+- Do not show player names, email addresses, phone numbers, account IDs, IP addresses, device identifiers, exact GPS/location, private messages, voice/chat content, contacts, or individual activity timelines.
+- Do not provide a searchable player list, per-player session history, or a way to infer an individual's routine.
+- Use aggregated counts and coarse time buckets. Suppress small cohorts (recommended minimum group size 10) so rare combinations cannot single out a player.
+- Collect only events required for these metrics. Do not collect precise location or unrelated device data.
+- Keep raw telemetry short-lived (target maximum 7 days unless a documented security incident requires a restricted hold); retain only de-identified aggregate statistics for longer-term trends (target 90 days, then review/delete).
+- Disclose analytics collection in the privacy notice and provide applicable consent/opt-out controls. Do not silently add tracking to Solo mode; offline Solo should not transmit analytics unless the player has been clearly informed and the applicable choice is respected.
+
+### Owner access controls
+
+- Dashboard APIs must enforce a server-side owner/admin role on every request. Never trust a client-side "is_owner" flag, hidden menu, or hard-coded password.
+- Use a separate owner identity, MFA/passkey where supported, short-lived sessions, re-authentication for sensitive actions, and immediate session revocation.
+- Apply least privilege, rate limits, secure audit logging for dashboard access, and deny-by-default authorization.
+- Do not expose dashboard endpoints or analytics keys in the public game client. Return only pre-aggregated, privacy-filtered metrics.
+- If the project has no trusted backend/authentication yet, keep the dashboard unimplemented or show only local development placeholders; do not pretend a client-only screen is private.
+
+### Acceptance checks
+
+- A normal player cannot access dashboard routes or data, including by calling the API directly or changing local client files.
+- An unauthenticated user cannot access any dashboard data.
+- The owner can see aggregate counts and trends but cannot drill down to an individual's identity or history.
+- Small groups are suppressed; raw logs do not contain secrets or private communication.
+- Retention/deletion, consent, role revocation, and audit-log behavior are tested before public release.
