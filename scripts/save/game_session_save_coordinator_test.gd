@@ -70,6 +70,37 @@ func _run() -> void:
 		and int(clock.state["day_index"]) == 2, "world clock is restored")
 	_check(not bool(coordinator.load_session("../bad", player, clock).get("ok", true)),
 		"invalid slot is rejected without applying state")
+
+	# Malformed payloads must be rejected before any live session state changes.
+	player.global_position = Vector3(7.0, 8.0, 9.0)
+	clock.state["minute_of_day"] = 615.0
+	var invalid_transform_payload := {
+		"session_schema_version": 1,
+		"player": {"position": [1.0, 2.0], "rotation": [0.0, 0.0, 0.0],
+			"activity_progression": {}},
+		"world_clock": clock.to_save_data(),
+	}
+	store.save_slot("invalid_transform", invalid_transform_payload)
+	var invalid_transform_result := coordinator.load_session("invalid_transform", player, clock)
+	_check(not bool(invalid_transform_result.get("ok", true)),
+		"malformed player transform is rejected")
+	_check(player.global_position == Vector3(7.0, 8.0, 9.0)
+		and float(clock.state["minute_of_day"]) == 615.0,
+		"malformed player transform leaves live session unchanged")
+
+	var invalid_clock_payload := {
+		"session_schema_version": 1,
+		"player": {"position": [1.0, 2.0, 3.0], "rotation": [0.0, 0.0, 0.0],
+			"activity_progression": {}},
+		"world_clock": {"schema_version": 1, "minute_of_day": 1440.0, "day_index": 0},
+	}
+	store.save_slot("invalid_clock", invalid_clock_payload)
+	var invalid_clock_result := coordinator.load_session("invalid_clock", player, clock)
+	_check(not bool(invalid_clock_result.get("ok", true)),
+		"out-of-range world clock is rejected")
+	_check(player.global_position == Vector3(7.0, 8.0, 9.0)
+		and float(clock.state["minute_of_day"]) == 615.0,
+		"malformed world clock leaves live session unchanged")
 	for slot in store.list_slots():
 		store.delete_slot(slot)
 	var absolute := ProjectSettings.globalize_path(ROOT)
