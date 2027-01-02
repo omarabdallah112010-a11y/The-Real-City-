@@ -63,3 +63,13 @@ POI records are data, not a command to instantiate every interior. Stream POIs b
 ## Licence and attribution
 
 OpenStreetMap data is © OpenStreetMap contributors and available under ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/. Preserve attribution and comply with ODbL share-alike requirements for derived databases. Any additional source must have its own documented permission/licence. Do not scrape Google Maps, proprietary map tiles, imagery or 3D geometry.
+
+
+## Restaurant identity and visual-fidelity rule — 2027-01-02
+
+- Restaurants and cafés represented as named venues must correspond to real Alexandria businesses, not invented chains or fictional names presented as real.
+- Preserve the exact branch identity and map position only when supported by a reliable source. A chain name alone is not enough to establish which branch occupies a building.
+- Capture Arabic/English name, brand/operator, cuisine, category, address/coordinates, website/phone/opening hours and source evidence only when explicitly available and licence-permitted. Never fabricate menu items, prices, opening hours, branch details or interior layouts.
+- Build original game-ready 3D models of the real venue's recognisable exterior/signage and, where reliable references exist, its interior character. Do not copy copyrighted logos, photos, menus or architectural assets without permission; use permitted factual naming and original geometry/materials.
+- If a venue cannot be verified, keep it as `needs_review` or use clearly fictional, unbranded `generic_filler`; never attach a real restaurant name to a guessed location.
+- Keep a district-by-district restaurant inventory with source URL/OSM element ID, extraction/review date, evidence class and confidence. Validate the dedicated POI query rather than treating the existing road/building extracts as a complete restaurant list.
