@@ -46,20 +46,35 @@ func buy(product_id: String) -> bool:
 	if int(item["quantity"]) <= 0:
 		_set_status("الكمية خلصت حاليًا.")
 		return false
+	var uses_player_wallet := _has_player_wallet()
+	if uses_player_wallet and int(_nearby_player.call("get_wallet_balance")) < price:
+		_set_status("الرصيد غير كافٍ.")
+		_refresh_shop()
+		return false
+	if not uses_player_wallet and cash < price:
+		_set_status("الرصيد غير كافٍ.")
+		return false
+	var inventory_added := false
+	if _nearby_player != null and is_instance_valid(_nearby_player) \
+		and _nearby_player.has_method("add_inventory_item"):
+		var inventory_result: Dictionary = _nearby_player.call("add_inventory_item", product_id, 1)
+		if not bool(inventory_result.get("ok", false)):
+			_set_status("المخزون ممتلئ أو غير متاح.")
+			return false
+		inventory_added = true
 	var remaining_cash := cash - price
-	if _has_player_wallet():
+	if uses_player_wallet:
 		var payment: Dictionary = _nearby_player.call(
 			"spend_wallet_funds", price, "شراء: " + String(item["name"])
 		)
 		if not bool(payment.get("ok", false)):
-			_set_status("الرصيد غير كافٍ.")
+			if inventory_added and _nearby_player.has_method("remove_inventory_item"):
+				_nearby_player.call("remove_inventory_item", product_id, 1)
+			_set_status("تعذر إتمام الدفع.")
 			_refresh_shop()
 			return false
 		remaining_cash = int(payment.get("balance", _nearby_player.call("get_wallet_balance")))
 	else:
-		if cash < price:
-			_set_status("الرصيد غير كافٍ.")
-			return false
 		cash = remaining_cash
 	item["quantity"] = int(item["quantity"]) - 1
 	stock[product_id] = item
