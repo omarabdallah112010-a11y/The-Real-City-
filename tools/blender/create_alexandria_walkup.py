@@ -78,12 +78,16 @@ def cube(name, location, scale, mat, bevel=0.0, collection=None):
         collection.objects.link(obj)
     return obj
 
-def cylinder(name, location, radius, depth, mat, vertices=20):
+def cylinder(name, location, radius, depth, mat, vertices=20, collection=None):
     bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius,
         depth=depth, location=location)
     obj = bpy.context.object
     obj.name = name
     obj.data.materials.append(MATS[mat])
+    if collection:
+        for old in list(obj.users_collection):
+            old.objects.unlink(obj)
+        collection.objects.link(obj)
     return obj
 
 def make_balcony(collection, x, floor_base, width, index):
@@ -200,20 +204,22 @@ def build():
     for idx, (x, y, radius, height) in enumerate(((-0.2, 2.6, 0.68, 1.45),
                                                    (2.1, 3.2, 0.56, 1.25))):
         cylinder(f"Roof_water_tank_{idx}", (x, y, FLOOR_H * FLOORS + 0.22 + height * 0.5),
-                 radius, height, "tank", 24)
+                 radius, height, "tank", 24, collection)
         cylinder(f"Roof_tank_lid_{idx}", (x, y, FLOOR_H * FLOORS + 0.22 + height),
-                 radius * 1.02, 0.08, "aluminium", 24)
+                 radius * 1.02, 0.08, "aluminium", 24, collection)
     cube("Roof_service_pipe", (5.0, 3.7, FLOOR_H * FLOORS + 1.2),
          (0.10, 0.10, 2.2), "aluminium", 0.015, collection)
 
-    # Keep one named root empty so the asset has a clean import pivot.
+    # Keep every mesh under one collection and one clean import pivot.
     bpy.ops.object.empty_add(type="PLAIN_AXES", location=(0.0, 0.0, 0.0))
     root = bpy.context.object
     root.name = "TRC_Alexandria_Walkup_01_ROOT"
+    for old in list(root.users_collection):
+        old.objects.unlink(root)
+    collection.objects.link(root)
     for obj in list(collection.objects):
         if obj != root:
             obj.parent = root
-    collection.objects.link(root)
 
     # Set asset metadata and export only this collection.
     root["asset_id"] = "alexandria_walkup_01"
@@ -224,16 +230,21 @@ def build():
     root.select_set(True)
     bpy.context.view_layer.objects.active = root
     os.makedirs(OUT_DIR, exist_ok=True)
+    for obj in list(collection.objects):
+        obj.select_set(True)
     bpy.ops.export_scene.gltf(
         filepath=OUT_GLB,
         export_format="GLB",
-        use_selection=False,
+        use_selection=True,
         export_apply=True,
         export_materials="EXPORT",
         export_cameras=False,
         export_lights=False,
     )
+    if not os.path.isfile(OUT_GLB) or os.path.getsize(OUT_GLB) <= 0:
+        raise RuntimeError("GLB export did not create a non-empty file")
     print("EXPORTED_ALEXANDRIA_WALKUP:", OUT_GLB)
+    print("EXPORTED_BYTES:", os.path.getsize(OUT_GLB))
 
 if __name__ == "__main__":
     build()
