@@ -5,6 +5,7 @@ const BUTTON_SIZE := Vector2(64, 64)
 const JUMP_SIZE := Vector2(96, 72)
 const SCREEN_MARGIN := 24
 var _swim_controls: VBoxContainer
+var _sprint_button: Button
 
 func _ready() -> void:
 	var root := Control.new()
@@ -14,6 +15,7 @@ func _ready() -> void:
 	add_child(root)
 	_build_move_pad(root)
 	_build_jump_button(root)
+	_build_sprint_button(root)
 	_build_swim_controls(root)
 
 func set_swimming_visible(visible: bool) -> void:
@@ -45,6 +47,15 @@ func _build_jump_button(parent: Control) -> void:
 	jump.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	jump.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	parent.add_child(jump)
+
+func _build_sprint_button(parent: Control) -> void:
+	_sprint_button = _touch_button("جري سريع", "sprint")
+	_sprint_button.custom_minimum_size = Vector2(112, 64)
+	_sprint_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 24)
+	_sprint_button.position.y -= 86.0
+	_sprint_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_sprint_button.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	parent.add_child(_sprint_button)
 
 func _build_swim_controls(parent: Control) -> void:
 	_swim_controls = VBoxContainer.new()
