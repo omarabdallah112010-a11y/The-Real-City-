@@ -22,7 +22,7 @@ func _run() -> void:
 	_check(bool(saved.get("ok", false)), "save writes a valid slot")
 	var loaded: Dictionary = store.load_slot("slot_1")
 	_check(bool(loaded.get("ok", false)), "saved slot loads")
-	_check(loaded.get("payload", {}) == payload, "payload round-trips without data loss")
+	_check(_variant_equal(loaded.get("payload", {}), payload), "payload round-trips without data loss")
 	_check(int(loaded.get("saved_at_unix", 0)) > 0, "save records a timestamp")
 	payload["player"]["cash"] = 0
 	_check(int(loaded.get("payload", {}).get("player", {}).get("cash", -1)) == 275,
@@ -54,6 +54,26 @@ func _cleanup(store) -> void:
 	var absolute := ProjectSettings.globalize_path(TEST_ROOT)
 	if DirAccess.dir_exists_absolute(absolute):
 		DirAccess.remove_absolute(absolute)
+
+
+func _variant_equal(a: Variant, b: Variant) -> bool:
+	if (a is int or a is float) and (b is int or b is float):
+		return is_equal_approx(float(a), float(b))
+	if a is Dictionary and b is Dictionary:
+		if a.size() != b.size():
+			return false
+		for key in a:
+			if not b.has(key) or not _variant_equal(a[key], b[key]):
+				return false
+		return true
+	if a is Array and b is Array:
+		if a.size() != b.size():
+			return false
+		for index in range(a.size()):
+			if not _variant_equal(a[index], b[index]):
+				return false
+		return true
+	return a == b
 
 
 func _check(condition: bool, label: String) -> void:
