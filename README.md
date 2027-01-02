@@ -2,6 +2,10 @@
 
 **The Real City** is an original open-world 3D city-life game built with **Godot 4**, targeting Android first.
 
+## Project ownership and development
+
+**Project owner and creative lead: Omar Abdallah.** Omar directs the game's concept, product decisions, world and gameplay requirements, visual direction, priorities, and review of changes. Development is carried out through a human-led workflow: Omar makes the decisions and reviews the work, while development tools and AI agents may assist with implementation, research, and testing. Repository commit authorship remains accurate to whoever or whatever actually created each commit; this README identifies project ownership and leadership, not a claim that every line of code was typed manually by the owner.
+
 ## Current foundation
 - Godot 4 project configured with the mobile-friendly GL Compatibility renderer.
 - Procedurally generated starter district with roads and collision-enabled buildings.
