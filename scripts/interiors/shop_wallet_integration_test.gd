@@ -43,21 +43,28 @@ func _run() -> void:
 		"shop purchase is recorded in the player's transaction ledger")
 	var stock: Dictionary = shop.get("stock")
 	_check(int(stock["water"]["quantity"]) == 11, "successful purchase decrements stock once")
+	_check(int(player.call("get_inventory_quantity", "water")) == 1,
+		"successful purchase adds the item to the player's inventory")
 	_check(purchase_events.size() == 1 and int(purchase_events[0]["remaining"]) == 5,
 		"purchase signal reports authoritative remaining cash")
 	_check(not bool(shop.call("buy", "water")), "purchase is rejected when player funds are insufficient")
 	_check(int(player.call("get_wallet_balance")) == 5
-		and int(shop.get("stock")["water"]["quantity"]) == 11,
-		"failed payment changes neither balance nor stock")
+		and int(shop.get("stock")["water"]["quantity"]) == 11
+		and int(player.call("get_inventory_quantity", "water")) == 1,
+		"failed payment changes neither balance, stock, nor inventory")
 	_check(not bool(shop.call("buy", "unknown_item")), "unknown products are rejected")
 	_check(int(player.call("get_wallet_balance")) == 5, "unknown product cannot debit the wallet")
 	_check(bool(shop.call("buy", "bread")), "purchase at the exact remaining balance succeeds")
 	_check(int(player.call("get_wallet_balance")) == 0, "exact-balance purchase leaves zero without overdraft")
+	_check(int(player.call("get_inventory_quantity", "bread")) == 1,
+		"exact-balance purchase adds the item to inventory")
 	stock = shop.get("stock")
 	stock["juice"]["quantity"] = 0
 	shop.set("stock", stock)
 	_check(not bool(shop.call("buy", "juice")), "out-of-stock product cannot be purchased")
-	_check(int(player.call("get_wallet_balance")) == 0, "out-of-stock attempt cannot debit the wallet")
+	_check(int(player.call("get_wallet_balance")) == 0
+		and int(player.call("get_inventory_quantity", "juice")) == 0,
+		"out-of-stock attempt cannot debit the wallet or add inventory")
 
 	print("[shop-wallet] %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures:
