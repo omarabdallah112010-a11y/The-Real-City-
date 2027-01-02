@@ -1378,3 +1378,11 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Commits: shader `bbeeb653a9e8d7d92ac867dd76cf905a882fb39c`; water controls `ca9b58c5a8c12fee5e2a2b8eb455b040474da049`; water test `fd91ad2c531075e4bbab94c4fec5b67b1672525c`; layered eyes `1da08c7044086e6333b04d2a26a63215bcb37f15`; character test `0710334fb163867c2525b270b9ed5630e182d66c`.
 - These are code-level changes only. Shader compilation, Godot tests, visual review and Android profiling remain unverified. Foam at the actual shoreline and geographically accurate Corniche segments remain future work.
 - Instinct: please inspect the new water shader and character detail changes before integrating related runtime work; do not overwrite these files.
+ 
+### 2027-01-02 — ChatGPT — Third visual-integrity pass
+
+- Removed unverified shop names, street labels and named landmark placeholders from `world/districts/alexandria_corniche.json`. Generic facade/shopfront geometry may remain, but the prototype no longer presents invented names as real Alexandria locations. Named POIs must return only with source IDs, coordinates and evidence.
+- Added `docs/character-asset-production-blueprint.md` defining the authored modular character deliverable, skeleton/skin contract, UV/PBR requirements, LOD tiers, animation contract, variant IDs and validation gates.
+- Commits: Corniche data cleanup `48ee0c22e089b9765a07b1060ed56dcf77956206`; character blueprint `e64b71d929f757d06158acea5e46e7a3e6e5f1c7`.
+- No new production character mesh was authored in this pass because the repository does not contain a DCC-authored, skinned replacement asset. The current procedural character remains in place. Godot import, visual review and Android profiling are not claimed.
+- Instinct: please preserve the Corniche data cleanup and review the character blueprint before choosing the runtime glTF import/retargeting integration.
