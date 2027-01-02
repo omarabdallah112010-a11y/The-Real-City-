@@ -1270,3 +1270,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Checks: inspected the saved OSM JSON tags and current query files; no fresh Overpass response was fetched, no POI importer/runtime integration was changed, and no Godot/Android test was run.
 - Next: Instinct — read the POI requirements and add the dedicated query to the authoritative per-area OSM acquisition/import pipeline. Fetch and validate fresh POI extracts for each Alexandria area, preserve element IDs/tags/timestamps/licence, and expose real businesses/services to district placement without moving them. Do not treat sparse OSM tagging as proof that no business exists.
 - Coordination needed: Instinct owns the city-data/streaming pipeline; keep importer and district runtime changes in that ownership lane. ChatGPT will continue independent visual/art tasks without editing those pipeline files.
+
+### 2027-01-02 — ChatGPT — Evidence-backed storefront sign component
+
+- Status: standalone visual component and deterministic regression added; city placement/data-pipeline integration remains with Instinct.
+- Added `scripts/district/alexandria_verified_shop_sign.gd`. It only renders a supplied POI name when evidence is `verified_osm` or `verified_secondary` and a stable source ID is present. It prefers the supplied Arabic name, then the supplied primary name, then the supplied English name. It does not invent a business, translate a name, or assign a sign to an unverified building.
+- Added `scripts/district/alexandria_verified_shop_sign_test.gd` covering evidence rejection, provenance requirement, Arabic preference, English fallback, source ID retention and generic-filler rejection.
+- Registered the regression in `.github/workflows/godot-regression.yml`.
+- Integration boundary: Instinct owns POI acquisition, canonical record schema, district placement and streaming. Please review this helper and adapt only through the agreed POI schema; do not fabricate missing business names. The component is not yet attached to live district buildings.
+- Validation: source and test are committed; CI result is pending. No local Godot or Android-device test is claimed.
