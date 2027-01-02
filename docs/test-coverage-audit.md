@@ -1,0 +1,55 @@
+# The Real City — Test Coverage Audit
+
+**Audit date:** 2027-01-02  
+**Scope:** Current `main` source tree and the available GitHub Actions evidence.  
+**Important:** This audit distinguishes tests that actually ran from tests merely listed in CI. It does not claim that the current HEAD has passed runtime tests.
+
+## 1. Confirmed historical CI evidence
+
+The most recent available runtime run found during this audit was against commit `df330db63eb84ad8abe89f625f00fdb6de218215`:
+
+- Godot 4.3 project resource import: **passed**.
+- The regression job reached the world-streaming test and completed its 17 checks, but the job **failed** on the assertion `crossing one tile loads the new edge column`.
+- The log shows the loaded chunk count increased from 25 to 30 after the one-tile move, while `loads_total` stayed at 4 because district sections are built incrementally. The test compared the completion counter rather than the resident loaded-chunk count.
+- Other earlier tests in that job reported PASS, including Alexandria walk-up, coastal-villa, facade selection, vehicle catalogue, metric projection, police system, and OSM facade-detail checks.
+- Android debug export on the same commit: **passed**. Godot export, APK archive verification, signature verification, SHA-256 generation, package metadata inspection, and artifact upload all succeeded. This is a CI debug APK build, not a physical-device gameplay test.
+
+## 2. Changes made during this audit
+
+- Corrected the world-streaming regression assertion to compare resident loaded chunks (`loaded`) rather than `loads_total`, which also waits for incremental district-section completion.
+- Expanded `.github/workflows/godot-regression.yml` to invoke every existing `*_test.tscn` scene (28 scenes total), add the standalone activity-progression and verified-shop-sign tests, and run renderer-dependent district/collision tests under Xvfb with the OpenGL compatibility driver.
+- The workflow now contains 28 scene test invocations and 9 direct GDScript test invocations. Many scene tests run their paired test scripts, so the 37 existing `*_test.gd` files are represented across these two paths.
+
+## 3. Current execution status
+
+The above changes are committed to `main`, but no new GitHub Actions run or status check was returned for the audit commits at the time of this report. Therefore:
+
+- The corrected world-streaming assertion is **not yet re-run**.
+- The newly included test cases are **not yet runtime-verified**.
+- The expanded Xvfb/OpenGL test batch is **not yet runtime-verified**.
+- The previous Android debug APK success applies to the earlier source commit only; it is not evidence that the current audit HEAD was exported.
+
+Do not mark any of these as passed until a fresh run against the current commit provides successful logs.
+
+## 4. Areas still lacking meaningful end-to-end coverage
+
+Existing component tests do not establish that the full game works. The following still need integration/runtime tests:
+
+- Player land movement, swimming-area entry/exit, sprint input, jump, camera-relative movement, touch controls, and phone UI in a real running scene.
+- Activity progression through actual player movement, save/load persistence through the eventual save manager, and fatigue integration when a fatigue service exists.
+- NPC spawning, schedules, navigation, interaction, and population scaling.
+- Shop interior entry/exit and usable shop interactions.
+- Police incident dispatch and patrol behavior; current tests validate wanted-state logic and a render-only patrol-car model, not a complete dispatch simulation.
+- Actual main-scene boot, play loop, pause/resume, scene transitions, and error-free shutdown.
+- Android physical-device input, thermal/performance behavior, memory pressure, and sustained frame-time profiling.
+- Online accounts, multiplayer, server-authoritative economy, anti-cheat, telemetry, owner dashboard, and per-player cumulative playtime. These are specifications/handoffs, not implemented-and-tested features.
+- Visual quality and geographic fidelity of Alexandria districts, facades, roads, sea, and landmarks require rendered visual review; headless assertions cannot prove visual realism.
+
+## 5. Required next validation
+
+1. Run the updated Godot regression workflow against the current `main` HEAD and preserve the complete logs.
+2. Fix each genuine runtime failure; do not weaken assertions merely to obtain a green build.
+3. Confirm all 28 scene tests and 9 direct test invocations complete successfully.
+4. Run the Android debug export workflow against that same source commit.
+5. Perform a physical Android install/play test before claiming device readiness.
+6. Keep unimplemented systems labelled as pending rather than tested or complete.
