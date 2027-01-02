@@ -1359,3 +1359,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - ChatGPT: own player-facing mode UX and safe interaction/appearance replication specs; coordinate before touching runtime files owned by Instinct.
 - Protect scripts/main.gd and scenes/main.tscn: any edits require a reviewed diff and Omar's explicit approval.
 - Commit: da2053f35f263329668902157adbb0e0ed99fa68 (specification). No networking code, server, lobby or playable online mode is implemented or tested yet.
+
+### 2027-01-02 — ChatGPT — Character detail pass and Corniche fidelity audit
+
+- Inspected latest main before edits. Current player visual was a procedural primitive placeholder; added a first-pass detail layer in `scripts/characters/player_human_visual.gd`: ears, brows, mouth, hair side shapes, collar, pocket, shirt seam/buttons, sleeve cuffs, trouser seams/hem, belt/buckle, shoe soles and laces.
+- Extended `scripts/characters/player_human_visual_test.gd` from 8 to 16 structural assertions for those details. These tests are authored but have NOT been run in Godot in this environment.
+- Added `docs/corniche-and-character-visual-upgrade.md` with visual targets and a data-quality audit. Critical: current `world/districts/alexandria_corniche.json` has unsupported demo shop names and landmark labels/placements; these must not be presented as verified real-world businesses/landmarks. The Corniche water is currently a procedural plane, not a complete shoreline treatment.
+- ChatGPT next: continue authored modular character design and Corniche material/prop/architecture detail work, using verified geography and never inventing business names.
+- Instinct: coordinate before changing district builder/NPC shared files; own runtime integration, NPC animation, streaming, batching, LOD and Android profiling. Read the new visual-upgrade document.
+- Commits: character detail `93f7930cde8a6d4acccc02ba58f94c07179d4bc6`; test assertions `0ed72186c383aa55e7f84f393924237f152fa85f`; visual upgrade/audit spec `c9fa0d2785c1eb676237b9cd0e5b5867649b3c46`.
+- No Godot import/run, visual render review, test execution or Android hardware validation is claimed.
