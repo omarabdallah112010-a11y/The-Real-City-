@@ -19,11 +19,18 @@ func _ready() -> void:
 	_expect(visual.get_node_or_null("LeftLeg/Thigh") is MeshInstance3D, "left leg hierarchy exists")
 	_expect(visual.get_node_or_null("RightLeg/Shoe") is MeshInstance3D, "right shoe is built")
 	_expect(visual.get_node_or_null("EyeLeft") is MeshInstance3D and visual.get_node_or_null("EyeRight") is MeshInstance3D, "face details are built")
+	_expect(visual.get_node_or_null("EarLeft") is MeshInstance3D and visual.get_node_or_null("EarRight") is MeshInstance3D, "both ears are present")
+	_expect(visual.get_node_or_null("BrowLeft") is MeshInstance3D and visual.get_node_or_null("BrowRight") is MeshInstance3D, "eyebrow details are present")
+	_expect(visual.get_node_or_null("Mouth") is MeshInstance3D, "mouth detail is present")
+	_expect(visual.get_node_or_null("ShirtCollar") is MeshInstance3D and visual.get_node_or_null("ShirtPocket") is MeshInstance3D, "shirt tailoring details are present")
+	_expect(visual.get_node_or_null("ShirtButton0") is MeshInstance3D and visual.get_node_or_null("ShirtButton2") is MeshInstance3D, "shirt buttons are present")
+	_expect(visual.get_node_or_null("Belt") is MeshInstance3D and visual.get_node_or_null("BeltBuckle") is MeshInstance3D, "belt and buckle are present")
+	_expect(visual.get_node_or_null("LeftLeg/ShoeSole") is MeshInstance3D and visual.get_node_or_null("RightLeg/ShoeLace2") is MeshInstance3D, "shoe sole and laces are present")
 	print("[player-human] checks=%d failures=%d" % [checks, failures.size()])
 	for failure in failures:
 		print("[player-human] FAIL " + failure)
-	print("RESULT: " + ("PASS" if failures.is_empty() and checks == 8 else "FAIL"))
-	get_tree().quit(0 if failures.is_empty() and checks == 8 else 1)
+	print("RESULT: " + ("PASS" if failures.is_empty() and checks == 16 else "FAIL"))
+	get_tree().quit(0 if failures.is_empty() and checks == 16 else 1)
 
 func _expect(condition: bool, label: String) -> void:
 	checks += 1
