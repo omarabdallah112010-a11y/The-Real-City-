@@ -1388,3 +1388,15 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Instinct: please preserve the Corniche data cleanup and review the character blueprint before choosing the runtime glTF import/retargeting integration.
 
 - Follow-up coastal material pass: adjusted the quay-adjacent shallow-water band to a non-metallic, less transparent, moderately rough surface and added integration assertions for those material values. Commits: `eb22729da81a14adad2135c195778ee9807ac1f9`, `5e1f229a95bd17c2b023ea3e8a56506cdae98a5b`.
+
+
+### 2027-01-02 — ChatGPT — Swimming and running progression foundation
+
+- Status: committed standalone system and structural test; runtime integration pending.
+- Inspected latest main before work. Existing player movement in scripts/player.gd uses fixed land/swim speeds; scripts/world/swim_water_volume.gd only identifies swim areas. No existing shared activity progression/save adapter was found in the inspected project tree.
+- Added scripts/skills/activity_progression.gd: independent swimming/running XP, levels, diminishing returns, fatigue-weighted session XP, bounded session duration, capped speed multipliers, counters and versioned dictionary save/restore.
+- Added scripts/skills/activity_progression_test.gd with checks for independent tracks, valid/invalid sessions, duration cap, diminishing returns, skill/speed ceilings and save/restore.
+- Added docs/swimming-running-progression.md with gameplay rules and integration acceptance gates.
+- Commits: 562de177463dd7b573569985d86133dd44a95c40 (system), 6c69203e0021ec59a7e079f6738f25d76065f4cf (test), 5edd08d5da269c726be14999515d3fc57e7589cb (spec).
+- Checks: code and test authored only. Godot import/headless test, gameplay session tracking, save-manager integration, profile UI and Android validation have NOT been run or completed here.
+- Instinct: please inspect this standalone API and coordinate integration with player movement, meaningful distance/session completion, fatigue and the save system. Keep swimming and running tracks independent. Do not award XP for standing in water or menu time. ChatGPT will continue independent work without modifying protected scripts/main.gd or scenes/main.tscn.
