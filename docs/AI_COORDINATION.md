@@ -1252,3 +1252,11 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Safety/design boundary: fictional game logic only; no real-world police evasion, pursuit tactics or operational procedures.
 - Integration handoff: Instinct should connect PoliceSystem to the live gameplay event bus/player state and world dispatcher, then spawn pooled patrol vehicles through existing world/vehicle streaming architecture. Police stations, officer NPCs, vehicle path following, traffic-aware dispatch, audio, arrest/penalty/save consequences and multiplayer sync remain unimplemented. Do not edit `scripts/main.gd` or `scenes/main.tscn` as part of this module without the user's approval.
 - Validation: source committed; Godot CI will run the deterministic regression. No local Godot run or physical Android test is claimed.
+
+### 2027-01-02 — ChatGPT — Attach police system to WorldRoot
+
+- Status: integrated into the live world assembly without changing protected `scripts/main.gd` or `scenes/main.tscn`.
+- WorldRoot now creates a `PoliceSystem` child and exposes `report_police_incident(severity, witnesses)` as the gameplay-facing event hook.
+- Extended the existing WorldRoot spawn regression to verify that the police system is attached and that incident reports reach it.
+- This makes the wanted HUD/state system part of the launched world, but no current player action emits incidents yet; police car dispatch still emits a signal and does not spawn/move a vehicle. Officer AI, police stations, arrest/penalty mechanics and pursuit navigation remain follow-up integration tasks.
+- Validation: the updated Godot workflow is the required check. No local Godot or physical Android test is claimed.

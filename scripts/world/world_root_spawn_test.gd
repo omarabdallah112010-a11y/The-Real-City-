@@ -30,6 +30,12 @@ func _ready() -> void:
 	var weather = world.get_node_or_null("WorldWeather")
 	_check("world root attaches the weather presentation controller", weather != null)
 	_check("weather controller resolves the live sky and sun", weather != null and weather._environment_node != null and weather._sun != null)
+	var police = world.get_node_or_null("PoliceSystem")
+	_check("world root owns the police wanted system", police != null)
+	world.report_police_incident(1, 1)
+	_check("world root forwards gameplay reports to police", police != null and police.wanted_level == 1)
+	if police != null:
+		police.set_wanted_level(0)
 
 	print("checks=%d failures=%d" % [checks, failures.size()])
 	for failure in failures:
