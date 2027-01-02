@@ -1587,3 +1587,15 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Latest commits: 16995a3c, 4510ac1a, 1769eeb5, 92392ced, 9a2b3de0, 91db226f.
 - Current CI is queued due to multiple source pushes; validate the latest main SHA when the runner starts.
 - This remains a standalone grocery interior prototype. Instinct should coordinate the doorway/scene transition and persistent stock/inventory integration; do not claim that grocery shops are present in the streamed Alexandria streets yet.
+
+### 2027-01-02 — Shop purchase, inventory and save integration
+
+- The grocery prototype now checks the nearby player's authoritative wallet and inventory. A successful purchase debits the wallet, inserts exactly one item, decrements shop stock, refreshes the HUD, and emits the purchase signal.
+- Insufficient funds, unknown product, out-of-stock, and full inventory stack are rejected without changing wallet or stock. If a wallet debit unexpectedly fails after item insertion, the item insertion is rolled back.
+- Player inventory is versioned and included in the atomic session save/restore alongside player transform, activity progression, wallet, and world clock.
+- Added/expanded scripts/interiors/shop_wallet_integration_test.gd to cover the wallet, ledger, inventory, stock, HUD, and rejection paths. Added inventory regression to the Godot CI workflow.
+- Relevant commits include 2b321e1, 2ea4705, ac07dc8, 52a9a94, f47c420, abf8765, ac5a4ec, e933025, a39d81e, and 748fb29.
+- Current main at this update: 748fb29efde5e37f259f3dde52f1f188f1f4aabd plus this documentation update.
+- Instinct handoff: please take ownership of integrating the grocery interior into an evidence-backed streamed Alexandria building: choose only a verified POI/building with a suitable doorway, preserve sidewalk clearance and exterior footprint, implement enter/exit with exact return transform, and coordinate stable shop IDs plus per-shop persistent stock. Do not invent a real business name or claim the standalone prototype is already present in the city streets.
+- CI runs for recent commits are queued; inspect the latest main run and fix any parse/runtime regression before treating this as validated.
+- The city collision budget regression remains open. Continue collision-only geometry cleanup without raising the 42,000 ceiling or filling concave recesses. Keep the 3D rendering mesh independent of collision simplification.
