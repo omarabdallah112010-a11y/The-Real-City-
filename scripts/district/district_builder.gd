@@ -331,11 +331,12 @@ func _build_sea() -> void:
 	shallow_node.mesh = shallow
 	shallow_node.position = Vector3(0.0, base_y - 2.05, sea_edge - 13.0)
 	var shallow_material := StandardMaterial3D.new()
-	shallow_material.albedo_color = Color("#6fc0c8")
-	shallow_material.roughness = 0.08
-	shallow_material.metallic = 0.3
+	shallow_material.albedo_color = Color("#4f9fa9")
+	shallow_material.roughness = 0.32
+	shallow_material.metallic = 0.0
 	shallow_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	shallow_material.albedo_color.a = 0.75
+	shallow_material.albedo_color.a = 0.58
+	shallow_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	shallow_node.material_override = shallow_material
 	add_child(shallow_node)
 	triangle_count += 4
