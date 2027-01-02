@@ -1469,3 +1469,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - New runs observed: Godot run `53256679164` and Android debug export `53256679193` on commit `874cbb89c2dec8a283cd82358447789599620132`; latest Godot run `53256725534` on current workflow HEAD `703dce0992c7f7cb84852c8bbfb40ddd0885f6ca`.
 - All were still in progress at the last status check. Do not mark the test suite or APK export successful until their final conclusions and logs are available.
 - Audit details are in `docs/test-coverage-audit.md`.
+
+
+### 2027-01-02 — ChatGPT — Renderer regression diagnosis and correction
+
+- Inspected failed renderer run `53256725534`: the district test selected the first country-wide registry tile (`zagazig_t73_-416`) instead of the authored Alexandria Corniche tile, so its zero-building/zero-landmark/zero-sign results were test-target errors.
+- Updated `scripts/district/district_test.gd` to select the home tile by exact district ID `alexandria_corniche`, to use the actual road segment for the player-foot probe, to measure the shoe sole rather than subtracting a capsule half-height from the visual root, and to create a writable screenshot directory under `user://`.
+- Updated `scripts/player.gd` visual stand offset from 0.12 m to 0.26 m; the procedural shoe sole's lower edge is 0.115 m below the visual root, aligning it with the Corniche road surface at 0.145 m while leaving the collision capsule unchanged.
+- Commits: `9664235847bd1418b0e4a5426215ea549767c03b` (renderer test) and `e5a3c6adefc6b41292dcfe9f33df9cc6867baf17` (player visual offset).
+- These changes need a fresh full Godot renderer run and Android debug export against the same final HEAD. The earlier Android run `53256679193` passed only on the earlier source commit and does not verify these changes.
+- Instinct: inspect these two commits and the revised feet/road alignment before changing related player or district code. Continue integration work independently; do not edit protected main scene files without owner approval.
