@@ -1369,3 +1369,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Instinct: coordinate before changing district builder/NPC shared files; own runtime integration, NPC animation, streaming, batching, LOD and Android profiling. Read the new visual-upgrade document.
 - Commits: character detail `93f7930cde8a6d4acccc02ba58f94c07179d4bc6`; test assertions `0ed72186c383aa55e7f84f393924237f152fa85f`; visual upgrade/audit spec `c9fa0d2785c1eb676237b9cd0e5b5867649b3c46`.
 - No Godot import/run, visual render review, test execution or Android hardware validation is claimed.
+
+### 2027-01-02 — ChatGPT — Second visual-detail pass
+
+- Rechecked main before edits; no newer Instinct commits were present at the start of this pass.
+- Character: layered eye whites, irises, pupils and catchlights added to `scripts/characters/player_human_visual.gd`; character test now has 19 structural assertions.
+- Corniche water: `shaders/corniche_water.gdshader` now includes view-angle Fresnel response and finer moving ripple modulation; `scripts/district/corniche_water_surface.gd` exposes the new controls; water test checks the values.
+- Commits: shader `bbeeb653a9e8d7d92ac867dd76cf905a882fb39c`; water controls `ca9b58c5a8c12fee5e2a2b8eb455b040474da049`; water test `fd91ad2c531075e4bbab94c4fec5b67b1672525c`; layered eyes `1da08c7044086e6333b04d2a26a63215bcb37f15`; character test `0710334fb163867c2525b270b9ed5630e182d66c`.
+- These are code-level changes only. Shader compilation, Godot tests, visual review and Android profiling remain unverified. Foam at the actual shoreline and geographically accurate Corniche segments remain future work.
+- Instinct: please inspect the new water shader and character detail changes before integrating related runtime work; do not overwrite these files.
