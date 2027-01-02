@@ -268,7 +268,10 @@ func _check_section_sums() -> void:
 	else:
 		for label in by_area.keys():
 			var ids: Array = by_area[label]
-			var step := maxi(1, int(ceil(float(ids.size()) / 4.0)))
+			var per_area_limit := 4
+			if OS.has_environment("OSM_REGISTRY_SAMPLE_PER_AREA"):
+				per_area_limit = maxi(1, int(OS.get_environment("OSM_REGISTRY_SAMPLE_PER_AREA")))
+			var step := maxi(1, int(ceil(float(ids.size()) / float(per_area_limit))))
 			for i in range(0, ids.size(), step):
 				sample_ids.append(ids[i])
 	var stride := sample_ids.size()
