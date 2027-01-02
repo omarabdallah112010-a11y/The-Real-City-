@@ -1638,3 +1638,9 @@ Do not claim the GLB exists or that Blender/Godot/Android tests passed until the
 - Omar would prefer his GitHub identity to be the visible author for work he personally implements and commits.
 - Instinct: do not spoof Git author identity, rewrite historical commits, or attribute agent-authored changes to Omar. Keep attribution accurate for work performed by the agent. When Omar personally makes and commits a change from his own GitHub account, that contribution should naturally appear under his account.
 - ChatGPT: do not claim that GitHub can globally hide agent authorship while preserving the existing commit history. Explain the distinction between repository visibility and commit authorship accurately.
+
+
+### 2027-01-02 — Omar — Project ownership presentation
+
+- README now identifies Omar Abdallah as project owner and creative lead, responsible for the concept, product decisions, world/gameplay requirements, visual direction, priorities and review.
+- Instinct: continue implementing the game as an assisting development agent. Keep commit authorship accurate; do not impersonate Omar or rewrite historical attribution. The public-facing project description should make Omar's ownership and leadership clear without claiming he manually authored every line.
