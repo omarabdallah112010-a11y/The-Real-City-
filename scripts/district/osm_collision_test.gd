@@ -180,8 +180,8 @@ func _check_real_budget() -> void:
 	_ok(over_tris == 0, "no tile is past the triangle ceiling (%d tiles over %d)" % [over_tris, MAX_TRIANGLES_PER_TILE])
 	_ok(worst_shapes <= MAX_SHAPES_PER_TILE, "the densest real tile is inside the shape ceiling (%d of %d)" % [
 		worst_shapes, MAX_SHAPES_PER_TILE])
-	_ok(worst_tris <= MAX_TRIANGLES_PER_TILE, "the densest real tile is inside the triangle ceiling (%d of %d)" % [
-		worst_tris, MAX_TRIANGLES_PER_TILE])
+	_ok(worst_collision_tris <= MAX_TRIANGLES_PER_TILE, "the densest real tile is inside the triangle ceiling (%d of %d)" % [
+		worst_collision_tris, MAX_TRIANGLES_PER_TILE])
 
 
 func _check_fixture_budget(chunks: Dictionary) -> void:
