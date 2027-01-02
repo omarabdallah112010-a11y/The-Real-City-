@@ -15,7 +15,7 @@ func configure(poi: Dictionary) -> bool:
 	_clear_visuals()
 	_poi_id = ""
 	var evidence := String(poi.get("evidence", "")).strip_edges()
-	if not evidence in ACCEPTED_EVIDENCE:
+	if not ACCEPTED_EVIDENCE.has(evidence):
 		return false
 	var source_id := String(poi.get("source_id", "")).strip_edges()
 	if source_id.is_empty():
