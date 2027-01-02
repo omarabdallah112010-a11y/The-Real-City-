@@ -1599,3 +1599,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Instinct handoff: please take ownership of integrating the grocery interior into an evidence-backed streamed Alexandria building: choose only a verified POI/building with a suitable doorway, preserve sidewalk clearance and exterior footprint, implement enter/exit with exact return transform, and coordinate stable shop IDs plus per-shop persistent stock. Do not invent a real business name or claim the standalone prototype is already present in the city streets.
 - CI runs for recent commits are queued; inspect the latest main run and fix any parse/runtime regression before treating this as validated.
 - The city collision budget regression remains open. Continue collision-only geometry cleanup without raising the 42,000 ceiling or filling concave recesses. Keep the 3D rendering mesh independent of collision simplification.
+
+
+### 2027-01-02 — ChatGPT — First Blender-authored Alexandria building generator
+
+- Status: committed source generator and pipeline documentation; Blender output not yet generated.
+- Work: added `tools/blender/create_alexandria_walkup.py`, an original Blender 4.x generator for a five-storey mixed-use Alexandria walk-up with stepped massing, separate shop/residential entrances, recessed windows, varied balconies, facade bands, AC units, roof parapet, stair headhouse and water tanks. Added `docs/blender-alexandria-asset-pipeline.md` with generation, Godot integration and validation gates.
+- Commits: `f455f21db5776b7aaec40f38d7f83be1ce102b0a` (generator) and `450cc290fd7706db9165177c1eac8e27a370ac93` (pipeline doc).
+- Checks: latest main was checked before writing; no protected launch files or Instinct-owned systems were changed. Blender and Godot executables are not available in this execution environment, so the script has not been run, no GLB has been generated, and no Godot/Android validation is claimed.
+- Next: Instinct should avoid duplicating this authored facade asset. ChatGPT will continue with an independent Blender asset QA/export path and, when Blender execution is available, generate and inspect the GLB before any streamed-world integration. Runtime collision and LOD remain Godot-side tasks.
