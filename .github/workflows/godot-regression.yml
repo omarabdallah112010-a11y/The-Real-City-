@@ -55,6 +55,8 @@ jobs:
           "$GODOT_BIN" --headless --path . --script res://scripts/vehicles/vehicle_catalogue_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/world/alexandria_metric_projection_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/police/police_system_test.gd
+          "$GODOT_BIN" --headless --path . --script res://scripts/skills/activity_progression_test.gd
+          "$GODOT_BIN" --headless --path . --script res://scripts/district/alexandria_verified_shop_sign_test.gd
           "$GODOT_BIN" --headless --path . res://scenes/osm_facade_detail_test.tscn
           "$GODOT_BIN" --headless --path . res://scenes/facade_collision_test.tscn
           "$GODOT_BIN" --headless --path . res://scenes/heritage_facade_collision_test.tscn
@@ -71,9 +73,25 @@ jobs:
           "$GODOT_BIN" --headless --path . res://scenes/alexandria_street_kiosk_test.tscn
           "$GODOT_BIN" --headless --path . res://scenes/alexandria_traffic_signal_test.tscn
           "$GODOT_BIN" --headless --path . res://scenes/world_weather_test.tscn
+          "$GODOT_BIN" --headless --path . res://scenes/district_rebuild_test.tscn
+          "$GODOT_BIN" --headless --path . res://scenes/world_clock_test.tscn
           "$GODOT_BIN" --headless --path . res://scenes/player_human_visual_test.tscn
           "$GODOT_BIN" --headless --path . res://scenes/corniche_water_surface_test.tscn
           "$GODOT_BIN" --headless --path . res://scenes/corniche_water_integration_test.tscn
           # Full-area district registry accounting is intentionally last: it can
           # take substantially longer than the focused visual/gameplay regressions.
           "$GODOT_BIN" --headless --path . --script res://scripts/district/registry_test.gd
+
+      - name: Run renderer-dependent district and collision regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          xvfb-run -a -s "-screen 0 640x360x24" "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 320x180 res://scenes/district_test.tscn
+          xvfb-run -a -s "-screen 0 640x360x24" "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 320x180 res://scenes/ground_test.tscn
+          xvfb-run -a -s "-screen 0 640x360x24" "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 320x180 res://scenes/osm_collision_test.tscn
+          xvfb-run -a -s "-screen 0 640x360x24" "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 320x180 res://scenes/corniche_collision_test.tscn
+          xvfb-run -a -s "-screen 0 640x360x24" "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 320x180 res://scenes/corniche_landmark_collision_test.tscn
+          xvfb-run -a -s "-screen 0 640x360x24" "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 320x180 res://scenes/section_stream_test.tscn
+          xvfb-run -a -s "-screen 0 640x360x24" "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 320x180 res://scenes/wall_test.tscn
