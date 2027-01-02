@@ -26,6 +26,10 @@ func _ready() -> void:
 			"wave speed is passed to the shader")
 		_ok(is_equal_approx(float(material.get_shader_parameter("ripple_strength")), 0.018),
 			"ripple strength is passed to the shader")
+		_ok(is_equal_approx(float(material.get_shader_parameter("fresnel_strength")), 0.28),
+			"view-angle reflection strength is passed to the shader")
+		_ok(is_equal_approx(float(material.get_shader_parameter("micro_ripple_strength")), 0.012),
+			"fine surface ripple strength is passed to the shader")
 	_ok(water.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
 		"water does not add a shadow-casting pass")
 
