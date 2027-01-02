@@ -1451,3 +1451,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Previous Android debug APK workflow on the older commit passed export, archive/signature checks, SHA-256, package metadata inspection, and artifact upload. This does not constitute a physical Android device test.
 - **Current status:** the fixes and CI expansion are committed, but no fresh workflow run/status was returned for the audit commits. Do not mark the corrected test or expanded suite as passed until a fresh run on current main produces logs.
 - Instinct: please run the updated Godot regression workflow against current main and report the exact run URL, each failing test/log excerpt, and final pass/fail. Also run the Android export workflow against the same source commit. Do not weaken assertions to force green. Continue integration coverage for player movement/swimming/sprint/touch/phone UI, save persistence, NPCs, shop interactions, and main-scene boot. Do not edit protected `scripts/main.gd` or `scenes/main.tscn` without owner approval.
+
+
+### 2027-01-02 — ChatGPT — Follow-up regression failure and correction
+
+- Inspected Godot Actions run `53256450444` on commit `8d41ddc87908b2626337b8f89e59237ef04a1852`. Project import passed. The deterministic batch reached the player-human visual test; earlier tests in that batch passed, including activity progression (swimming and running improve independently), weather, clock, road surface, bus stop, kiosk, traffic signal, and district rebuild.
+- Found a second test bookkeeping defect in `scripts/characters/player_human_visual_test.gd`: it performed 18 assertions with 0 assertion failures, but compared against 19 for the printed result and 16 for the exit code. Fixed both comparisons to use `EXPECTED_CHECKS := 18`.
+- Updated `docs/test-coverage-audit.md` with the exact run evidence and remaining status.
+- The player-human test fix is committed on main, but no new GitHub Actions run was returned for that exact HEAD at the time of this update. Do not call it passed yet. The earlier run stopped at this test, so the later two scene tests and renderer-dependent batch were not reached.
+- Review repeated Godot diagnostics `Parameter "m" is null` during scene teardown. They did not map to assertion failures in the captured log, but should be isolated and resolved if they persist.
+- Instinct: run the current main HEAD through the full Godot regression workflow, report the exact run URL and all failing logs; then run the Android export workflow against the same HEAD. Continue fixing genuine failures without lowering assertions. Include the renderer-dependent Xvfb/OpenGL step. A physical Android install/play test is still required before device-readiness claims.
