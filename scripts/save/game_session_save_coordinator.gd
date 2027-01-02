@@ -62,15 +62,26 @@ func load_session(slot_id: String, player: Node3D, world_clock: Node) -> Diction
 	var activity_value: Variant = player_data.get("activity_progression", {})
 	if not activity_value is Dictionary:
 		return {"ok": false, "error": "invalid_activity_progression"}
+	# Snapshot every live component before applying a save. If any component
+	# rejects its data, restore the snapshots so a failed load is never partial.
 	var old_clock: Dictionary = world_clock.to_save_data() if world_clock.has_method("to_save_data") else {}
+	var old_position := player.global_position
+	var old_rotation := player.global_rotation
+	var old_activity: Dictionary = {}
+	var has_activity_loader := player.has_method("load_activity_progression_save_data")
+	if player.has_method("get_activity_progression_save_data"):
+		old_activity = player.get_activity_progression_save_data().duplicate(true)
 	if not world_clock.load_save_data(clock_data):
 		return {"ok": false, "error": "world_clock_restore_failed"}
+	if has_activity_loader and not player.load_activity_progression_save_data(activity_value):
+		world_clock.load_save_data(old_clock)
+		if player.has_method("load_activity_progression_save_data"):
+			player.load_activity_progression_save_data(old_activity)
+		player.global_position = old_position
+		player.global_rotation = old_rotation
+		return {"ok": false, "error": "activity_progression_restore_failed"}
 	player.global_position = _array_to_vector3(position_value)
 	player.global_rotation = _array_to_vector3(rotation_value)
-	if player.has_method("load_activity_progression_save_data"):
-		if not player.load_activity_progression_save_data(activity_value):
-			world_clock.load_save_data(old_clock)
-			return {"ok": false, "error": "activity_progression_restore_failed"}
 	return {"ok": true, "slot_id": slot_id, "saved_at_unix": int(result.get("saved_at_unix", 0))}
 
 
