@@ -12,6 +12,7 @@ const SmartphoneScript := preload("res://scripts/phone/smartphone_ui.gd")
 const HumanVisualScript := preload("res://scripts/characters/player_human_visual.gd")
 const ActivityProgressionScript := preload("res://scripts/skills/activity_progression.gd")
 const WalletScript := preload("res://scripts/economy/player_wallet.gd")
+const InventoryScript := preload("res://scripts/economy/player_inventory.gd")
 const FOOT_OFFSET := 0.26
 
 var _camera_orbit: Node3D
@@ -20,6 +21,7 @@ var _water_volume: Area3D
 var _water_sensor: Area3D
 var _activity_progression = ActivityProgressionScript.new()
 var _wallet = WalletScript.new()
+var _inventory = InventoryScript.new()
 var _activity_seconds := 0.0
 var _activity_distance := 0.0
 var _activity_kind := ""
@@ -250,3 +252,28 @@ func get_wallet_save_data() -> Dictionary:
 
 func load_wallet_save_data(data: Dictionary) -> bool:
 	return _wallet.load_save_data(data)
+
+
+
+func get_inventory_quantity(item_id: String) -> int:
+	return _inventory.get_quantity(item_id)
+
+
+func get_inventory_items() -> Dictionary:
+	return _inventory.get_items()
+
+
+func add_inventory_item(item_id: String, quantity: int = 1) -> Dictionary:
+	return _inventory.add_item(item_id, quantity)
+
+
+func remove_inventory_item(item_id: String, quantity: int = 1) -> Dictionary:
+	return _inventory.remove_item(item_id, quantity)
+
+
+func get_inventory_save_data() -> Dictionary:
+	return _inventory.to_save_data()
+
+
+func load_inventory_save_data(data: Dictionary) -> bool:
+	return _inventory.load_save_data(data)
