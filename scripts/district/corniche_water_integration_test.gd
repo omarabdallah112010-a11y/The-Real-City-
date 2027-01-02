@@ -37,6 +37,16 @@ func _ready() -> void:
 	var shallows := district.get_node_or_null("Shallows") as MeshInstance3D
 	_expect(shallows != null and shallows.mesh is PlaneMesh,
 		"the shallow-water transition remains beside the quay")
+	if shallows != null and shallows.material_override is StandardMaterial3D:
+		var shallow_material := shallows.material_override as StandardMaterial3D
+		_expect(is_equal_approx(shallow_material.metallic, 0.0),
+			"shallow water is non-metallic")
+		_expect(is_equal_approx(shallow_material.roughness, 0.32),
+			"shallow water has a restrained rough surface response")
+		_expect(is_equal_approx(shallow_material.albedo_color.a, 0.58),
+			"shallow water keeps the tuned transparency")
+	else:
+		_expect(false, "shallow water has its expected surface material")
 	_expect(district.triangle_count == 32772,
 		"district triangle accounting includes the water plane and shallow band (%d)" % district.triangle_count)
 
