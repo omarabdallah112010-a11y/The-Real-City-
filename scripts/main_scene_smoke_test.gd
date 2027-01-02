@@ -50,8 +50,8 @@ func _run() -> void:
 	assert(bool(inventory_credit.get("ok", false)), "Main scene player inventory accepts a test item")
 	checks += 1
 	var saved_water_quantity := int(player.call("get_inventory_quantity", "water"))
-	var saved_position := player.global_position
-	var saved_rotation := player.global_rotation
+	var saved_position: Vector3 = player.global_position
+	var saved_rotation: Vector3 = player.global_rotation
 	game._save_session()
 	assert(store.list_slots().has("autosave"), "Main scene writes its autosave slot")
 	checks += 1
