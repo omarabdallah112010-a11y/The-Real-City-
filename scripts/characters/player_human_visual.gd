@@ -47,7 +47,19 @@ func _build_model() -> void:
 	_add_sphere(self, "Hair", 0.148, Vector3(0, 1.765, -0.012), hair, Vector3(1, 0.48, 1))
 	_add_sphere(self, "EyeLeft", 0.018, Vector3(-0.052, 1.70, 0.129), eye)
 	_add_sphere(self, "EyeRight", 0.018, Vector3(0.052, 1.70, 0.129), eye)
+	_add_sphere(self, "EarLeft", 0.038, Vector3(-0.145, 1.68, 0.0), skin, Vector3(0.72, 1.0, 0.72))
+	_add_sphere(self, "EarRight", 0.038, Vector3(0.145, 1.68, 0.0), skin, Vector3(0.72, 1.0, 0.72))
+	_add_box(self, "BrowLeft", Vector3(0.052, 0.012, 0.018), Vector3(-0.052, 1.733, 0.132), hair)
+	_add_box(self, "BrowRight", Vector3(0.052, 0.012, 0.018), Vector3(0.052, 1.733, 0.132), hair)
 	_add_capsule(self, "Nose", 0.018, 0.055, Vector3(0, 1.665, 0.145), skin)
+	_add_box(self, "Mouth", Vector3(0.045, 0.008, 0.012), Vector3(0, 1.625, 0.137), _material(Color("#75483d"), 0.8))
+	_add_sphere(self, "HairSideLeft", 0.055, Vector3(-0.125, 1.70, -0.015), hair, Vector3(0.65, 1.0, 0.85))
+	_add_sphere(self, "HairSideRight", 0.055, Vector3(0.125, 1.70, -0.015), hair, Vector3(0.65, 1.0, 0.85))
+	_add_box(self, "ShirtCollar", Vector3(0.19, 0.045, 0.12), Vector3(0, 1.475, 0.015), shirt)
+	_add_box(self, "ShirtPocket", Vector3(0.085, 0.105, 0.018), Vector3(-0.115, 1.28, 0.194), shirt)
+	_add_box(self, "ShirtSeam", Vector3(0.008, 0.39, 0.012), Vector3(0, 1.17, 0.207), _material(Color("#d2d7d4"), 0.85))
+	for button_index in range(3):
+		_add_sphere(self, "ShirtButton%d" % button_index, 0.009, Vector3(0, 1.34 - button_index * 0.09, 0.218), _material(Color("#d7d0bd"), 0.45))
 
 	_left_arm = _limb_pivot("LeftArm", Vector3(-0.255, 1.39, 0))
 	_right_arm = _limb_pivot("RightArm", Vector3(0.255, 1.39, 0))
@@ -56,7 +68,9 @@ func _build_model() -> void:
 	for pivot in [_left_arm, _right_arm]:
 		_add_capsule(pivot, "UpperArm", 0.085, 0.43, Vector3(0, -0.22, 0), shirt)
 		_add_capsule(pivot, "Forearm", 0.072, 0.39, Vector3(0, -0.62, 0), skin)
+		_add_sphere(pivot, "Elbow", 0.067, Vector3(0, -0.43, 0), skin)
 		_add_sphere(pivot, "Hand", 0.075, Vector3(0, -0.84, 0.015), skin)
+		_add_box(pivot, "SleeveCuff", Vector3(0.145, 0.045, 0.145), Vector3(0, -0.43, 0), shirt)
 
 	_left_leg = _limb_pivot("LeftLeg", Vector3(-0.115, 0.86, 0))
 	_right_leg = _limb_pivot("RightLeg", Vector3(0.115, 0.86, 0))
@@ -65,7 +79,14 @@ func _build_model() -> void:
 	for pivot in [_left_leg, _right_leg]:
 		_add_capsule(pivot, "Thigh", 0.115, 0.43, Vector3(0, -0.22, 0), trousers)
 		_add_capsule(pivot, "Shin", 0.085, 0.42, Vector3(0, -0.64, 0), trousers)
+		_add_box(pivot, "KneeSeam", Vector3(0.105, 0.012, 0.012), Vector3(0, -0.43, 0.078), _material(Color("#596171"), 0.9))
+		_add_box(pivot, "TrouserHem", Vector3(0.16, 0.045, 0.16), Vector3(0, -0.79, 0), trousers)
 		_add_box(pivot, "Shoe", Vector3(0.17, 0.105, 0.29), Vector3(0, -0.91, 0.055), shoes)
+		_add_box(pivot, "ShoeSole", Vector3(0.176, 0.018, 0.295), Vector3(0, -0.966, 0.055), _material(Color("#17191d"), 0.95))
+		for lace_index in range(3):
+			_add_box(pivot, "ShoeLace%d" % lace_index, Vector3(0.09, 0.006, 0.009), Vector3(0, -0.87 + lace_index * 0.014, 0.19), _material(Color("#d8d5cc"), 0.8))
+	_add_box(self, "Belt", Vector3(0.36, 0.045, 0.24), Vector3(0, 0.89, 0), _material(Color("#262321"), 0.8))
+	_add_box(self, "BeltBuckle", Vector3(0.045, 0.05, 0.018), Vector3(0, 0.89, 0.13), _material(Color("#b5a16b"), 0.35))
 
 func _limb_pivot(part_name: String, part_position: Vector3) -> Node3D:
 	var pivot := Node3D.new()
