@@ -10,6 +10,15 @@ class FakePlayer:
 	var reject_activity_load := false
 	var wallet_state := {"version": 1, "balance": 3500, "transactions": []}
 	var reject_wallet_load := false
+	var inventory_state := {"version": 1, "items": {"water": 2}}
+	var reject_inventory_load := false
+
+	func get_inventory_save_data() -> Dictionary:
+		return inventory_state.duplicate(true)
+
+	func load_inventory_save_data(data: Dictionary) -> bool:
+		inventory_state = data.duplicate(true)
+		return not reject_inventory_load
 
 	func get_wallet_save_data() -> Dictionary:
 		return wallet_state.duplicate(true)
@@ -79,6 +88,8 @@ func _run() -> void:
 	_check(int(player.activity["running"]["level"]) == 4
 		and int(player.activity["running"]["minutes"]) == 85, "activity progression is restored")
 	_check(int(player.wallet_state.get("balance", -1)) == 3500, "player wallet balance is restored")
+	_check(int(player.inventory_state["items"].get("water", 0)) == 2,
+		"player inventory is restored with the session")
 
 	# Version-one saves created before the wallet field existed remain loadable.
 	player.wallet_state = {"version": 1, "balance": 1234, "transactions": []}
@@ -96,6 +107,8 @@ func _run() -> void:
 	_check(bool(legacy_result.get("ok", false)), "legacy session without wallet data remains loadable")
 	_check(int(player.wallet_state.get("balance", -1)) == 1234,
 		"legacy session load preserves the current wallet when no wallet was saved")
+	_check(int(player.inventory_state["items"].get("water", 0)) == 2,
+		"legacy session load preserves inventory when no inventory was saved")
 	_check(float(clock.state["minute_of_day"]) == 480.0
 		and int(clock.state["day_index"]) == 2, "world clock is restored")
 	_check(not bool(coordinator.load_session("../bad", player, clock).get("ok", true)),
@@ -186,6 +199,37 @@ func _run() -> void:
 	_check(player.global_position == Vector3(12.0, 3.0, -6.0),
 		"failed wallet restore rolls player transform back")
 	player.reject_wallet_load = false
+
+	# Inventory restore failure happens after clock, skills, and wallet were applied.
+	player.reject_inventory_load = true
+	player.wallet_state = {"version": 1, "balance": 456, "transactions": []}
+	player.inventory_state = {"version": 1, "items": {"bread": 4}}
+	player.activity = {"running": {"level": 3, "minutes": 45}}
+	clock.state["minute_of_day"] = 940.0
+	var rejected_inventory_payload := {
+		"session_schema_version": 1,
+		"player": {
+			"position": [300.0, 2.0, 300.0],
+			"rotation": [0.0, 1.8, 0.0],
+			"activity_progression": {},
+			"wallet": {"version": 1, "balance": 900, "transactions": []},
+			"inventory": {"version": 1, "items": {"juice": 8}},
+		},
+		"world_clock": {"schema_version": 1, "minute_of_day": 1110.0, "day_index": 30},
+	}
+	store.save_slot("rejected_inventory", rejected_inventory_payload)
+	var rejected_inventory_result := coordinator.load_session("rejected_inventory", player, clock)
+	_check(not bool(rejected_inventory_result.get("ok", true)),
+		"inventory restore failure rejects session load")
+	_check(int(player.inventory_state["items"].get("bread", 0)) == 4
+		and not player.inventory_state["items"].has("juice"),
+		"failed inventory restore rolls inventory back")
+	_check(int(player.wallet_state.get("balance", -1)) == 456
+		and int(player.activity["running"]["level"]) == 3
+		and float(clock.state["minute_of_day"]) == 940.0,
+		"failed inventory restore rolls wallet, skills, and clock back")
+	player.reject_inventory_load = false
+
 	for slot in store.list_slots():
 		store.delete_slot(slot)
 	var absolute := ProjectSettings.globalize_path(ROOT)
