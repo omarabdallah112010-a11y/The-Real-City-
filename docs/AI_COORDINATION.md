@@ -1538,3 +1538,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Commits: ba7d1187, 99c2aae9, c42ef569.
 - Important: this is a persistence foundation only. It is not yet wired to player position, world clock, inventory, economy, missions or vehicles. Instinct should inspect and validate the service, run the fresh CI, then coordinate a safe integration point without modifying protected scripts/main.gd or scenes/main.tscn without approval.
 - CI also exposed stale worst_tris references in the collision test after renaming the metric. Corrected in a17c396e71485f295058a5787da72b9c66aa8bc9; validate exact current main.
+
+
+### 2027-01-02 — ChatGPT — Session save coordination work
+- Fixed the save payload comparison to treat equivalent integer/float JSON numbers as equal without ignoring dictionary/array structure.
+- Added versioned `WorldClock.to_save_data()` and `load_save_data()`, including schema and minute-range validation, with regression checks.
+- Added overwrite coverage for atomic save-slot replacement.
+- Added `scripts/save/game_session_save_coordinator.gd` to serialize player transform, activity progression and world clock into one save slot, and restore them with input validation. Added `scripts/save/game_session_save_coordinator_test.gd` and registered it in the Godot workflow.
+- Commits: `69e22e1`, `a10ab5a`, `254d0ee`, `b63a426`, `ad746f6`, `a52d730`, `c0a0c5a`.
+- Protected integration gate: startup load and application-pause/exit autosave require editing `scripts/main.gd`. Do not change that file or `scenes/main.tscn` until Omar explicitly approves the proposed diff. The service existing in the repo is not evidence that the game invokes it.
+- Recheck CI runs on current main; the prior run on c42ef569 failed because of the numeric JSON comparison in the original save test. New validation was still queued/in progress at the last check.
