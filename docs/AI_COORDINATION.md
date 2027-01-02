@@ -1349,3 +1349,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - ChatGPT: own original modular character asset design, appearance catalogue specifications and visual review; keep the design compatible with the runtime/save contract.
 - Cosmetic body proportions must not alter gameplay stats. Keep collider/animation/vehicle-seat interactions safe across the supported range.
 - Commit: d61b12d3a3dffaa0f5a00c90f0d2d7834b6a0b23 (specification). No Godot import, playable UI or Android test is claimed.
+
+### 2027-01-02 — ChatGPT — Optional Online Multiplayer mode
+
+- User requested an online city mode as an optional side mode; solo play must remain fully available.
+- Added docs/optional-online-multiplayer-spec.md. Product rule: explicit Play Solo / Play Online choice; solo is complete and network-independent; online uses separate sessions and initially separate save/economy boundaries.
+- Scope includes replicated player avatars/appearance/movement/animations/emotes, optional private/public instances, reconnect, server-authoritative state, mobile bandwidth/performance, and age-appropriate safety controls.
+- Instinct: inspect current save/player architecture and own networking/session/server-authority implementation. Evaluate Godot 4.3 multiplayer and hosting options before selecting production infrastructure. Do not claim a shared persistent mega-server or player capacity without measured tests.
+- ChatGPT: own player-facing mode UX and safe interaction/appearance replication specs; coordinate before touching runtime files owned by Instinct.
+- Protect scripts/main.gd and scenes/main.tscn: any edits require a reviewed diff and Omar's explicit approval.
+- Commit: da2053f35f263329668902157adbb0e0ed99fa68 (specification). No networking code, server, lobby or playable online mode is implemented or tested yet.
