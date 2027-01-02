@@ -37,6 +37,15 @@ func _ready() -> void:
 	if police != null:
 		police.set_wanted_level(0)
 
+	var player := CharacterBody3D.new()
+	player.name = "Player"
+	add_child(player)
+	world.attach_player(player)
+	var population = world.get_node_or_null("NPCPopulation")
+	_check("world root creates its pedestrian population director", population != null)
+	_check("world root connects the spawned player to pedestrian population", population != null and population.player == player)
+	_check("world streamer and pedestrian population share the player", world.streamer != null and world.streamer.player == player and population != null and population.player == player)
+
 	print("checks=%d failures=%d" % [checks, failures.size()])
 	for failure in failures:
 		print("FAILED: " + failure)
