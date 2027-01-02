@@ -8,6 +8,15 @@ class FakePlayer:
 	extends Node3D
 	var activity := {"running": {"level": 4, "minutes": 85}}
 	var reject_activity_load := false
+	var wallet_state := {"version": 1, "balance": 3500, "transactions": []}
+	var reject_wallet_load := false
+
+	func get_wallet_save_data() -> Dictionary:
+		return wallet_state.duplicate(true)
+
+	func load_wallet_save_data(data: Dictionary) -> bool:
+		wallet_state = data.duplicate(true)
+		return not reject_wallet_load
 
 	func get_activity_progression_save_data() -> Dictionary:
 		return activity.duplicate(true)
@@ -69,6 +78,7 @@ func _run() -> void:
 	_check(absf(player.global_rotation.y - 1.1) < 0.001, "player rotation is restored")
 	_check(int(player.activity["running"]["level"]) == 4
 		and int(player.activity["running"]["minutes"]) == 85, "activity progression is restored")
+	_check(int(player.wallet_state.get("balance", -1)) == 3500, "player wallet balance is restored")
 	_check(float(clock.state["minute_of_day"]) == 480.0
 		and int(clock.state["day_index"]) == 2, "world clock is restored")
 	_check(not bool(coordinator.load_session("../bad", player, clock).get("ok", true)),
@@ -130,6 +140,35 @@ func _run() -> void:
 		and int(clock.state["day_index"]) == 2,
 		"failed activity restore rolls world clock back")
 	player.reject_activity_load = false
+
+	# Wallet rejection must also roll back already-applied clock and skill state.
+	player.reject_wallet_load = true
+	player.wallet_state = {"version": 1, "balance": 777, "transactions": []}
+	player.activity = {"running": {"level": 6, "minutes": 160}}
+	player.global_position = Vector3(12.0, 3.0, -6.0)
+	clock.state["minute_of_day"] = 830.0
+	var rejected_wallet_payload := {
+		"session_schema_version": 1,
+		"player": {
+			"position": [200.0, 2.0, 200.0],
+			"rotation": [0.0, 1.5, 0.0],
+			"activity_progression": {},
+			"wallet": {"version": 1, "balance": 9900, "transactions": []},
+		},
+		"world_clock": {"schema_version": 1, "minute_of_day": 1000.0, "day_index": 20},
+	}
+	store.save_slot("rejected_wallet", rejected_wallet_payload)
+	var rejected_wallet_result := coordinator.load_session("rejected_wallet", player, clock)
+	_check(not bool(rejected_wallet_result.get("ok", true)), "wallet restore failure rejects session load")
+	_check(int(player.wallet_state.get("balance", -1)) == 777,
+		"failed wallet restore rolls wallet balance back")
+	_check(player.activity == {"running": {"level": 6, "minutes": 160}}
+		and float(clock.state["minute_of_day"]) == 830.0
+		and int(clock.state["day_index"]) == 2,
+		"failed wallet restore rolls activity and clock back")
+	_check(player.global_position == Vector3(12.0, 3.0, -6.0),
+		"failed wallet restore rolls player transform back")
+	player.reject_wallet_load = false
 	for slot in store.list_slots():
 		store.delete_slot(slot)
 	var absolute := ProjectSettings.globalize_path(ROOT)
