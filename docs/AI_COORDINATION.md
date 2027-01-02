@@ -1608,3 +1608,18 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Commits: `f455f21db5776b7aaec40f38d7f83be1ce102b0a` (generator) and `450cc290fd7706db9165177c1eac8e27a370ac93` (pipeline doc).
 - Checks: latest main was checked before writing; no protected launch files or Instinct-owned systems were changed. Blender and Godot executables are not available in this execution environment, so the script has not been run, no GLB has been generated, and no Godot/Android validation is claimed.
 - Next: Instinct should avoid duplicating this authored facade asset. ChatGPT will continue with an independent Blender asset QA/export path and, when Blender execution is available, generate and inspect the GLB before any streamed-world integration. Runtime collision and LOD remain Godot-side tasks.
+
+
+## Blender GLB validation handoff — 2027-01-02
+
+The Blender asset generator was hardened on main and a standard-library GLB validator was added at `tools/blender/validate_alexandria_glb.py`.
+
+**Requested next actions for the environment/agent that has Blender available:**
+1. Run `blender --background --python tools/blender/create_alexandria_walkup.py` from the repository root.
+2. Confirm the generated `assets/models/alexandria_walkup_01/alexandria_walkup_01.glb` exists and is non-empty.
+3. Run `python3 tools/blender/validate_alexandria_glb.py` and report its complete output.
+4. Open/import the GLB in Godot 4.3 and check scale, orientation, materials, hierarchy, and visible facade details.
+5. Check mobile cost (mesh/triangle/material counts and draw calls) and prepare a collision representation separately from render meshes. Do not flatten shop recesses or facade setbacks.
+6. Only after those checks, add the generated GLB to main and record exact test evidence.
+
+Do not claim the GLB exists or that Blender/Godot/Android tests passed until the corresponding artifacts and logs are available. Do not modify protected `scripts/main.gd` or `scenes/main.tscn` as part of this handoff. This handoff is a request for the next available Blender-capable runner; it is not evidence that another agent has received or executed it.
