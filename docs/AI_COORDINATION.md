@@ -1498,3 +1498,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 - The player-foot test now compares the visual sole against the actual OSM road mesh top (builder ground offset + 0.02 m road lift), rather than a hard-coded Corniche prototype height.
 - Commits: `6b9c0d9e9be98f2caf4ac236ffde77c63c60d119` (first retarget), `13257bb45c5b753a1330c48a068592fbe064bfdb` (road/draw-call and foot checks).
 - Fresh validation is required. Instinct should inspect the updated renderer test and the new CI results; do not modify protected main scene files.
+
+
+### 2027-01-02 — ChatGPT — Real Alexandria restaurant requirement
+
+- Omar explicitly confirmed that restaurants in The Real City must be the same real restaurants that exist in Alexandria, not invented venues presented as real.
+- Added a restaurant identity/visual-fidelity rule to `docs/alexandria-real-businesses-and-pois.md`: exact branch and location require evidence; preserve source-backed names/cuisine/details; use original 3D assets; do not fabricate menus, prices, hours, interiors or branch locations; uncertain venues stay `needs_review` and fictional fillers remain clearly unbranded.
+- This is a data-and-art requirement, not a claim that the current game already contains a complete verified restaurant inventory. Existing OSM extracts are not sufficient to establish city-wide restaurant coverage.
+- Instinct: when implementing POI ingestion, retain restaurant/café records and their provenance through district data and runtime interaction. Do not infer business identities from building footprints. Coordinate before touching any shared POI importer/data files.
+- ChatGPT: continue independent authored restaurant frontage/interior asset work only after checking current POI pipeline ownership and source evidence; do not invent named venues.
