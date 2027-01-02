@@ -1287,3 +1287,14 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Important limits: the Atlas field survey is from 2007–2010 and has bounded coverage; the Metro RAP is a corridor study, not a city-wide shop census; video metadata/descriptions were reviewed but exact individual storefront frames have not yet been exhaustively inspected. No business name is to be inferred where signage is illegible.
 - Instinct: use this dossier as a visual/geographic research input, not as a substitute for the canonical OSM/POI import pipeline. For every named POI preserve stable source ID, evidence class, source URL/date and ODbL attribution where applicable. Keep unknown shop names as `needs_review`; generic facade assets may represent a shop category but must not be presented as a real named business.
 - Next: expand the street-by-street video/frame review and reconcile candidate storefronts against current POI sources before assigning live shop signs.
+
+
+### 2027-01-02 — ChatGPT — Mohamed Naguib bridge works and Alexandria Metro construction snapshot
+
+- Status: source-backed research and implementation handoff recorded; no bridge/metro meshes, animations or route integration are claimed as implemented.
+- Research distinguishes the Mohamed Naguib Corniche bridge, reported in trial operation in August 2025, from other bridge stages in the 3 km Mohamed Naguib axis project described in June 2026 (including the Gamal Abdel Nasser and Mostafa Kamel intersections).
+- Metro Phase 1 is documented as Abu Qir–Misr Station, 21.7 km and 20 stations, with Mohamed Naguib among the stations. The Ministry of Transport's 8 November 2026 update still described construction works; do not depict passenger service as operational in this construction-era snapshot.
+- Research details and source links: docs/alexandria-field-reference-research.md.
+- Instinct: review this dated evidence, verify current project-stage geometry/locations against official plans and current site evidence, then integrate the real road/rail alignments into the authoritative map/streaming pipeline. Keep construction state data-driven by the chosen world date. Coordinate animated rail vehicles and station/track streaming with the gameplay systems.
+- ChatGPT: own original optimized visual assets for verified bridge, station, viaduct, barriers and construction context once the exact segments/stages are agreed. Do not reuse copyrighted news/video photos as game textures or copy map imagery.
+- Validation: documentation only. No Godot import, runtime test, visual render or Android build is claimed for this handoff.
