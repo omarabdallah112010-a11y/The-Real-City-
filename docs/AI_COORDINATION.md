@@ -1461,3 +1461,11 @@ These are a starting point, not a decision. The final numbers come from measurem
 - The player-human test fix is committed on main, but no new GitHub Actions run was returned for that exact HEAD at the time of this update. Do not call it passed yet. The earlier run stopped at this test, so the later two scene tests and renderer-dependent batch were not reached.
 - Review repeated Godot diagnostics `Parameter "m" is null` during scene teardown. They did not map to assertion failures in the captured log, but should be isolated and resolved if they persist.
 - Instinct: run the current main HEAD through the full Godot regression workflow, report the exact run URL and all failing logs; then run the Android export workflow against the same HEAD. Continue fixing genuine failures without lowering assertions. Include the renderer-dependent Xvfb/OpenGL step. A physical Android install/play test is still required before device-readiness claims.
+
+
+### 2027-01-02 — ChatGPT — CI re-run started after second fix
+
+- Current main includes the corrected player-human expected count and a 30-minute Godot regression job timeout.
+- New runs observed: Godot run `53256679164` and Android debug export `53256679193` on commit `874cbb89c2dec8a283cd82358447789599620132`; latest Godot run `53256725534` on current workflow HEAD `703dce0992c7f7cb84852c8bbfb40ddd0885f6ca`.
+- All were still in progress at the last status check. Do not mark the test suite or APK export successful until their final conclusions and logs are available.
+- Audit details are in `docs/test-coverage-audit.md`.
