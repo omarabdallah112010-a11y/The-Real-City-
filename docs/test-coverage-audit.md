@@ -140,3 +140,13 @@ These are product scope gaps, not all code defects. They must not be hidden by w
 - The other collision checks passed, including shape count, body ownership/freeing, and shape/building correspondence. The two failures are specifically the per-tile triangle ceiling and densest-tile triangle ceiling.
 - This run does not prove the latest documentation-only HEAD differs in source; it contains the same game source as the tested commit. Re-run after any collision source fix.
 - No GitHub Release exists yet. The available artifact is a debug APK; physical Android play/performance, release signing, save/load, full mission loop, real business inventory and full Alexandria visual coverage remain outstanding.
+
+
+## 11. Collision-budget test metric correction — 2027-01-02
+
+- Re-inspected the failing renderer run `53258326854` and traced the two budget failures to a test-accounting defect, not yet to proven excessive physics collision complexity.
+- `osm_collision_test.gd` was adding `builder.triangle_count` to the variable labelled collision triangles. That counter includes rendered building roofs/walls, roads and facade details. The actual physics estimate is separately tracked by `builder.collision_triangles`, incremented in `osm_district.gd::_build_collision`.
+- Corrected the city-wide budget test to compare the 42,000 ceiling against `collision_triangles`. Render triangle totals remain printed separately for diagnostics. Shape ceilings, triangle ceilings, footprint probes and assertions were not relaxed.
+- The previous figures of 76,309,119 triangles and 429 over-budget tiles were render-triangle totals incorrectly presented as collision complexity. They must not be used to justify collision simplification until the corrected run reports actual collision counts.
+- Commit: `fb8c834d30b7fa3d3131a3831f16ae6ed8398feb`.
+- Validation is pending. Run the full Godot renderer regression on this commit. Inspect the new actual collision totals and all remaining `Convex decomposing failed!` diagnostics. If actual collision budgets still fail, fix polygon validation/decomposition without changing render geometry or weakening walkability probes. Do not mark the issue resolved until CI passes.
