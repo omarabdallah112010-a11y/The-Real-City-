@@ -20,14 +20,31 @@ The most recent available runtime run found during this audit was against commit
 - Expanded `.github/workflows/godot-regression.yml` to invoke every existing `*_test.tscn` scene (28 scenes total), add the standalone activity-progression and verified-shop-sign tests, and run renderer-dependent district/collision tests under Xvfb with the OpenGL compatibility driver.
 - The workflow now contains 28 scene test invocations and 9 direct GDScript test invocations. Many scene tests run their paired test scripts, so the 37 existing `*_test.gd` files are represented across these two paths.
 
-## 3. Current execution status
+## 3. Follow-up CI run and second regression-test defect
 
-The above changes are committed to `main`, but no new GitHub Actions run or status check was returned for the audit commits at the time of this report. Therefore:
+A follow-up GitHub Actions run was available:
 
-- The corrected world-streaming assertion is **not yet re-run**.
-- The newly included test cases are **not yet runtime-verified**.
-- The expanded Xvfb/OpenGL test batch is **not yet runtime-verified**.
-- The previous Android debug APK success applies to the earlier source commit only; it is not evidence that the current audit HEAD was exported.
+- Run: [Godot headless regressions #53256450444](https://github.com/omarabdallah112010-a11y/The-Real-City-/actions/runs/53256450444)
+- Tested commit: `8d41ddc87908b2626337b8f89e59237ef04a1852`.
+- Project resource import: **passed**.
+- The deterministic test step reached the player-human visual test. Prior tests in the same step reported PASS, including activity progression (swimming skill improves, running skill improves, and the two skill tracks remain independent), world clock, weather, bus stop, kiosk, traffic signal, road surface, and district rebuild checks.
+- The player-human test itself reported **18 checks, 0 assertion failures**, but printed `RESULT: FAIL` and exited with code 1. Inspection found a test bookkeeping defect: the test had 18 assertions but compared the count against 19 for its printed result and 16 for its process exit code.
+- Fixed `scripts/characters/player_human_visual_test.gd` on current `main` to define `EXPECTED_CHECKS := 18` and use the same value for both the printed result and process exit code.
+- Because the test process exited at this point, later scene tests and the renderer-dependent Xvfb/OpenGL step in that run were not reached.
+
+## 4. Current execution status
+
+Current audit HEAD at the time of this update: `874cbb89c2dec8a283cd82358447789599620132`.
+
+The test-count fix is committed, but GitHub returned no new Actions run for this exact HEAD during the follow-up check. Therefore:
+
+- The corrected player-human test is **not yet re-run**.
+- The world-streaming assertion correction is **not yet re-run**.
+- The full 28-scene suite and renderer-dependent batch are **not yet confirmed green**.
+- The previous Android debug APK success applies to an earlier source commit. A later debug export succeeded on `f265f147bdbebc56418b30d941b950896165cd9a`, before the player-human test bookkeeping fix; it is not a physical-device test and does not prove current HEAD export.
+
+Godot also emitted repeated `Parameter "m" is null` rendering-server diagnostics during some scene teardown paths. These did not correspond to failed assertions in the log excerpt, but they remain warnings/errors to isolate and review rather than silently ignore.
+
 
 Do not mark any of these as passed until a fresh run against the current commit provides successful logs.
 
