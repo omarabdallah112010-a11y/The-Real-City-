@@ -33,6 +33,12 @@ func _run() -> void:
 		"invalid slot cannot be loaded")
 	var slots := store.list_slots()
 	_check(slots == ["slot_1"], "slot listing is sorted and excludes temporary files")
+	var updated_payload := {"player": {"cash": 640}, "world": {"minute": 720}}
+	var updated_save: Dictionary = store.save_slot("slot_1", updated_payload)
+	var updated_load: Dictionary = store.load_slot("slot_1")
+	_check(bool(updated_save.get("ok", false))
+		and _variant_equal(updated_load.get("payload", {}), updated_payload),
+		"existing slot is atomically replaced with updated data")
 	_check(not bool(store.load_slot("missing").get("ok", true)), "missing slot reports a clear result")
 	var file := FileAccess.open(TEST_ROOT.path_join("broken.json"), FileAccess.WRITE)
 	file.store_string("{not json")
