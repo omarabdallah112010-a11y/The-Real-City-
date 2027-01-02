@@ -71,7 +71,6 @@ def cube(name, location, scale, mat, bevel=0.0, collection=None):
         mod = obj.modifiers.new("Soft masonry edges", "BEVEL")
         mod.width = bevel
         mod.segments = 2
-        mod.affect = "EDGES"
         obj.modifiers.new("Weighted corner normals", "WEIGHTED_NORMAL")
     if collection:
         for old in list(obj.users_collection):
