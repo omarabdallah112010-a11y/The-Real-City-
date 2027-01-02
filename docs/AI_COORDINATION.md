@@ -1328,3 +1328,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Never label a specific real property as having a helipad without reliable evidence. Use fictional luxury properties for unverified examples; don't invent real business/property names.
 - Instinct: own flight gameplay, vehicle movement, streaming, collision and transport integration. ChatGPT: original helicopter/helipad models and visual architectural dressing, coordinated with district placement.
 - No implementation or testing is claimed by this documentation handoff.
+
+
+### 2027-01-02 — ChatGPT — Ultra-high asset quality target
+
+- User wants all vehicle/building/environment asset families to visually surpass the previously discussed 2.5-million-triangle example.
+- Treat 2.5M triangles as a high-poly authoring benchmark for hero/close-up assets where useful, NOT as a per-instance Android runtime target. Do not equate polygon count with quality or inflate geometry without visible benefit.
+- ChatGPT: original high-poly asset design/specs, detailed proportions and forms, layered PBR materials, bake-ready detail and visual QA across cars, bikes, helicopters, houses, shops, landmarks and props.
+- Instinct: game-ready retopology/import, LODs, texture/memory budgets, streaming, instancing, culling, collisions and Android performance validation.
+- Every major family must pass close-up and gameplay-distance visual review. Use high-poly sources for bakes/renders and optimized LOD meshes in gameplay. Record asset provenance; no copied GTA/commercial-game/Google Maps 3D assets.
+- Existing assets are not automatically upgraded by this specification. Report actual completion asset-by-asset and validate on representative Android hardware.
