@@ -69,3 +69,15 @@ Existing component tests do not establish that the full game works. The followin
 4. Run the Android debug export workflow against that same source commit.
 5. Perform a physical Android install/play test before claiming device readiness.
 6. Keep unimplemented systems labelled as pending rather than tested or complete.
+
+
+## 5. Renderer regression findings and corrections — 2027-01-02
+
+- Godot run [#53256725534](https://github.com/omarabdallah112010-a11y/The-Real-City-/actions/runs/53256725534) completed with failure on commit `703dce0992c7f7cb84852c8bbfb40ddd0885f6ca`. The deterministic batch passed, but the renderer-dependent district test failed five assertions.
+- Root cause 1: `scripts/district/district_test.gd` selected the first key in the full-country district registry rather than the tile whose district ID is `alexandria_corniche`. The test consequently loaded `zagazig_t73_-416`, saw zero Corniche buildings/landmarks/signs, and measured the wrong district. The test now explicitly selects the authored Alexandria Corniche home tile and fails clearly if it is absent.
+- Root cause 2: the feet test subtracted 0.9 m from the visual root, treating the root as a capsule centre even though the procedural visual's lowest shoe sole is 0.115 m below that root. The test now measures the actual shoe-sole bottom and compares it with the Corniche road top (0.145 m), placing the test character on the road section.
+- The player visual stand offset in `scripts/player.gd` was raised from 0.12 m to 0.26 m so the shoe sole aligns with the authored road surface while the character collision body remains on the shared ground plane.
+- Screenshot output now uses a created `user://district_test_artifacts` directory rather than the non-existent absolute `/downloads` path.
+- Changes committed on `main`: district test `9664235847bd1418b0e4a5426215ea549767c03b`; player visual offset `e5a3c6adefc6b41292dcfe9f33df9cc6867baf17`.
+- Android debug export run `53256679193` completed successfully on the earlier player-human test-fix commit. It is not an export of the two renderer-fix commits and is not a physical-device test.
+- The renderer fixes are source-reviewed but not yet confirmed by a new Godot run. Do not mark the suite passed until a fresh run against the current main HEAD completes.
