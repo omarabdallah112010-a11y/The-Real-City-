@@ -111,9 +111,9 @@ Track every test as **not started / passed / failed / blocked**, with build/comm
 - Both contributors: inspect latest main and this coordination file before work; never overwrite another contributor's changes; record exact evidence and limitations.
 
 
-## 13. Owner-only aggregate activity dashboard
+## 13. Owner-only activity dashboard
 
-Provide a private **Owner Dashboard** for the game owner. Its purpose is to understand overall adoption and service health, not to monitor individual players.
+Provide a private **Owner Dashboard** for the game owner. It has two deliberately separate views: overall adoption/service health, and a narrow per-player cumulative playtime view. It is not a general player-monitoring or surveillance tool.
 
 ### Allowed high-level metrics
 
@@ -126,13 +126,21 @@ Provide a private **Owner Dashboard** for the game owner. Its purpose is to unde
 - Aggregate crash/error rates and service availability, without exposing raw sensitive crash payloads.
 - Aggregate feature usage counts (for example, transport, swimming, jobs) only where the event is necessary and privacy-safe.
 
+### Narrow per-player cumulative playtime view
+
+- The owner may view each account's **cumulative total playtime** as a single lifetime/retained total, with an opaque owner-only player reference (random pseudonymous label). Do not expose the real name, email, phone number, raw account ID, IP address, device identifier, or precise location.
+- Show only the total duration (for example, hours and minutes) and, if needed, a coarse "last updated" date. Do not show individual session records, exact login/logout timestamps, daily routines, location history, chat, voice, contacts, or other player activity.
+- Do not add a searchable identity directory or any capability to resolve the pseudonymous reference to personal contact details from this view.
+- Count playtime using a documented definition consistently (foreground game time; pause counting when the app is backgrounded or the player is disconnected; exclude loading and idle menu time where reliably measurable). Prevent duplicate/replayed time submissions and validate Online time server-side. Treat offline Solo counters as client-reported and potentially editable; never use them for competitive rewards or anti-cheat decisions.
+- Collect or transmit Solo playtime only after clear disclosure and the applicable player choice/consent. If the player declines analytics, keep the counter local and do not upload it. Provide deletion/retention handling consistent with the privacy notice and applicable law.
+
 ### Strict privacy limits
 
-- Do not show player names, email addresses, phone numbers, account IDs, IP addresses, device identifiers, exact GPS/location, private messages, voice/chat content, contacts, or individual activity timelines.
-- Do not provide a searchable player list, per-player session history, or a way to infer an individual's routine.
-- Use aggregated counts and coarse time buckets. Suppress small cohorts (recommended minimum group size 10) so rare combinations cannot single out a player.
+- For aggregate views, do not show player names, email addresses, phone numbers, account IDs, IP addresses, device identifiers, exact GPS/location, private messages, voice/chat content, contacts, or individual activity timelines.
+- Do not provide per-player session history or a way to infer an individual's routine. The cumulative total above is the only approved per-player metric.
+- Use aggregated counts and coarse time buckets for population-level metrics. Suppress small cohorts (recommended minimum group size 10) so rare combinations cannot single out a player; this cohort rule does not replace the pseudonymization and access controls required for the narrow cumulative-playtime view.
 - Collect only events required for these metrics. Do not collect precise location or unrelated device data.
-- Keep raw telemetry short-lived (target maximum 7 days unless a documented security incident requires a restricted hold); retain only de-identified aggregate statistics for longer-term trends (target 90 days, then review/delete).
+- Keep raw telemetry short-lived (target maximum 7 days unless a documented security incident requires a restricted hold); retain only de-identified aggregate statistics for longer-term trends (target 90 days, then review/delete). Define and disclose a separate justified retention period for per-account cumulative playtime; do not retain it indefinitely by default.
 - Disclose analytics collection in the privacy notice and provide applicable consent/opt-out controls. Do not silently add tracking to Solo mode; offline Solo should not transmit analytics unless the player has been clearly informed and the applicable choice is respected.
 
 ### Owner access controls
@@ -140,13 +148,13 @@ Provide a private **Owner Dashboard** for the game owner. Its purpose is to unde
 - Dashboard APIs must enforce a server-side owner/admin role on every request. Never trust a client-side "is_owner" flag, hidden menu, or hard-coded password.
 - Use a separate owner identity, MFA/passkey where supported, short-lived sessions, re-authentication for sensitive actions, and immediate session revocation.
 - Apply least privilege, rate limits, secure audit logging for dashboard access, and deny-by-default authorization.
-- Do not expose dashboard endpoints or analytics keys in the public game client. Return only pre-aggregated, privacy-filtered metrics.
+- Do not expose dashboard endpoints or analytics keys in the public game client. Return only pre-aggregated, privacy-filtered metrics and the narrowly scoped pseudonymous cumulative-playtime records.
 - If the project has no trusted backend/authentication yet, keep the dashboard unimplemented or show only local development placeholders; do not pretend a client-only screen is private.
 
 ### Acceptance checks
 
 - A normal player cannot access dashboard routes or data, including by calling the API directly or changing local client files.
 - An unauthenticated user cannot access any dashboard data.
-- The owner can see aggregate counts and trends but cannot drill down to an individual's identity or history.
-- Small groups are suppressed; raw logs do not contain secrets or private communication.
-- Retention/deletion, consent, role revocation, and audit-log behavior are tested before public release.
+- The owner can see aggregate counts/trends and pseudonymous cumulative playtime totals, but cannot drill down to an individual's identity, session history, or routine.
+- Small aggregate groups are suppressed; raw logs do not contain secrets or private communication.
+- Playtime counting, duplicate/replay protection, Solo opt-in/local-only behavior, retention/deletion, consent, role revocation, and audit-log behavior are tested before public release.
