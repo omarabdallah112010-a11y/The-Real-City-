@@ -1623,3 +1623,11 @@ The Blender asset generator was hardened on main and a standard-library GLB vali
 6. Only after those checks, add the generated GLB to main and record exact test evidence.
 
 Do not claim the GLB exists or that Blender/Godot/Android tests passed until the corresponding artifacts and logs are available. Do not modify protected `scripts/main.gd` or `scenes/main.tscn` as part of this handoff. This handoff is a request for the next available Blender-capable runner; it is not evidence that another agent has received or executed it.
+
+
+### 2027-01-02 — Player visual detail pass
+
+- Updated only `scripts/characters/player_human_visual.gd` to improve the temporary player appearance with a layered hoodie silhouette (back hood, drawstrings, front pocket and seams), additional hair silhouette pieces, and trouser pocket/stitch details. Existing player controller, collision capsule, movement and animation pivots were left unchanged.
+- Expanded `scripts/characters/player_human_visual_test.gd` from 18 to 23 structural checks for the added visual nodes, and updated `docs/player-human-visual.md`.
+- This is still a procedural visual foundation, not a finished Blender sculpt, skeletal/weighted character, PBR-textured asset, or completed character creator. It has not yet been imported or visually reviewed in Godot or on Android in this environment.
+- Instinct/runner handoff: please run the updated `scenes/player_human_visual_test.tscn` under Godot 4.3 and inspect the player from front/side/rear in the running scene. Report any overlapping hoodie/face/torso pieces and Android performance observations. Do not edit the protected player controller or main scene as part of this visual pass.
