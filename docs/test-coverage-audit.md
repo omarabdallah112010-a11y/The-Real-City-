@@ -34,19 +34,18 @@ A follow-up GitHub Actions run was available:
 
 ## 4. Current execution status
 
-Current audit HEAD at the time of this update: `874cbb89c2dec8a283cd82358447789599620132`.
+Current audit HEAD at the time of this update: `703dce0992c7f7cb84852c8bbfb40ddd0885f6ca`.
 
-The test-count fix is committed, but GitHub returned no new Actions run for this exact HEAD during the follow-up check. Therefore:
+The player-human test-count fix is committed on main. New Actions executions have been created:
 
-- The corrected player-human test is **not yet re-run**.
-- The world-streaming assertion correction is **not yet re-run**.
-- The full 28-scene suite and renderer-dependent batch are **not yet confirmed green**.
-- The previous Android debug APK success applies to an earlier source commit. A later debug export succeeded on `f265f147bdbebc56418b30d941b950896165cd9a`, before the player-human test bookkeeping fix; it is not a physical-device test and does not prove current HEAD export.
+- [Godot headless regressions #53256679164](https://github.com/omarabdallah112010-a11y/The-Real-City-/actions/runs/53256679164) on the test-fix commit `874cbb89c2dec8a283cd82358447789599620132`: in progress at last check.
+- [Android APK debug export #53256679193](https://github.com/omarabdallah112010-a11y/The-Real-City-/actions/runs/53256679193) on the same test-fix commit: in progress at last check.
+- [Godot headless regressions #53256725534](https://github.com/omarabdallah112010-a11y/The-Real-City-/actions/runs/53256725534) on current HEAD `703dce0992c7f7cb84852c8bbfb40ddd0885f6ca`, which also raises the test job timeout from 20 to 30 minutes: in progress at last check.
 
-Godot also emitted repeated `Parameter "m" is null` rendering-server diagnostics during some scene teardown paths. These did not correspond to failed assertions in the log excerpt, but they remain warnings/errors to isolate and review rather than silently ignore.
+Until those runs complete, the corrected player-human test, world-streaming assertion correction, full 28-scene suite, renderer-dependent batch, and current-source APK export remain **unverified**. The previous Android debug APK success on older commits is not a physical-device test.
 
+Godot also emitted repeated `Parameter "m" is null` rendering-server diagnostics during some scene teardown paths. These did not correspond to failed assertions in the captured run, but they remain warnings/errors to isolate and review rather than silently ignore.
 
-Do not mark any of these as passed until a fresh run against the current commit provides successful logs.
 
 ## 4. Areas still lacking meaningful end-to-end coverage
 
