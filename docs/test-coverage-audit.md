@@ -171,3 +171,13 @@ These are product scope gaps, not all code defects. They must not be hidden by w
 
 - The first CI run on 829cb168 exposed a GDScript parse error: stale worst_tris references remained in the final maximum-tile assertion after the accumulator was renamed.
 - Corrected the assertion to use worst_collision_tris in commit a17c396e71485f295058a5787da72b9c66aa8bc9. Fresh validation is required.
+
+
+## 15. Session-save coordination foundation — 2027-01-02
+
+- Corrected the JSON round-trip test to compare numeric values semantically (JSON parsing may represent serialized numeric values using a different numeric Variant type). Commit: `69e22e1b3ff1abb6e450082a2c55b77ca0b67817`.
+- Added versioned world-clock serialization and validation methods, plus checks for restored time and invalid schema/minute values. Commits: `a10ab5a9dd3dcc6df59fc4ef82d3ded5edf18331` and `254d0eed1f1aa5ec80dae1f7629b7757ee03a64c`.
+- Added atomic replacement coverage for an existing save slot. Commit: `b63a4266179c64f68030f20276cdaa6e3fd82782`.
+- Added `GameSessionSaveCoordinator` to capture/restore player transform, activity-progression data (when supported by the player), and world-clock state through the save store. Added a focused coordinator regression and registered it in the Godot workflow. Commits: `ad746f636e65b443939052661800a7e9b2de4d3a`, `a52d7308b315778f79252a13db473b2545614941`, `c0a0c5a20b612c8ba258e35e0539a169d9097398`.
+- Important boundary: the coordinator is a tested-by-design integration service but is not yet invoked by the protected launch script. Actual startup restore and pause/exit autosave require an approved edit to `scripts/main.gd`; do not claim in-game persistence until that edit and end-to-end CI/device validation are complete.
+- Fresh Godot and Android workflows were queued/in progress during this audit. Check their final conclusions on the latest main HEAD before claiming pass/fail.
