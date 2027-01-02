@@ -120,9 +120,13 @@ func _check_real_budget() -> void:
 		return
 	var osm = load("res://scripts/district/osm_district.gd")
 	var worst_shapes := 0
-	var worst_tris := 0
-	var worst_id := ""
-	var worst_buildings := 0
+	var worst_shape_id := ""
+	var worst_shape_buildings := 0
+	var worst_collision_tris := 0
+	var worst_collision_id := ""
+	var worst_collision_shapes := 0
+	var worst_collision_buildings := 0
+	var worst_render_tris_at_collision_max := 0
 	var sections := 0
 	var missing := 0
 	var over_shapes := 0
@@ -130,7 +134,6 @@ func _check_real_budget() -> void:
 	var total_buildings := 0
 	var total_collision_tris := 0
 	var total_render_tris := 0
-	var worst_render_tris := 0
 	var total_shapes := 0
 	for coords in registry.sections_by_tile.keys():
 		var section: Dictionary = registry.section_for(coords)
@@ -142,9 +145,7 @@ func _check_real_budget() -> void:
 		builder.build(data, 0.0, null)
 		sections += 1
 		total_buildings += builder.building_count
-		# Keep physics complexity separate from render geometry. triangle_count
-		# includes roofs, walls, roads and facade details; it is not a collision
-		# budget and previously made this test report a false regression.
+		# Physics complexity and rendered mesh triangles are distinct metrics.
 		total_collision_tris += builder.collision_triangles
 		total_render_tris += builder.triangle_count
 		total_shapes += builder.collision_shapes
@@ -158,14 +159,20 @@ func _check_real_budget() -> void:
 			over_tris += 1
 		if builder.collision_shapes > worst_shapes:
 			worst_shapes = builder.collision_shapes
-			worst_id = String(section["id"])
-			worst_buildings = builder.building_count
-			worst_tris = builder.triangle_count
-		worst_tris = maxi(worst_tris, builder.triangle_count)
+			worst_shape_id = String(section["id"])
+			worst_shape_buildings = builder.building_count
+		if builder.collision_triangles > worst_collision_tris:
+			worst_collision_tris = builder.collision_triangles
+			worst_collision_id = String(section["id"])
+			worst_collision_shapes = builder.collision_shapes
+			worst_collision_buildings = builder.building_count
+			worst_render_tris_at_collision_max = builder.triangle_count
 		builder.free()
-	print("[collision] city: %d sections, %d buildings, %d collision triangles, %d render triangles, %d shapes; densest %s with %d buildings, %d shapes, %d collision triangles, %d render triangles" % [
+	print("[collision] city: %d sections, %d buildings, %d collision triangles, %d render triangles, %d shapes; max-shape tile %s (%d buildings, %d shapes); max-collision tile %s (%d buildings, %d shapes, %d collision triangles, %d render triangles)" % [
 		sections, total_buildings, total_collision_tris, total_render_tris, total_shapes,
-		worst_id, worst_buildings, worst_shapes, worst_tris, worst_render_tris])
+		worst_shape_id, worst_shape_buildings, worst_shapes,
+		worst_collision_id, worst_collision_buildings, worst_collision_shapes,
+		worst_collision_tris, worst_render_tris_at_collision_max])
 	_ok(sections > 80, "the budget check walks the whole city (%d sections)" % sections)
 	_ok(total_buildings > 17000, "the walk found the city's buildings (%d)" % total_buildings)
 	_ok(missing == 0, "every section's collision matches its buildings (%d sections disagree)" % missing)
