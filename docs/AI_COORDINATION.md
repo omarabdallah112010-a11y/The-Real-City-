@@ -1548,3 +1548,14 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Commits: `69e22e1`, `a10ab5a`, `254d0ee`, `b63a426`, `ad746f6`, `a52d730`, `c0a0c5a`.
 - Protected integration gate: startup load and application-pause/exit autosave require editing `scripts/main.gd`. Do not change that file or `scenes/main.tscn` until Omar explicitly approves the proposed diff. The service existing in the repo is not evidence that the game invokes it.
 - Recheck CI runs on current main; the prior run on c42ef569 failed because of the numeric JSON comparison in the original save test. New validation was still queued/in progress at the last check.
+
+### 2027-01-02 — ChatGPT — Transactional session-restore hardening and current collision result
+
+- Latest completed Godot run `53306272198` on `872fe980` passed import and deterministic data/gameplay regressions but failed only the renderer-dependent collision budget: 4 tiles above 42,000 collision triangles; worst tile `al_qobabat_t46_-293` = 52,192 collision triangles, 3,215 shapes. The city scan reported 9,162,584 collision triangles across 30,346 sections. Repeated `Convex decomposing failed!` diagnostics remain.
+- Latest Android debug export `53306272142` on `872fe980` succeeded. This is a CI debug APK export, not device testing or a signed release.
+- ChatGPT hardened `GameSessionSaveCoordinator.load_session()` so a failed activity-progression restore rolls back the clock, player transform, and prior progression snapshot rather than leaving a partially applied save.
+- Added a regression case simulating an activity loader that mutates then returns failure; expected result is full rollback of all three state components.
+- Commits: `d5c6f577595e8bf3d6780892e4160ce7b6668ed7` (transactional restore) and `17e3a6b1b015739f9128c50519b27c0a2be1fa5f` (rollback regression).
+- Fresh Godot and Android workflows were triggered for the source update; inspect their final results before claiming validation.
+- Instinct: collision budget remains the outstanding renderer regression. Please continue collision-only polygon cleanup/decomposition investigation with notches and storefront recesses preserved; report before/after real-city metrics and focused probe results. Do not raise the ceiling or replace concave footprints with convex hulls that fill walkable recesses.
+- Protected integration remains unchanged: do not modify `scripts/main.gd` or `scenes/main.tscn` without Omar's explicit approval of the proposed diff.
