@@ -10,12 +10,20 @@ const CameraOrbitScript := preload("res://scripts/camera_orbit.gd")
 const MobileControlsScript := preload("res://scripts/mobile_controls.gd")
 const SmartphoneScript := preload("res://scripts/phone/smartphone_ui.gd")
 const HumanVisualScript := preload("res://scripts/characters/player_human_visual.gd")
+const ActivityProgressionScript := preload("res://scripts/skills/activity_progression.gd")
 const FOOT_OFFSET := 0.12
 
 var _camera_orbit: Node3D
 var _mobile_controls: CanvasLayer
 var _water_volume: Area3D
 var _water_sensor: Area3D
+var _activity_progression = ActivityProgressionScript.new()
+var _activity_seconds := 0.0
+var _activity_distance := 0.0
+var _activity_kind := ""
+const ACTIVITY_AWARD_SECONDS := 60.0
+const RUN_MIN_DISTANCE := 35.0
+const SWIM_MIN_DISTANCE := 18.0
 
 func _ready() -> void:
 	_add_input_actions()
@@ -26,11 +34,14 @@ func _ready() -> void:
 	_build_smartphone()
 
 func _physics_process(delta: float) -> void:
-	if _water_volume != null and is_instance_valid(_water_volume):
+	var was_swimming := _water_volume != null and is_instance_valid(_water_volume)
+	var previous_position := global_position
+	if was_swimming:
 		_process_swimming(delta)
 	else:
 		_water_volume = null
 		_process_land_movement(delta)
+	_record_activity_progress(delta, previous_position, was_swimming)
 
 func _process_land_movement(delta: float) -> void:
 	if not is_on_floor():
@@ -38,9 +49,12 @@ func _process_land_movement(delta: float) -> void:
 	elif Input.is_action_just_pressed("jump"):
 		velocity.y = JUMP_VELOCITY
 	var direction := _camera_relative_direction()
+	var sprinting := Input.is_action_pressed("sprint")
+	var run_multiplier := _activity_progression.get_speed_multiplier("running") if sprinting else 1.0
+	var land_speed := SPEED * (1.55 * run_multiplier if sprinting else 1.0)
 	if direction.length() > 0.05:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		velocity.x = direction.x * land_speed
+		velocity.z = direction.z * land_speed
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, SPEED * 5.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, SPEED * 5.0 * delta)
@@ -48,12 +62,13 @@ func _process_land_movement(delta: float) -> void:
 
 func _process_swimming(delta: float) -> void:
 	var direction := _camera_relative_direction()
+	var swim_speed := SWIM_SPEED * _activity_progression.get_speed_multiplier("swimming")
 	if direction.length() > 0.05:
-		velocity.x = direction.x * SWIM_SPEED
-		velocity.z = direction.z * SWIM_SPEED
+		velocity.x = direction.x * swim_speed
+		velocity.z = direction.z * swim_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0.0, SWIM_SPEED * 2.0 * delta)
-		velocity.z = move_toward(velocity.z, 0.0, SWIM_SPEED * 2.0 * delta)
+		velocity.x = move_toward(velocity.x, 0.0, swim_speed * 2.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, swim_speed * 2.0 * delta)
 	if Input.is_action_pressed("dive"):
 		velocity.y = -SWIM_VERTICAL_SPEED
 	elif Input.is_action_pressed("swim"):
@@ -70,7 +85,7 @@ func _camera_relative_direction() -> Vector3:
 	return direction.normalized() if direction.length() > 1.0 else direction
 
 func _add_input_actions() -> void:
-	for action in ["move_left", "move_right", "move_forward", "move_back", "jump", "swim", "dive", "phone_toggle"]:
+	for action in ["move_left", "move_right", "move_forward", "move_back", "jump", "swim", "dive", "phone_toggle", "sprint"]:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
 	_bind_key("move_left", KEY_A)
@@ -82,6 +97,7 @@ func _add_input_actions() -> void:
 	_bind_key("move_back", KEY_S)
 	_bind_key("move_back", KEY_DOWN)
 	_bind_key("jump", KEY_SPACE)
+	_bind_key("sprint", KEY_SHIFT)
 	_bind_key("phone_toggle", KEY_P)
 	_bind_key("swim", KEY_SPACE)
 	_bind_key("dive", KEY_CTRL)
@@ -160,3 +176,50 @@ func _build_smartphone() -> void:
 	phone.name = "Smartphone"
 	phone.set_script(SmartphoneScript)
 	add_child(phone)
+
+ 
+## Awards progress only while the player is actually travelling in the matching mode.
+## One-minute chunks require a minimum horizontal distance, preventing idle XP.
+func _record_activity_progress(delta: float, previous_position: Vector3, was_swimming: bool) -> void:
+	var horizontal_distance := Vector2(global_position.x - previous_position.x, global_position.z - previous_position.z).length()
+	var moving := horizontal_distance > 0.015
+	var activity := "swimming" if was_swimming else "running"
+	var qualifies := was_swimming or Input.is_action_pressed("sprint")
+	if not moving or not qualifies:
+		if _activity_kind != activity:
+			_reset_activity_chunk(activity)
+		return
+	if _activity_kind != activity:
+		_reset_activity_chunk(activity)
+	_activity_seconds += delta
+	_activity_distance += horizontal_distance
+	if _activity_seconds >= ACTIVITY_AWARD_SECONDS:
+		var required_distance := SWIM_MIN_DISTANCE if activity == "swimming" else RUN_MIN_DISTANCE
+		if _activity_distance >= required_distance:
+			_activity_progression.record_session(activity, 1.0, 0.65, 0.0)
+		_activity_seconds = 0.0
+		_activity_distance = 0.0
+
+
+func _reset_activity_chunk(activity: String) -> void:
+	_activity_kind = activity
+	_activity_seconds = 0.0
+	_activity_distance = 0.0
+
+
+func get_activity_progress(activity: String) -> Dictionary:
+	return {
+		"skill": _activity_progression.get_skill(activity),
+		"level": _activity_progression.get_level(activity),
+		"total_minutes": _activity_progression.get_total_minutes(activity),
+		"session_count": _activity_progression.get_session_count(activity),
+		"speed_multiplier": _activity_progression.get_speed_multiplier(activity)
+	}
+
+
+func get_activity_progression_save_data() -> Dictionary:
+	return _activity_progression.to_save_data()
+
+
+func load_activity_progression_save_data(data: Dictionary) -> bool:
+	return _activity_progression.load_save_data(data)
