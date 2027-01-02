@@ -157,3 +157,17 @@ These are product scope gaps, not all code defects. They must not be hidden by w
 - Follow-up review found the first metric correction still left the old worst-tile accumulator tied to `triangle_count` (render triangles). The city-wide over-budget count already uses `collision_triangles`, but the reported maximum-tile assertion also needs to use the physics metric.
 - Updated `scripts/district/osm_collision_test.gd` to track the maximum-shape tile and maximum-collision-triangle tile independently. Render triangles are retained as a separate diagnostic and do not participate in the physics budget.
 - Commit: `829cb168f426fdc7c8822a7f623e66397e6aa05f`. Fresh CI for this exact commit is required; the earlier run on `fb8c834` does not validate this follow-up.
+
+
+## 13. Save-slot foundation and regression — 2027-01-02
+
+- Added scripts/save/game_save_store.gd as a standalone versioned local save-slot store. It validates slot IDs, writes JSON through a temporary file, validates schema/payload on load, returns deep copies, lists slots, and deletes slots. Gameplay integration is intentionally not claimed: player/world/economy/mission systems still need to provide and restore their authoritative payloads through an approved integration point.
+- Added scripts/save/game_save_store_test.gd covering round-trip, timestamp, defensive copy, path traversal rejection, sorted listing, missing/corrupt saves and deletion.
+- Added the save-store test to the Godot regression workflow.
+- Commits: service ba7d1187f883cc5a60fc93880a59e8b7cc244bac, test 99c2aae9c2e6c7428b37fb50834f0acac2f35cd8, workflow c42ef56946403e73e66ebe5aadc0f40480adfa88.
+- Validation is pending in fresh Godot CI. Do not describe the game as having complete save/load until gameplay integration and end-to-end reload tests pass.
+
+## 14. Renderer regression parse failure found and corrected — 2027-01-02
+
+- The first CI run on 829cb168 exposed a GDScript parse error: stale worst_tris references remained in the final maximum-tile assertion after the accumulator was renamed.
+- Corrected the assertion to use worst_collision_tris in commit a17c396e71485f295058a5787da72b9c66aa8bc9. Fresh validation is required.
