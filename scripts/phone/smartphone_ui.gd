@@ -4,6 +4,7 @@ extends CanvasLayer
 ## rather than fabricated; unavailable services are labelled as not connected.
 
 const PANEL_SIZE := Vector2(430.0, 610.0)
+const PANEL_MARGIN := 16.0
 const ACCENT := Color("#21c4d2")
 const DARK := Color("#102338")
 const MUTED := Color("#7890a5")
@@ -19,7 +20,7 @@ var _current_page := "home"
 
 func _ready() -> void:
 	_player = get_parent() as Node3D
-	_clock = get_node_or_null("../WorldClock")
+	_clock = get_node_or_null("../../WorldClock")
 	_build_ui()
 	if _clock != null and _clock.has_signal("time_changed"):
 		_clock.time_changed.connect(_on_time_changed)
@@ -60,10 +61,15 @@ func _build_ui() -> void:
 	_panel = PanelContainer.new()
 	_panel.name = "SmartphonePanel"
 	_panel.visible = false
-	_panel.custom_minimum_size = PANEL_SIZE
+	var viewport_size := get_viewport().get_visible_rect().size
+	var panel_size := Vector2(
+		minf(PANEL_SIZE.x, maxf(280.0, viewport_size.x - PANEL_MARGIN * 2.0)),
+		minf(PANEL_SIZE.y, maxf(360.0, viewport_size.y - PANEL_MARGIN * 2.0))
+	)
+	_panel.custom_minimum_size = panel_size
 	_panel.set_anchors_preset(Control.PRESET_CENTER)
-	_panel.size = PANEL_SIZE
-	_panel.position = -PANEL_SIZE * 0.5
+	_panel.size = panel_size
+	_panel.position = -panel_size * 0.5
 	_panel.add_theme_stylebox_override("panel", _style(DARK, 28, Color("#31516b"), 2))
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.add_child(_panel)
@@ -136,7 +142,7 @@ func _show_home() -> void:
 	greeting.add_theme_color_override("font_color", Color("#c7e6f4"))
 	_content.add_child(greeting)
 	var grid := GridContainer.new()
-	grid.columns = 2
+	grid.columns = 1 if _panel.size.x < 390.0 else 2
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 10)
 	_content.add_child(grid)
@@ -243,7 +249,7 @@ func _show_settings() -> void:
 func _add_app(parent: GridContainer, caption: String, symbol: String, callback: Callable) -> void:
 	var button := Button.new()
 	button.text = symbol + "\n" + caption
-	button.custom_minimum_size = Vector2(175, 82)
+	button.custom_minimum_size = Vector2(140 if grid.columns == 1 else 175, 72)
 	button.add_theme_font_size_override("font_size", 18)
 	button.add_theme_color_override("font_color", Color("#eaf8ff"))
 	button.add_theme_stylebox_override("normal", _style(Color("#1b3a54"), 18, Color("#35617c"), 1))
