@@ -46,16 +46,33 @@ func buy(product_id: String) -> bool:
 	if int(item["quantity"]) <= 0:
 		_set_status("الكمية خلصت حاليًا.")
 		return false
-	if cash < price:
-		_set_status("الرصيد غير كافٍ.")
-		return false
-	cash -= price
+	var remaining_cash := cash - price
+	if _has_player_wallet():
+		var payment: Dictionary = _nearby_player.call(
+			"spend_wallet_funds", price, "شراء: " + String(item["name"])
+		)
+		if not bool(payment.get("ok", false)):
+			_set_status("الرصيد غير كافٍ.")
+			_refresh_shop()
+			return false
+		remaining_cash = int(payment.get("balance", _nearby_player.call("get_wallet_balance")))
+	else:
+		if cash < price:
+			_set_status("الرصيد غير كافٍ.")
+			return false
+		cash = remaining_cash
 	item["quantity"] = int(item["quantity"]) - 1
 	stock[product_id] = item
-	purchase_completed.emit(product_id, price, cash)
+	purchase_completed.emit(product_id, price, remaining_cash)
 	_set_status("تم الشراء: " + String(item["name"]))
 	_refresh_shop()
 	return true
+
+
+func _has_player_wallet() -> bool:
+	return _nearby_player != null and is_instance_valid(_nearby_player) \
+		and _nearby_player.has_method("spend_wallet_funds") \
+		and _nearby_player.has_method("get_wallet_balance")
 
 func _build_shop() -> void:
 	_box("Floor", Vector3(0, -0.12, 0), Vector3(10, 0.24, 9), Color("#b7a58a"))
@@ -123,7 +140,10 @@ func _build_interaction_area() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		_nearby_player = body
+		if _has_player_wallet():
+			cash = int(_nearby_player.call("get_wallet_balance"))
 		_set_status("اقترب من الكاشير واختر منتجًا.")
+		_refresh_shop()
 
 func _on_body_exited(body: Node3D) -> void:
 	if body == _nearby_player:
@@ -157,7 +177,8 @@ func _build_hud() -> void:
 func _refresh_shop() -> void:
 	if _cash_label == null:
 		return
-	_cash_label.text = "الرصيد: " + str(cash) + " جنيه"
+	var displayed_cash := int(_nearby_player.call("get_wallet_balance")) if _has_player_wallet() else cash
+	_cash_label.text = "الرصيد: " + str(displayed_cash) + " جنيه"
 	for child in _rows.get_children():
 		child.queue_free()
 	for product_id in stock:
