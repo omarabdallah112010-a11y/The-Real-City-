@@ -164,7 +164,7 @@ def build():
     cube("Residential_door", (3.05, FRONT_Y - 0.26, 1.42),
          (1.55, 0.12, 2.42), "wood", 0.025, collection)
     cylinder("Door_handle", (3.58, FRONT_Y - 0.34, 1.42), 0.045, 0.06,
-             "aluminium", 12).rotation_euler[1] = math.pi / 2
+             "aluminium", 12, collection).rotation_euler[1] = math.pi / 2
 
     # Ground-floor stone band and upper floor cornice lines.
     cube("Ground_floor_plinth", (-1.0, FRONT_Y - 0.20, 0.28),
