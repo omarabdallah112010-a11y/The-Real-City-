@@ -1,5 +1,7 @@
 # The Real City
 
+**Project Owner & Creative Lead: Omar Abdallah**
+
 **The Real City** is an original open-world 3D city-life game built with **Godot 4**, targeting Android first.
 
 ## Project ownership and development
