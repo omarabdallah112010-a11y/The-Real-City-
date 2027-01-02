@@ -81,3 +81,13 @@ Existing component tests do not establish that the full game works. The followin
 - Changes committed on `main`: district test `9664235847bd1418b0e4a5426215ea549767c03b`; player visual offset `e5a3c6adefc6b41292dcfe9f33df9cc6867baf17`.
 - Android debug export run `53256679193` completed successfully on the earlier player-human test-fix commit. It is not an export of the two renderer-fix commits and is not a physical-device test.
 - The renderer fixes are source-reviewed but not yet confirmed by a new Godot run. Do not mark the suite passed until a fresh run against the current main HEAD completes.
+
+
+## 6. Fresh validation after renderer fixes
+
+- Current source-validation commit: `e5a3c6adefc6b41292dcfe9f33df9cc6867baf17`.
+- Godot full regression run: [#53257139756](https://github.com/omarabdallah112010-a11y/The-Real-City-/actions/runs/53257139756).
+- Android debug export: [#53257139742](https://github.com/omarabdallah112010-a11y/The-Real-City-/actions/runs/53257139742).
+- At the latest status query, both runs were still in progress and their jobs had not moved past the checkout step. No Godot import, test, renderer, or APK export result is available yet for this commit.
+- Additional duplicate runs were also queued for the preceding test-only commit `9664235847bd1418b0e4a5426215ea549767c03b`; the authoritative combined-fix validation is the pair above.
+- The documentation-only current main HEAD is `9c22340ed1ca4a267169016b185a228d681a1aef`; it contains the same tested source as `e5a3c6a`.
