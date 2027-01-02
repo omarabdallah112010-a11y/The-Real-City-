@@ -146,6 +146,7 @@ func _show_home() -> void:
 	_add_app(grid, "المحفظة", "▣", _show_wallet)
 	_add_app(grid, "التقويم", "▦", _show_calendar)
 	_add_app(grid, "الإعدادات", "⚙", _show_settings)
+	_add_app(grid, "المهارات", "↗", _show_skills)
 	var status := Label.new()
 	status.text = "الهاتف يعمل داخل عالم اللعبة"
 	status.add_theme_color_override("font_color", MUTED)
@@ -206,6 +207,29 @@ func _show_calendar() -> void:
 	_add_info("الوقت داخل اللعبة: " + _get_time_text())
 	_add_info("مواعيد الوظائف والمهام ستظهر هنا بعد ربط أنظمتها.")
 	_add_info("التذكيرات والإشعارات مرتبطة بتقدم الوقت داخل العالم.")
+
+func _show_skills() -> void:
+	_current_page = "skills"
+	_title.text = "مهارات الشخصية"
+	_clear_content()
+	_add_info("تتطور المهارة مع الحركة الفعلية، وليس بمجرد الوقوف.")
+	if _player != null and _player.has_method("get_activity_progress"):
+		var swim: Dictionary = _player.call("get_activity_progress", "swimming")
+		var run: Dictionary = _player.call("get_activity_progress", "running")
+		_add_skill_info("السباحة", swim)
+		_add_skill_info("الجري", run)
+	else:
+		_add_info("بيانات المهارات غير متاحة.")
+
+
+func _add_skill_info(caption: String, data: Dictionary) -> void:
+	var level := int(data.get("level", 1))
+	var skill := float(data.get("skill", 0.0))
+	var minutes := float(data.get("total_minutes", 0.0))
+	var sessions := int(data.get("session_count", 0))
+	_add_info("%s — المستوى %d / 10" % [caption, level])
+	_add_info("التقدم: %.1f%%   |   وقت التدريب: %.0f دقيقة   |   جلسات: %d" % [skill, minutes, sessions])
+
 
 func _show_settings() -> void:
 	_current_page = "settings"
