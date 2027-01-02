@@ -26,6 +26,8 @@ func _run() -> void:
 	var credit: Dictionary = player.call("add_wallet_funds", 13, "اختبار رصيد")
 	_check(bool(credit.get("ok", false)), "test player receives a real wallet balance")
 	shop.call("_on_body_entered", player)
+	_check(String(shop.get("_cash_label").text) == "الرصيد: 13 جنيه",
+		"shop HUD displays the player's wallet balance")
 	var purchase_events: Array[Dictionary] = []
 	shop.connect("purchase_completed", func(product_id: String, price: int, remaining: int) -> void:
 		purchase_events.append({"id": product_id, "price": price, "remaining": remaining})
@@ -33,6 +35,12 @@ func _run() -> void:
 
 	_check(bool(shop.call("buy", "water")), "affordable shop purchase succeeds")
 	_check(int(player.call("get_wallet_balance")) == 5, "shop debit is applied to the player wallet")
+	_check(String(shop.get("_cash_label").text) == "الرصيد: 5 جنيه",
+		"shop HUD refreshes after a successful wallet debit")
+	var ledger: Array = player.call("get_recent_wallet_transactions")
+	_check(ledger.size() == 2 and String(ledger[-1]["kind"]) == "debit"
+		and int(ledger[-1]["amount"]) == 8,
+		"shop purchase is recorded in the player's transaction ledger")
 	var stock: Dictionary = shop.get("stock")
 	_check(int(stock["water"]["quantity"]) == 11, "successful purchase decrements stock once")
 	_check(purchase_events.size() == 1 and int(purchase_events[0]["remaining"]) == 5,
