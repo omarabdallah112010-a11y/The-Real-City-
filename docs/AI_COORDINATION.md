@@ -1318,3 +1318,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - The intercity train should connect a real Alexandria intercity station to real stations in other represented cities. If no other city is playable yet, keep the destination as future/locked expansion content rather than inventing a city.
 - Instinct: reflect this in route data, service UI, map labels and boarding logic. Keep intercity rail, metro and local transit as separate systems. ChatGPT's visual assets should reflect the appropriate train class and station context.
 - Documentation/handoff only; no route, station, timetable or gameplay implementation is claimed.
+
+
+### 2027-01-02 — ChatGPT — Luxury residential helicopter facilities
+
+- User requested helicopters at wealthy homes/areas.
+- Add rare private helipads at selected high-end homes or gated luxury compounds, not at every expensive house. Consider rooftop and private-ground layouts with suitable architecture and subtle security/lighting dressing.
+- Helicopters are premium transport with visible arrival/departure animation and simple passenger interaction. Keep flight/landing gameplay abstract and arcade-like, not a real aviation procedure simulator.
+- Never label a specific real property as having a helipad without reliable evidence. Use fictional luxury properties for unverified examples; don't invent real business/property names.
+- Instinct: own flight gameplay, vehicle movement, streaming, collision and transport integration. ChatGPT: original helicopter/helipad models and visual architectural dressing, coordinated with district placement.
+- No implementation or testing is claimed by this documentation handoff.
