@@ -52,3 +52,12 @@ The generator and pipeline specification are committed as source. Blender is
 not available in the current execution environment, so no GLB has yet been
 generated, imported into Godot, rendered, or tested on Android. Do not treat
 the asset as integrated into the playable world until those checks pass.
+
+
+## Generator export hardening (2027-01-02)
+
+- Roof tank cylinders and lids are now explicitly assigned to the asset collection.
+- All asset objects are parented beneath the named root pivot, so the exported model has a consistent hierarchy.
+- glTF export is restricted to the asset collection selection rather than exporting every scene object.
+- The generator now raises an error if the expected GLB is missing or empty after export.
+- These are source-level changes only. They have not yet been executed in Blender, and the GLB remains ungenerated until a Blender 4.x run is performed.
