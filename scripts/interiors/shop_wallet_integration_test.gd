@@ -65,6 +65,14 @@ func _run() -> void:
 	_check(int(player.call("get_wallet_balance")) == 0
 		and int(player.call("get_inventory_quantity", "juice")) == 0,
 		"out-of-stock attempt cannot debit the wallet or add inventory")
+	player.call("add_wallet_funds", 20, "inventory-cap test")
+	player.call("add_inventory_item", "snack", 999)
+	var snack_stock_before := int(shop.get("stock")["snack"]["quantity"])
+	_check(not bool(shop.call("buy", "snack")), "purchase is rejected when inventory stack is full")
+	_check(int(player.call("get_wallet_balance")) == 20
+		and int(player.call("get_inventory_quantity", "snack")) == 999
+		and int(shop.get("stock")["snack"]["quantity"]) == snack_stock_before,
+		"inventory-cap rejection changes neither wallet nor stock")
 
 	print("[shop-wallet] %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures:
