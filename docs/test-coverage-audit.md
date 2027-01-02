@@ -128,3 +128,15 @@ A green import/export is not equivalent to a finished game. The repository still
 - Visual quality, Alexandria geographic coverage, real business/landmark accuracy, interiors, traffic, and sustained Android performance need rendered and device testing.
 
 These are product scope gaps, not all code defects. They must not be hidden by weakening tests or by labelling the project finished.
+
+
+## 10. Latest confirmed CI results — 2027-01-02
+
+- Main source commit tested: `118e07234159d7ad650ffd0ac7cd00fd7e65fdd2`.
+- Android debug export run [#53258326881](https://github.com/omarabdallah112010-a11y/The-Real-City-/actions/runs/53258326881) completed successfully. This confirms CI debug APK export only; it is not a signed public release or a physical-device test.
+- Godot headless regression run [#53258326854](https://github.com/omarabdallah112010-a11y/The-Real-City-/actions/runs/53258326854) completed with failure. Project import and deterministic gameplay/data regressions passed; renderer-dependent district and collision regressions reached the collision budget check and failed two assertions.
+- The collision scan covered 30,346 indexed sections, 342,405 buildings, 76,309,119 estimated collision triangles and 525,629 collision shapes. No tile exceeded the 4,000-shape ceiling, but 429 tiles exceeded the 42,000-triangle ceiling. The densest tile was `al_qobabat_t46_-293`: 2,326 buildings, 3,215 shapes and 432,181 estimated collision triangles.
+- The log also emitted repeated `Convex decomposing failed!` diagnostics. These need investigation alongside the high per-tile triangle estimate; do not simply raise the ceiling or weaken the assertion. Inspect footprint vertex counts, polygon validity, convex decomposition output and a collision-only simplification strategy that preserves walkable outlines and shop recesses. Keep render geometry unchanged where possible.
+- The other collision checks passed, including shape count, body ownership/freeing, and shape/building correspondence. The two failures are specifically the per-tile triangle ceiling and densest-tile triangle ceiling.
+- This run does not prove the latest documentation-only HEAD differs in source; it contains the same game source as the tested commit. Re-run after any collision source fix.
+- No GitHub Release exists yet. The available artifact is a debug APK; physical Android play/performance, release signing, save/load, full mission loop, real business inventory and full Alexandria visual coverage remain outstanding.
