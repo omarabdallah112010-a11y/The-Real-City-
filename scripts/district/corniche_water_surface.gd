@@ -11,6 +11,8 @@ extends MeshInstance3D
 @export_range(0.002, 0.12, 0.001) var wave_frequency := 0.028
 @export_range(0.0, 3.0, 0.05) var wave_speed := 0.8
 @export_range(0.0, 0.08, 0.001) var ripple_strength := 0.018
+@export_range(0.0, 1.0, 0.01) var fresnel_strength := 0.28
+@export_range(0.0, 0.08, 0.001) var micro_ripple_strength := 0.012
 
 
 func _ready() -> void:
@@ -35,5 +37,7 @@ func build_surface() -> void:
 	material.set_shader_parameter("wave_frequency", wave_frequency)
 	material.set_shader_parameter("wave_speed", wave_speed)
 	material.set_shader_parameter("ripple_strength", ripple_strength)
+	material.set_shader_parameter("fresnel_strength", fresnel_strength)
+	material.set_shader_parameter("micro_ripple_strength", micro_ripple_strength)
 	material_override = material
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
