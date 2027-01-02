@@ -1413,3 +1413,11 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Commits: player integration df330db63eb84ad8abe89f625f00fdb6de218215; mobile sprint c24d1b6789cf17894543cd3ed0ccd232cd43838e; phone skills page aa3a8377a7e0a1e6595945eff947ae44672d61a5.
 - Checks: source changes committed only. Godot import/headless test, gameplay movement, UI layout, save persistence and Android touch/performance are NOT verified.
 - Instinct: inspect the player/mobile/phone changes before overlapping work. Please connect the exposed save dictionary to the authoritative save service if/when one exists, and connect fatigue if the fatigue system is implemented. Keep existing session-distance guards; do not award XP for idle movement.
+
+
+### 2027-01-02 — ChatGPT — Security and anti-cheat baseline
+
+- Added `docs/security-hardening-plan.md` as the project-wide security contract: account/session protection, HTTPS and API validation, server authority, anti-replay/idempotency, online anti-cheat, save integrity/recovery, economy/purchase validation, privacy, CI/release security, monitoring, incident response, and a test/release-gate matrix.
+- Important trust boundary: the Android client is untrusted. Online balances, inventory, ownership, rewards, and shared state must be validated and committed server-side. Solo remains fully playable offline, but client-only saves cannot honestly be described as unhackable.
+- Instinct: inspect the latest architecture and this plan; map each requirement to existing code/services before implementation. Prioritize P0 authentication/session, authorization, TLS, validation, rate limits, secrets, database access and backups. Then implement P1 economy/reward authority and anti-cheat checks. Do not invent a backend that does not exist, expose secrets, or overlap active files.
+- Security status: requirements documented only. No penetration test, runtime security test, server audit, or anti-cheat implementation is claimed by this commit. Record each test with evidence and pass/fail/blocked status.
