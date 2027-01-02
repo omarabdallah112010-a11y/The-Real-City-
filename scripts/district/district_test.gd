@@ -6,8 +6,8 @@ extends Node3D
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . \
 ##       --rendering-driver opengl3 res://scenes/district_test.tscn
 ##
-## Prints streaming, geometry and renderer counters, writes screenshots to
-## /downloads, and exits 0 only if every check passes.
+## Prints streaming, geometry and renderer counters, writes screenshots under user://,
+## and exits 0 only if every check passes.
 
 const Geo := preload("res://scripts/world/geo_project.gd")
 const RootScript := preload("res://scripts/world/world_root.gd")
@@ -108,7 +108,7 @@ func _check_district_loaded() -> void:
 	print("[stream] loaded=%d (detail=%d coarse=%d standin=%d) triangles=%d buildings=%d" % [
 		stats["loaded"], stats["lod_detail"], stats["lod_coarse"], stats["lod_standin"],
 		stats["triangles"], stats["buildings"]])
-	print("[render] (camera at the corniche view) draw_calls=%d primitives=%d objects_in_frame=%d" % [
+	print("[render] (camera at the urban district view) draw_calls=%d primitives=%d objects_in_frame=%d" % [
 		_perf(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 		_perf(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
 		_perf(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)])
@@ -118,9 +118,12 @@ func _check_district_loaded() -> void:
 		"(%d unverified landmarks)" % chunk.district_landmarks)
 	_check("OSM district does not invent business signs", int(chunk.district_signs) == 0,
 		"(%d unverified signs)" % chunk.district_signs)
-	_check("repeated geometry is batched, not one node per part",
-		int(chunk.district_batches) <= 60,
-		"(%d MultiMesh batches for ~4000 parts)" % chunk.district_batches)
+	var district_builder: Node = chunk.get_node_or_null("District")
+	var mapped_roads := int(district_builder.get("road_count")) if district_builder != null else 0
+	var district_draw_calls := int(district_builder.get("draw_calls")) if district_builder != null else 999
+	_check("mapped road network is built", mapped_roads >= 100, "(%d road segments)" % mapped_roads)
+	_check("district mesh draw calls stay bounded", district_draw_calls <= 60,
+		"(%d draw calls)" % district_draw_calls)
 	_check("district stays inside the mobile triangle budget", int(chunk.triangle_count) < 250000,
 		"(%d triangles)" % chunk.triangle_count)
 
@@ -143,11 +146,14 @@ func _player_check() -> void:
 	var visual_base := 0.0
 	if visual != null:
 		visual_base = visual.global_position.y - 0.115
-	print("[feet] player origin y=%.3f | visual capsule base y=%.3f | ground y=%.3f | gap=%.3f m" % [
-		body.global_position.y, visual_base, ground_y, visual_base - ground_y])
-	_check("the player's feet meet the actual road surface in world space",
-		absf(visual_base - ground_y) < 0.03,
-		"(capsule base %.3f m, raycast road %.3f m)" % [visual_base, ground_y])
+	var chunk = world.streamer.chunks.get(district_tile)
+	var district_builder: Node = chunk.get_node_or_null("District") if chunk != null else null
+	var road_top_y := float(district_builder.global_position.y) + 0.02 if district_builder != null else -999.0
+	print("[feet] player origin y=%.3f | visual sole y=%.3f | terrain y=%.3f | mapped road top y=%.3f" % [
+		body.global_position.y, visual_base, ground_y, road_top_y])
+	_check("the player's feet meet the mapped road surface in world space",
+		district_builder != null and absf(visual_base - road_top_y) < 0.03,
+		"(sole %.3f m, road %.3f m)" % [visual_base, road_top_y])
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
