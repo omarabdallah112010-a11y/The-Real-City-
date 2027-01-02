@@ -98,3 +98,12 @@ Business names, coordinates and current operating status must be revalidated aga
 - Intra-city movement in Alexandria must use the city's local transport and road options (for example buses/microbuses, taxis and private vehicles, plus the metro if/when its in-city service is available in the chosen game timeline). Do not add conventional train stops as neighbourhood-to-neighbourhood transit within Alexandria.
 - The conventional train's playable journey starts at an appropriate real intercity railway station in Alexandria and ends at a real railway station in another represented city. If the wider game map does not yet include another city, keep the intercity service as a clearly signposted future/locked destination or a later expansion; do not fabricate an explorable destination city.
 - Keep rail corridors and station placement true to the national railway network. This intercity train is distinct from the Alexandria Metro and from the removed tram gameplay.
+
+
+### Helicopters and private helipads in affluent residential areas
+- Add a small, rare number of helicopter facilities associated with high-end residential properties and gated luxury compounds in affluent parts of the city. Do not put a helipad on every expensive house; use it as a scarce visual/gameplay feature.
+- Prefer rooftop or private-ground helipads that fit the property's footprint and architecture. Include appropriate visual dressing such as a marked landing surface, access door/lift, perimeter lighting and a discreet security boundary; keep the presentation fictional and non-operational.
+- Helicopters should be a premium transport option with visible arrival/departure animation and a simple passenger interaction. Keep flight controls and landing gameplay abstract/arcade-like; do not model real-world aviation procedures.
+- Do not claim a specific real villa or building has a helipad unless a reliable source verifies it. For unverified properties, use clearly fictional luxury residences/compounds and retain their real-world geographic placement only where the underlying building/location data supports it.
+- Instinct owns vehicle flight/gameplay, streaming, collision and service integration. ChatGPT owns original helicopter and helipad visual assets and architectural dressing, coordinated with the district placement system.
+- This is a design requirement only until assets, placement, interactions and tests are actually implemented.
