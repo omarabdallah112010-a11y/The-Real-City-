@@ -66,6 +66,35 @@ func advance_minutes(amount: float) -> void:
 	_update_environment()
 	_emit_clock(false)
 
+func to_save_data() -> Dictionary:
+	return {
+		"schema_version": 1,
+		"minute_of_day": _minute_of_day,
+		"day_index": _day_index,
+		"day_of_year": day_of_year,
+		"run_clock": run_clock,
+		"time_scale": time_scale,
+	}
+
+
+func load_save_data(data: Dictionary) -> bool:
+	if int(data.get("schema_version", -1)) != 1:
+		return false
+	if not data.has("minute_of_day") or not data.has("day_index"):
+		return false
+	var saved_minute := float(data["minute_of_day"])
+	if not is_finite(saved_minute) or saved_minute < 0.0 or saved_minute >= MINUTES_PER_DAY:
+		return false
+	_minute_of_day = saved_minute
+	_day_index = int(data["day_index"])
+	day_of_year = clampi(int(data.get("day_of_year", day_of_year)), 1, 365)
+	run_clock = bool(data.get("run_clock", run_clock))
+	time_scale = maxf(0.0, float(data.get("time_scale", time_scale)))
+	_update_environment()
+	_emit_clock(true)
+	return true
+
+
 func set_paused(paused: bool) -> void:
 	run_clock = not paused
 
