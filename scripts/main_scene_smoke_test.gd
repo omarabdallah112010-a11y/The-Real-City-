@@ -46,6 +46,10 @@ func _run() -> void:
 	assert(bool(wallet_credit.get("ok", false)), "Main scene player wallet accepts a test credit")
 	checks += 1
 	var saved_wallet_balance := int(player.call("get_wallet_balance"))
+	var inventory_credit: Dictionary = player.call("add_inventory_item", "water", 3)
+	assert(bool(inventory_credit.get("ok", false)), "Main scene player inventory accepts a test item")
+	checks += 1
+	var saved_water_quantity := int(player.call("get_inventory_quantity", "water"))
 	var saved_position := player.global_position
 	var saved_rotation := player.global_rotation
 	game._save_session()
@@ -54,6 +58,7 @@ func _run() -> void:
 	player.global_position += Vector3(18.0, 0.0, 12.0)
 	player.global_rotation.y += 0.5
 	player.call("spend_wallet_funds", 100, "smoke-test debit")
+	player.call("remove_inventory_item", "water", 2)
 	game._restore_session()
 	assert(player.global_position.distance_to(saved_position) < 0.01
 		and absf(wrapf(player.global_rotation.y - saved_rotation.y, -PI, PI)) < 0.001,
@@ -61,6 +66,9 @@ func _run() -> void:
 	checks += 1
 	assert(int(player.call("get_wallet_balance")) == saved_wallet_balance,
 		"Main scene restores the player's saved wallet balance")
+	checks += 1
+	assert(int(player.call("get_inventory_quantity", "water")) == saved_water_quantity,
+		"Main scene restores the player's saved inventory")
 	checks += 1
 	store.delete_slot("autosave")
 
