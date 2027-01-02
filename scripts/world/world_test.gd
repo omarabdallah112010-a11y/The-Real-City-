@@ -252,9 +252,13 @@ func _check_hysteresis() -> void:
 	print("[stream] after +1024 m in X: tile=%s loaded=%d loads=%d unloads=%d" % [
 		str(world.streamer.center_tile()), after_tile["loaded"],
 		after_tile["loads_total"], after_tile["unloads_total"]])
+	# The new edge chunks can include district sections that are still being
+	# built incrementally. loads_total counts completed sections as well as
+	# chunks, so it may not advance within this short movement window. The
+	# loaded resident count is the direct assertion for the new edge column.
 	_check("crossing one tile loads the new edge column",
-		int(after_tile["loads_total"]) > int(after_small["loads_total"]),
-		"(%d -> %d)" % [after_small["loads_total"], after_tile["loads_total"]])
+		int(after_tile["loaded"]) > int(after_small["loaded"]),
+		"(loaded %d -> %d)" % [after_small["loaded"], after_tile["loaded"]])
 	_check("crossing one tile frees nothing (hysteresis holds the far column)",
 		int(after_tile["unloads_total"]) == int(after_small["unloads_total"]),
 		"(unloads %d -> %d)" % [after_small["unloads_total"], after_tile["unloads_total"]])
