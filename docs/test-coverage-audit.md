@@ -102,3 +102,29 @@ Existing component tests do not establish that the full game works. The followin
 - The test also focuses the player/camera on a mapped road segment in that tile rather than on the excluded prototype blockout.
 - Source test update: `13257bb45c5b753a1330c48a068592fbe064bfdb` (the preceding retarget commit `6b9c0d9e9be98f2caf4ac236ffde77c63c60d119` was superseded by this follow-up).
 - Fresh Godot renderer and Android debug workflows have been triggered by the source update. Their results must be checked before declaring this correction validated.
+
+
+## 8. Additional startup and mobile UI fixes — 2027-01-02
+
+- Fixed the in-game smartphone's clock lookup. The phone is nested under Player, while WorldClock is a sibling of Player under the main scene; the old relative path stopped one parent too early. The phone now resolves the actual sibling clock.
+- Made the phone panel adapt to the available viewport width and height, and switch to a single-column app grid on narrow screens instead of forcing two 175 px columns.
+- Added `scripts/phone/smartphone_ui_test.gd` to verify the phone resolves the live clock and displays its time.
+- Added `scripts/main_scene_smoke_test.gd` to load the actual main scene and check the WorldRoot, Player, WorldClock, boundary, smartphone, and camera are created. These are new tests and remain unverified until the current CI run completes.
+- Connected `NPCPopulation` to `WorldRoot` and passed the spawned player to it through `attach_player`. Before this change, the pedestrian director and NPC scene existed as standalone code but were not instantiated by the game world. Extended the world-root regression to verify this integration.
+- Source commits: phone UI `568e34d`; phone test `d98df1e`; main-scene smoke test `a46fff6` / corrected camera node `f1c924b`; NPC integration `ba75e75`; world-root regression `767a9ca`.
+- CI executions were triggered for the phone and startup changes. At the time of this note, the newest Godot runs had not completed the checkout/setup sequence; no pass is claimed for the new tests or NPC integration.
+
+## 9. Product-readiness boundary
+
+A green import/export is not equivalent to a finished game. The repository still describes itself as a technical foundation, and the following product-level gaps remain visible in source:
+
+- The main scene has no end-to-end pause/resume, save/load, onboarding, or complete playable mission loop.
+- The smartphone's messages, contacts, wallet, calendar tasks, and settings pages explicitly report missing connected services; they are UI placeholders rather than working game services.
+- The vehicle catalogue is data only; ownership, dealership interaction, spawning, driving, traffic, and persistence are not yet a complete playable vehicle system.
+- Police wanted-state logic exists, but incident sources and a full dispatch/patrol/consequence loop are not connected.
+- NPC population now has a world integration point, but population placement, navigation quality, crowd behaviour, performance and Android stability still require runtime validation.
+- Swimming and running progression code exists, but full in-world activity areas, save persistence, fatigue, and complete progression integration remain unverified.
+- The Android CI artifact is a debug APK. It does not establish a signed public release or physical-device readiness.
+- Visual quality, Alexandria geographic coverage, real business/landmark accuracy, interiors, traffic, and sustained Android performance need rendered and device testing.
+
+These are product scope gaps, not all code defects. They must not be hidden by weakening tests or by labelling the project finished.
