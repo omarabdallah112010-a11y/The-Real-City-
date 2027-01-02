@@ -59,6 +59,7 @@ jobs:
           "$GODOT_BIN" --headless --path . --script res://scripts/phone/smartphone_ui_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/main_scene_smoke_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/save/game_save_store_test.gd
+          "$GODOT_BIN" --headless --path . --script res://scripts/save/game_session_save_coordinator_test.gd
           "$GODOT_BIN" --headless --path . --script res://scripts/district/alexandria_verified_shop_sign_test.gd
           "$GODOT_BIN" --headless --path . res://scenes/osm_facade_detail_test.tscn
           "$GODOT_BIN" --headless --path . res://scenes/facade_collision_test.tscn
