@@ -79,8 +79,21 @@ func load_save_data(data: Dictionary) -> bool:
 		var after := int(after_value)
 		if amount <= 0 or amount > MAX_BALANCE or after < 0 or after > MAX_BALANCE:
 			return false
-		if int(timestamp_value) < 0:
+		var timestamp := int(timestamp_value)
+		if timestamp < 0:
 			return false
+		if kind == "credit" and after < amount:
+			return false
+		if kind == "debit" and after > MAX_BALANCE - amount:
+			return false
+		if not validated.is_empty():
+			var previous: Dictionary = validated[-1]
+			var previous_balance := int(previous["balance_after"])
+			var expected_balance := previous_balance + amount if kind == "credit" else previous_balance - amount
+			if expected_balance < 0 or expected_balance > MAX_BALANCE or after != expected_balance:
+				return false
+			if timestamp < int(previous["timestamp"]):
+				return false
 		var reason_value: Variant = value.get("reason", "")
 		if not reason_value is String or String(reason_value).length() > MAX_REASON_LENGTH:
 			return false
