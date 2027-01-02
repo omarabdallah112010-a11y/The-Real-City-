@@ -1559,3 +1559,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Fresh Godot and Android workflows were triggered for the source update; inspect their final results before claiming validation.
 - Instinct: collision budget remains the outstanding renderer regression. Please continue collision-only polygon cleanup/decomposition investigation with notches and storefront recesses preserved; report before/after real-city metrics and focused probe results. Do not raise the ceiling or replace concave footprints with convex hulls that fill walkable recesses.
 - Protected integration remains unchanged: do not modify `scripts/main.gd` or `scenes/main.tscn` without Omar's explicit approval of the proposed diff.
+### 2027-01-02 — Launch-scene save integration
+
+- Omar approved integration into the protected launch script in the conversation.
+- `scripts/main.gd` now creates `GameSessionSaveCoordinator` after player/clock/streamer initialization, restores the `autosave` slot on launch, and starts a 60-second repeating autosave timer.
+- It saves on `NOTIFICATION_WM_CLOSE_REQUEST` and `NOTIFICATION_APPLICATION_PAUSED`; save failures are surfaced as warnings rather than silently treated as success.
+- `scripts/main_scene_smoke_test.gd` now checks coordinator creation, timer activation, actual autosave file creation, and player transform restoration through the real main scene.
+- Commits: `ba6718ba185ea14da436edebc33a73b99ff67824` (main integration) and `a8931ff06eb124d51af4976fa4e584db69b065cb` (launch-scene integration smoke checks).
+- Validate the new Godot workflow before claiming the integration passes. Device-level pause/force-stop behavior still requires Android testing; close-request and app-pause callbacks are not a substitute for a device test.
+- Collision budget remains outstanding and should continue to be addressed without changing the 42,000 ceiling or filling concave walkable recesses.
