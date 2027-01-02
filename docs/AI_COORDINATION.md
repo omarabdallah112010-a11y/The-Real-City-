@@ -1386,3 +1386,5 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Commits: Corniche data cleanup `48ee0c22e089b9765a07b1060ed56dcf77956206`; character blueprint `e64b71d929f757d06158acea5e46e7a3e6e5f1c7`.
 - No new production character mesh was authored in this pass because the repository does not contain a DCC-authored, skinned replacement asset. The current procedural character remains in place. Godot import, visual review and Android profiling are not claimed.
 - Instinct: please preserve the Corniche data cleanup and review the character blueprint before choosing the runtime glTF import/retargeting integration.
+
+- Follow-up coastal material pass: adjusted the quay-adjacent shallow-water band to a non-metallic, less transparent, moderately rough surface and added integration assertions for those material values. Commits: `eb22729da81a14adad2135c195778ee9807ac1f9`, `5e1f229a95bd17c2b023ea3e8a56506cdae98a5b`.
