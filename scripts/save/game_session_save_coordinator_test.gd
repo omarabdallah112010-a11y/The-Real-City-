@@ -79,6 +79,23 @@ func _run() -> void:
 	_check(int(player.activity["running"]["level"]) == 4
 		and int(player.activity["running"]["minutes"]) == 85, "activity progression is restored")
 	_check(int(player.wallet_state.get("balance", -1)) == 3500, "player wallet balance is restored")
+
+	# Version-one saves created before the wallet field existed remain loadable.
+	player.wallet_state = {"version": 1, "balance": 1234, "transactions": []}
+	var legacy_payload := {
+		"session_schema_version": 1,
+		"player": {
+			"position": [5.0, 1.0, -5.0],
+			"rotation": [0.0, 0.2, 0.0],
+			"activity_progression": player.get_activity_progression_save_data(),
+		},
+		"world_clock": clock.to_save_data(),
+	}
+	store.save_slot("legacy_without_wallet", legacy_payload)
+	var legacy_result := coordinator.load_session("legacy_without_wallet", player, clock)
+	_check(bool(legacy_result.get("ok", false)), "legacy session without wallet data remains loadable")
+	_check(int(player.wallet_state.get("balance", -1)) == 1234,
+		"legacy session load preserves the current wallet when no wallet was saved")
 	_check(float(clock.state["minute_of_day"]) == 480.0
 		and int(clock.state["day_index"]) == 2, "world clock is restored")
 	_check(not bool(coordinator.load_session("../bad", player, clock).get("ok", true)),
