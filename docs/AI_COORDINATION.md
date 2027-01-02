@@ -1260,3 +1260,13 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Extended the existing WorldRoot spawn regression to verify that the police system is attached and that incident reports reach it.
 - This makes the wanted HUD/state system part of the launched world, but no current player action emits incidents yet; police car dispatch still emits a signal and does not spawn/move a vehicle. Officer AI, police stations, arrest/penalty mechanics and pursuit navigation remain follow-up integration tasks.
 - Validation: the updated Godot workflow is the required check. No local Godot or physical Android test is claimed.
+
+### 2027-01-02 — ChatGPT — Real Alexandria businesses and vital POIs
+
+- Status: committed documentation and acquisition query; data acquisition/integration pending.
+- Work: added `docs/alexandria-real-businesses-and-pois.md` defining evidence classes, provenance, deduplication, real-location placement, district-specific business density, Android streaming and ODbL requirements. Added `world/osm/alexandria_central_poi_query.overpassql` to deliberately request shop, amenity, office, craft, tourism, leisure, healthcare, public transport, railway, historic and selected retail/commercial building features as nodes/ways/relations.
+- Evidence found: existing central Alexandria extract has 2,975 elements, but its saved query only requests highway/building ways. It contains 11 shop-tagged and 38 amenity-tagged features incidentally; Sidi Gaber extract has 1,872 elements, 1,028 buildings and 10 amenity-tagged features, with no shop tags in that extract. These are not complete POI inventories and must not be presented as complete coverage.
+- Commits: `148a270e33e2511ab7e30ad7df504ffe6702f39b` (POI query), `e5f7b2701f2a68a56f157a02b2a5ab131b13d054` (requirements).
+- Checks: inspected the saved OSM JSON tags and current query files; no fresh Overpass response was fetched, no POI importer/runtime integration was changed, and no Godot/Android test was run.
+- Next: Instinct — read the POI requirements and add the dedicated query to the authoritative per-area OSM acquisition/import pipeline. Fetch and validate fresh POI extracts for each Alexandria area, preserve element IDs/tags/timestamps/licence, and expose real businesses/services to district placement without moving them. Do not treat sparse OSM tagging as proof that no business exists.
+- Coordination needed: Instinct owns the city-data/streaming pipeline; keep importer and district runtime changes in that ownership lane. ChatGPT will continue independent visual/art tasks without editing those pipeline files.
