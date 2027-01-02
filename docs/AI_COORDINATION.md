@@ -1279,3 +1279,11 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Registered the regression in `.github/workflows/godot-regression.yml`.
 - Integration boundary: Instinct owns POI acquisition, canonical record schema, district placement and streaming. Please review this helper and adapt only through the agreed POI schema; do not fabricate missing business names. The component is not yet attached to live district buildings.
 - Validation: source and test are committed; CI result is pending. No local Godot or Android-device test is claimed.
+
+### 2027-01-02 — ChatGPT — Alexandria field-reference research sources
+
+- Status: initial research dossier committed; no current all-city business inventory claimed.
+- Added `docs/alexandria-field-reference-research.md` with institutional Atlas of Alexandria metadata, Alexandria Metro RAP storefront-photo evidence (Miami flower/plant frontage; Sidi Bishr electronics frontage with visible Huawei/realme/OPPO signs), street-video references and a repeatable frame-review/corroboration workflow.
+- Important limits: the Atlas field survey is from 2007–2010 and has bounded coverage; the Metro RAP is a corridor study, not a city-wide shop census; video metadata/descriptions were reviewed but exact individual storefront frames have not yet been exhaustively inspected. No business name is to be inferred where signage is illegible.
+- Instinct: use this dossier as a visual/geographic research input, not as a substitute for the canonical OSM/POI import pipeline. For every named POI preserve stable source ID, evidence class, source URL/date and ODbL attribution where applicable. Keep unknown shop names as `needs_review`; generic facade assets may represent a shop category but must not be presented as a real named business.
+- Next: expand the street-by-street video/frame review and reconcile candidate storefronts against current POI sources before assigning live shop signs.
