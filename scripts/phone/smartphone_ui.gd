@@ -202,9 +202,34 @@ func _show_wallet() -> void:
 	_current_page = "wallet"
 	_title.text = "المحفظة"
 	_clear_content()
-	_add_info("رصيد اللاعب")
-	_add_info("نظام الاقتصاد غير متصل بواجهة الهاتف بعد.")
-	_add_info("لن يتم عرض رصيد وهمي أو تنفيذ معاملات قبل ربط سجل الأموال.")
+	_add_info("رصيد المحفظة")
+	if _player != null and _player.has_method("get_wallet_balance"):
+		_add_info("%s جنيه مصري" % _format_money(int(_player.call("get_wallet_balance"))))
+		_add_info("سجل آخر المعاملات")
+		if _player.has_method("get_recent_wallet_transactions"):
+			var transactions: Array = _player.call("get_recent_wallet_transactions")
+			if transactions.is_empty():
+				_add_info("لا توجد معاملات مسجلة حتى الآن.")
+			else:
+				for transaction in transactions.slice(maxi(0, transactions.size() - 5)):
+					var label := "إضافة" if String(transaction.get("kind", "")) == "credit" else "خصم"
+					_add_info("%s: %s جنيه — %s" % [
+						label,
+						_format_money(int(transaction.get("amount", 0))),
+						String(transaction.get("reason", "معاملة"))
+					])
+	else:
+		_add_info("بيانات المحفظة غير متاحة.")
+	_add_info("مصادر الدخل والمتاجر لم تُربط بعد؛ لا توجد معاملات شراء فعلية حاليًا.")
+
+
+func _format_money(amount: int) -> String:
+	var raw := str(maxi(0, amount))
+	var formatted := ""
+	while raw.length() > 3:
+		formatted = "," + raw.substr(raw.length() - 3) + formatted
+		raw = raw.substr(0, raw.length() - 3)
+	return raw + formatted
 
 func _show_calendar() -> void:
 	_current_page = "calendar"
