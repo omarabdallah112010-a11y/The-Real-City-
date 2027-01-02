@@ -37,6 +37,23 @@ func _run() -> void:
 	assert(phone.get("_clock_label").text == "08:00", "Smartphone displays the connected game time")
 	checks += 1
 
+	var wallet_credit: Dictionary = player.add_wallet_funds(1200, "اختبار دخل")
+	assert(bool(wallet_credit.get("ok", false)), "Player wallet accepts a valid credit")
+	checks += 1
+	phone.call("_show_wallet")
+	await process_frame
+	var wallet_content: VBoxContainer = phone.get("_content")
+	var wallet_text := ""
+	for child in wallet_content.get_children():
+		if child is Label:
+			wallet_text += child.text + "\\n"
+	assert(wallet_text.contains("1,200 جنيه مصري"),
+		"Wallet page displays the player's authoritative balance")
+	checks += 1
+	assert(wallet_text.contains("اختبار دخل"),
+		"Wallet page displays the latest real ledger transaction")
+	checks += 1
+
 	print("Smartphone UI regression: %d checks, 0 failures" % checks)
 	print("RESULT: PASS")
 	root.queue_free()
