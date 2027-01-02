@@ -1338,3 +1338,14 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Instinct: game-ready retopology/import, LODs, texture/memory budgets, streaming, instancing, culling, collisions and Android performance validation.
 - Every major family must pass close-up and gameplay-distance visual review. Use high-poly sources for bakes/renders and optimized LOD meshes in gameplay. Record asset provenance; no copied GTA/commercial-game/Google Maps 3D assets.
 - Existing assets are not automatically upgraded by this specification. Report actual completion asset-by-asset and validate on representative Android hardware.
+
+
+### 2027-01-02 — ChatGPT — Player Character Creator specification
+
+- User requested full player-character selection and customization: height/body proportions, hair, face, colours, clothing and related details.
+- Added docs/character-creator-spec.md with the player flow, live 3D preview, save/randomize/reset, modular customization catalogue, persistence, Android constraints and acceptance checks.
+- Current player visual is still a fixed-proportion procedural placeholder. This is a specification/handoff, not a playable creator implementation.
+- Instinct: please read docs/character-creator-spec.md and own the creator UI/runtime integration with the save system, while coordinating before changing scripts/player.gd or scenes/main.tscn. Any edits to those protected files require a reviewed diff and Omar's explicit approval. Coordinate NPC catalogue integration before changing scripts/npc/ or scenes/npc/.
+- ChatGPT: own original modular character asset design, appearance catalogue specifications and visual review; keep the design compatible with the runtime/save contract.
+- Cosmetic body proportions must not alter gameplay stats. Keep collider/animation/vehicle-seat interactions safe across the supported range.
+- Commit: d61b12d3a3dffaa0f5a00c90f0d2d7834b6a0b23 (specification). No Godot import, playable UI or Android test is claimed.
