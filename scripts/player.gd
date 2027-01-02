@@ -11,6 +11,7 @@ const MobileControlsScript := preload("res://scripts/mobile_controls.gd")
 const SmartphoneScript := preload("res://scripts/phone/smartphone_ui.gd")
 const HumanVisualScript := preload("res://scripts/characters/player_human_visual.gd")
 const ActivityProgressionScript := preload("res://scripts/skills/activity_progression.gd")
+const WalletScript := preload("res://scripts/economy/player_wallet.gd")
 const FOOT_OFFSET := 0.26
 
 var _camera_orbit: Node3D
@@ -18,6 +19,7 @@ var _mobile_controls: CanvasLayer
 var _water_volume: Area3D
 var _water_sensor: Area3D
 var _activity_progression = ActivityProgressionScript.new()
+var _wallet = WalletScript.new()
 var _activity_seconds := 0.0
 var _activity_distance := 0.0
 var _activity_kind := ""
@@ -223,3 +225,28 @@ func get_activity_progression_save_data() -> Dictionary:
 
 func load_activity_progression_save_data(data: Dictionary) -> bool:
 	return _activity_progression.load_save_data(data)
+
+
+
+func get_wallet_balance() -> int:
+	return _wallet.get_balance()
+
+
+func get_recent_wallet_transactions() -> Array[Dictionary]:
+	return _wallet.get_recent_transactions()
+
+
+func add_wallet_funds(amount: int, reason: String = "") -> Dictionary:
+	return _wallet.add_funds(amount, reason)
+
+
+func spend_wallet_funds(amount: int, reason: String = "") -> Dictionary:
+	return _wallet.spend_funds(amount, reason)
+
+
+func get_wallet_save_data() -> Dictionary:
+	return _wallet.to_save_data()
+
+
+func load_wallet_save_data(data: Dictionary) -> bool:
+	return _wallet.load_save_data(data)
