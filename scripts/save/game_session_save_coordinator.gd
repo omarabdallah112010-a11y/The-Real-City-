@@ -68,9 +68,9 @@ func load_session(slot_id: String, player: Node3D, world_clock: Node) -> Diction
 	if not _valid_clock_payload(clock_data):
 		return {"ok": false, "error": "invalid_world_clock"}
 	var activity_value: Variant = player_data.get("activity_progression", {})
-	var has_saved_wallet := player_data.has("wallet")
+	var has_saved_wallet: bool = player_data.has("wallet")
 	var wallet_value: Variant = player_data.get("wallet", {})
-	var has_saved_inventory := player_data.has("inventory")
+	var has_saved_inventory: bool = player_data.has("inventory")
 	var inventory_value: Variant = player_data.get("inventory", {})
 	if not activity_value is Dictionary:
 		return {"ok": false, "error": "invalid_activity_progression"}
@@ -87,8 +87,8 @@ func load_session(slot_id: String, player: Node3D, world_clock: Node) -> Diction
 	var old_wallet: Dictionary = {}
 	var old_inventory: Dictionary = {}
 	var has_activity_loader := player.has_method("load_activity_progression_save_data")
-	var has_wallet_loader := player.has_method("load_wallet_save_data") and has_saved_wallet
-	var has_inventory_loader := player.has_method("load_inventory_save_data") and has_saved_inventory
+	var has_wallet_loader: bool = player.has_method("load_wallet_save_data") and has_saved_wallet
+	var has_inventory_loader: bool = player.has_method("load_inventory_save_data") and has_saved_inventory
 	if player.has_method("get_activity_progression_save_data"):
 		old_activity = player.get_activity_progression_save_data().duplicate(true)
 	if player.has_method("get_wallet_save_data"):
