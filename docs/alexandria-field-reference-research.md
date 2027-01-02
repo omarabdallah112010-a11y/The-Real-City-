@@ -60,3 +60,25 @@ Business names, coordinates and current operating status must be revalidated aga
 - Do not copy video frames, commercial photography, Google Maps imagery, 3D tiles or map-rendered geometry into game assets.
 - Recreate original meshes/materials from observed architectural characteristics.
 - For OSM-derived data, retain required ODbL attribution and comply with database share-alike obligations.
+
+
+## 2026–2027 transport and construction-state references — Mohamed Naguib / East Alexandria
+
+### Mohamed Naguib road axis and bridges
+- Source: https://www.masrawy.com/news/news_egypt/details/2026/6/7/2999018/8-%D8%B5%D9%88%D8%B1-%D9%84%D9%85%D8%AD%D9%88%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D9%86%D8%AC%D9%8A%D8%A8-%D8%A8%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D8%A8%D8%B7%D9%88%D9%84-3-%D9%83%D9%85
+- A 7 June 2026 report describes the 3 km Mohamed Naguib axis project. Its first stage includes a bridge over Gamal Abdel Nasser Road, removal/filling of the existing tunnel and a southern extension beyond the railway. The second stage describes a bridge at the Mohamed Naguib / Mostafa Kamel intersection, with connections toward Maamoura and Amin Hassouna, plus another vehicle bridge serving movement from El Mostagad Street toward Mostafa Kamel / El Sa'a Square.
+- Additional source: https://www.youm7.com/story/2026/6/22/%D9%88%D8%AF%D8%A7%D8%B9%D8%A7-%D9%84%D9%84%D8%B2%D8%AD%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%89-3-%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D9%83%D8%A8%D8%B1%D9%89-%D8%AC%D8%AF%D9%8A%D8%AF%D9%87-%D9%81%D9%89-%D9%85%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D8%B7%D8%B1%D9%82/7450444
+- Important distinction: the separate Mohamed Naguib Corniche bridge had already entered trial operation in August 2025 according to https://www.shorouknews.com/news/view.aspx?cdate=29082025&id=7b3c1217-b4cc-4e76-842d-9f3d97439d5b . Do not depict that specific Corniche bridge as an unfinished construction site by default. Distinguish it from the other bridge works described in the 2026 axis project.
+- Game use: represent the verified road/bridge geometry at its real location. Construction-state dressing (barriers, temporary diversions, incomplete surfaces, work vehicles and ambient construction animation) must be tied to the selected in-game time snapshot and corroborated stage; do not scatter generic construction props or invent exact closures. Treat the 2026 reports as dated evidence, not proof of the exact on-site status on 2027-01-02. Refresh with current official/local evidence before final placement.
+
+### Alexandria Metro — Phase 1 and Mohamed Naguib station
+- Official source: https://sis.gov.eg/en/media-center/news/transport-minister-inspects-alexandria-metro-tram-high-speed-rail-projects/ (8 November 2026).
+- Official project update describes Phase 1 from Abu Qir to Misr Station: 21.7 km, 20 stations, with construction work ongoing at stations and maintenance workshops. It also notes the minister's inspection from Montaza to Ghabrial.
+- Earlier official aerial progress update: https://sis.gov.eg/en/media-center/news/transport-ministry-unveils-latest-aerial-images-of-alexandria-metro-projects-phase-one/ (27 January 2026), describing 6.5 km surface and 15.2 km elevated alignment, 6 surface stations and 14 elevated stations, with bridge girder, pile, column, slab and station foundation works underway at that time.
+- Mohamed Naguib is one of the named stations on the Phase 1 alignment; the line is not to be represented as an already operating passenger metro in this dated construction snapshot.
+- Game use: create a coherent elevated/surface alignment and station assets only where the surveyed alignment supports them. Construction-era animation may include trains/inspection vehicles only when the design is explicitly a construction simulation; do not show passenger service as operational before the chosen timeline says it has opened. Keep station names and order source-backed. The 2027 trial-operation date reported by media is a forecast, not proof of opening.
+
+### Construction-state and animation direction
+- The user specifically flagged the Mohamed Naguib bridge works and the Alexandria Metro as important local details, and wants the metro represented with animation while it is being prepared.
+- Instinct should coordinate the transport-system/track/vehicle simulation and streaming. ChatGPT's visual lane should provide original, optimized bridge, station, viaduct, construction-barrier and urban-context assets after exact geometry and project stage are agreed.
+- Preserve the difference between: (a) completed/trial-opened Corniche bridge; (b) other Mohamed Naguib axis bridge stages reported under construction in 2026; and (c) the not-yet-operating Metro Phase 1 construction snapshot. Do not merge these into one generic bridge or show a fully operational metro prematurely.
