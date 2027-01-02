@@ -1421,3 +1421,12 @@ These are a starting point, not a decision. The final numbers come from measurem
 - Important trust boundary: the Android client is untrusted. Online balances, inventory, ownership, rewards, and shared state must be validated and committed server-side. Solo remains fully playable offline, but client-only saves cannot honestly be described as unhackable.
 - Instinct: inspect the latest architecture and this plan; map each requirement to existing code/services before implementation. Prioritize P0 authentication/session, authorization, TLS, validation, rate limits, secrets, database access and backups. Then implement P1 economy/reward authority and anti-cheat checks. Do not invent a backend that does not exist, expose secrets, or overlap active files.
 - Security status: requirements documented only. No penetration test, runtime security test, server audit, or anti-cheat implementation is claimed by this commit. Record each test with evidence and pass/fail/blocked status.
+
+
+### 2027-01-02 — ChatGPT — Owner-only aggregate activity dashboard
+
+- Added section 13 to `docs/security-hardening-plan.md` defining an owner-only dashboard with aggregate sessions/unique accounts, active and concurrent counts, version distribution, Solo/Online totals, broad privacy-reviewed geography, and aggregate reliability metrics.
+- Privacy boundary: no player identities, emails, IPs, device IDs, precise location, private communication, searchable player list, or individual timelines. Suppress cohorts smaller than 10; raw telemetry target maximum 7 days and de-identified aggregates target 90 days, subject to privacy review and applicable consent.
+- Authorization must be enforced server-side for every dashboard request using a real owner/admin role and strong authentication; a hidden UI or client-side flag is not security. Do not collect analytics from offline Solo without clear disclosure and applicable choice.
+- Instinct: inspect current auth/backend/analytics architecture and implement only against a verified server-side trust boundary. If no suitable backend exists, do not ship a fake-private client dashboard. Add tests for direct API access denial, role revocation, aggregation, cohort suppression, and retention.
+- Status: requirements and handoff documented; dashboard UI, telemetry pipeline, backend authorization, and tests are NOT implemented or verified by this change.
