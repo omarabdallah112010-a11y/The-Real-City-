@@ -29,7 +29,7 @@ func _run() -> void:
 	checks += 1
 	assert(player != null and player.get_node_or_null("Smartphone") != null, "Player creates the in-game smartphone")
 	checks += 1
-	assert(player != null and player.get_node_or_null("CameraOrbit/Camera3D") != null, "Player creates the gameplay camera")
+	assert(player != null and player.get_node_or_null("CameraOrbit/OrbitCamera") != null, "Player creates the gameplay camera")
 	checks += 1
 
 	print("Main scene smoke regression: %d checks, 0 failures" % checks)
